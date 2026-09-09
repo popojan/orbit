@@ -154,3 +154,27 @@ height f at ruin; the sawtooth says that for large α ruin happens in column 1
 with f = {α} and everything else is exponentially small. Not put in the paper
 (figure kept in the session); could become a remark if the cleanup pass wants
 one sentence on "what the band position measures".
+
+## Integer shift α ↦ α + 1 (Jan's fourth question)
+
+**Structure.** For slope α+1 the rise sequence is r_x + 1 in every column: the
+same Sturmian word, the same q and phases, the master equation
+(2t−1)^q = t^{p+2q} (p ↦ p+q), amplitudes with exponent r_m + 2. For the smooth
+gap, σ(α+1) = σ(α) + (τ+1): every right-step brings one extra unit, i.e. cancels
+one up-step. So the walks are structurally identical but the values are not
+related by any exact functional equation (τ_k are distinct Pisot numbers).
+
+**Pre-registered:** deviation of t(k+f) from the sawtooth limit 2 − 2^f decays
+with ratio → 1/2 per unit shift (the extra unit of rise per column halves the
+weight of every later-column ruin relative to column 1); the normalized jump
+(t − t⁻)(k+f) decays with ratio → 2^{−(q−1)} (J shrinks by μ(α+1)^q/μ(α)^q → 2^{−q}
+while the band width U − L halves).
+
+**Results (`scripts/07_integer_shift.wl`, `07_output.txt`):** deviation ratios
+per shift at k = 8→9: 0.561 (f = 1/2), 0.561 (1/3), 0.546 (1/4), all decreasing
+toward 1/2 ✅. Normalized-jump ratios at k = 8→9: 0.559 (q = 2, predicted 0.5),
+0.312 (q = 3, predicted 0.25), 0.174 (q = 4, predicted 0.125), all decreasing
+toward the prediction with the expected polynomial lag ✅. So the unit intervals
+are not exactly self-similar; each is the previous one up to a correction that
+halves per shift, and all converge to the universal sawtooth 2 − 2^{{α}}, in which
+only the integer jumps survive normalization.
