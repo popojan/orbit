@@ -1,0 +1,44 @@
+=== C(phi) ===
+C(phi) = 0.26843365629724983562908012666511711127622090003525454411795070107730101563864`50.   tail bound (abs) = 7.98458464571141140302026077086`10.*^-48
+=== C(sqrt2) ===
+C(sqrt2) = 0.21086817459209104962851231101863333405885027180599360600507373472424109521105`50.   tail bound (abs) = 4.6266153990225684155235524500092`10.*^-46
+H-T3 sanity: C(phi) vs 0.26934: 0.2684336562972498356`6.;  C(sqrt2) in (0.21087, 0.21193)? False
+=== H-T1 / H-T2: RootApproximant heights ===
+--- C(phi) at 45 digits ---
+  deg<=2:  found degree 2  height 1041453720601472  log10(height)*deg = 30.0352799516708032533`4.
+  deg<=3:  found degree 3  height 96031774441  log10(height)*deg = 32.9472448610310908323`4.
+  deg<=4:  found degree 4  height 609339181  log10(height)*deg = 35.1394364180288763592`4.
+  deg<=5:  found degree 5  height 27292088  log10(height)*deg = 37.1801838146978496045`4.
+  deg<=6:  found degree 6  height 1596234  log10(height)*deg = 37.2185793426128770745`4.
+  deg<=8:  found degree 8  height 60517  log10(height)*deg = 38.2550191253658356353`4.
+  deg<=10:  found degree 10  height 7508  log10(height)*deg = 38.7552426394930870603`4.
+  deg<=12:  found degree 12  height 1716  log10(height)*deg = 38.8142074021522396542`4.
+--- C(sqrt2) at 45 digits ---
+  deg<=2:  found degree 2  height 456554016455159  log10(height)*deg = 29.3189843355285565429`4.
+  deg<=3:  found degree 3  height 61644412751  log10(height)*deg = 32.3696811590301931051`4.
+  deg<=4:  found degree 4  height 1117791796  log10(height)*deg = 36.193443671200043907`4.
+  deg<=5:  found degree 5  height 15977067  log10(height)*deg = 36.0174852820781387638`4.
+  deg<=6:  found degree 6  height 1683615  log10(height)*deg = 37.3574567183796742578`4.
+  deg<=8:  found degree 8  height 49870  log10(height)*deg = 37.5827149457469041306`4.
+  deg<=10:  found degree 10  height 8913  log10(height)*deg = 39.5002390652332648632`4.
+  deg<=12:  found degree 12  height 1494  log10(height)*deg = 38.0922071697525596856`4.
+
+RandomReal::precw: The precision of the parameter {0.2, 0.3} is less than WorkingPrecision (60.).
+--- control random at 45 digits ---
+  deg<=2:  found degree 2  height 612755573049140  log10(height)*deg = 29.5745745397535179066`4.
+  deg<=3:  found degree 3  height 102665143877  log10(height)*deg = 33.0342690603537547542`4.
+  deg<=4:  found degree 4  height 855066623  log10(height)*deg = 35.7279998173877035207`4.
+  deg<=5:  found degree 5  height 17356077  log10(height)*deg = 36.1972578410151083392`4.
+  deg<=6:  found degree 6  height 1403785  log10(height)*deg = 36.8838035849522524568`4.
+  deg<=8:  found degree 8  height 45517  log10(height)*deg = 37.2653890417919131597`4.
+  deg<=10:  found degree 10  height 7149  log10(height)*deg = 38.5424529706611855017`4.
+  deg<=12:  found degree 12  height 2941  log10(height)*deg = 41.6219402940848321194`4.
+--- control algebraic: root of x^3-3x+1 near 0.347 at 45 digits ---
+  deg<=2:  found degree 2  height 782042941487999  log10(height)*deg = 29.7864612011050258182`4.
+  deg<=3:  found degree 3  height 3  log10(height)*deg = 1.431363764158987312`4.   <-- LOW HEIGHT
+  deg<=4:  found degree 3  height 3  log10(height)*deg = 1.431363764158987312`4.   <-- LOW HEIGHT
+  deg<=5:  found degree 3  height 3  log10(height)*deg = 1.431363764158987312`4.   <-- LOW HEIGHT
+  deg<=6:  found degree 3  height 3  log10(height)*deg = 1.431363764158987312`4.   <-- LOW HEIGHT
+  deg<=8:  found degree 3  height 3  log10(height)*deg = 1.431363764158987312`4.   <-- LOW HEIGHT
+  deg<=10:  found degree 3  height 3  log10(height)*deg = 1.431363764158987312`4.   <-- LOW HEIGHT
+  deg<=12:  found degree 3  height 3  log10(height)*deg = 1.431363764158987312`4.   <-- LOW HEIGHT

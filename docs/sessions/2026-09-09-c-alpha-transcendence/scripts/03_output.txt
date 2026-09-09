@@ -1,0 +1,14 @@
+C(k) for k = 2 (needed for 2/1): C(2) = 1 - 1/phi = 0.38196601125010515179541316563436188228`12.
+=== golden ratio  C(alpha) = 0.26843365629724983562908012666511711127`20. ===
+2  above  |err| = ScientificForm[0.8864676450471446838`3., 2]  same-side ratio = ---
+3/2  below  |err| = ScientificForm[0.0165854904609633727`3., 2]  same-side ratio = ---
+5/3  above  |err| = ScientificForm[0.0156893528252769927`3., 2]  same-side ratio = -0.0176987314911449381`3.
+8/5  below  |err| = ScientificForm[0.0010195465653149257`3., 2]  same-side ratio = 0.0614721987097453043`3.
+13/8  above  |err| = ScientificForm[0.0018020021654536523`3., 2]  same-side ratio = 0.1148550985831908096`3.
+21/13  below  |err| = ScientificForm[0.0000295418979764074`3., 2]  same-side ratio = 0.0289755259655867728`3.
+34/21  above  |err| = ScientificForm[0.000126344126198572`3., 2]  same-side ratio = 0.0701131933250285491`3.
+55/34  below  |err| = ScientificForm[9.302507906503656290991384950272`3.*^-8, 2]  same-side ratio = 0.0031489201925796255`3.
+89/55  above  |err| = ScientificForm[2.2281031809607`3.*^-6, 2]  same-side ratio = 0.0176351940371084753`3.
+144/89  below  |err| = ScientificForm[5.172568457471174722369395`3.*^-13, 2]  same-side ratio = 5.560402108183`3.*^-6
+alpha_B = 1.43312742672231175830255480092012407606`15.  CF: {1, 2, 3, 4, 5, 6, 7}  mu(alpha_B) = 0.9619841474357416817`6.
+=== Bessel ratio I0(2)/I1(2)  C(alpha) = 0.215917632493259131412223640008470574`20. ===

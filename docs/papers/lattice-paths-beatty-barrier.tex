@@ -57,17 +57,18 @@ algebraic closed form (the same walk with a sharpened barrier), is flat to
 infinite order from the right at every rational, is continuous at every
 irrational with a stretched-exponential modulus set by the Diophantine type,
 and is a \emph{pure jump function}: $C(\beta) - C(\alpha) = \sum_{r \in
-(\alpha,\beta]} J(r)$.
+(\alpha,\beta]} J(r)$; being strictly increasing, it takes transcendental
+values at all but countably many slopes.
 The jumps are ballot numbers in disguise,
 $J(p/q) = \kappa(p/q)\,\frac{(p+q-1)!}{p!\,q!}\,2^{-(p+q)}\,(1+o(1))$ with an
 algebraic factor $\kappa \in [\sigma_{\min}/2, 1]$, so that
 $J(p/q) \asymp q^{-3/2}\mu(p/q)^{q}$ with
 $\mu(\alpha) = (\alpha+1)^{\alpha+1}/(2^{\alpha+1}\alpha^{\alpha})$, the
 Cram\'er tilt rate of the column chain.
-Martingale arguments give unconditional sandwich bounds
-$\tfrac12 - 2^{-\alpha} \le C(\alpha) \le (1 - \rho_0^{\alpha+2})/2$, and the
-smooth envelope $1 - \rho_0(\alpha)$ interpolating the multinacci values is
-conjectured to be an upper bound.
+A martingale on the smooth gap $\alpha(\tau+1) - u$ gives the two-sided
+bound $(1 - \rho_0^{\alpha})/2 < C(\alpha) \le 1 - \rho_0(\alpha)$, where
+$\rho_0^{\alpha+1} = 2\rho_0 - 1$: the smooth envelope interpolating the
+multinacci values is an upper bound, attained exactly at the integers.
 \end{abstract}
 
 
@@ -157,6 +158,10 @@ $C(\beta) - C(\alpha) = \sum_{r \in (\alpha, \beta]} J(r)$.
 Section~\ref{sec:jumps} determines the size of the jumps: the first-ruin
 probability at the end of a period is a ballot number, whence
 $J(p/q) \asymp q^{-3/2}\mu(p/q)^q$ with an explicit constant.
+Finally, a martingale on the smooth gap $\alpha(\tau + 1) - u$ shows that
+the analytic interpolation $1 - \rho_0(\alpha)$ of the multinacci values
+is an upper bound for $C$, attained exactly at the integers
+(Theorem~\ref{conj:upper-bound}).
 
 \medskip\noindent\textbf{Two OEIS chains, one equation.}
 The identity~\eqref{eq:bridge-intro} connects two independently studied
@@ -1782,225 +1787,18 @@ it is \emph{strictly} increasing (the classical devil's staircase is
 constant on a set of full measure), and it is \emph{not continuous} ---
 its Lebesgue--Stieltjes measure is purely atomic, with the atoms at the
 rationals.
-Figure~\ref{fig:C-alpha} shows $C(\alpha)$ computed at rational
-slopes with denominators up to~$12$.
+Figure~\ref{fig:C-alpha} shows $C(\alpha)$ and its left limits at all
+rational slopes with denominators up to~$12$, inside the band of
+Corollary~\ref{cor:band}.
+The figure is drawn in the natural variable $C$; note that in the ruin
+coordinate $-\ln\rho = -\ln(1 - 2C)$ the band becomes the strip
+$\alpha\,\theta_L(\alpha) < -\ln\rho \leq (\alpha+1)\,\theta_L(\alpha)$,
+$\theta_L = -\ln\rho_0 \to \ln 2$, of asymptotically constant width, in
+which every integer jump spans the full width and the staircase is
+visible uniformly at all slopes, whereas in $C$ itself the band shrinks
+like $2^{-\alpha}$.
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-  width=12cm, height=7cm,
-  xlabel={slope $\alpha$},
-  ylabel={$C(\alpha)$},
-  xmin=1, xmax=4.1,
-  ymin=0, ymax=0.5,
-  ytick={0, 0.1, 0.2, 0.3, 0.4, 0.5},
-  xtick={1, 1.5, 2, 2.5, 3, 3.5, 4},
-  grid=major,
-  grid style={gray!20},
-  every axis plot/.append style={thick},
-  legend pos=south east,
-  legend style={font=\footnotesize},
-]
-% --- Sandwich bounds ---
-% Lower bound: C(alpha) >= 1/2 - 2^{-alpha} (Prop 6.2, proven for alpha >= 3/2)
-\addplot[domain=1:4.1, samples=80, smooth, green!50!black, thin]
-  {0.5 - 2^(-x)};
-% Intermediate smooth references (log-linear family 1/2 - 2^{-(alpha+k)})
-\addplot[domain=1:4.1, samples=80, smooth, green!50!black, thin,
-  densely dotted]
-  {0.5 - 2^(-(x+1))};
-\addplot[domain=1:4.1, samples=80, smooth, green!50!black, thin,
-  densely dashed]
-  {0.5 - 2^(-(x+2))};
-% C_smooth(alpha) = 1 - rho_0(alpha), conjectured upper bound (Conj 6.2)
-% Exact at integer slopes; computed parametrically from rho^{alpha+1}=2rho-1
-\addplot[smooth, red!50!black, thin]
-  coordinates {
-    (1.000, 0.000)
-    (1.010, 0.010)
-    (1.026, 0.025)
-    (1.054, 0.050)
-    (1.078, 0.070)
-    (1.104, 0.090)
-    (1.132, 0.110)
-    (1.162, 0.130)
-    (1.195, 0.150)
-    (1.230, 0.170)
-    (1.269, 0.190)
-    (1.311, 0.210)
-    (1.358, 0.230)
-    (1.409, 0.250)
-    (1.467, 0.270)
-    (1.533, 0.290)
-    (1.607, 0.310)
-    (1.693, 0.330)
-    (1.795, 0.350)
-    (1.916, 0.370)
-    (1.985, 0.380)
-    (2.000, 0.382)
-    (2.063, 0.390)
-    (2.151, 0.400)
-    (2.250, 0.410)
-    (2.364, 0.420)
-    (2.498, 0.430)
-    (2.657, 0.440)
-    (2.851, 0.450)
-    (3.000, 0.456)
-    (3.099, 0.460)
-    (3.431, 0.470)
-    (3.649, 0.475)
-    (3.922, 0.480)
-    (4.000, 0.481)
-  };
-
-% Data from survey_C_low.tsv + survey_C_alpha.tsv + survey_C_detail.tsv
-% Combined and sorted, showing the left-jump structure at rationals
-\addplot[only marks, mark=*, mark size=0.8pt, blue!70!black]
-  coordinates {
-  (1.0, 0.0)
-  (1.125, 0.0915)
-  (1.143, 0.1018)
-  (1.167, 0.1149)
-  (1.2, 0.1322)
-  (1.25, 0.1564)
-  (1.286, 0.1682)
-  (1.333, 0.1924)
-  (1.375, 0.2017)
-  (1.4, 0.2106)
-  (1.429, 0.2169)
-  (1.5, 0.2518)
-  (1.545, 0.2571)
-  (1.556, 0.2589)
-  (1.571, 0.2621)
-  (1.583, 0.2631)
-  (1.6, 0.2684)
-  (1.625, 0.2711)
-  (1.636, 0.2721)
-  (1.667, 0.2851)
-  (1.7, 0.2869)
-  (1.714, 0.2890)
-  (1.727, 0.2897)
-  (1.75, 0.2962)
-  (1.778, 0.2976)
-  (1.8, 0.3014)
-  (1.818, 0.3020)
-  (1.833, 0.3043)
-  (1.857, 0.3059)
-  (1.875, 0.3070)
-  (1.889, 0.3077)
-  (1.9, 0.3081)
-  (1.909, 0.3085)
-  (1.917, 0.3087)
-  (2.0, 0.3820)
-  (2.083, 0.3836)
-  (2.091, 0.3837)
-  (2.1, 0.3840)
-  (2.111, 0.3844)
-  (2.125, 0.3849)
-  (2.143, 0.3857)
-  (2.167, 0.3869)
-  (2.182, 0.3871)
-  (2.2, 0.3889)
-  (2.222, 0.3892)
-  (2.25, 0.3923)
-  (2.273, 0.3924)
-  (2.286, 0.3929)
-  (2.3, 0.3930)
-  (2.333, 0.3987)
-  (2.364, 0.3988)
-  (2.375, 0.3990)
-  (2.4, 0.4002)
-  (2.417, 0.4003)
-  (2.429, 0.4006)
-  (2.444, 0.4007)
-  (2.455, 0.4007)
-  (2.5, 0.4129)
-  (2.545, 0.4129)
-  (2.556, 0.4130)
-  (2.571, 0.4132)
-  (2.583, 0.4132)
-  (2.6, 0.4140)
-  (2.625, 0.4141)
-  (2.636, 0.4141)
-  (2.667, 0.4176)
-  (2.7, 0.4176)
-  (2.714, 0.4177)
-  (2.727, 0.4178)
-  (2.75, 0.4190)
-  (2.778, 0.4190)
-  (2.8, 0.4195)
-  (2.818, 0.4195)
-  (2.833, 0.4197)
-  (2.857, 0.4198)
-  (2.875, 0.4198)
-  (2.889, 0.4198)
-  (2.9, 0.4199)
-  (2.909, 0.4199)
-  (2.917, 0.4199)
-  (3.0, 0.4563)
-  (3.083, 0.4567)
-  (3.091, 0.4567)
-  (3.1, 0.4567)
-  (3.111, 0.4567)
-  (3.125, 0.4567)
-  (3.143, 0.4568)
-  (3.167, 0.4569)
-  (3.2, 0.4571)
-  (3.25, 0.4575)
-  (3.286, 0.4576)
-  (3.333, 0.4588)
-  (3.375, 0.4589)
-  (3.4, 0.4589)
-  (3.429, 0.4590)
-  (3.5, 0.4629)
-  (3.667, 0.4637)
-  (3.75, 0.4638)
-  (4.0, 0.4812)
-};
-
-% Mark integer slopes with larger markers
-\addplot[only marks, mark=*, mark size=2.5pt, red!70!black]
-  coordinates {
-  (1.0, 0.0)
-  (2.0, 0.3820)
-  (3.0, 0.4563)
-  (4.0, 0.4812)
-};
-
-% Horizontal asymptote C = 1/2
-\addplot[dashed, gray, thin, domain=1:4.1] {0.5};
-\node[gray, font=\footnotesize, anchor=west] at (axis cs:4.05,0.5) {$\frac{1}{2}$};
-
-% Integer slope labels
-\node[red!70!black, font=\footnotesize, anchor=south west]
-  at (axis cs:2.02,0.385) {$k\!=\!2$};
-\node[red!70!black, font=\footnotesize, anchor=south west]
-  at (axis cs:3.02,0.458) {$k\!=\!3$};
-
-% Bound labels
-\node[green!50!black, font=\footnotesize, anchor=north west]
-  at (axis cs:1.55,0.15) {$\frac{1}{2} - 2^{-\alpha}$};
-\node[red!50!black, font=\footnotesize, anchor=south east]
-  at (axis cs:3.9,0.485) {$C_{\mathrm{smooth}}$};
-
-\end{axis}
-\end{tikzpicture}
-\caption{The asymptotic constant $C(\alpha)$ (blue dots, computed at
-rational slopes $p/q$ with $q \leq 12$) with sandwich bounds.
-The lower bound $\tfrac{1}{2} - 2^{-\alpha}$
-(Proposition~\ref{prop:lower-bound}, solid green) and the
-conjectured upper bound $C_{\mathrm{smooth}}(\alpha) = 1 - \rho_0$
-(Conjecture~\ref{conj:upper-bound}, solid dark red, exact at
-integer slopes) frame all data points.
-The two intermediate curves $\tfrac{1}{2} - 2^{-(\alpha+k)}$ for
-$k = 1, 2$ (dotted/dashed green) correspond to parallel lines in
-the log-linearization $\ln(1/(1/2 - C))$ and track the staircase
-plateaus.
-Large red dots mark integer slopes
-($C_k = 1 - 1/\tau_k$).}
-\label{fig:C-alpha}
-\end{figure}
+\input{figures/C-alpha-band.tex}
 
 \subsection{Left jumps at rationals}\label{subsec:kinks}
 
@@ -2126,21 +1924,36 @@ The Fibonacci convergents $2/1, 3/2, 5/3, 8/5, 13/8, \ldots$ give:
 $k$ & $p_k/q_k$ & side & $|C(p_k/q_k) - C(\varphi)|$ & same-side ratio \\
 \midrule
 2 & $2/1$ & above & $1.1 \times 10^{-1}$ & --- \\
-3 & $3/2$ & below & $1.6 \times 10^{-2}$ & --- \\
+3 & $3/2$ & below & $1.7 \times 10^{-2}$ & --- \\
 4 & $5/3$ & above & $1.6 \times 10^{-2}$ & $0.14$ \\
-5 & $8/5$ & below & $9.2 \times 10^{-4}$ & $0.057$ \\
+5 & $8/5$ & below & $1.0 \times 10^{-3}$ & $0.061$ \\
 6 & $13/8$ & above & $1.8 \times 10^{-3}$ & $0.11$ \\
-7 & $21/13$ & below & $1.7 \times 10^{-5}$ & $0.018$ \\
+7 & $21/13$ & below & $3.0 \times 10^{-5}$ & $0.029$ \\
+8 & $34/21$ & above & $1.3 \times 10^{-4}$ & $0.070$ \\
+9 & $55/34$ & below & $9.3 \times 10^{-8}$ & $0.0031$ \\
+10 & $89/55$ & above & $2.2 \times 10^{-6}$ & $0.018$ \\
+11 & $144/89$ & below & $5.2 \times 10^{-13}$ & $5.6 \times 10^{-6}$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \smallskip\noindent
-The decreasing same-side ratios ($0.14, 0.11, \ldots$ from above;
-$0.057, 0.018$ from below) confirm super-geometric convergence.
-The asymmetry --- overshoot from above is roughly $2\times$ the
-undershoot from below --- reflects the different Sturmian
-corrections on the two sides.
+Here $C(\varphi) = 0.268433656297249835629\ldots$, computed to $47$
+digits by exact dynamic programming of the gap walk with the irrational
+staircase (the truncation tail is controlled by Theorem~\ref{thm:rate}),
+and the convergent values are the exact boundary-system constants.
+The decreasing same-side ratios confirm super-geometric convergence, and
+the pure-jump structure explains the asymmetry between the two sides.
+From above the error is essentially the jump at the convergent itself:
+$C(p_k/q_k) - C(\varphi) = \sum_{r \in (\varphi, p_k/q_k]} J(r) \geq
+J(p_k/q_k)$, and indeed the $2.2 \times 10^{-6}$ at $89/55$ equals
+$J(89/55)$ to three digits.
+From below the jump at the convergent is excluded, and every rational
+strictly between $p_k/q_k$ and $\varphi$ has denominator at least
+$q_k + q_{k+1} = q_{k+2}$, so the error is of order
+$\mu(\varphi)^{q_{k+2}}$ by Theorem~\ref{thm:ballotjump}.
+Both columns decay super-geometrically in $k$ because $q_k$ grows
+geometrically.
 \end{example}
 
 \begin{example}[$\alpha = I_0(2)/I_1(2) \approx 1.433$, Bessel ratio]
@@ -2156,19 +1969,21 @@ The convergents $3/2, 10/7, 43/30, 225/157, \ldots$ give:
 $k$ & $p_k/q_k$ & side & $|C(p_k/q_k) - C(\alpha)|$ & ratio \\
 \midrule
 1 & $3/2$ & above & $3.6 \times 10^{-2}$ & --- \\
-2 & $10/7$ & below & $9.7 \times 10^{-5}$ & --- \\
-3 & $43/30$ & above & $9.5 \times 10^{-5}$ & $0.0026$ \\
-4 & $225/157$ & --- & $\approx 0$ & --- \\
+2 & $10/7$ & below & $1.5 \times 10^{-4}$ & --- \\
+3 & $43/30$ & above & $9.9 \times 10^{-5}$ & $0.0028$ \\
+4 & $225/157$ & below & $1.2 \times 10^{-25}$ & $7.9 \times 10^{-22}$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \smallskip\noindent
-The first-step convergence is $\approx 50$ times faster than
-for~$\varphi$, and the asymmetry is nearly $1:1$ (compared to
-$\approx 2:1$ for~$\varphi$).
-After only 2--3 convergents, $C$ is indistinguishable from its
-limit at computational precision.
+Here $C(\alpha) = 0.21591763249325913\ldots$ (dynamic programming, $45$
+digits).
+The mechanism is the one of Example~\ref{ex:phi-conv}: the error at a
+convergent is controlled by the jumps of the rationals between it and
+$\alpha$, whose denominators start at $q_{k+1}$ or $q_{k+2}$, and since
+$q_k \sim k!/e$ here the errors fall from $10^{-4}$ at the second
+convergent to $10^{-25}$ at the fourth.
 \end{example}
 
 The contrast between the two cases illustrates a general principle:
@@ -2187,15 +2002,24 @@ Each slope type has a progressively more complex defining object
 for~$C$:
 
 \begin{center}
-\begin{tabular}{llll}
+\small
+\begin{tabular}{@{}lp{6.4cm}p{4.4cm}@{}}
 \toprule
-Slope & Defining equation for $C$ & Type & Complexity \\
+Slope & Defining object for $C$ & Nature of $C$ \\
 \midrule
-Integer $k$ & $\rho^{k+1} - 2\rho + 1 = 0$ & polynomial &
-  degree $k$ \\
-Rational $p/q$ & $(2t-1)^q = t^{p+q}$ + boundary &
-  polynomial system & degree $p+q-1$ \\
-Irrational & ??? & ??? & ??? \\
+Integer $k$ & one polynomial, $\rho^{k+1} - 2\rho + 1 = 0$, of degree
+  $k$ & algebraic, $C = 1 - \rho$ \\[2pt]
+Rational $p/q$ & the master equation $(2t-1)^q = t^{p+q}$ of degree
+  $p+q-1$ together with the $q \times q$ boundary
+  system~\eqref{eq:boundary} & algebraic
+  (Theorem~\ref{thm:algebraic}) \\[2pt]
+Irrational $\alpha$ & the survival probability of the gap
+  walk~\eqref{eq:gap} (Theorem~\ref{thm:zero}); equivalently the jump
+  series $C(\alpha) = C(\alpha_0) + \sum_{r \in (\alpha_0, \alpha]} J(r)$
+  over the rationals (Theorem~\ref{thm:purejump}), with algebraic terms
+  $J(r) \asymp q^{-3/2}\mu(r)^{q}$ (Theorem~\ref{thm:ballotjump}) &
+  a limit of algebraic numbers; no finite defining equation is known;
+  algebraicity open \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -2210,6 +2034,58 @@ For irrational slopes, the periodicity argument that produces the
 master equation breaks down: the Sturmian word is aperiodic, the
 transfer operator becomes infinite-dimensional, and the
 ``$q \times q$ boundary system'' has $q = \infty$.
+What survives is the probabilistic definition and the jump series:
+$C(\alpha)$ is the value at any rational base point $\alpha_0 < \alpha$
+plus the sum of the algebraic jumps of all rationals in
+$(\alpha_0, \alpha]$, a series that converges geometrically in the
+denominators.
+This is a defining \emph{formula} for $C(\alpha)$, but not a defining
+equation: it expresses $C(\alpha)$ as a limit of algebraic numbers of
+unbounded degree, and whether that limit is itself algebraic for any
+irrational $\alpha$ is open (Section~\ref{sec:outlook}).
+The cardinality of the algebraic numbers settles the generic case.
+
+\begin{corollary}[Transcendence for all but countably many slopes]
+\label{cor:countable}
+The set $\{\alpha > 1 : C(\alpha) \in \overline{\Q}\}$ is countable.
+In particular $C(\alpha)$ is transcendental for all but countably many
+$\alpha$, hence for Lebesgue-almost every slope and for uncountably many
+slopes in every interval.
+\end{corollary}
+
+\begin{proof}
+$C$ is strictly increasing --- every rational carries a positive jump by
+Theorem~\ref{thm:ballotjump}, and the rationals are dense --- hence
+injective, and an injection into the countable set $\overline{\Q}$ has
+countable domain.
+\end{proof}
+
+The corollary says nothing about any individual irrational slope:
+countably many exceptions are allowed, and the rationals already form a
+countable dense set of them.
+Whether some irrational $\alpha$, for instance a quadratic irrational
+whose Sturmian word is the fixed point of a substitution, has algebraic
+$C(\alpha)$ is the substantive open question.
+
+\begin{remark}[Numerical evidence]\label{rem:lll}
+Exact dynamic programming of the gap walk with the irrational staircase,
+truncated after $M$ columns with the tail controlled by
+Theorem~\ref{thm:rate}, gives
+\begin{align*}
+C(\varphi) &= 0.268433656297249835629080126665117111276220900\ldots
+  \quad (M = 1500,\ \text{tail} < 10^{-47}),\\
+C(\sqrt2) &= 0.210868174592091049628512311018633334058850271\ldots
+  \quad (M = 3000,\ \text{tail} < 10^{-45}).
+\end{align*}
+At $45$ digits, integer-relation search (\texttt{RootApproximant}) finds
+no algebraic relation of degree $\leq 12$ for either value with height
+below $10^{3}$: the minimal-polynomial heights returned at degree $d$
+are of order $10^{45/(d+1)}$, exactly as for a random control number,
+whereas a genuinely algebraic control (a root of $x^3 - 3x + 1$) is
+recovered with height $3$.
+This is consistent with transcendence and rules out low-degree,
+low-height algebraic values; it is not evidence about high degree.
+\end{remark}
 
 \subsection{Sandwich bounds via the gap process}
 
@@ -2289,33 +2165,114 @@ By Theorem~\ref{thm:bridge}, $C_{\mathrm{smooth}}(k) = C_k$ for every
 integer $k \geq 2$: the smooth envelope interpolates the $k$-nacci
 values analytically.
 
-\begin{conjecture}[Smooth upper bound]\label{conj:upper-bound}
+\begin{theorem}[Smooth upper bound]\label{conj:upper-bound}
 For all real $\alpha > 1$,
 \[
-C(\alpha) \leq C_{\mathrm{smooth}}(\alpha),
+\frac{1 - \rho_0(\alpha)^{\alpha}}{2} \;<\; C(\alpha) \;\leq\;
+C_{\mathrm{smooth}}(\alpha) \;=\; 1 - \rho_0(\alpha),
 \]
-with equality if and only if $\alpha$ is a positive integer.
-\end{conjecture}
+with equality on the right if and only if $\alpha$ is an integer.
+Equivalently, the ruin probability $\rho(\alpha) = 1 - 2C(\alpha)$ of
+the gap walk satisfies
+$\rho_0^{\alpha+1} \leq \rho(\alpha) < \rho_0^{\alpha}$.
+\end{theorem}
 
-The algebraic mechanism behind the conjecture is clear for rational
-slopes.
-For $\alpha = p/q$ with $q \geq 2$, the smooth equation
-$\rho_0^{(p+q)/q} = 2\rho_0 - 1$, raised to the $q$-th power, gives
-$\rho_0^{p+q} = (2\rho_0 - 1)^q$: the smooth root $\rho_0$ is a
-root of the master equation~\eqref{eq:master}, hence one of the $q$
-sub-unit roots (Proposition~\ref{prop:q-roots}).
-However, the phase amplitudes~\eqref{eq:amplitudes} for $\rho_0$
-satisfy $A_j^{(1)} = \rho_0^{d_j}$, where
-$d_j = jp/q - \sum_{m<j} r_m$ measures the deviation of the Sturmian
-word from uniform spacing.
-For $q \geq 2$, these amplitudes vary non-trivially with~$j$, so
-the single-root ansatz $\rho(s, j) \propto \rho_0^s$ cannot satisfy
-all $q$ boundary conditions~\eqref{eq:boundary} simultaneously:
-the remaining sub-unit roots enter with non-zero coefficients.
-This boundary mixing has produced strict inequality
-$C(p/q) < 1 - \rho_0$ in every case tested
-(all coprime $(p, q)$ with $q \leq 12$), but a proof that the
-mixing always acts in this direction is open.
+\begin{proof}
+Let $\sigma_t := \alpha(\tau_t + 1) - u_t$ be the \emph{smooth gap}.
+Since $u_t$ is an integer,
+$s_t = \floor{\alpha(\tau_t+1)} - u_t = \floor{\sigma_t}$, so the walk
+is ruined ($s_t < 0$) exactly when $\sigma_t < 0$: the ruin time $T$
+of the gap walk is the first passage of $\sigma$ below~$0$.
+The process $\rho_0^{\sigma_t}$ is a martingale, since each step
+multiplies its conditional expectation by
+$\tfrac12(\rho_0^{\alpha} + \rho_0^{-1})
+= \rho_0^{-1}\cdot\tfrac12(\rho_0^{\alpha+1} + 1) = 1$.
+Before $T$ it is bounded by $1$; at $T$ the ruinous step is an up-step
+from $\sigma_{T-1} \in [0, 1)$, so $\sigma_T \in [-1, 0)$ and
+$1 < \rho_0^{\sigma_T} \leq \rho_0^{-1}$; on survival
+$\sigma_t \to \infty$ almost surely (drift $(\alpha - 1)/2 > 0$ per
+step) and $\rho_0^{\sigma_t} \to 0$.
+Optional stopping with bounded convergence gives
+\[
+\rho_0^{\alpha} \;=\; \rho_0^{\sigma_0}
+\;=\; E\bigl[\rho_0^{\sigma_T};\; T < \infty\bigr],
+\qquad\text{hence}\qquad
+\rho \;<\; \rho_0^{\alpha} \;\leq\; \rho_0^{-1}\,\rho ,
+\]
+which is the two-sided bound on $\rho$; $C = (1 - \rho)/2$ and
+$1 - \rho_0 = (1 - \rho_0^{\alpha+1})/2$ (from
+$\rho_0^{\alpha+1} = 2\rho_0 - 1$) translate it into the statement.
+Equality $\rho = \rho_0^{\alpha+1}$ holds if and only if
+$\rho_0^{\sigma_T} = \rho_0^{-1}$ almost surely on ruin, i.e.\
+$\sigma_{T-1} = 0$ always.
+For integer $\alpha$ the smooth gap is integer-valued and this is
+automatic.
+For non-integer $\alpha$, the path consisting of $\lceil\alpha\rceil$
+initial up-steps is ruined with
+$\sigma_T = \alpha - \lceil\alpha\rceil \in (-1, 0)$, an event of
+positive probability, so the inequality is strict.
+\end{proof}
+
+\begin{remark}
+The theorem is the sharpening, by one factor of $\rho_0$, of the bound
+$\rho \geq \rho_0^{\alpha+2}$ obtained from the same martingale when
+ruin is replaced by the smaller event $\{\sigma_t \leq -1\}$: the
+identity $s_t = \floor{\sigma_t}$ shows that no such loss is
+necessary.
+For rational slopes it can be read algebraically: for $\alpha = p/q$
+the smooth root $\rho_0$ is a root of the master
+equation~\eqref{eq:master} (raise $\rho_0^{(p+q)/q} = 2\rho_0 - 1$ to
+the $q$-th power), hence one of the $q$ sub-unit roots of
+Proposition~\ref{prop:q-roots}, and the theorem says that the boundary
+mixing of the remaining roots always lowers the constant below the
+single-root value $1 - \rho_0$.
+Numerically, the relative slack $(\rho - \rho_0^{\alpha+1})/\rho$
+ranges from $0.04$ at $8/7$ to $0.44$ at $41/7$ over the $85$
+non-integer coprime slopes with $q \leq 7$, and vanishes at the
+integers.
+\end{remark}
+
+\begin{corollary}[The smooth band]\label{cor:band}
+Set $L(\alpha) := (1 - \rho_0(\alpha)^{\alpha})/2$ and
+$U(\alpha) := (1 - \rho_0(\alpha)^{\alpha+1})/2 = 1 - \rho_0(\alpha)$.
+For every $\alpha > 1$,
+\[
+L(\alpha) \;\leq\; C^-(\alpha) \;\leq\; C(\alpha) \;\leq\; U(\alpha),
+\]
+with $L(\alpha) = C^-(\alpha)$ if and only if $\alpha$ is an integer,
+and $U(\alpha) = C(\alpha)$ if and only if $\alpha$ is an integer.
+Thus $L$ and $U$ are the analytic interpolations of the left limits and
+of the values of $C$ at the integers, respectively; the graph of $C$,
+plateaus and jumps included, lies in the band between them and touches
+the lower curve at the left end and the upper curve at the right end of
+every integer jump, whose size is
+$U(k) - L(k) = \tfrac12(1 - \rho_0)\rho_0^{k}$.
+\end{corollary}
+
+\begin{proof}
+The statements about $U$ are Theorem~\ref{conj:upper-bound}, and
+$C^- \leq C$ is monotonicity.
+For $L$, run the martingale argument for the sharpened walk of
+Definition~\ref{def:sharp}, whose ruin probability $\tilde\rho$ gives
+$C^-(p/q) = (1 - \tilde\rho)/2$ by Theorem~\ref{thm:left} (at
+irrationals $C^- = C$ and there is nothing new to prove).
+In a phase-$0$ column $x$ one has $\alpha x \in \Z$, so the smooth gap
+$\sigma = \alpha x - u$ is an integer there and the sharpened ruin
+condition $\tilde s_t < 0$ reads $\sigma_t \leq 0$; elsewhere it reads
+$\sigma_t < 0$.
+Ruin can only occur at an up-step (a right-step into a phase-$0$ column
+raises $\sigma$ by $\alpha > 1$ from a nonnegative value), so at the
+sharpened ruin time $\sigma_{\tilde T} = 0$ in phase $0$ and
+$\sigma_{\tilde T} \in [-1, 0)$ otherwise, whence
+$1 \leq \rho_0^{\sigma_{\tilde T}} \leq \rho_0^{-1}$, and optional
+stopping gives $\rho_0^{\alpha+1} \leq \tilde\rho \leq \rho_0^{\alpha}$,
+i.e.\ $L \leq C^- \leq U$.
+Equality $\tilde\rho = \rho_0^{\alpha}$ requires every ruin to occur in
+phase $0$: for $q = 1$ every column is in phase $0$, while for $q \geq 2$
+the path of $\lceil\alpha\rceil$ initial up-steps is ruined in column
+$1$, which is not in phase $0$, with positive probability.
+For integers, $C^-(k) = L(k)$ is also Corollary~\ref{cor:integer}.
+\end{proof}
 
 \begin{remark}
 The function $C_{\mathrm{smooth}}(\alpha)$ interpolates
@@ -2341,57 +2298,6 @@ is largest just below integer slopes, where the staircase effect
 is most pronounced.
 \end{remark}
 
-While Conjecture~\ref{conj:upper-bound} remains open, a weaker
-upper bound of the same shape follows unconditionally from the gap
-process.
-
-\begin{proposition}[Unconditional upper bound]%
-\label{prop:upper-unconditional}
-For every real $\alpha > 1$,
-\[
-C(\alpha) \;\leq\; U(\alpha) :=
-\frac{1 - \rho_0(\alpha)^{\alpha+2}}{2},
-\]
-where $\rho_0(\alpha)$ is the sub-unit root of
-$\rho^{\alpha+1} = 2\rho - 1$ (Definition~\ref{def:smooth}).
-\end{proposition}
-
-\begin{proof}
-Let $\sigma_t := \alpha(\tau_t + 1) - u_t$ be the \emph{smooth gap};
-by $\floor{x} \leq x$ and~\eqref{eq:gap-process}, $s_t \leq \sigma_t$
-pointwise under the same coin flips, so
-$\rho \geq \psi := \mathbb{P}(\sigma_t \leq -1 \text{ for some } t)$.
-The process $\rho_0^{\sigma_t}$ is a martingale: each step
-multiplies its conditional expectation by
-$\tfrac{1}{2}\bigl(\rho_0^{\alpha} + \rho_0^{-1}\bigr)
-= \rho_0^{-1} \cdot \tfrac{1}{2}\bigl(\rho_0^{\alpha+1} + 1\bigr)
-= \rho_0^{-1} \cdot \tfrac{1}{2}\bigl(2\rho_0 - 1 + 1\bigr) = 1$.
-Let $T$ be the first time $\sigma \leq -1$.
-Before $T$ the martingale is bounded by $\rho_0^{-1}$, and on
-survival $\sigma_t \to \infty$ almost surely (the smooth gap has
-deterministic drift $(\alpha-1)/2 > 0$ per step), so
-$\rho_0^{\sigma_t} \to 0$; optional stopping with dominated
-convergence gives
-$\rho_0^{\alpha} = \mathbb{E}\bigl[\rho_0^{\sigma_T};\, T < \infty
-\bigr]$.
-Down-steps have size one, so $\sigma_T \in (-2, -1]$ and
-$\rho_0^{\sigma_T} \leq \rho_0^{-2}$, whence
-$\rho_0^{\alpha} \leq \rho_0^{-2}\,\psi$.
-Therefore $\rho \geq \psi \geq \rho_0^{\alpha+2}$ and
-$C = (1 - \rho)/2 \leq (1 - \rho_0^{\alpha+2})/2$.
-\end{proof}
-
-\begin{remark}[Distance to the conjecture]
-Since $\rho_0^{\alpha+1} = 2\rho_0 - 1$, the conjectured bound can
-be rewritten as
-$C_{\mathrm{smooth}} = 1 - \rho_0 = (1 - \rho_0^{\alpha+1})/2$.
-The unconditional bound $U = (1 - \rho_0^{\alpha+2})/2$ differs by
-exactly one factor of $\rho_0$ in the exponent --- the price of the
-overshoot in the coupling: the smooth walk crosses level $-1$
-without hitting it.
-Removing this factor is precisely the content of
-Conjecture~\ref{conj:upper-bound}.
-\end{remark}
 
 \begin{proposition}[Lower bound]\label{prop:lower-bound}
 For all $\alpha > 1$,
@@ -2448,18 +2354,18 @@ The bounds combine into an unconditional sandwich:
 \begin{corollary}[Sandwich bounds]\label{cor:sandwich}
 For all $\alpha > 1$,
 \[
-\frac{1}{2} - 2^{-\alpha} \;\leq\; C(\alpha)
-\;\leq\; \frac{1 - \rho_0(\alpha)^{\alpha+2}}{2},
+\max\Bigl\{\frac{1}{2} - 2^{-\alpha},\;
+\frac{1 - \rho_0(\alpha)^{\alpha}}{2}\Bigr\}
+\;\leq\; C(\alpha)
+\;\leq\; \frac{1 - \rho_0(\alpha)^{\alpha+1}}{2} \;=\; 1 - \rho_0(\alpha),
 \]
-where $\rho_0(\alpha)$ is the sub-unit root of
-$\rho^{\alpha+1} = 2\rho - 1$
-(Propositions~\ref{prop:lower-bound}
-and~\ref{prop:upper-unconditional}).
-If Conjecture~\ref{conj:upper-bound} holds, the upper bound improves
-to $1 - \rho_0(\alpha) = (1 - \rho_0(\alpha)^{\alpha+1})/2$, which is
-tight at integer slopes.
+where $\rho_0(\alpha)$ is the sub-unit root of $\rho^{\alpha+1} = 2\rho - 1$
+(Theorem~\ref{conj:upper-bound} and Proposition~\ref{prop:lower-bound}).
+The upper bound is attained exactly at the integers, and the two
+$\rho_0$-bounds differ by one factor of $\rho_0$ in the exponent, the
+price of the overshoot of the smooth gap at ruin.
 All bounds converge to $1/2$ exponentially as $\alpha \to \infty$;
-the lower bound is tight at $\alpha = 1$.
+the elementary lower bound is tight at $\alpha = 1$.
 \end{corollary}
 
 \begin{remark}[Approximation by algebraic numbers]
@@ -2543,9 +2449,12 @@ connections between areas that have been studied largely independently:
   object for $C(\varphi)$ remain unclear.
 
 \item \textbf{Algebraicity.}
-  Is $C(\varphi) \approx 0.26934$ algebraic or transcendental?
-  More generally, does $C(\alpha)$ undergo an algebraic-to-transcendental
-  transition at irrational slopes?
+  Is $C(\varphi) = 0.268433656\ldots$ algebraic or transcendental?
+  By Corollary~\ref{cor:countable} the set of slopes with algebraic $C$
+  is countable and contains the rationals; the question is whether it
+  contains any irrational at all.
+  Quadratic irrationals are the natural candidates, their Sturmian words
+  being fixed points of substitutions.
 
 \item \textbf{Palindromic structure.}
   The minimal polynomial of $C(3/2)$ is palindromic (self-reciprocal).
@@ -2577,13 +2486,6 @@ connections between areas that have been studied largely independently:
   Understanding this spectral geometry --- particularly its behavior as
   $q \to \infty$ along convergents of an irrational slope --- may
   illuminate the irrational-slope question.
-
-\item \textbf{The smooth envelope.}
-  Conjecture~\ref{conj:upper-bound}, $C(\alpha) \leq 1 - \rho_0(\alpha)$
-  with equality exactly at integers, is supported by every rational slope
-  with $q \leq 12$ but unproved; the unconditional bound of
-  Proposition~\ref{prop:upper-unconditional} misses it by one factor of
-  $\rho_0$ in the exponent.
 
 \item \textbf{Constants of the jump law.}
   The algebraic factor $\kappa(p/q) = (1-\rho(0,0))/(2h(0,0))$ of
