@@ -17,9 +17,10 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{example}[theorem]{Example}
 
-\title{Primorials as Denominators of Alternating Factorial Sums}
+\title{Primorials as Denominators of Alternating Factorial Sums:\\
+       Modular Structure and Wilson Decomposition}
 \author{Jan Popelka\thanks{Email: popojan@protonmail.com. Code: \url{https://github.com/popojan/orbit}}}
-\date{}
+\date{Version 0.2.0 --- \today}
 
 \begin{document}
 
@@ -27,82 +28,172 @@
 
 \begin{abstract}
 We prove that primorials emerge as denominators of alternating factorial sums.
-For odd $m \geq 3$, the rational number
-$S_m = \frac{1}{2} \sum_{k=1}^{(m-1)/2} \frac{(-1)^k \cdot k!}{2k+1}$
-has denominator exactly equal to the primorial $\prod_{p \leq m} p$ when reduced
-to lowest terms. The proof reveals a $p$-adic structure: each prime $p \leq m$
-appears with valuation exactly~1 in the reduced denominator, despite higher
-powers appearing in individual terms. We establish this via induction using
-Legendre's formula for factorial valuations.
+For odd $m\ge 3$, the rational number
+$S_k = \frac{1}{2}\sum_{j=1}^{(m-1)/2}\frac{(-1)^j j!}{2j+1}$ has denominator
+exactly equal to the primorial $m\# = \prod_{p\le m}p$ when reduced to lowest terms.
+Beyond this denominator identity, we establish a complete structural decomposition of
+the reduced numerator $N_k$. Modulo each prime $p\le m$, $N_k$ is governed by a
+Wilson-type formula involving the half-factorial $((p-1)/2)!$ and a small set of
+``tight'' indices. By the Chinese Remainder Theorem this determines $N_k\bmod m\#$,
+which is moreover frozen on intervals where $2k+1$ is composite, except for a single
+boundary case at $k=4$. Writing $N_k = q_k\,m\# + r_k$, the residue $r_k$ is the
+predictable Wilson part, while $|q_k|\sim k!/(2(2k+1))(1-1/k+\cdots)$ is the
+unavoidable factorial growth of the divergent Borel-summable series. As consequences
+we obtain a primality criterion: $m$ is prime iff $\Sigma_m\cdot(m-1)!\notin\mathbb Z$,
+where $\Sigma_m = 2S_{(m-1)/2}$.
 \end{abstract}
 
 \section{Introduction}
 
-The primorial function $m\# = \prod_{p \leq m} p$~\cite{OEIS-A034386} appears throughout number theory,
-from bounds in prime number theory to highly composite numbers. Primorials are
-typically computed by direct multiplication. We present an alternative: they
-emerge as denominators of alternating factorial sums.
+The primorial function $m\# = \prod_{p \leq m} p$~\cite{OEIS-A034386} appears throughout
+number theory, from bounds in prime number theory to highly composite numbers. Primorials
+are typically defined and computed by direct multiplication. We present an alternative:
+they emerge as denominators of alternating factorial sums.
 
-This formula was discovered through computational experimentation. While
-investigating rational sum patterns, we observed that certain alternating sums
-exhibited denominators containing only products of distinct primes after
-reduction. The underlying mechanism is a systematic cancellation: although
-individual terms have denominators with prime powers ($9 = 3^2$, $25 = 5^2$,
-$27 = 3^3$, \ldots), the factorial numerators eliminate all higher powers,
-leaving exactly first powers of each prime.
+This formula was discovered through computational experimentation. Its content goes
+beyond the denominator identity. The reduced numerator $N_k$ admits a complete structural
+decomposition
+\[
+N_k \;=\; q_k\cdot m\# \;+\; r_k,
+\]
+in which $r_k$ is governed by Wilson-type residues at each prime $p\le m$, while
+$q_k$ tracks the factorial growth of the divergent asymptotic series
+$\sum_{k\ge 1}(-1)^k k!/(2k+1)$. The denominator identity is established in
+\S\ref{sec:proof}; the modular closed form for $r_k$ in \S\ref{sec:modular};
+the decomposition and asymptotics in \S\ref{sec:decomp}.
 
-\section{Statement of Results}
+The underlying mechanism for the denominator identity is a systematic cancellation:
+although individual terms have denominators with prime powers ($9 = 3^2$, $25 = 5^2$,
+$27 = 3^3$, \ldots), the factorial numerators eliminate all higher powers, leaving
+exactly first powers of each prime. The same cancellation, viewed
+$p$-adically, supplies the modular closed form.
 
-\begin{definition}
+\section{Statement of Results}\label{sec:results}
+
+\begin{definition}\label{def:Sk}
 For integer $k \geq 1$, define the partial sum:
 \[
 S_k = \frac{1}{2} \sum_{j=1}^{k} \frac{(-1)^j \cdot j!}{2j+1}
 \]
-Write $S_k = N_k / D_k$ in \emph{unreduced form}, where:
+We use two integer numerators throughout, and keep them notationally distinct:
 \begin{itemize}
-\item $D_k = 2 \cdot \prod_{j=1}^{k} (2j+1) = 2 \cdot 3 \cdot 5 \cdot 7 \cdots (2k+1)$
-\item $N_k$ is the corresponding integer numerator
+\item the \emph{unreduced} numerator $A_k$ over the closed-form denominator
+\[
+D_k = 2 \cdot \prod_{j=1}^{k} (2j+1) = 2 \cdot 3 \cdot 5 \cdot 7 \cdots (2k+1),
+\qquad S_k = \frac{A_k}{D_k},
+\]
+equivalently $A_k = \sum_{j=1}^{k}(-1)^j\,j!\prod_{i\ne j}(2i+1)$;
+\item the \emph{reduced} numerator $N_k$ over $m\#$, i.e.\ $S_k = N_k/m\#$ with
+$\gcd(N_k,m\#)=1$ --- well defined by Theorem~\ref{thm:main}.
 \end{itemize}
+The two are related by $A_k = E_k\,N_k$ with $E_k = D_k/m\# \in\mathbb Z$.
+We also write $\Sigma_m = 2S_{(m-1)/2}$ for the unscaled alternating sum used in
+\S\ref{sec:modular}.
 \end{definition}
 
+\begin{remark}
+Distinguishing $A_k$ from $N_k$ matters from $k=4$ onwards, where $E_4 = 1890/210 = 9$:
+$A_4 = 1773$ while $N_4 = 197$. Sections~\ref{sec:rec} and \ref{sec:proof} work with $A_k$;
+the abstract, \S\ref{sec:modular}, \S\ref{sec:decomp} and Remark~\ref{rem:oeis} work with $N_k$.
+\end{remark}
+
+\begin{remark}\label{rem:half-factor}
+The leading factor $\frac{1}{2}$ is load-bearing: it forces $\nu_2(D_k)=1$ and so
+contributes the prime $p=2$ to the reduced denominator. Without it, only odd primes
+would appear in $m\#$ and the reduced denominator would be $m\#/2$.
+\end{remark}
+
 \begin{theorem}[Main Result]\label{thm:main}
-For all $k \geq 1$ and all primes $p \leq 2k+1$:
+For all $k \geq 1$ and every prime $p \le 2k+1$,
 \[
-\nu_p(D_k) - \nu_p(N_k) = 1
+\nu_p(D_k) - \nu_p(A_k) \;=\; 1,
 \]
-where $\nu_p(n)$ denotes the $p$-adic valuation of $n$.
+where $\nu_p(n)$ denotes the $p$-adic valuation of $n$. Consequently, for every prime $p$,
+\[
+\nu_p\bigl(\mathrm{den}(S_k)\bigr) \;=\;
+\begin{cases}
+1, & p \le 2k+1,\\
+0, & p > 2k+1.
+\end{cases}
+\]
 \end{theorem}
 
-\begin{corollary}[Primorial Formula]
-For odd $m \geq 3$, let $k = (m-1)/2$. Then:
-\[
-\mathrm{den}(S_k) = \prod_{\substack{p \text{ prime} \\ p \leq m}} p = m\#
-\]
-where $\mathrm{den}(q)$ denotes the denominator of $q$ in lowest terms.
+\begin{remark}
+The second display is not an identity between $\nu_p(D_k)$ and $\nu_p(A_k)$ for $p>2k+1$.
+There $\nu_p(D_k)=0$ while $\nu_p(A_k)$ may be positive --- already $A_3=-83$ with $83>7$,
+and $A_4 = 3^2\cdot 197$ with $197>9$ --- so the difference is $\le 0$ rather than $0$.
+What survives, and is all that is needed, is that such $p$ cannot divide the reduced
+denominator because it does not divide $D_k$.
+\end{remark}
+
+\begin{corollary}[Primorial Formula]\label{cor:primorial}
+For odd $m \geq 3$, let $k = (m-1)/2$. Then $\mathrm{den}(S_k) = m\#$, where
+$\mathrm{den}(q)$ denotes the denominator of $q$ in lowest terms.
 \end{corollary}
 
 \begin{proof}
 By Theorem~\ref{thm:main}, each prime $p \leq 2k+1 = m$ satisfies
-$\nu_p(D_k) - \nu_p(N_k) = 1$. After reduction to lowest terms, each such
-prime appears exactly once in the denominator.
+$\nu_p(D_k) - \nu_p(A_k) = 1$, so after reduction to lowest terms each such $p$ appears
+exactly once in the denominator. A prime $p>m$ satisfies $\nu_p(D_k)=0$ and therefore
+cannot appear in the denominator at all, whatever $\nu_p(A_k)$ may be.
 \end{proof}
 
-\begin{example}
+\begin{example}\label{ex:m13}
 For $m = 13$ (so $k = 6$):
 \[
-S_6 = \frac{1}{2}\left(-\frac{1}{3} + \frac{2}{5} - \frac{6}{7} + \frac{24}{9} - \frac{120}{11} + \frac{720}{13}\right) = \frac{695971}{30030}
+S_6 = \frac{1}{2}\left(-\frac{1}{3} + \frac{2}{5} - \frac{6}{7} + \frac{24}{9} - \frac{120}{11} + \frac{720}{13}\right) = \frac{695\,971}{30\,030}
 \]
-The denominator $30030 = 2 \times 3 \times 5 \times 7 \times 11 \times 13$ is the primorial of 13.
+The denominator $30\,030 = 2 \times 3 \times 5 \times 7 \times 11 \times 13$ is the primorial of $13$.
 \end{example}
 
-\section{Recurrence Relations}
+The next two theorems summarise \S\ref{sec:modular} and \S\ref{sec:decomp}.
+
+\begin{theorem}[Modular closed form]\label{thm:modular}
+Fix $k \ge 1$ and an odd prime $p \le 2k+1$. Set $\alpha_j = \nu_p(2j+1)$,
+$u_j = (2j+1)/p^{\alpha_j}$, and define the \emph{tight set}
+\[
+T_p(k) \;=\; \{\,j \in \{1,\dots,k\} \;:\; p\mid(2j+1) \text{ and } \nu_p(j!) = \alpha_j-1\,\}.
+\]
+Then
+\[
+N_k \;\equiv\; \frac{m\#}{p}\cdot\frac{1}{2}\sum_{j\in T_p(k)} \frac{(-1)^{j}\,(j!/p^{\alpha_j-1})}{u_j}\pmod{p}.
+\]
+For $p=2$, $N_k \equiv 1\pmod 2$ for every $k\ge 1$.
+\end{theorem}
+
+\begin{corollary}[Wilson form at prime entry]\label{cor:wilson-form}
+For odd prime $p$ and $k = (p-1)/2$,
+\[
+N_{(p-1)/2} \;\equiv\; \frac{m\#}{p}\cdot\frac{(-1)^{(p-1)/2}\,((p-1)/2)!}{2}\pmod p,
+\]
+and $((p-1)/2)!^2 \equiv (-1)^{(p+1)/2}\pmod p$ by Wilson's theorem.
+\end{corollary}
+
+\begin{corollary}[CRT reconstruction]\label{cor:crt}
+$N_k \bmod m\#$ is determined by Theorem~\ref{thm:modular} applied at each prime $p\le 2k+1$, combined via the Chinese Remainder Theorem.
+\end{corollary}
+
+\begin{theorem}[Decomposition and asymptotics]\label{thm:decomp}
+Set $q_k = \mathrm{round}(N_k/m\#)$ and $r_k = N_k - q_k\,m\#$, so $|r_k|\le m\#/2$.
+Then $r_k$ is the residue computed by Corollary~\ref{cor:crt}, and
+\[
+|q_k| \;\sim\; \frac{k!}{2(2k+1)}\Bigl(1 - \frac{1}{k} + O(k^{-2})\Bigr) \qquad(k\to\infty).
+\]
+Equivalently, since $N_k = m\#\,S_k$ by Theorem~\ref{thm:main}, the decomposition is
+simply the integer/fractional split of the single real number $S_k$:
+\[
+q_k = \mathrm{round}(S_k), \qquad r_k = m\#\cdot\bigl(S_k - \mathrm{round}(S_k)\bigr).
+\]
+\end{theorem}
+
+\section{Recurrence Relations}\label{sec:rec}
 
 \begin{lemma}[Recurrence]\label{lem:recurrence}
-The unreduced numerators and denominators satisfy:
+The unreduced numerators $A_k$ and denominators $D_k$ satisfy:
 \begin{align}
-D_0 &= 2, \quad N_0 = 0 \\
+D_0 &= 2, \quad A_0 = 0 \\
 D_{k+1} &= D_k \cdot (2k+3) \\
-N_{k+1} &= N_k \cdot (2k+3) + (-1)^{k+1} \cdot (k+1)! \cdot \frac{D_k}{2}
+A_{k+1} &= A_k \cdot (2k+3) + (-1)^{k+1} \cdot (k+1)! \cdot \frac{D_k}{2}
 \end{align}
 \end{lemma}
 
@@ -111,13 +202,16 @@ From $S_{k+1} = S_k + \frac{(-1)^{k+1}(k+1)!}{2(2k+3)}$, expressing with common
 denominator $D_{k+1} = D_k(2k+3)$ yields the stated recurrence.
 \end{proof}
 
-\section{The Factorial Inequality}
+\section{The Factorial Inequality}\label{sec:factorial-ineq}
 
 \begin{lemma}[Key Inequality]\label{lem:factorial}
 For odd prime $p \geq 3$ and integer $k \geq 1$ with $p \mid (2k+1)$ and $p < 2k+1$:
 \[
-\nu_p(k!) \geq \nu_p(2k+1) - 1
+\nu_p(k!) \geq \nu_p(2k+1) - 1.
 \]
+Equality occurs precisely at the boundary $(p,\alpha,k)=(3,2,4)$, i.e. $2k+1=9$
+with $\nu_3(4!)=1=\alpha-1$. For all other $(p,\alpha)$ with $p\ge 3$ and $\alpha\ge 1$,
+the inequality is strict.
 \end{lemma}
 
 \begin{proof}
@@ -126,49 +220,55 @@ giving $k \geq (p^\alpha - 1)/2$.
 
 By Legendre's formula~\cite{legendre}, $\nu_p(k!) = \sum_{i \geq 1} \lfloor k/p^i \rfloor \geq \lfloor k/p \rfloor$.
 
-\textbf{Case $\alpha = 1$:} Need $\lfloor k/p \rfloor \geq 0$. True for all $k \geq 1$.
+\textbf{Case $\alpha = 1$:} Need $\lfloor k/p \rfloor \geq 0$. True for all $k \geq 1$;
+strict ($\lfloor k/p\rfloor\ge 1$) once $k\ge p$, e.g.\ at $k=(3p-1)/2$.
 
-\textbf{Case $\alpha = 2$:} From $k \geq (p^2-1)/2$:
+\textbf{Case $\alpha = 2$:} From $k \geq (p^2-1)/2$,
 \[
-\frac{k}{p} \geq \frac{p^2-1}{2p} = \frac{p}{2} - \frac{1}{2p} \geq \frac{3}{2} - \frac{1}{6} > 1
+\frac{k}{p} \geq \frac{p^2-1}{2p} = \frac{p}{2} - \frac{1}{2p}.
 \]
-So $\lfloor k/p \rfloor \geq 1 = \alpha - 1$.
+For $p\ge 5$ this is $\ge 2 - 1/10 > 1$, so $\lfloor k/p\rfloor\ge 2 > \alpha-1$.
+For $p=3$ it gives $k/p\ge 3/2 - 1/6 = 4/3$, so $\lfloor k/p\rfloor\ge 1 = \alpha-1$, with equality at $k=4$.
 
-\textbf{Case $\alpha \geq 3$:} From $k \geq (p^\alpha - 1)/2$:
+\textbf{Case $\alpha \geq 3$:} For $p \geq 3, \alpha\ge 3$, $p^\alpha\ge 27$, so $k\ge 13$ and
 \[
 \frac{k}{p} \geq \frac{p^\alpha - 1}{2p} \geq \frac{27 - 1}{6} > 4 \geq \alpha - 1
 \]
-So $\lfloor k/p \rfloor \geq \alpha - 1$.
+(the last inequality being elementary for $\alpha\ge 3, p\ge 3$ by induction on $\alpha$).
 \end{proof}
 
-\section{Proof of Main Theorem}
+\section{Proof of Main Theorem}\label{sec:proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-We prove the result separately for $p = 2$ and odd primes $p \geq 3$.
+The case $p>2k+1$ is immediate from $\nu_p(D_k)=0$: such a $p$ divides no factor of
+$D_k = 2\cdot 3\cdots(2k+1)$, hence cannot survive in the reduced denominator.
+(It may well divide $A_k$ --- see the remark after Theorem~\ref{thm:main} --- but that only
+makes the reduced denominator smaller, never larger.)
+We prove the remaining cases, $p\le 2k+1$, separately for $p = 2$ and odd primes $p \geq 3$.
 
 \subsection*{The prime $p = 2$}
 
 The unreduced denominator $D_k = 2 \cdot 3 \cdot 5 \cdots (2k+1)$ has $\nu_2(D_k) = 1$.
-We show $\nu_2(N_k) = 0$ for all $k \geq 1$.
+We show $\nu_2(A_k) = 0$ for all $k \geq 1$.
 
-From the recurrence, $N_{k+1} = N_k(2k+3) + (-1)^{k+1}(k+1)! \cdot D_k/2$.
-Since $2k+3$ is odd, the first term has $\nu_2(N_k(2k+3)) = \nu_2(N_k)$.
+From the recurrence, $A_{k+1} = A_k(2k+3) + (-1)^{k+1}(k+1)! \cdot D_k/2$.
+Since $2k+3$ is odd, the first term has $\nu_2(A_k(2k+3)) = \nu_2(A_k)$.
 The second term has $\nu_2((k+1)! \cdot D_k/2) = \nu_2((k+1)!) + \nu_2(D_k) - 1 = \nu_2((k+1)!)$.
 
-For $k = 1$: $N_1 = 0 \cdot 3 + (-1) \cdot 1! \cdot 1 = -1$, so $\nu_2(N_1) = 0$.
+For $k = 1$: $A_1 = 0 \cdot 3 + (-1) \cdot 1! \cdot 1 = -1$, so $\nu_2(A_1) = 0$.
 
-For $k \geq 1$: By induction, if $\nu_2(N_k) = 0$, then both terms have finite
-2-adic valuation: Term~1 has $\nu_2 = 0$, Term~2 has $\nu_2 = \nu_2((k+1)!) \geq 0$.
-By the ultrametric property, $\nu_2(N_{k+1}) = \min(0, \nu_2((k+1)!)) = 0$.
+For $k \geq 1$: by induction, if $\nu_2(A_k) = 0$, then term~1 has $\nu_2 = 0$ and
+term~2 has $\nu_2 = \nu_2((k+1)!) \geq 0$.
+By the ultrametric property, $\nu_2(A_{k+1}) = \min(0, \nu_2((k+1)!)) = 0$.
 
-Thus $\nu_2(D_k) - \nu_2(N_k) = 1 - 0 = 1$ for all $k \geq 1$.
+Thus $\nu_2(D_k) - \nu_2(A_k) = 1 - 0 = 1$ for all $k \geq 1$.
 
 \subsection*{Odd primes $p \geq 3$}
 
 By strong induction on $k$.
 
-\textbf{Base case $k = 1$:} $D_1 = 6$, $N_1 = -1$.
-For $p = 3$: $\nu_3(D_1) - \nu_3(N_1) = 1 - 0 = 1$. \checkmark
+\textbf{Base case $k = 1$:} $D_1 = 6$, $A_1 = -1$.
+For $p = 3$: $\nu_3(D_1) - \nu_3(A_1) = 1 - 0 = 1$. \checkmark
 
 \textbf{Inductive step:} Fix $k \geq 1$, assume the result for all $k' \leq k$.
 Let $p$ be an odd prime with $p \leq 2k+3$.
@@ -178,21 +278,21 @@ From the recurrence: $\nu_p(D_{k+1}) = \nu_p(D_k) + \nu_p(2k+3)$.
 Let $\alpha = \nu_p(2k+3)$.
 
 \textbf{Case A ($p = 2k+3$, prime entry):}
-Prime $p$ appears for the first time. Then $\nu_p(D_k) = 0$ and $\nu_p(N_k) = 0$.
+Prime $p$ appears for the first time. Then $\nu_p(D_k) = 0$ and $\nu_p(A_k) = 0$.
 Also $\nu_p((k+1)!) = 0$ since $k+1 < p$.
 
-From the recurrence, $N_{k+1} = N_k(2k+3) + (-1)^{k+1}(k+1)! \cdot D_k/2$.
+From the recurrence, $A_{k+1} = A_k(2k+3) + (-1)^{k+1}(k+1)! \cdot D_k/2$.
 The first term has $\nu_p = 1$, the second has $\nu_p = 0$.
-By ultrametric property: $\nu_p(N_{k+1}) = 0$.
+By ultrametric property: $\nu_p(A_{k+1}) = 0$.
 
-Thus $\nu_p(D_{k+1}) - \nu_p(N_{k+1}) = 1 - 0 = 1$. \checkmark
+Thus $\nu_p(D_{k+1}) - \nu_p(A_{k+1}) = 1 - 0 = 1$. \checkmark
 
 \textbf{Case B ($\alpha \geq 1$, $p < 2k+3$, synchronized jump):}
-By induction, $\nu_p(N_k) = \nu_p(D_k) - 1$.
+By induction, $\nu_p(A_k) = \nu_p(D_k) - 1$.
 
 The recurrence gives:
 \begin{align*}
-\text{Term 1: } & \nu_p(N_k \cdot (2k+3)) = (\nu_p(D_k) - 1) + \alpha \\
+\text{Term 1: } & \nu_p(A_k \cdot (2k+3)) = (\nu_p(D_k) - 1) + \alpha \\
 \text{Term 2: } & \nu_p((k+1)! \cdot D_k/2) = \nu_p((k+1)!) + \nu_p(D_k)
 \end{align*}
 
@@ -200,43 +300,700 @@ By Lemma~\ref{lem:factorial}: $\nu_p((k+1)!) \geq \alpha - 1$.
 
 \textbf{Subcase B1} ($\nu_p((k+1)!) > \alpha - 1$): Term~1 has smaller valuation.
 \[
-\nu_p(N_{k+1}) = \nu_p(D_k) + \alpha - 1
+\nu_p(A_{k+1}) = \nu_p(D_k) + \alpha - 1
 \]
-Thus $\nu_p(D_{k+1}) - \nu_p(N_{k+1}) = (\nu_p(D_k) + \alpha) - (\nu_p(D_k) + \alpha - 1) = 1$. \checkmark
+Thus $\nu_p(D_{k+1}) - \nu_p(A_{k+1}) = (\nu_p(D_k) + \alpha) - (\nu_p(D_k) + \alpha - 1) = 1$. \checkmark
 
 \textbf{Subcase B2} ($\nu_p((k+1)!) = \alpha - 1$, boundary):
-Both terms have valuation $\nu_p(D_k) + \alpha - 1$.
-
-This can only occur when $p = 3$ and $\alpha = 2$ (i.e., $2k+3 = 9$, so $k = 3$).
-For primes $p \geq 5$, Lemma~\ref{lem:factorial} gives strict inequality.
-
-Direct verification for $k = 3$: Computing $N_4$ from the recurrence yields
-$\nu_3(N_4) = 2$ and $\nu_3(D_4) = 3$.
-Thus $\nu_3(D_4) - \nu_3(N_4) = 1$. \checkmark
+By Lemma~\ref{lem:factorial}, this occurs only at the unique boundary
+$(p,\alpha,k+1)=(3,2,4)$, i.e.\ $k=3$, $2k+3=9$. Both terms have valuation
+$\nu_p(D_k)+\alpha-1 = 1$, so we cannot immediately conclude. Direct computation:
+\[
+A_4 \;=\; A_3\cdot 9 + 4!\cdot \tfrac{D_3}{2} \;=\; (-83)\cdot 9 + 24\cdot 105 \;=\; -747 + 2520 \;=\; 1773 \;=\; 3^2\cdot 197,
+\]
+so $\nu_3(A_4) = 2$ and $\nu_3(D_4) = \nu_3(D_3)+2 = 3$, giving the difference $1$. \checkmark
 
 \textbf{Case C ($\alpha = 0$, no new factor):}
 Prime $p$ does not divide $2k+3$, so $\nu_p(D_{k+1}) = \nu_p(D_k)$.
 
-By induction, $\nu_p(N_k) = \nu_p(D_k) - 1$. From the recurrence:
+By induction, $\nu_p(A_k) = \nu_p(D_k) - 1$. From the recurrence:
 \begin{align*}
-\text{Term 1: } & \nu_p(N_k \cdot (2k+3)) = \nu_p(D_k) - 1 \\
+\text{Term 1: } & \nu_p(A_k \cdot (2k+3)) = \nu_p(D_k) - 1 \\
 \text{Term 2: } & \nu_p((k+1)! \cdot D_k/2) \geq \nu_p(D_k)
 \end{align*}
 since $\nu_p((k+1)!) \geq 0$.
 
 Term~1 has strictly smaller $p$-adic valuation, so by the ultrametric property:
 \[
-\nu_p(N_{k+1}) = \nu_p(D_k) - 1 = \nu_p(D_{k+1}) - 1
+\nu_p(A_{k+1}) = \nu_p(D_k) - 1 = \nu_p(D_{k+1}) - 1.
 \]
-Thus $\nu_p(D_{k+1}) - \nu_p(N_{k+1}) = 1$. \checkmark
+Thus $\nu_p(D_{k+1}) - \nu_p(A_{k+1}) = 1$. \checkmark
 
 This completes the induction.
 \end{proof}
 
 \begin{remark}
 The alternating sign is essential. Without it, the formula loses the
-factor 3 at $k = 4$ (where $2k+1 = 9 = 3^2$) and yields $\text{Primorial}/3$
+factor $3$ at $k = 4$ (where $2k+1 = 9 = 3^2$) and yields $m\#/3$
 for all $m \geq 9$.
+\end{remark}
+
+\section{Modular Structure of the Numerator}\label{sec:modular}
+
+From here on $N_k$ denotes the \emph{reduced} numerator of Definition~\ref{def:Sk},
+i.e.\ $N_k = m\#\,S_k = A_k/E_k$. By Theorem~\ref{thm:main}, $\gcd(N_k, m\#) = 1$, so $N_k$
+has a well-defined residue modulo $m\#$ and modulo each prime $p\le m$. We now compute
+these residues.
+
+\subsection{The general formula}
+
+\begin{proof}[Proof of Theorem~\ref{thm:modular}]
+Fix an odd prime $p\le 2k+1$ and write $\alpha_j = \nu_p(2j+1)$, $u_j = (2j+1)/p^{\alpha_j}$.
+Since $\nu_p(S_k) = -1$ by Theorem~\ref{thm:main}, $p\cdot S_k$ is a $p$-adic integer with
+$\nu_p(p\,S_k) = 0$. Factoring,
+\[
+N_k \;=\; m\#\cdot S_k \;=\; \frac{m\#}{p}\cdot(p\,S_k),
+\qquad
+p\,S_k \;=\; \frac{1}{2}\sum_{j=1}^{k}\frac{p\,(-1)^j j!}{2j+1}.
+\]
+Both $m\#/p$ and $p\,S_k$ are $p$-adic integers, so $N_k\bmod p = (m\#/p\bmod p)\cdot(p\,S_k\bmod p)$.
+
+For each summand, $\nu_p\!\bigl(p(-1)^j j!/(2(2j+1))\bigr) = 1+\nu_p(j!)-\alpha_j$ (as $p$ is odd, $\nu_p(2)=0$).
+
+\emph{Case $p\nmid (2j+1)$:} $\alpha_j=0$, so $\nu_p(\text{summand}) = 1+\nu_p(j!)\ge 1$, and the summand vanishes modulo $p$.
+
+\emph{Case $p\mid (2j+1)$:} By Lemma~\ref{lem:factorial} (and trivially when $p=2j+1$),
+$\nu_p(j!)\ge\alpha_j-1$, so $\nu_p(\text{summand})\ge 0$. The summand contributes
+nontrivially modulo $p$ if and only if $\nu_p(j!) = \alpha_j-1$, i.e.\ $j\in T_p(k)$.
+For such $j$, the summand reduces to
+\[
+\frac{p\,(-1)^j j!}{2\,p^{\alpha_j}u_j} \;=\; \frac{(-1)^j (j!/p^{\alpha_j-1})}{2u_j},
+\]
+which is a $p$-adic unit. Summing and substituting yields the claimed formula.
+
+For $p=2$: the proof of Theorem~\ref{thm:main} shows $\nu_2(N_k)=0$, i.e.\ $N_k$ is odd, so $N_k\equiv 1\pmod 2$.
+\end{proof}
+
+\subsection{Wilson form at prime entry}
+
+\begin{proof}[Proof of Corollary~\ref{cor:wilson-form}]
+At $k=(p-1)/2$, the only $j\in\{1,\dots,k\}$ with $p\mid(2j+1)$ is $j=(p-1)/2$, where $2j+1=p$,
+$\alpha_j=1$, $u_j=1$. Tightness holds automatically: $\nu_p(((p-1)/2)!) = 0 = \alpha_j-1$
+since $(p-1)/2 < p$. Substituting into Theorem~\ref{thm:modular} gives the formula.
+The Wilson identity $((p-1)/2)!^2\equiv(-1)^{(p+1)/2}\pmod p$ is classical (pair $j$ with $p-j$
+in $(p-1)!$ and apply Wilson's theorem).
+\end{proof}
+
+\begin{remark}\label{rem:class-number}
+Combining Corollary~\ref{cor:wilson-form} with Wilson's identity:
+\begin{itemize}
+\item If $p\equiv 1\pmod 4$, then $((p-1)/2)!$ is one of the two square roots of $-1$ modulo $p$.
+\item If $p\equiv 3\pmod 4$, then $((p-1)/2)!\equiv\pm 1\pmod p$, with the sign determined by
+the class number of $\mathbb Q(\sqrt{-p})$ (Mordell--Chowla; see e.g.~\cite{Berndt1976}).
+\end{itemize}
+Thus the residue $N_{(p-1)/2}\bmod p$ inherits the same arithmetic data that controls
+the imaginary quadratic class number.
+\end{remark}
+
+\begin{remark}[The residue as a Gauss sum; the cyclotomic family]\label{rem:cyclotomic}
+Remark~\ref{rem:class-number} is the quadratic case of a general phenomenon. By the
+Gross--Koblitz formula~\cite{GrossKoblitz1979}, $((p-1)/2)!$ is the mod-$p$ reduction of the
+$p$-adic gamma value $\Gamma_p(\tfrac12)$ -- the quadratic Gauss sum -- and the class-number
+data above is precisely Gauss's sign of that sum, a single bit. Replacing the kernel
+$1/(2j+1)$ by $1/(qj+1)$ (denominators in the progression $1\bmod q$) makes the residue at a
+band prime $p\equiv 1\pmod q$ the truncated factorial $((p-1)/q)!$, the $\Gamma_p(1/q)$ shadow.
+For $q\ge 3$ it carries the full splitting of $p$ in $\mathbb Q(\zeta_q)$: with $4p=L^2+27M^2$,
+$L\equiv 1\pmod 3$, the classical congruence $\binom{2k}{k}\equiv -L$ ($k=(p-1)/3$) together with
+Wilson's theorem gives
+\[
+\Big(\tfrac{p-1}{3}\Big)!^{\,3}\equiv L^{-1}\pmod p,
+\]
+and for $q=4$, $p=a^2+b^2$ ($a$ odd), $4a^2\,((p-1)/4)!^{\,4}\equiv -1\pmod p$. Hence the
+predictable residue $r_k$ is, modulo each prime, a Gauss/Jacobi sum whose factorization is
+governed by Stickelberger's theorem; the $q=2$ primorial sum sees only its one-bit quadratic
+instance. These congruences are classical (Gauss, Jacobi; see~\cite{IrelandRosen}); the
+observation here is only that the elementary construction of this paper exhibits them.%
+\footnote{The cyclotomic family ($q\ge 3$), an elliptic-curve point-count reading of the
+residue, and verification scripts are developed in an accompanying note in the \texttt{orbit}
+repository.}
+\end{remark}
+
+\subsection{Equivalent fractional-part formulation}\label{sec:fracpart}
+
+The Wilson form admits an equivalent statement that exposes the modular content via a
+single fractional-part computation, without explicit $p$-adic bookkeeping.
+
+\begin{proposition}\label{prop:fracpart}
+For odd prime $m\ge 3$ with $k=(m-1)/2$,
+\[
+\mathrm{frac}\bigl(\Sigma_m\cdot(m-1)!\bigr) \;=\; \frac{n}{m},
+\qquad
+n \;\equiv\; (-1)^{(m+1)/2}\bigl(\tfrac{m-1}{2}\bigr)!\pmod m,
+\]
+where $\mathrm{frac}(x)=x-\lfloor x\rfloor$ and $0\le n<m$.
+\end{proposition}
+
+\begin{proof}
+Write $\Sigma_m\cdot(m-1)! = \sum_{i=1}^{k} (-1)^i i!(m-1)!/(2i+1)$.
+For $i<k$, $2i+1\le m-2$; in particular every prime power $p^a\mid (2i+1)$
+satisfies $p^a\le m-2$. Hence $\nu_p((m-1)!)\ge\lfloor(m-1)/p^a\rfloor\ge 1\ge a$
+(using $p\ge 3$ as $m$ is odd; the $p=2$ case does not arise since $2i+1$ is odd).
+Therefore each such term is an integer.
+
+The remaining contribution is the last term, $i=k$, with $2k+1=m$ prime:
+\[
+\frac{(-1)^k k!\,(m-1)!}{m},
+\]
+whose fractional part is $n/m$ with $n\equiv (-1)^k k!(m-1)!\pmod m$.
+By Wilson's theorem $(m-1)!\equiv -1\pmod m$, and $k=(m-1)/2$ gives
+$n\equiv (-1)^{k+1}((m-1)/2)! = (-1)^{(m+1)/2}((m-1)/2)!\pmod m$.
+\end{proof}
+
+Proposition~\ref{prop:fracpart} is logically equivalent to the case $k=(m-1)/2$ of
+Corollary~\ref{cor:wilson-form}, related by the elementary identity
+$\Sigma_m\cdot(m-1)! = 2N_k(m-1)!/m\#$ together with Wilson's theorem applied
+to convert $(m-1)!\bmod p$ to $-1$.
+
+\begin{remark}[A GCD-free closed form via direct Wilson detection]\label{rem:wilson-product}
+Applying Wilson's theorem to each odd $d=2i+1\le m$ directly, rather than to a
+single accumulated sum, yields a closed form for $m\#$ that uses no $\gcd$ or
+denominator extraction:
+\[
+m\# \;=\; \frac{2}{\displaystyle\prod_{i=1}^{(m-1)/2}\bigl(1-\bigl\{(2i)!/(2i+1)\bigr\}\bigr)}.
+\]
+Indeed, by Wilson's theorem $(d-1)!\equiv -1\pmod d$ when $d$ is prime, so
+$\{(2i)!/(2i+1)\}=(p-1)/p$ at $2i+1=p$ prime; and $(d-1)!\equiv 0\pmod d$ for
+every odd composite $d\ge 9$ (the smallest odd composite, with no smaller exception
+to handle), so the fractional part vanishes there. Each prime contributes a factor of
+$1/(1-(p-1)/p)=p$, each composite contributes $1/(1-0)=1$, and the leading $2$
+restores the prime $p=2$. This is in the spirit of Willans-type formulas
+\cite{willans1964} and similar Wilson-based primality detectors: a closed form, but
+$O(m\log m)$-bit factorials make it computationally a curiosity. Its value here is
+contrastive: the factorials in our $S_k$ (Definition~\ref{def:Sk}) are $j!$ rather
+than $(2j)!$ -- exponentially smaller -- and the formula's content (Theorems
+\ref{thm:main}, \ref{thm:modular}, \ref{thm:decomp}) is the non-trivial
+$p$-adic cancellation that makes those smaller factorials sufficient.
+\end{remark}
+
+\subsection{Primality criterion}
+
+\begin{corollary}\label{cor:primality}
+For odd $m\ge 3$, $m$ is prime if and only if $\Sigma_m\cdot(m-1)!\notin\mathbb Z$.
+Equivalently, the fractional part is $n/m$ with $0<n<m$ given by Proposition~\ref{prop:fracpart}
+when $m$ is prime, and $0$ when $m$ is composite.
+\end{corollary}
+
+\begin{proof}
+If $m$ is prime, Proposition~\ref{prop:fracpart} gives a fractional part $n/m$ with
+$n\equiv(-1)^{(m+1)/2}((m-1)/2)!\pmod m$, which is nonzero since every factor in $((m-1)/2)!$
+is coprime to $m$.
+
+Suppose $m$ is odd composite. The integrality argument of Proposition~\ref{prop:fracpart}
+covers all terms with $i<k$. For the last term $(-1)^k k!(m-1)!/m$, we show
+$\nu_p((m-1)!)\ge a$ for every prime $p\mid m$, where $a = \nu_p(m)$.
+
+\emph{Case $m = p^a$, $a\ge 2$ (prime power):} By Legendre's formula and the
+base-$p$ digit sum,
+\[
+\nu_p((p^a-1)!) = \frac{p^a - 1 - a(p-1)}{p-1} = (1+p+\cdots+p^{a-1}) - a \;\ge\; a,
+\]
+since $1+p+\cdots+p^{a-1}\ge 1+p\ge 2a$ for $p\ge 3, a\ge 2$ (and the sum grows faster than $2a$ for larger $a$).
+
+\emph{Case $m$ has at least two distinct prime factors:} Then $m\ge 3p^a$, so
+$\nu_p((m-1)!)\ge\lfloor(m-1)/p\rfloor\ge 3p^{a-1}-1$, which is $\ge a$ for all $p\ge 3, a\ge 1$.
+
+In both cases $\nu_p((m-1)!)\ge a$, so $(m-1)!/m\in\mathbb Z$ and the last term is integer.
+Hence $\Sigma_m\cdot(m-1)!\in\mathbb Z$.
+\end{proof}
+
+\begin{remark}\label{rem:missing-primes}
+Although primes $p<m$ appear in denominators of intermediate terms $1/(2i+1)$ of $\Sigma_m$,
+they do not appear in the denominator of the fractional part of $\Sigma_m\cdot(m-1)!$:
+the scaling by $(m-1)!$ absorbs every $2i+1<m$ via Legendre's formula, leaving only the
+single factor $1/m$. Theorem~\ref{thm:main} is the same cancellation phenomenon viewed
+without the $(m-1)!$ scaling: composite $2j+1$'s contribute extra prime powers that the
+factorials kill, leaving the squarefree primorial.
+\end{remark}
+
+\subsection{Freezing}
+
+\begin{proposition}\label{prop:freezing}
+For $k\ge 4$ with $2k+3$ composite, $N_{k+1}\equiv N_k\pmod{m\#}$.
+Consequently, after $k=4$ the residue $N_k\bmod m\#$ is constant on each interval
+between successive prime values of $2k+1$.
+\end{proposition}
+
+\begin{proof}
+Going from $k$ to $k+1$ adds the single term $(-1)^{k+1}(k+1)!/(2(2k+3))$ to $S_k$.
+Multiplying by $m\#$ (unchanged when $2k+3$ is composite, since no new prime enters):
+\[
+N_{k+1} - N_k \;=\; m\#\cdot\frac{(-1)^{k+1}(k+1)!}{2(2k+3)}.
+\]
+It suffices to show $(k+1)!/(2(2k+3))\in\mathbb Z$, so that $m\#\mid N_{k+1}-N_k$. Check each prime $p$:
+\begin{itemize}
+\item $p=2$: $\nu_2(2(2k+3))=1$, and $\nu_2((k+1)!)\ge 1$ since $k+1\ge 5\ge 2$.
+\item Odd $p\mid(2k+3)$ with $\alpha=\nu_p(2k+3)\ge 1$: by Lemma~\ref{lem:factorial},
+$\nu_p((k+1)!)\ge\alpha-1$, with strict inequality whenever $(p,\alpha,k+1)\ne(3,2,4)$.
+The condition $k\ge 4$ excludes that unique boundary, so $\nu_p((k+1)!)\ge\alpha = \nu_p(2(2k+3))$.
+\item Odd $p\nmid(2k+3)$: $\nu_p(2(2k+3))=0\le\nu_p((k+1)!)$ trivially.
+\end{itemize}
+Hence the rational factor is an integer.
+\end{proof}
+
+The same content has a compact equivalent form that mentions no residues at all, and
+makes the single exception at $k=4$ visible as an exception to one divisibility.
+
+\begin{proposition}[Freezing as a divisibility]\label{prop:freezing-div}
+For $j\ge 1$,
+\[
+2(2j+1) \;\bigm|\; j! \qquad\Longleftrightarrow\qquad 2j+1 \text{ is composite and } j\ne 4 .
+\]
+\end{proposition}
+
+\begin{proof}
+If $2j+1=p$ is prime, every factor of $j!$ is $<p$, so $p\nmid j!$.
+If $2j+1$ is composite then $2j+1\ge 9$, so $j\ge 4$ and $2\mid j!$. For each odd
+$p\mid(2j+1)$ with $\alpha=\nu_p(2j+1)$, Lemma~\ref{lem:factorial} gives
+$\nu_p(j!)\ge\alpha-1$, with equality only at $(p,\alpha,j)=(3,2,4)$; elsewhere the
+inequality is strict, so $\nu_p(j!)\ge\alpha$ and $p^\alpha\mid j!$. Hence
+$2(2j+1)\mid j!$ for composite $2j+1$ with $j\ne 4$. At $j=4$, $\nu_3(4!)=1<2=\alpha$, so
+$9\nmid 24$ and the divisibility fails.
+\end{proof}
+
+\begin{remark}\label{rem:freezing-mod}
+Proposition~\ref{prop:freezing-div} is what one sees on running the recurrence of
+Lemma~\ref{lem:recurrence} modulo $D_j$. Reduction is compatible with the recurrence,
+since $D_{j}=D_{j-1}(2j+1)$ and $cX\bmod cM = c\,(X\bmod M)$; the large term collapses to
+\[
+A_j \bmod D_j \;=\; \Bigl[(A_{j-1}\bmod D_{j-1})(2j+1)
+\;+\;(-1)^j\tfrac{D_{j-1}}{2}\bigl(j!\bmod 2(2j+1)\bigr)\Bigr]\bmod D_j ,
+\]
+in which $j!\bmod 2(2j+1)$ is a \emph{small} modular factorial. By
+Proposition~\ref{prop:freezing-div} it vanishes at every composite $2j+1$ except $j=4$.
+So in this form the state advances only at prime entries, plus the single boundary
+$2j+1=9$ --- which is Proposition~\ref{prop:freezing} and the exception noted in the
+abstract, read off from one divisibility rather than proved separately. (Numerically, for
+$j\le 3000$ there are exactly $783$ nonzero values: the $782$ primes $2j+1$, plus $j=4$.)
+This is a size reduction as well --- all intermediates stay below $D_k$, about $0.53$ of
+the length of $A_k$ --- but it discards $q_k$ and retains only $E_k r_k$, so for the
+residue alone Corollary~\ref{cor:crt} remains far cheaper.
+\end{remark}
+
+The freezing pattern is illustrated by the residues at successive $k$:
+\begin{center}
+\begin{tabular}{r|r|c|r|c}
+$k$ & $2k+1$ & prime? & $N_k\bmod m\#$ & changes? \\
+\hline
+$6$ & $13$ & yes & $5\,281$ & new $m\#$ \\
+$7$ & $15$ & no  & $5\,281$ & \emph{same} \\
+$8$ & $17$ & yes & $29\,717$ & new $m\#$ \\
+$9$ & $19$ & yes & $5\,669\,723$ & new $m\#$ \\
+$10$ & $21$ & no & $5\,669\,723$ & \emph{same} \\
+$11$ & $23$ & yes & $14\,007\,349$ & new $m\#$ \\
+$12$ & $25$ & no & $14\,007\,349$ & \emph{same} \\
+$13$ & $27$ & no & $14\,007\,349$ & \emph{same} \\
+\end{tabular}
+\end{center}
+
+\subsection{Worked example}
+
+We verify Theorem~\ref{thm:modular} for $p=13$ at $k=6$ (cf.\ Example~\ref{ex:m13}).
+$T_{13}(6) = \{6\}$ (only $j=6$ has $13\mid(2j+1)=13$, and $\nu_{13}(6!)=0=\alpha-1$).
+The single contribution is $(-1)^6\cdot 6!/(1\cdot 1) = 720$, so
+\[
+N_6 \;\equiv\; \frac{30030}{13}\cdot\frac{720}{2}
+   \;\equiv\; 9\cdot\frac{720}{2}
+   \;\equiv\; 9\cdot 360
+   \;\equiv\; 9\cdot 9
+   \;\equiv\; 81
+   \;\equiv\; 3 \pmod{13},
+\]
+matching $695\,971 = 13\cdot 53\,536 + 3$.
+
+\section{Decomposition and Asymptotics}\label{sec:decomp}
+
+\begin{proof}[Proof of Theorem~\ref{thm:decomp}]
+By construction $N_k = q_k m\# + r_k$ with $|r_k|\le m\#/2$, and Corollary~\ref{cor:crt}
+identifies $r_k$ as the $\pm m\#/2$-representative of the CRT-reconstructed residue.
+For the asymptotic, write the partial sum as
+\[
+S_k \;=\; \sum_{j=1}^{k} a_j, \qquad a_j = \frac{(-1)^j j!}{2(2j+1)}.
+\]
+The ratio of consecutive terms is
+\[
+\frac{a_{j-1}}{a_j} \;=\; -\frac{2j+1}{j(2j-1)} \;=\; -\frac{1}{j} + O\bigl(j^{-2}\bigr).
+\]
+Iterating, $|a_{j-l}/a_j| = O(j^{-l})$, so summing the geometric-like tail,
+\[
+\frac{S_k}{a_k} \;=\; 1 + \sum_{l=1}^{k-1}\frac{a_{k-l}}{a_k} \;=\; 1 - \frac{1}{k} + O\bigl(k^{-2}\bigr).
+\]
+Then $|N_k| = m\#\cdot|S_k| = (k!\,m\#)/(2(2k+1))\cdot(1 - 1/k + O(k^{-2}))$, and
+$|q_k| = |N_k|/m\# + O(1)$ gives the stated estimate (the $O(1)$ from rounding is absorbed
+since $|q_k|\to\infty$).
+\end{proof}
+
+\begin{remark}\label{rem:scale}
+The point of the decomposition is qualitative. The integer scalar $q_k$ carries the full
+factorial growth and is not expected to admit a closed form (see Remark~\ref{rem:borel} below).
+The residue $r_k$ is a small, fully structural number determined by Theorem~\ref{thm:modular}
+and Proposition~\ref{prop:freezing}; modulo each prime it is a Gauss-sum value
+(Remark~\ref{rem:cyclotomic}). Numerically, $|r_k|<m\#/2$ while
+$|q_k|/(k!/(2(2k+1)))\to 1$.
+\end{remark}
+
+\section{Iterative Form}\label{sec:iterative}
+
+The partial sum admits an $O(k)$ iterative computation that exposes the primorial
+denominator without expanding the explicit sum.
+
+\begin{proposition}\label{prop:iterative}
+Define the state sequence $\{(n_i,a_i,b_i)\}_{i\ge 0}$ by
+\[
+(n_0,a_0,b_0) = (0,0,1), \qquad
+(n_{i+1},a_{i+1},b_{i+1}) = \Bigl(n_i+1,\;b_i,\;b_i + (a_i-b_i)\bigl(n_i + \tfrac{1}{2n_i+3}\bigr)\Bigr).
+\]
+Then $b_k - 1 = 2 S_k$, and consequently
+\[
+m\# \;=\; 2\cdot\mathrm{den}(b_k - 1)\qquad(m=2k+1).
+\]
+\end{proposition}
+
+\begin{proof}
+By induction on $k$, $b_k = 1 + 2S_k$. The base case $b_0=1$ matches $S_0=0$. For the
+inductive step, the recurrence yields
+\[
+b_{k+1} - b_k \;=\; (a_k - b_k)\Bigl(k + \frac{1}{2k+3}\Bigr).
+\]
+Substituting $a_k=b_{k-1}=1+2S_{k-1}$ and $b_k=1+2S_k$ gives $a_k-b_k = -2(S_k-S_{k-1}) = (-1)^{k+1}k!/(2k+1)$.
+Multiplying by $k + 1/(2k+3) = (k(2k+3)+1)/(2k+3) = (2k+1)(k+1)/(2k+3)$ yields
+\[
+b_{k+1} - b_k \;=\; \frac{(-1)^{k+1}(k+1)!}{2k+3} \;=\; 2\bigl(S_{k+1} - S_k\bigr),
+\]
+completing the induction. Finally $S_k = N_k/m\#$ with $N_k$ odd (Theorem~\ref{thm:modular})
+and $m\#$ even, so $2S_k = N_k/(m\#/2)$ is already in lowest terms:
+$\mathrm{den}(b_k-1) = \mathrm{den}(2S_k) = m\#/2$, i.e.\ $2\,\mathrm{den}(b_k-1) = m\#$.
+\end{proof}
+
+This recurrence is implemented as \texttt{RecurseState} in the \texttt{Orbit} paclet's
+\texttt{Primorials.wl}~\cite{orbit-paclet}. It performs $O(k)$ steps, but each step is an
+addition of exact rationals and therefore carries a $\gcd$; the next subsection removes them.
+
+\subsection{Integer accumulation and binary splitting}\label{sec:fastalgo}
+
+Proposition~\ref{prop:iterative} and the naive evaluation of $S_k$ both accumulate exact
+rationals, paying $k$ intermediate reductions on numbers whose length grows like
+$k\log k$. Both numerator and denominator of the \emph{unreduced} pair are available in
+closed form (Definition~\ref{def:Sk}), so the entire accumulation can be kept in
+$\mathbb{Z}$.
+
+\begin{proposition}[Integer accumulation]\label{prop:intaccum}
+Set $A_0=0$, $D_0=2$, $F_1=1$ and, for $j\ge 1$,
+\[
+A_j = A_{j-1}(2j+1) + (-1)^j F_j,\qquad
+D_j = D_{j-1}(2j+1),\qquad
+F_{j+1} = F_j\,(j+1)(2j+1),
+\]
+where $F_j = j!\prod_{i<j}(2i+1) = j!\,D_{j-1}/2$. Then $S_k = A_k/D_k$, every operation is
+a multiplication of a large integer by a small one, and no $\gcd$ is performed.
+\end{proposition}
+
+\begin{proof}
+$F_{j+1}/F_j = (j+1)(2j+1)$ is immediate, and the recurrence for $A_j$ is
+Lemma~\ref{lem:recurrence} with $F_j$ substituted for $j!\,D_{j-1}/2$.
+\end{proof}
+
+\begin{corollary}[The denominator theorem as a reduction shortcut]\label{cor:nogcd}
+$\gcd(A_k,D_k) = E_k = D_k/m\#$. Hence the reduced pair is obtained from the unreduced one
+by two \emph{exact divisions},
+\[
+N_k = \frac{A_k}{D_k/m\#},\qquad \mathrm{den}(S_k) = m\#,
+\]
+with no Euclidean algorithm and no denominator search.
+\end{corollary}
+
+\begin{proof}
+Immediate from Theorem~\ref{thm:main}: $\nu_p(A_k) = \nu_p(D_k)-1$ for $p\le 2k+1$, and
+$\nu_p(D_k)=0$ for $p>2k+1$, so $\gcd(A_k,D_k) = \prod_{p\le 2k+1}p^{\nu_p(D_k)-1} = D_k/m\#$.
+\end{proof}
+
+\begin{remark}[What is and is not the speedup]\label{rem:gcdhonest}
+Corollary~\ref{cor:nogcd} is a genuine structural consequence, but it should not be
+oversold as the source of the acceleration. Measured against the same integer recurrence
+followed by an explicit $\gcd(A_k,D_k)$ call, the a-priori reduction is within timing noise
+(ratios scattered between $0.7$ and $1.05$ across repeated runs for $k$ from $2000$ to
+$32\,000$, with no trend in $k$): a \emph{single} $\gcd$ on
+$10^5$-digit integers is cheap. The acceleration in
+Proposition~\ref{prop:intaccum} comes from eliminating the $k$ \emph{intermediate}
+normalisations, not the final one. Corollary~\ref{cor:nogcd} does, however, make the
+reduction unconditional --- one knows the answer's denominator before computing anything
+--- and turns the exactness of the two divisions into a directly testable form of
+Theorem~\ref{thm:main}.
+\end{remark}
+
+The summand is hypergeometric-type, with term ratio
+\[
+\frac{t_{j+1}}{t_j} \;=\; -\frac{(j+1)(2j+1)}{2j+3},
+\qquad t_j = \frac{(-1)^j j!}{2j+1},
+\]
+so the sum admits binary splitting~\cite{BrentZimmermann}, replacing the $k$ linear steps by
+a balanced product tree.
+
+\begin{proposition}[Binary splitting]\label{prop:binsplit}
+For $1\le a\le b$ define $\bigl(\Pi(a,b),\,G(a,b),\,\hat A(a,b)\bigr)$ by
+\[
+\Pi(a,a) = 2a+1,\qquad G(a,a) = -(a+1),\qquad \hat A(a,a) = 1,
+\]
+and, for $a<b$ with $m=\lfloor (a+b)/2\rfloor$,
+\[
+\Pi = \Pi_L\Pi_R,\qquad G = G_L G_R,\qquad
+\hat A = \hat A_L\,\Pi_R \;+\; \Pi_L\,G_L\,\hat A_R,
+\]
+where the subscripts $L,R$ denote the values on $[a,m]$ and $[m+1,b]$. Then
+\[
+A_k = -\hat A(1,k), \qquad D_k = 2\,\Pi(1,k).
+\]
+\end{proposition}
+
+\begin{proof}
+$\Pi(a,b)=\prod_{i=a}^{b}(2i+1)$ and $G(a,b)=\prod_{i=a+1}^{b+1}(-i)$ are multiplicative over
+the split by inspection. Writing $A(a,b) = \sum_{j=a}^{b}(-1)^j j!\prod_{i\in[a,b],\,i\ne j}(2i+1)$,
+splitting the index range gives $A(a,b) = A(a,m)\Pi(m+1,b) + \Pi(a,m)A(m+1,b)$. Setting
+$\hat A(a,b) = A(a,b)/((-1)^a a!)$ scales the factorial out of the leaves and converts the
+second term's prefactor into $(-1)^{m+1}(m+1)!/((-1)^a a!) = G(a,m)$, which is the stated
+merge. At $a=b=j$ the sum has the single term $(-1)^j j!$ and an empty product, so
+$\hat A(j,j)=1$. Finally $A_k = A(1,k) = (-1)^1 1!\,\hat A(1,k) = -\hat A(1,k)$.
+\end{proof}
+
+\begin{remark}[Measured cost]\label{rem:timings}
+All three strategies are implemented in \texttt{Primorials.wl}~\cite{orbit-paclet} as
+\texttt{Method -> "Rational" | "Integer" | "BinarySplit"} and produce bit-identical
+results. On one machine (single core, Wolfram Engine 14), computing the reduced pair for $S_k$; the rational column is the noisiest, so read orders of magnitude rather than digits:
+\begin{center}
+\begin{tabular}{r|r|r|r}
+$k$ & rational & integer (Prop.~\ref{prop:intaccum}) & binary splitting (Prop.~\ref{prop:binsplit}) \\
+\hline
+$8\,000$ & $1.48$ s & $0.081$ s & $0.16$ s \\
+$16\,000$ & $9.0$ s & $0.25$ s & $0.36$ s \\
+$32\,000$ & $57$ s & $0.93$ s & $0.73$ s \\
+$128\,000$ & --- & $16$ s & $2.1$ s \\
+\end{tabular}
+\end{center}
+The two integer strategies cross over near $k\approx 24\,000$; per doubling of $k$ the
+linear strategy costs about $4\times$ and binary splitting about $1.6\times$. At
+$k=32\,000$ binary splitting is roughly $80$--$100\times$ faster than rational
+accumulation, and the ratio grows. At $k=128\,000$ the reduced pair --- $N_k$ with
+$709\,106$ digits and $m\#$ with $110\,976$ digits --- is obtained in about two seconds.
+\end{remark}
+
+\begin{remark}[Smaller intermediates]\label{rem:smaller}
+Both linear strategies can be run on the \emph{reduced} pair instead. Carrying
+$(N_j,P_j)$ with $P_j=(2j+1)\#$ and the increment $G_j = j!\,P_{j-1}/2$, which still
+updates by a small multiplier $G_{j+1}=G_j(j+1)(P_j/P_{j-1})$,
+\[
+N_j = \begin{cases}
+N_{j-1}(2j+1) + (-1)^j G_j, & 2j+1 \text{ prime},\\
+N_{j-1} + (-1)^j G_j/(2j+1), & 2j+1 \text{ composite},
+\end{cases}
+\]
+the division being exact by the argument of Proposition~\ref{prop:freezing-div}. This drops
+every intermediate to the length of the answer: measured peak $16\,090$ digits versus
+$26\,549$ at $k=4000$, a factor $1.65$, at essentially unchanged running time. It is not
+available when the primorial is the goal, since it assumes $\mathrm{den}(S_j)=P_j$ at
+every step; it computes the sum, it does not exhibit the denominator identity.
+
+The branch above appears to require knowing which $2j+1$ are prime. It does not: the
+recurrence supplies the test from the quantity it already carries.
+
+\begin{proposition}[Self-detection]\label{prop:selfdetect}
+For $j\ge 1$, with $G_j = j!\,P_{j-1}/2$,
+\[
+(2j+1) \bigm| G_j \qquad\Longleftrightarrow\qquad 2j+1 \text{ is composite,}
+\]
+with no exception.
+\end{proposition}
+
+\begin{proof}
+If $2j+1=p$ is prime then $p>2j-1$, so $p\nmid P_{j-1}$, and every factor of $j!$ is $<p$;
+hence $p\nmid G_j$. If $2j+1$ is composite, let $p\mid(2j+1)$ be odd with
+$\alpha=\nu_p(2j+1)$. Then $p\le 2j-1$ contributes $\nu_p(P_{j-1})=1$, and
+Lemma~\ref{lem:factorial} gives $\nu_p(j!)\ge\alpha-1$, so $\nu_p(G_j)\ge\alpha$. The
+exception $(3,2,4)$ of Proposition~\ref{prop:freezing-div} does not survive here: it is
+precisely the extra factor of $3$ that $P_{j-1}$ supplies.
+\end{proof}
+
+So a single \texttt{QuotientRemainder}$(G_j,\,2j+1)$ both selects the branch and returns
+the quotient the composite branch needs, and the primes appear as a by-product of the
+recurrence rather than as an input to it. (This is not a competitive primality test --- it
+costs a large-by-small division per step, far more than trial division. Its role is only to
+keep the strategy self-contained.)
+
+No strategy can do better than a constant factor: $N_k$ has $\Theta(k\log k)$ bits
+($709\,106$ digits at $k=128\,000$), and the final intermediate is the output. What
+\emph{can} be made arbitrarily small is a residue --- Remark~\ref{rem:freezing-mod}
+modulo $D_j$, Corollary~\ref{cor:crt} modulo each $p\le m$, or the whole recurrence modulo
+a word-sized prime. The last is embarrassingly parallel across moduli, but it is not an
+improvement, and the two apparent advantages both evaporate on inspection.
+
+\emph{Work.} It needs $\lceil\log_2|A_k|/64\rceil$ passes of $O(k)$ word operations each,
+which is the total work of the \emph{linear} strategy; binary splitting does asymptotically
+less work overall.
+
+\emph{The serial tail.} Parallelism across moduli does not remove the reconstruction, which
+is serial. Fast CRT of an $n$-bit result costs $O(\mathsf{M}(n)\log n)$, and with
+$n\asymp k\log k$ that is $O(\mathsf{M}(k\log k)(\log k+\log\log k))$ --- the same order as
+the entire binary-splitting computation. Measured, the reconstruction alone is $0.25$,
+$0.43$ and $0.70$ times the cost of the whole single-threaded binary split at
+$m = 2001,\,8001,\,16\,001$, a ratio that is rising. Even with unlimited free processors,
+the mandatory serial step approaches the cost of simply not parallelising.
+
+\emph{Memory.} ``$O(1)$ per thread'' is true and empty. The residues must jointly determine
+$A_k$, so they occupy $\log_2|A_k|$ bits in aggregate --- exactly the size of the answer ---
+and the reconstructing node holds all of it. The regime where this could matter is
+unreachable: $A_k$ is $0.5$\,MB at $k=128\,000$, and reaching $16$\,GB would need
+$k\approx 2.3\times 10^{9}$, i.e.\ that many recurrence steps on numbers of four billion
+digits.
+
+\emph{Reach.} Finally it cannot obtain the primorial at all, because $\gcd$ does not commute
+with reduction: $\gcd(A_k,D_k)$ is not determined by $A_k\bmod\ell$ and $D_k\bmod\ell$. (At
+$m=201$, $\gcd(A_k,D_k)$ has $110$ digits while $\gcd(A_k\bmod\ell,D_k\bmod\ell)=11$.)
+Residue parallelism computes the numerator given the denominator; the denominator is exactly
+the part it cannot see.
+\end{remark}
+
+\begin{remark}[Scope]\label{rem:scope}
+None of this competes with computing $m\#$ by sieving, and the gap is not close. The
+formula must build intermediates far larger than its own output: at $m=64\,001$, $m\#$ has
+$27\,685$ digits while $D_k$ has $139\,906$ and $A_k$ has $270\,171$ --- a factor of $5$ and
+$10$ respectively, and both ratios grow like $\log k$, since $\log D_k\asymp k\log k$ while
+$\log m\# = \theta(m)\asymp k$. Measured end to end against a product tree over a sieved
+prime list, the formula is $234\times$ slower at $m=8001$, $525\times$ at $m=32\,001$ and
+$560\times$ at $m=128\,001$. Nor does parallelism close it: a segmented sieve is itself
+embarrassingly parallel, so the comparison does not change, and by
+Remark~\ref{rem:smaller} residue parallelism has a serial tail of the same order as the
+whole computation and cannot produce a denominator in any case. Incremental extension does
+not help either --- a sieve extends by sieving one more segment and multiplying it in, which
+is cheaper than joining a block. We are aware of no axis --- time, memory, parallelism,
+incrementality --- on which the formula competes. As an algorithm for the primorial it is a
+curiosity; what it offers is an algebraically independent derivation, which is of
+mathematical rather than computational interest. Its real subject is the arithmetic of
+$N_k$, not the manufacture of $m\#$.
+
+What the fast strategies do buy is that the formula, taken as a formula,
+evaluates in quasi-linear rather than quadratic time, and that the arithmetic
+theorem (Corollary~\ref{cor:nogcd}) removes the reduction step. For the pair
+$(q_k,r_k)$ of Theorem~\ref{thm:decomp} the cheapest route remains
+Corollary~\ref{cor:crt} for $r_k$ --- $O(\pi(2k+1))$ small modular computations, never
+forming a large integer --- combined with Proposition~\ref{prop:binsplit} for $q_k$.
+\end{remark}
+
+\section{Concluding Remarks}\label{sec:conclude}
+
+\begin{remark}[Minimality of $k!$]\label{rem:minimal}
+The factor $k!$ in the summand is essentially the smallest weight for which the
+cancellation works. Concretely, any weight $w_j$ with $\nu_p(w_j)<\nu_p(2j+1)-1$
+for some $j,p$ would leave a factor of $p$ in the reduced denominator beyond $m\#$.
+Lemma~\ref{lem:factorial} shows $\nu_p(j!)\ge\nu_p(2j+1)-1$, with equality
+$\nu_p(j!)=\nu_p(2j+1)-1$ achieved generically (at every prime entry $p=2j+1$,
+and at the boundary $(3,2,4)$); hence $j!$ saturates the bound up to $p$-adic units.
+\end{remark}
+
+\begin{remark}[Divergent series and Borel summation]\label{rem:borel}
+The formal series $\sum_{k\ge 1}(-1)^k k!/(2k+1)$ is divergent but Borel-summable.
+Using $1/(2k+1) = \int_0^1 x^{2k}\,dx$ and the Borel sum
+$\sum_{k\ge 0}(-t)^k k! \xrightarrow{B} 1/(1+t)$, the full series from $k=0$ sums to
+\[
+c_0 \;:=\; \sum_{k\ge 0}\frac{(-1)^k k!}{2k+1}
+\;\xrightarrow{B}\; \int_0^\infty \frac{e^{-t}}{\sqrt{t}}\arctan\sqrt{t}\,dt
+\;=\; 0.8195601657052036\ldots
+\]
+Since $S_k$ sums from $j=1$, the $k=0$ term must be removed:
+\[
+S_\infty^{B} \;=\; \frac{c_0-1}{2} \;=\; -0.0902199171473982\ldots
+\]
+The partial sums $S_k$ oscillate around this Borel sum with amplitude on the order of
+the last term, and this divergent-series geometry is precisely the reason $|q_k|$ in
+Theorem~\ref{thm:decomp} must grow factorially. No closed form for $q_k$ is expected
+or desired; the structural content is concentrated in $r_k$.
+\end{remark}
+
+\begin{remark}[Stieltjes classification]\label{rem:stieltjes}
+The statements above can be sharpened, because the series is not merely Borel-summable
+but \emph{Stieltjes}. The moments admit a positive weight,
+\[
+\frac{k!}{2k+1} \;=\; \sqrt{\pi}\int_0^\infty z^{2k}\,\mathrm{erfc}(z)\,dz
+\qquad (k\ge 0),
+\]
+obtained by multiplicatively convolving $k!=\int_0^\infty t^k e^{-t}dt$ with
+$1/(2k+1)=\tfrac12\int_0^1 x^{k}x^{-1/2}dx$. Three consequences follow from the classical
+theory~\cite{BakerGravesMorris}:
+\begin{enumerate}
+\item Carleman's condition holds ($\mu_n^{1/2n}\sim\sqrt{n/e}$, so $\sum_n\mu_n^{-1/2n}=\infty$),
+hence the moment problem is determinate and the Borel sum is the \emph{unique} summation
+value, not one of several.
+\item The Pad\'e approximants of $\sum_k(-1)^k k!\,x^k/(2k+1)$ converge at $x=1$ and
+bracket $c_0$ two-sidedly, $[n\!-\!1/n]$ from below and $[n/n]$ from above; at $n=8$ the
+bracket is $[0.819504,\,0.819599]$ around $c_0=0.8195601657\ldots$, whence
+$S_\infty^{B}=(c_0-1)/2$ inherits a certified enclosure.
+\item The truncation error is signed and non-asymptotic. With
+$\mathcal B(t) = \sum_{k\ge0}(-t)^k/(2k+1) = \arctan\sqrt t/\sqrt t$ and
+$T_n = \sum_{k=0}^{n-1}(-1)^k k!/(2k+1) = 2S_{n-1}+1$,
+\[
+T_n \;=\; c_0 - (-1)^n R_n,
+\qquad
+R_n = \int_0^\infty\!\!\int_0^1 \frac{e^{-t}t^n s^{2n}}{1+ts^2}\,ds\,dt,
+\qquad 0 < R_n < \frac{n!}{2n+1},
+\]
+the upper bound because $1/(1+ts^2)<1$. This replaces the ``amplitude on the order of the
+last term'' above by a proof: the error is strictly below the first omitted term, with
+known sign.
+\end{enumerate}
+The Borel transform $\mathcal B$ is $ {}_2F_1(\tfrac12,1;\tfrac32;-t)$, equivalently the
+Cauchy transform $\tfrac12\int_{-1}^{1}(z-x)^{-1}dx$ of the uniform measure at
+$t=-1/z^2$, and satisfies $2t(1+t)\mathcal B'+(1+t)\mathcal B = 1$ with $\mathcal B(0)=1$
+--- which is the arctangent equation $u'(s)=1/(1+s^2)$ after $t=s^2$, $u=s\mathcal B(s^2)$.
+\end{remark}
+
+\begin{remark}[Sequences]\label{rem:oeis}
+As of submission, neither $\{|N_k|\} = 1, 1, 83, 197, 10\,433, 695\,971, 4\,349\,069, 531\,470\,627, \ldots$
+nor $\{r_k\} = -1, 1, -83, -13, 1\,117, 5\,281, 5\,281, 29\,717, \ldots$ appears in the OEIS.
+Here $r_k$ is the balanced representative of Theorem~\ref{thm:decomp}, $|r_k|\le m\#/2$;
+at $k=4$ this is $r_4 = 197 - 210 = -13$, not the least non-negative residue
+$N_4\bmod m\# = 197$ tabulated in \S\ref{sec:modular}. The two conventions coincide for
+every other entry listed.
+\end{remark}
+
+\begin{remark}[Revision history]\label{rem:revisions}
+\emph{Version 0.2.0.} Corrections to v0.1.0:
+\begin{itemize}
+\item \textbf{Notation.} v0.1.0 used $N_k$ for two different integers: the unreduced
+numerator over $D_k$ (\S\ref{sec:rec}, \S\ref{sec:proof}) and the reduced numerator over
+$m\#$ (abstract, \S\ref{sec:modular}, \S\ref{sec:decomp}, Remark~\ref{rem:oeis}). They
+first differ at $k=4$, where $E_4=9$. These are now $A_k$ and $N_k$ respectively
+(Definition~\ref{def:Sk}).
+\item \textbf{Theorem~\ref{thm:main}.} The clause ``$\nu_p(D_k)-\nu_p(N_k)=0$ for
+$p>2k+1$'' was false: $\nu_p(A_k)$ can be positive there (e.g.\ $83\mid A_3$, $197\mid A_4$),
+making the difference $-1$. The theorem is restated as an identity for $p\le 2k+1$ plus the
+denominator valuation for all $p$; the corresponding step in the proof (``neither does
+$N_k$'') is replaced by the correct argument, which uses only $\nu_p(D_k)=0$.
+\item \textbf{Remark~\ref{rem:oeis}.} The listed $r_4=197$ violated the bound
+$|r_k|\le m\#/2=105$ of Theorem~\ref{thm:decomp}; it was the least non-negative residue.
+The balanced value is $r_4=-13$. Two further terms added.
+\item \textbf{Proposition~\ref{prop:iterative}.} The displayed chain asserted
+$\mathrm{den}(2S_k)=m\#$; the correct value is $m\#/2$, which is what the following clause
+$2\,\mathrm{den}(b_k-1)=m\#$ already used.
+\item \textbf{Remark~\ref{rem:borel}.} The quoted Borel value $S_\infty^{B}\approx 0.40978$
+was the sum from $k=0$, whereas $S_k$ sums from $j=1$; the integral shown equals $c_0/2$
+with $c_0=\sum_{k\ge0}$. Removing the $k=0$ term gives
+$S_\infty^{B}=(c_0-1)/2=-0.0902199171\ldots$, which is indeed the value the partial sums
+$S_1=-1/6$, $S_2=1/30$, $S_3=-83/210,\dots$ straddle.
+\end{itemize}
+Additions: the integer/fractional reading of Theorem~\ref{thm:decomp}
+($q_k=\mathrm{round}(S_k)$); \S\ref{sec:fastalgo} (Propositions~\ref{prop:intaccum} and
+\ref{prop:binsplit}, Corollary~\ref{cor:nogcd}, Remarks~\ref{rem:gcdhonest}--\ref{rem:scope});
+Proposition~\ref{prop:freezing-div} and Remark~\ref{rem:freezing-mod} (freezing restated as one
+divisibility, and the mod-$D_j$ recurrence that exhibits it); Proposition~\ref{prop:selfdetect}
+and Remark~\ref{rem:smaller} (reduced-pair accumulation with self-supplied primality).
+Remark~\ref{rem:stieltjes}.
 \end{remark}
 
 \bibliographystyle{plain}
