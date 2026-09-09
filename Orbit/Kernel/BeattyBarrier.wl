@@ -41,7 +41,9 @@ Options:
   \"Barrier\" -> \"Strict\"       paths stay strictly below (the left limit C^-(alpha);
                               equal to C at irrational slopes)
   Method -> \"Series\"           Sparre Andersen series (default)
-  Method -> \"DynamicProgramming\"  independent column dynamic programming
+  Method -> \"DynamicProgramming\"  independent column dynamic programming: the exact
+                              finite-horizon value BeattyBarrierSurvival[alpha, n]/2 with n
+                              chosen from WorkingPrecision, then rounded
 
 Convention: alpha is the slope y/x of the barrier line, as in lattice-paths-beatty-barrier.tex;
 the ballot functions use the reciprocal convention, a_alpha(n) = BeattyBallotCount[1/alpha, {n, n}].
@@ -50,6 +52,26 @@ Examples:
   BeattyBarrierConstant[2]                        (* -> 0.381966..., = 1/GoldenRatio^2 *)
   BeattyBarrierConstant[GoldenRatio, WorkingPrecision -> 40]
   BeattyBarrierConstant[3/2, \"Barrier\" -> \"Strict\"]   (* -> C^-(3/2) = 0.224555... *)";
+
+BeattyBarrierSurvival::usage = "BeattyBarrierSurvival[alpha, n] gives the exact probability sigma_n that
+the fair-coin gap walk of slope alpha survives its first n columns, P(S_j <= Floor[alpha j] for
+j = 1, ..., n), where S_j counts the up-steps made before the j-th right-step. For exact alpha
+the result is an exact dyadic rational: sigma_n = Sum_s c_n(s) 2^-(n+s) with c_n(s) the number
+of monotone paths from (1,0) to (n, s) under the barrier (c_n(s) = BeattyBallotCount[1/alpha, {n, s}]).
+
+sigma_n decreases to 2 BeattyBarrierConstant[alpha] as n -> Infinity, with
+0 <= sigma_n - 2 C(alpha) <= mu(alpha)^(n+1)/(1 - mu(alpha)) for alpha > 1.
+
+BeattyBarrierSurvival[alpha, All, n] gives {sigma_1, ..., sigma_n}. The first-ruin probabilities
+are the differences: sigma_{x-1} - sigma_x = BeattyBallotCount[1/alpha, x] 2^-(x + Floor[alpha x]),
+which at x = q for alpha = p/q is the ballot number (p+q-1)!/(p! q!) 2^-(p+q).
+
+Option: \"Barrier\" -> \"Weak\" (default) or \"Strict\" (S_j < alpha j).
+
+Examples:
+  BeattyBarrierSurvival[2, 1]            (* -> 7/8 *)
+  BeattyBarrierSurvival[3/2, All, 4]     (* -> {3/4, 11/16, 81/128, 625/1024} *)
+  BeattyBarrierSurvival[Sqrt[2], 10]     (* exact dyadic rational *)";
 
 BeattyBarrierJump::usage = "BeattyBarrierJump[p/q] gives the jump J(p/q) = C(p/q) - C^-(p/q) of the
 barrier constant at the rational slope p/q > 1, computed as C^-(p/q) (Phi(2^-(p+q)) - 1) with
@@ -146,10 +168,53 @@ negBinCDF[n_, m_, wp_] := If[m < 0, 0, BetaRegularized[N[1/2, wp], n, m + 1]];
 (* allowed maximum of S_n in column n: weak barrier Floor[alpha n], strict Ceiling[alpha n] - 1 *)
 columnCap[alpha_, n_, strict_] := If[strict, Ceiling[alpha n] - 1, Floor[alpha n]];
 
-barrierStrictQ[opt_] := Switch[opt,
+barrierStrictQ[opt_, sym_] := Switch[opt,
   "Weak", False,
   "Strict", True,
-  _, Message[BeattyBarrierConstant::barrier, opt]; $Failed];
+  _, Message[MessageName[sym, "barrier"], opt]; $Failed];
+
+(* Column dynamic programming on exact path counts.
+   c_n(s) = number of valid coin prefixes ending with the n-th right-step at height s
+          = number of monotone paths (1,0) -> (n, s) under the barrier,
+   c_n(s) = c_n(s-1) + c_{n-1}(s)  (prefix sums of the previous column),
+   sigma_n = Sum_s c_n(s) 2^-(n+s).
+   Returns sigma_nmax, or the list {sigma_1, ..., sigma_nmax} if all is True. *)
+columnDP[alpha_, strict_, nmax_, all_] :=
+  Module[{c = {1}, cap, new, acc, sig},
+    sig = If[all, ConstantArray[0, nmax], Null];
+    Do[
+      cap = columnCap[alpha, n, strict];
+      new = ConstantArray[0, cap + 1];
+      acc = 0;
+      Do[
+        acc += If[s < Length[c], c[[s + 1]], 0];
+        new[[s + 1]] = acc,
+        {s, 0, cap}];
+      c = new;
+      If[all, sig[[n]] = Sum[c[[s + 1]] 2^-(n + s), {s, 0, cap}]],
+      {n, 1, nmax}];
+    If[all, sig, Sum[c[[s + 1]] 2^-(nmax + s), {s, 0, Length[c] - 1}]]
+  ];
+
+(* ================================================================== *)
+(* BeattyBarrierSurvival                                               *)
+(* ================================================================== *)
+
+BeattyBarrierSurvival::barrier = "Unknown \"Barrier\" value `1`; use \"Weak\" or \"Strict\".";
+
+Options[BeattyBarrierSurvival] = {"Barrier" -> "Weak"};
+
+BeattyBarrierSurvival[alpha_?NumericQ, n_Integer?Positive, OptionsPattern[]] /; TrueQ[alpha > 0] :=
+  Module[{strict = barrierStrictQ[OptionValue["Barrier"], BeattyBarrierSurvival]},
+    If[strict === $Failed, Return[$Failed]];
+    columnDP[alpha, strict, n, False]
+  ];
+
+BeattyBarrierSurvival[alpha_?NumericQ, All, n_Integer?Positive, OptionsPattern[]] /; TrueQ[alpha > 0] :=
+  Module[{strict = barrierStrictQ[OptionValue["Barrier"], BeattyBarrierSurvival]},
+    If[strict === $Failed, Return[$Failed]];
+    columnDP[alpha, strict, n, True]
+  ];
 
 (* ================================================================== *)
 (* BeattyBarrierConstant                                               *)
@@ -167,32 +232,19 @@ survivalSeries[alpha_, strict_, wp_] :=
     Exp[-Sum[N[1 - negBinCDF[n, columnCap[alpha, n, strict], wp], wp]/n, {n, 1, nmax}]]
   ];
 
-(* Column dynamic programming: dist[[s+1]] = P(S_n = s, survived through column n);
-   dist_n(s) = 1/2 dist_n(s-1) + 1/2 dist_{n-1}(s).  Survival after nmax columns is within
-   mu^(nmax+1)/(1-mu) of sigma. *)
+(* Exact finite-horizon survival after nmax columns, rounded; nmax chosen so that
+   the truncation mu^(nmax+1)/(1-mu) is below the requested precision. *)
 survivalDP[alpha_, strict_, wp_] :=
-  Module[{digits = digitsOf[wp], mu = N[cramerRate[alpha], 20], nmax, dist, cap, new, prev, half},
+  Module[{digits = digitsOf[wp], mu = N[cramerRate[alpha], 20], nmax},
     nmax = termsFor[mu, digits + Ceiling[Log10[1/(1 - mu)]]];
-    half = N[1/2, wp];
-    dist = {N[1, wp]};
-    Do[
-      cap = columnCap[alpha, n, strict];
-      new = ConstantArray[0, cap + 1];
-      prev = 0;
-      Do[
-        prev = half prev + half If[s < Length[dist], dist[[s + 1]], 0];
-        new[[s + 1]] = prev,
-        {s, 0, cap}];
-      dist = new,
-      {n, 1, nmax}];
-    Total[dist]
+    N[columnDP[alpha, strict, nmax, False], wp]
   ];
 
 BeattyBarrierConstant[alpha_?NumericQ, OptionsPattern[]] /; TrueQ[alpha <= 1] := 0;
 
 BeattyBarrierConstant[alpha_?NumericQ, OptionsPattern[]] /; TrueQ[alpha > 1] :=
   Module[{wp = OptionValue[WorkingPrecision], strict, sigma},
-    strict = barrierStrictQ[OptionValue["Barrier"]];
+    strict = barrierStrictQ[OptionValue["Barrier"], BeattyBarrierConstant];
     If[strict === $Failed, Return[$Failed]];
     sigma = Switch[OptionValue[Method],
       "Series", survivalSeries[alpha, strict, wp],

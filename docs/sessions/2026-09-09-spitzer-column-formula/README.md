@@ -240,6 +240,14 @@ RootReduce on the paper's exact C and C⁻ (boundary systems), not LLL.
 `BizleyCount[p/q, k]`, `BizleyGeneratingFunction[p/q, t]`. `BeattyBallotCount` and
 `BeattyBallotQ` moved here verbatim from PellEquation.wl.
 
+**Exact finite-horizon survival** (Jan's question "why does the DP return a float?"): the DP's
+natural exact output is σ_n = P(no ruin through column n), a dyadic rational that only
+converges to 2C(α); returning it under the constant's name would misrepresent a truncation.
+So `BeattyBarrierSurvival[α, n]` and `[α, All, n]` expose σ_n exactly (integer path-count DP
+c_n(s) = c_n(s−1) + c_{n−1}(s), σ_n = Σ c_n(s)2^{−(n+s)}), and the DP method of the constant
+rounds it. Bonus: the paper's Lemma [First ruin in a column] is now an exact test,
+σ_{x−1} − σ_x = BeattyBallotCount[1/α, x]·2^{−(x+⌊αx⌋)}, including the ballot number at x = q.
+
 **Convention decision:** the ballot functions keep the staircase ⌊x/α⌋ (paper
 `beatty-ballot.tex`, hits at convergent numerators; 67 session scripts use it); the barrier
 functions take the barrier paper's slope α > 1 with y ≤ ⌊αx⌋. Flipping the ballot convention

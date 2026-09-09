@@ -115,6 +115,66 @@ VerificationTest[
 ]
 
 (* ============================================================ *)
+(* BeattyBarrierSurvival: exact finite-horizon survival sigma_n  *)
+(* ============================================================ *)
+
+(* survive column 1 iff G_1 <= Floor[alpha]: sigma_1 = 1 - 2^-(Floor[alpha]+1) *)
+VerificationTest[
+  {BeattyBarrierSurvival[2, 1], BeattyBarrierSurvival[3/2, 1], BeattyBarrierSurvival[Pi, 1]},
+  {7/8, 3/4, 15/16},
+  TestID -> "BeattyBarrierSurvival-first-column"
+]
+
+(* strict barrier in column 1: G_1 <= Ceiling[alpha] - 1 *)
+VerificationTest[
+  {BeattyBarrierSurvival[2, 1, "Barrier" -> "Strict"], BeattyBarrierSurvival[3/2, 1, "Barrier" -> "Strict"]},
+  {3/4, 3/4},
+  TestID -> "BeattyBarrierSurvival-first-column-strict"
+]
+
+(* exact dyadic rationals, also for exact irrational slopes *)
+VerificationTest[
+  {Head[BeattyBarrierSurvival[3/2, 20]], Head[BeattyBarrierSurvival[Sqrt[2], 10]],
+   IntegerQ[Log2[Denominator[BeattyBarrierSurvival[Sqrt[2], 10]]]]},
+  {Rational, Rational, True},
+  TestID -> "BeattyBarrierSurvival-exact-dyadic"
+]
+
+(* the list form is the sequence of scalar values, and it is non-increasing *)
+VerificationTest[
+  With[{s = BeattyBarrierSurvival[5/3, All, 9]},
+    {s === Table[BeattyBarrierSurvival[5/3, n], {n, 1, 9}],
+     And @@ GreaterEqual @@@ Partition[s, 2, 1]}],
+  {True, True},
+  TestID -> "BeattyBarrierSurvival-All-consistent-monotone"
+]
+
+(* first-ruin probabilities are lattice path counts (paper, Lemma "First ruin in a column"):
+   sigma_{x-1} - sigma_x = BeattyBallotCount[1/alpha, x] 2^-(x + Floor[alpha x]) *)
+VerificationTest[
+  With[{s = Prepend[BeattyBarrierSurvival[3/2, All, 12], 1]},
+    -Differences[s] === Table[BeattyBallotCount[2/3, x] 2^-(x + Floor[3 x/2]), {x, 1, 12}]],
+  True,
+  TestID -> "BeattyBarrierSurvival-first-ruin-is-path-count"
+]
+
+(* at the end of the first period the first-ruin probability is the ballot number
+   (p+q-1)!/(p! q!) 2^-(p+q): slope 5/3, x = q = 3 *)
+VerificationTest[
+  BeattyBarrierSurvival[5/3, 2] - BeattyBarrierSurvival[5/3, 3],
+  7!/(5! 3!) 2^-8,
+  TestID -> "BeattyBarrierSurvival-first-period-ballot-number"
+]
+
+(* sigma_n decreases to 2 C(alpha), error at most mu^(n+1)/(1-mu) *)
+VerificationTest[
+  With[{mu = 27/32},
+    0 <= BeattyBarrierSurvival[2, 60]/2 - BeattyBarrierConstant[2] <= mu^61/(1 - mu)/2 + 10^-15],
+  True,
+  TestID -> "BeattyBarrierSurvival-converges-to-constant"
+]
+
+(* ============================================================ *)
 (* BeattyBarrierJump: J(p/q) = C(p/q) - C^-(p/q)                *)
 (* ============================================================ *)
 
