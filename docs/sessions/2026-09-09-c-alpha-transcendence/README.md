@@ -234,7 +234,7 @@ outputs `08b_output_T*.txt`):**
   −0.42, −0.45, −0.48, −0.52 for n = 2…512, then cutoff — approaching −1/2 as
   predicted.
 
-**Proposal for the paper (not applied yet):** restate C(α) = ½ P(α* ≤ α) with
+**Applied to the paper (commit after 7d44efd):** restate C(α) = ½ P(α* ≤ α) with
 α* = max_t u_t/(τ_t+1) (tangent slope from (−1,0) to the walk's hull); the
 pure-jump theorem and irrational continuity become a two-line corollary, the
 quantitative theorems become statements about the law of α*: atoms

@@ -51,7 +51,10 @@ $k$-step Fibonacci (multinacci) constant, by a three-line argument through
 ruin theory; for rational slopes $p/q$ the constant is algebraic, determined by
 the master equation $(2t-1)^q = t^{p+q}$ and a $q \times q$ boundary system.
 We then prove that $C$ exists for every real slope, as half the survival
-probability of a fair-coin gap walk, and determine its regularity completely:
+probability of a fair-coin gap walk; equivalently $2C$ is the distribution
+function of the maximal up/right ratio $\alpha^* = \max_t u_t/(\tau_t+1)$
+of the walk, an almost surely rational random variable.
+This determines the regularity of $C$ completely:
 $C$ is monotone and right-continuous, has a left jump at every rational with an
 algebraic closed form (the same walk with a sharpened barrier), is flat to
 infinite order from the right at every rational, is continuous at every
@@ -149,12 +152,15 @@ Theorem~\ref{thm:zero} identifies $C(\alpha)$, for every real $\alpha$, with
 half the survival probability of a fair-coin gap walk, with error
 $O(\log^2 n/n)$; this makes the boundary-system values of
 Section~\ref{sec:rational} theorems rather than conjectures.
-Coupling arguments then determine the regularity of $C$ completely
-(Section~\ref{sec:regularity}): a left jump at every rational with an
-algebraic closed form, flatness to infinite order from the right, continuity at
-irrationals, and --- through a Dirichlet-covering argument riding on the
-uniform flatness --- the pure-jump structure
-$C(\beta) - C(\alpha) = \sum_{r \in (\alpha, \beta]} J(r)$.
+Survival at slope $\alpha$ means $\alpha \geq \alpha^* := \max_t
+u_t/(\tau_t+1)$, so $2C$ is the distribution function of this almost surely
+rational random variable (Proposition~\ref{prop:alphastar}), and the
+regularity of $C$ is the law of $\alpha^*$: the pure-jump structure
+$C(\beta) - C(\alpha) = \sum_{r \in (\alpha, \beta]} J(r)$ is immediate, and
+coupling arguments (Section~\ref{sec:regularity}) add the quantitative
+part --- a left jump at every rational with an algebraic closed form,
+flatness to infinite order from the right, and a stretched-exponential
+modulus of continuity at irrationals.
 Section~\ref{sec:jumps} determines the size of the jumps: the first-ruin
 probability at the end of a period is a ballot number, whence
 $J(p/q) \asymp q^{-3/2}\mu(p/q)^q$ with an explicit constant.
@@ -1016,6 +1022,54 @@ $\floor{\alpha' m} \leq \floor{\alpha'' m}$ for all $m$, so under the
 common coin-flip coupling the gap processes satisfy
 $s'_t \leq s''_t$ pointwise and $\sigma(\alpha') \leq \sigma(\alpha'')$.
 
+\subsection{The maximal ratio}
+
+The survival event has a description that makes the regularity structure
+of $C$ transparent.
+
+\begin{proposition}[The maximal ratio]\label{prop:alphastar}
+For a fair coin sequence let
+\[
+\alpha^* \;:=\; \sup_{t \geq 0}\, \frac{u_t}{\tau_t + 1} .
+\]
+Then $\alpha^* \in \Q \cap (1, \infty)$ almost surely, the supremum being
+attained at a finite time, and for every slope $\alpha > 1$ the free walk
+survives if and only if $\alpha \geq \alpha^*$.
+Consequently $\sigma(\alpha) = P(\alpha^* \leq \alpha)$, so that by
+Theorem~\ref{thm:zero} below $2C$ is the distribution function of
+$\alpha^*$, and $C(r) - C^-(r) = \tfrac12 P(\alpha^* = r)$ for every $r$.
+\end{proposition}
+
+\begin{proof}
+Since $u_t$ is an integer,
+$s_t = \floor{\alpha(\tau_t + 1)} - u_t \geq 0$ if and only if
+$\alpha(\tau_t + 1) \geq u_t$, so the walk survives if and only if
+$\alpha \geq u_t/(\tau_t + 1)$ for all $t$, i.e.\ $\alpha \geq \alpha^*$.
+The ratios $u_t/(\tau_t + 1)$ tend to $1$ almost surely by the law of large
+numbers, so they are bounded and $\alpha^* < \infty$; and $\alpha^* > 1$
+almost surely, because the simple random walk $u_t - \tau_t$ is recurrent
+and eventually exceeds~$1$.
+A sequence converging to a value below its supremum attains the supremum,
+so $\alpha^* = u_T/(\tau_T + 1)$ for some finite $T$, and $\alpha^*$ is
+rational.
+\end{proof}
+
+\begin{remark}[Geometric reading]
+The ratio $u_t/(\tau_t + 1)$ is the slope of the segment from the point
+$(-1, 0)$ to the lattice point $(\tau_t, u_t)$ of the path, so $\alpha^*$ is
+the slope of the tangent from $(-1, 0)$ to the upper convex hull of the
+infinite walk.
+The theorems below are statements about the law of this tangent: it is
+purely atomic on the rationals (Theorem~\ref{thm:purejump}), its atoms
+are, up to the algebraic factor $2\kappa$, the ballot probabilities
+$\frac{1}{p+q}\binom{p+q}{p}2^{-(p+q)}$ (Theorem~\ref{thm:ballotjump}),
+its mass near each rational decays exponentially on both sides
+(Theorems~\ref{thm:left} and~\ref{thm:right}), and its survival function
+$P(\alpha^* > \alpha) = 1 - 2C(\alpha)$ lies between
+$\rho_0(\alpha)^{\alpha+1}$ and $\rho_0(\alpha)^{\alpha}$
+(Theorem~\ref{conj:upper-bound}).
+\end{remark}
+
 \subsection{The path-count identification}
 
 \begin{lemma}[Prefix comparison]\label{lem:prefix}
@@ -1391,44 +1445,9 @@ late-contact argument gives the bound.
 
 \subsection{The pure-jump structure}
 
-We now show that the jumps are \emph{all} there is: the
-Lebesgue--Stieltjes measure of $C$ has no continuous component.
-The proof combines the two-sided exponential flatness with Dirichlet's
-approximation theorem; the decisive cancellation is that at scale
-$\delta = 1/(qQ)$ the flatness exponent $1/(q\delta)$ equals $Q$,
-\emph{uniformly in the denominator} $q$.
-
-\begin{lemma}[Uniform flatness constants]\label{lem:uniform}
-Let $[\alpha_0, \beta_0] \subset (1, \infty)$ be compact.
-There exist $A < \infty$ and $\lambda < 1$ such that for every rational
-$p/q \in [\alpha_0, \beta_0]$ and every $\varepsilon > 0$,
-\[
-C(p/q + \varepsilon) - C(p/q) \;\leq\; A\,\lambda^{1/(q\varepsilon)},
-\qquad
-C^-(p/q) - C(p/q - \varepsilon) \;\leq\; A\,\lambda^{1/(q\varepsilon)} .
-\]
-\end{lemma}
-
-\begin{proof}
-Inspect the proofs of Theorems~\ref{thm:left} and~\ref{thm:right} with
-$M = \floor{1/(q\varepsilon)}$.
-Fix $\theta \in (0, \theta_0(\alpha_0))$ once for the whole interval;
-since $\lambda_\theta(\alpha) = \tfrac12(e^{-\theta\alpha} + e^\theta)$
-is decreasing in $\alpha$, the value
-$\lambda := \lambda_\theta(\alpha_0) < 1$ bounds it for all slopes in
-the interval, and the prefactor of Lemma~\ref{lem:chernoff} is bounded
-by $B = e^{\theta}/(1-\lambda)$ uniformly (slopes are bounded).
-In the dyadic-block sum the block-$i$ defect is at most
-$2^{i+1}\varepsilon M + 1 \leq 2^{i+1}/q + 1 \leq 2^{i+1} + 1$, so the
-sum is dominated by
-$B e^{\theta} \sum_i (e^{2\theta} \lambda^{M})^{2^i}
-\leq 2 B e^{\theta} e^{2\theta} \lambda^{M}$
-whenever $e^{2\theta}\lambda^{M} \leq \tfrac12$, i.e.\ for
-$M \geq M_0(\theta, \lambda)$ --- a uniform threshold.
-For $M < M_0$ the left-hand sides are at most the total variation
-$\tfrac12$, absorbed by enlarging $A$ to
-$\max(2Be^{3\theta}, \tfrac12 \lambda^{-M_0})$.
-\end{proof}
+The jumps are \emph{all} there is: the Lebesgue--Stieltjes measure of
+$C$ has no continuous component.
+With Proposition~\ref{prop:alphastar} in hand this is immediate.
 
 \begin{theorem}[Pure jump structure]\label{thm:purejump}
 The continuous part of the Lebesgue--Stieltjes measure of $C$ vanishes
@@ -1444,55 +1463,28 @@ Theorem~\ref{thm:left}.
 \end{theorem}
 
 \begin{proof}
-Write $\mu_C = \mu_{\mathrm{atom}} + \mu_{\mathrm{cont}}$ with
-$\mu_{\mathrm{atom}} = \sum_r J(r)\delta_r$ ($C$ is monotone and
-right-continuous, so this is the usual decomposition; the atoms sit at
-the rationals by Theorems~\ref{thm:left}--\ref{thm:irrational}).
-Fix a compact $[\alpha_0, \beta_0] \subset (1,\infty)$ and let
-$A, \lambda$ be as in Lemma~\ref{lem:uniform}.
-
-Let $Q \geq 1$.
-By Dirichlet's approximation theorem, every $x \in [\alpha_0, \beta_0]$
-satisfies $|x - p/q| < 1/(qQ)$ for some rational $p/q$ with
-$q \leq Q$; hence the intervals
-$I_{p/q} = \bigl(p/q - \tfrac{1}{qQ},\; p/q + \tfrac{1}{qQ}\bigr)$,
-taken over rationals in $[\alpha_0 - 1, \beta_0 + 1]$ with $q \leq Q$,
-cover $[\alpha_0, \beta_0]$.
-There are at most $(\beta_0 - \alpha_0 + 2)\sum_{q \leq Q} q
-\leq c\,Q^2$ of them.
-
-Since $\mu_{\mathrm{cont}}$ has no atoms,
-\[
-\mu_{\mathrm{cont}}(I_{p/q})
-= \mu_{\mathrm{cont}}\bigl(I_{p/q} \setminus \{p/q\}\bigr)
-\leq \Bigl[C\bigl(\tfrac{p}{q} + \tfrac{1}{qQ}\bigr) - C\bigl(\tfrac{p}{q}\bigr)\Bigr]
-+ \Bigl[C^-\bigl(\tfrac{p}{q}\bigr) - C\bigl(\tfrac{p}{q} - \tfrac{1}{qQ}\bigr)\Bigr]
-\;\leq\; 2A\,\lambda^{Q},
-\]
-where the final step uses Lemma~\ref{lem:uniform} with
-$\varepsilon = 1/(qQ)$, so that $1/(q\varepsilon) = Q$ ---
-\emph{independently of} $q$.
-Therefore
-\[
-\mu_{\mathrm{cont}}\bigl([\alpha_0, \beta_0]\bigr)
-\;\leq\; c\,Q^2 \cdot 2A\,\lambda^{Q}
-\;\xrightarrow[Q \to \infty]{}\; 0 .
-\]
-Exhausting $(1,\infty)$ by compacts gives $\mu_{\mathrm{cont}} = 0$.
-The a.e.\ vanishing derivative follows since a monotone pure-jump
-function has $C' = 0$ off the (countable) atom set union a Lebesgue-null
-set.
+By Proposition~\ref{prop:alphastar}, $C(\alpha) = \tfrac12 P(\alpha^* \leq
+\alpha)$ for a random variable $\alpha^*$ taking values in
+$\Q \cap (1, \infty)$ almost surely.
+The Lebesgue--Stieltjes measure of $C$ is therefore half the law of
+$\alpha^*$, a purely atomic measure supported on the rationals, and its
+atom at $r$ is $\tfrac12 P(\alpha^* = r) = C(r) - C^-(r) = J(r)$.
+The a.e.\ vanishing derivative follows since a monotone pure-jump function
+has $C' = 0$ off the countable atom set union a Lebesgue-null set.
 \end{proof}
 
 \begin{remark}
-A numerical sum rule is the quantitative
-shadow of Theorem~\ref{thm:purejump}: on $(27/20, 29/20]$ the exact
-jumps with $q \leq 60$ account for $95.10\%$ of $\Delta C$, and the
-extrapolated tail matches the remainder to $6.6 \times 10^{-6}$.
-Note that flatness alone does not imply the theorem --- Minkowski's
-question-mark function is flat at every rational yet continuous; the
-covering argument needs the \emph{quantitative} uniform rate of
-Lemma~\ref{lem:uniform}.
+A numerical sum rule is the quantitative shadow of
+Theorem~\ref{thm:purejump}: on $(27/20, 29/20]$ the exact jumps with
+$q \leq 60$ account for $95.10\%$ of $\Delta C$, and the extrapolated tail
+matches the remainder to $6.6 \times 10^{-6}$.
+Flatness alone would not give the theorem --- Minkowski's question-mark
+function is flat at every rational yet continuous; what forces the atomic
+law is that the supremum defining $\alpha^*$ is attained.
+A direct proof from the two-sided exponential flatness of
+Theorems~\ref{thm:left} and~\ref{thm:right}, by a Dirichlet covering of the
+slope interval at scale $1/(qQ)$ with constants uniform in $q$, is also
+possible and was our original route; it is not needed.
 \end{remark}
 
 %======================================================================
@@ -2273,6 +2265,32 @@ the path of $\lceil\alpha\rceil$ initial up-steps is ruined in column
 $1$, which is not in phase $0$, with positive probability.
 For integers, $C^-(k) = L(k)$ is also Corollary~\ref{cor:integer}.
 \end{proof}
+
+\begin{corollary}[Mean of the maximal ratio]\label{cor:mean}
+$E[\alpha^*] = 1 + \int_1^\infty \bigl(1 - 2C(\alpha)\bigr)\,d\alpha$ lies
+between $1 + \int_1^\infty \rho_0(\alpha)^{\alpha+1}\,d\alpha = 1.7497\ldots$
+and $1 + \int_1^\infty \rho_0(\alpha)^{\alpha}\,d\alpha = 2.0993\ldots$
+\end{corollary}
+
+\begin{proof}
+$E[\alpha^*] = \int_0^\infty P(\alpha^* > \alpha)\,d\alpha$, where
+$P(\alpha^* > \alpha) = 1$ for $\alpha \leq 1$ and $= \rho(\alpha)$ for
+$\alpha > 1$ by Proposition~\ref{prop:alphastar}; apply
+Theorem~\ref{conj:upper-bound}.
+\end{proof}
+
+\begin{remark}[Simulation]\label{rem:simulation}
+The law of $\alpha^*$ can be sampled directly, which checks the whole
+chain from Theorem~\ref{thm:zero} to Theorem~\ref{thm:ballotjump} without
+any algebra.
+From $10^6$ fair coin sequences of length $600$ the empirical atoms at
+$2$, $3$, $3/2$, $4$, $4/3$, $5/3$, $8/5$ are
+$0.14604$, $0.07304$, $0.05466$, $0.03452$, $0.02739$, $0.02357$,
+$0.00930$, against $2J = 0.14590$, $0.07334$, $0.05458$, $0.03486$,
+$0.02760$, $0.02354$, $0.00926$ from the boundary systems, all fourteen
+largest atoms within two standard errors; the sample mean $1.9115$
+(horizon $5000$) lies inside the interval of Corollary~\ref{cor:mean}.
+\end{remark}
 
 \begin{remark}
 The function $C_{\mathrm{smooth}}(\alpha)$ interpolates
