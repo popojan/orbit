@@ -178,3 +178,66 @@ toward the prediction with the expected polynomial lag ✅. So the unit interval
 are not exactly self-similar; each is the previous one up to a correction that
 halves per shift, and all converge to the universal sawtooth 2 − 2^{{α}}, in which
 only the integer jumps survive normalization.
+
+## The random variable α* (Jan's "what is it good for" question)
+
+Survival of the α-walk ⟺ u_t ≤ ⌊α(τ_t+1)⌋ ∀t ⟺ α ≥ u_t/(τ_t+1) ∀t, so
+σ(α) = P(α* ≤ α) with **α* := max_t u_t/(τ_t+1)**, the maximal up/right ratio
+of one fair random walk (geometrically: slope of the tangent from (−1, 0) to
+the walk's upper convex hull). The max is attained (ratios → 1, sup > 1 a.s.),
+hence α* ∈ ℚ a.s.; C = ½·CDF(α*), J(p/q) = ½ P(α* = p/q); the pure-jump theorem
+and continuity at irrationals are immediate. Quantitative content survives:
+atoms ≈ ballot numbers, exponential tails at rationals, smooth band = two-sided
+Lundberg bound for P(α* > α).
+
+**Pre-registered experiments (`scripts/08_alpha_star_mc.wl`):**
+
+- **E1 (law of α*, Monte Carlo).** Empirical frequencies of α* over N fair
+  walks match 2J(p/q) from the boundary systems for all coprime p/q ≤ 5 with
+  q ≤ 6, within 3 MC standard errors. Predictions: P(α* = 2) = 0.1459,
+  P(α* = 3/2) = 0.0546, P(α* = 3) = 0.0734, P(α* = 4/3) = 0.0276,
+  P(α* = 5/3) = 0.0236, P(α* = 4) = 0.0349. Robust to the finite horizon (a late
+  record can only be a slope close to 1).
+- **E2 (denominator tail).** Heuristic from the ballot atoms with κ ~ q^{-1/2}
+  near slope 1: P(den α* = q) ≍ q^{-3/2}, i.e. P(den α* ≥ Q) ≍ Q^{-1/2}, so
+  E[den α*] = ∞. Test: log-log slope of the empirical tail of den(α*) within the
+  horizon; falsifier: slope clearly different from −1/2 (e.g. −1 or −1/4).
+- **E3 (argmax time).** The time T* at which the max ratio is attained has a
+  heavy tail; prediction P(T* > n) ≍ n^{-1/2} (same mechanism: late records
+  come from walks hugging the diagonal). Falsifier as in E2.
+- **E4 (mass identity).** Σ_{p/q} 2J(p/q) = 1, i.e. the atoms exhaust the law;
+  already supported by the June sum rule on an interval.
+
+**Results (`scripts/08a_alpha_star_predictions.wl` → `08_predictions.tsv`,
+`scripts/08b_alpha_star_mc.py` → `08_mc_counts_T600.json`, `08_mc_counts_T5000.json`,
+outputs `08b_output_T*.txt`):**
+
+- **E1 ✅ CONFIRMED.** N = 10⁶ walks, horizon 600: all 14 largest atoms within
+  |z| < 2 of 2J(p/q): P(α* = 2) = 0.14604 vs 0.14590, 3 = 0.07304 vs 0.07334,
+  3/2 = 0.05466 vs 0.05458, 4 = 0.03452 vs 0.03486, 4/3 = 0.02739 vs 0.02760,
+  5/2 = 0.02417 vs 0.02414, 5/3 = 0.02357 vs 0.02354, 5 = 0.01672 vs 0.01673,
+  5/4 = 0.01656 vs 0.01632, 7/4 = 0.01204 vs 0.01195, 7/3 = 0.01119 vs 0.01123,
+  7/5 = 0.01131 vs 0.01111, 6/5 = 0.01066 vs 0.01063, 8/5 = 0.00930 vs 0.00926.
+  This is an end-to-end check of Theorem 0 + left-limit closed form + the
+  identification C = ½ CDF(α*), by plain simulation. Mean α* = 1.9115 (horizon
+  5000), inside the band prediction [1.7497, 2.0993] from ρ₀^{α+1} ≤ ρ ≤ ρ₀^α.
+  (The first run printed mean 3.48 because of a bug — unreduced numerator over
+  reduced denominator — fixed; counts were unaffected.) The atom "1/1" seen at
+  3% is a horizon artefact: α* > 1 a.s., but P(u − τ has not reached 2 by time
+  T) ~ T^{-1/2}.
+- **E2 ~ consistent, not decisive.** log₂ slopes of P(den α* ≥ Q): −0.38, −0.41,
+  −0.40, −0.44, −0.45, −0.50, −0.55 for Q = 2…256 at horizon 5000, then the
+  horizon cutoff (den ≤ 5001) steepens them. Compatible with the predicted
+  exponent −1/2 approached from above; a sharp test needs horizon ≳ 10⁵ or
+  importance sampling of late records.
+- **E3 ~ consistent.** log₂ slopes of P(T* > n): −0.21, −0.28, −0.35, −0.39,
+  −0.42, −0.45, −0.48, −0.52 for n = 2…512, then cutoff — approaching −1/2 as
+  predicted.
+
+**Proposal for the paper (not applied yet):** restate C(α) = ½ P(α* ≤ α) with
+α* = max_t u_t/(τ_t+1) (tangent slope from (−1,0) to the walk's hull); the
+pure-jump theorem and irrational continuity become a two-line corollary, the
+quantitative theorems become statements about the law of α*: atoms
+2κ B(q,p)/2^{p+q}, exponential tails at rationals, Lundberg band for
+P(α* > α), mean in [1.750, 2.099]. The Monte Carlo above is then the natural
+"experimental section".
