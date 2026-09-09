@@ -5,6 +5,28 @@
 
 ---
 
+## September 9, 2026 (late): the map α ↦ C(α) from outside lattice paths — reflection identity, Euler product over ℚ, jump ratio = geometric mean of master roots, palindromic question closed
+
+### Status
+✅ PROVEN + 🔬 VERIFIED (25–40 digits). Session `sessions/2026-09-09-c-alpha-map-outside-view/` (pre-registration commit 9653319, scripts 01–03 with outputs). Jan's question: which properties of the map are interesting outside lattice-path counting, and is there a better coordinate than the value domain [0, 1/2)?
+
+### Summary
+1. **Reflection identity (H1):** `C(α) = exp(−Σ_n P(S_n < n/α)/n) = P(inf_n S_n/n ≥ 1/α)`, C⁻ with ≤; the cap 1/2 is P(G_1 ≥ 1); hence sup_n S_n/n =_d sup_n n/(1+S_n) for i.i.d. Geometric(1/2). Proof: the exponent Λ = −log 2C is the sector sum of the symmetric weight w(n,k) = binom(n+k,n)/((n+k)2^{n+k}); swap n ↔ k. 25 digits at 3/2, 2, 3, 5/3, √2, φ, π; MC atoms agree.
+2. **Euler product over the rationals (H2):** `2C(α) = Π_{r ∈ ℚ, r>α} Φ_r(2^{−(p+q)})^{−1}`, 2C⁻ over r ≥ α; integer factors 2/τ_k. Verified within the Sparre Andersen tail bound at 3, 5/2, 2 (Q = 60, 100, 140). The ray measure ν = Σ w(n,k)δ_{k/n} is α ↦ 1/α invariant, atom log 2 at slope 1.
+3. **Jump ratio = geometric mean of the sub-unit master roots (H3):** `σ/σ̃(p/q) = 2|t_1⋯t_q|^{1/q}` — the master equation is the Banderier–Flajolet kernel equation u^{p+q} − 2u^q + 1 = 0 in t = u^q, and E(1/2) = 2|Π u_i|. 40 digits at 11 slopes; exact at 3/2 (MinimalPolynomial[√(t₁t₂)] = x⁶+x⁵+2x³+x−1). Corollary: y = C/(2C⁻) is an algebraic unit for every rational slope (all master roots are units); explains the "no pattern" LLL survey of σ/σ⁻ (evening item 8): the degree of y is the Galois-orbit size of the sub-unit subset.
+4. **Palindromic open question closed (H4):** minimal polynomials of C(p/q) at 600 digits (monic, irreducible): palindromic at 2, 3/2, **4/3** (deg 20, new), not at 3 (x³−4x²+6x−2), 4, 5/2 (deg 9), 7/2 (deg 28), 5/3 (deg 35). Fails already at the integer slope 3.
+5. **Norm pattern and the p = q+1 conjecture (H5, post hoc, then tested):** C(p/q) is an algebraic integer with |N(C(p/q))| = (p−q)^{dq/(p+q−1)}, d = deg C(p/q), exact in 11/11 cases (e = 3, 7, 15, 28 at 5/2, 7/2, 5/3, 7/3; literal "N = p − q" ❌ FALSIFIED). Pre-registered prediction "palindromic ⟺ p = q + 1" then ✅ confirmed at 5/4 (deg 70), 6/5 (deg 252) and 7/3 (deg 84, not palindromic, |N| = 4²⁸) — exact polynomials from Π_S (x − C_S) over all q-subsets of the master roots (`scripts/04_conjugate_product.wl`, 20 s; LLL at 2000 digits had failed at these degrees). 🔬 11/11, no proof; mechanism guess C_S = unit · Π_{i∈S}(1 − t_i) untested.
+6. **Inverse is a complete devil's staircase of residual box dimension 0 (H6, proven):** Q = (2C)^{−1} continuous singular, plateaus 2J(r) at every rational; Besicovitch–Taylor gap exponent 0 on compact slope intervals (J ≍ q^{−3/2}μ^q), exponent 1 only from the α → 1⁺ accumulation. Contrast Jensen–Bak–Bohr 0.87 for circle maps (analogy only).
+7. **Considered and rejected:** maximal-ergodic bound 1 − 2C ≤ 1/α (H7: weaker than ρ₀^α everywhere, ratio 0.995 → 0.03 on [1.1, 8]); D/Geo/1 queue reading (relabels the risk model); Mellin/Fourier transform of the law of α* (entire, Bohr almost periodic, generic).
+
+### Coordinates on the value domain
+Λ = −log 2C (additive, ray measure, Euler product); Q = (2C)^{−1} (devil's staircase); ρ = 1 − 2C with −log ρ ≈ (⌊α⌋+1) log 2 (ruin coordinate, already in the paper). 1/(1−C) does not extend the multinacci normalization (1 − C(3/2) has norm −9).
+
+### Paper
+Four proposed additions listed in the session README (reflection remark, jump-ratio corollary + Euler product, rewritten open question 3, devil's-staircase sentence). Not applied — Jan's call.
+
+---
+
 ## September 9, 2026 (evening): Column representation + Sparre Andersen — explicit C(α) for every real slope, exact jumps, κ(α) = C(α)
 
 ### Status

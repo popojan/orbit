@@ -1,0 +1,27 @@
+3/2  #roots=4  #subsets=6  C=0.25184816583628646291455836446820018953`25.
+     max |Im coef|=0``495.90301618346064  max |coef - round|=0``495.8951515755526  leading=1  maxcoef=69.`4.  (0 s roots)
+     factor degrees: {0, 6}
+     minpoly of C: deg=6  monic=True  palindromic=True  |const|=1  factored: {{1, 1}}  p-q=1  multiplicity=1  irreducible=True  residual=0``497.73550374895405
+     1 - 10*x + 39*x^2 - 69*x^3 + 39*x^4 - 10*x^5 + x^6
+4/3  #roots=6  #subsets=20  C=0.19085892927328968752820885600967583326`25.
+     max |Im coef|=0``488.8842507560907  max |coef - round|=0``488.88310253176235  leading=1  maxcoef=2.2592606`4.*^7  (0 s roots)
+     factor degrees: {0, 20}
+     minpoly of C: deg=20  monic=True  palindromic=True  |const|=1  factored: {{1, 1}}  p-q=1  multiplicity=1  irreducible=True  residual=0``494.7331673232686
+     1 - 35*x + 589*x^2 - 6351*x^3 + 48957*x^4 - 282803*x^5 + 1242833*x^6 - 4139666*x^7 + 10266390*x^8 - 18355530*x^9 + 22592606*x^10 - 18355530*x^11 + 10266390*x^12 - 4139666*x^13 + 1242833*x^14 - 282803*x^15 + 48957*x^16 - 6351*x^17 + 589*x^18 - 35*x^19 + x^20
+5/3  #roots=7  #subsets=35  C=0.28412300912252682834844625571940464388`25.
+     max |Im coef|=0``480.09074161955255  max |coef - round|=0``480.0907416271225  leading=1  maxcoef=1.23688576659456`4.*^14  (0 s roots)
+     factor degrees: {0, 35}
+     minpoly of C: deg=35  monic=True  palindromic=False  |const|=32768  factored: {{2, 15}}  p-q=2  multiplicity=1  irreducible=True  residual=0``488.9242290487845
+     -32768 + 1146880*x - 19857408*x^2 + 227311616*x^3 - 1933672448*x^4 + 12985016320*x^5 - 71199834112*x^6 + 324963799040*x^7 - 1247726346240*x^8 + 4050767839232*x^9 - 11131065825280*x^10 + 25830974265344*x^11 - 50378007685120*x^12 + 82041152258048*x^13 - 110838469151744*x^14 + 123688576659456*x^15 - 114023227654656*x^16 + 87304189713664*x^17 - 56031411638016*x^18 + 30467952021248*x^19 - 14188089095552*x^20 + 5713755975552*x^21 - 2006520549376*x^22 + 618401827520*x^23 - 167948247392*x^24 + 40247394400*x^25 - 8495245376*x^26 + 1571077296*x^27 - 252257304*x^28 + 34693384*x^29 - 4010056*x^30 + 379244*x^31 - 28212*x^32 + 1550*x^33 - 56*x^34 + x^35
+5/4  #roots=8  #subsets=70  C=0.15468634717098127268924596450868464474`25.
+     max |Im coef|=0``462.8911151304155  max |coef - round|=0``462.89111512845295  leading=1  maxcoef=7.05974815431154209725995754`4.*^28  (0 s roots)
+     factor degrees: {0, 70}
+     minpoly of C: deg=70  monic=True  palindromic=True  |const|=1  factored: {{1, 1}}  p-q=1  multiplicity=1  irreducible=True  residual=0``488.75220375573116
+7/3  #roots=9  #subsets=84  C=0.39809490132030045328346706612175395061`25.
+     max |Im coef|=0``452.7949174515234  max |coef - round|=0``452.79491745152353  leading=1  maxcoef=7.305949837129545`4.*^34  (0 s roots)
+     factor degrees: {0, 84}
+     minpoly of C: deg=84  monic=True  palindromic=False  |const|=72057594037927936  factored: {{2, 56}}  p-q=4  multiplicity=1  irreducible=True  residual=0``471.3171440800318
+6/5  #roots=10  #subsets=252  C=0.13050949616469175237968855257601759135`25.
+     max |Im coef|=0``364.16636290293695  max |coef - round|=0``364.16636290293695  leading=1  maxcoef=1.074327860807409`4.*^112  (0 s roots)
+     factor degrees: {0, 252}
+     minpoly of C: deg=252  monic=True  palindromic=True  |const|=1  factored: {{1, 1}}  p-q=1  multiplicity=1  irreducible=True  residual=0``470.59806881175035

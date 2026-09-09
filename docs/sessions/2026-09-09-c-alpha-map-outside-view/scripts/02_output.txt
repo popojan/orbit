@@ -1,0 +1,64 @@
+=== H2: Euler product over rationals  2C(a) = Prod_{r>a} Phi_r(2^-(p+q))^-1 ===
+3  Q=60  Lambda=0.09143353164674997333836279000309573319`18.  raySum(a,inf)=0.09143353164674996086554100099194432007`18.  diff=1.247282178901131360506`3.*^-17  tailBound=5.530578643936154194658`3.*^-16
+     Lambda^-=0.17520284877068905121879154029287360495`18.  raySum[a,inf)=0.17520284877068903874596975128156000078`18.  diff=1.247282178901131360417`3.*^-17
+     2C=0.91262197461584727685828805639650402855`18.  product=0.91262197461584728824125930651542594369`18.
+5/2  Q=100  Lambda=0.19267225917745056507622235298148676757`18.  raySum(a,inf)=0.19267225917745056271726519762372709986`18.  diff=2.35895715535775966771`3.*^-18  tailBound=9.520500395351352474293`3.*^-17
+     Lambda^-=0.22237477957439838665204521118692764169`18.  raySum[a,inf)=0.22237477957439838429308805582916797438`18.  diff=2.3589571553577596673`3.*^-18
+     2C=0.82475223482480028577511017714021310844`18.  product=0.82475223482480028772066536287747900177`18.
+2  Q=140  Lambda=0.26927646955926158557828570539056027551`18.  raySum(a,inf)=0.26927646955882795686604033986307867649`18.  diff=4.3362871224536552748159466`3.*^-13  tailBound=1.7910374406846618880203304`3.*^-12
+     Lambda^-=0.48121182505960344749775891342436841953`18.  raySum[a,inf)=0.48121182505916981878551354789688682579`18.  diff=4.3362871224536552748159374`3.*^-13
+     2C=0.76393202250021030359082633126872376661`18.  product=0.76393202250054156644998616688860335057`18.
+
+--- integer factors of the product: Phi_k(2^-(k+1)) = 2 rho_k = 2/tau_k ---
+2  Phi=1.2360679774997896964091736510692781099`15.  2/tau_k=1.23606797749978969640917366873127654351`15.
+3  Phi=1.08737802538415272314171192696053846894`15.  2/tau_k=1.08737802538415271500388943299941584731`15.
+4  Phi=1.03758012735176844381490777959211368107`15.  2/tau_k=1.03758012735176844381490778887055999727`15.
+5  Phi=1.01732078328400827292768592406953977509`15.  2/tau_k=1.01732078328400827292768593179682799065`15.
+6  Phi=1.00827651672331072166104280497551490031`15.  2/tau_k=1.00827651672331072166104280795129856676`15.
+
+=== H7: maximal-ergodic bound 1/a vs smooth band rho0^a vs actual rho = 1 - 2C  (bracket fixed) ===
+1.1`5.  1/a=0.9090909090909090909`8.  rho0^a=0.9049058341468952602`8.  rho0^(a+1)=0.8263269610627062497`8.  actual=0.8511108577968149467`8.  ratio (rho0^a)/(1/a)=0.9953964175615847863`6.
+1.25`5.  1/a=0.8`8.  rho0^a=0.7796037493633436377`8.  rho0^(a+1)=0.6388119833674021239`8.  actual=0.6906273056580374546`8.  ratio (rho0^a)/(1/a)=0.9745046867041795472`6.
+1.5`5.  1/a=0.6666666666666666667`8.  rho0^a=0.6106093166650660825`8.  rho0^(a+1)=0.4394799274164049859`8.  actual=0.4963036683274270742`8.  ratio (rho0^a)/(1/a)=0.9159139749975991238`6.
+2.`5.  1/a=0.5`8.  rho0^a=0.3819660112501051518`8.  rho0^(a+1)=0.2360679774997896964`8.  actual=0.2360679774997896964`8.  ratio (rho0^a)/(1/a)=0.7639320225002103036`6.
+3.`5.  1/a=0.3333333333333333333`8.  rho0^a=0.1607132447858388638`8.  rho0^(a+1)=0.0873780253841527205`8.  actual=0.0873780253841527231`8.  ratio (rho0^a)/(1/a)=0.4821397343575165915`6.
+5.`5.  1/a=0.2`8.  rho0^a=0.0340517633545146628`8.  rho0^(a+1)=0.01732078328400827292768593179682799065`8.  actual=0.01732078328400827292768592078776243146`8.  ratio (rho0^a)/(1/a)=0.170258816772573314`6.
+1.4142135623730950488`5.  1/a=0.7071067811865474617`8.  rho0^a=0.6635618414831467311`8.  rho0^(a+1)=0.4965151864711432716`8.  actual=0.5782636508158179007`8.  ratio (rho0^a)/(1/a)=0.9384181556987319393`6.
+3.1415926535897932385`5.  1/a=0.3183098861837906715`8.  rho0^a=0.1430723263041915722`8.  rho0^(a+1)=0.0770478723166623912`8.  actual=0.0872866242010481551`8.  ratio (rho0^a)/(1/a)=0.449474969249249977`6.
+8.`5.  1/a=0.125`8.  rho0^a=0.00396882026458541018468209824416022551`8.  rho0^(a+1)=0.00198835584577967370816863878426832849`8.  actual=0.00198835584577967370816863830364694158`8.  ratio (rho0^a)/(1/a)=0.0317505621166832815`6.
+
+                                           -7      1. + a
+FindRoot::nlnum: The function value {-2. 10   + 0.5      } is not a list of numbers with dimensions {1} at {rho} = {0.5}.
+
+                               a + 1
+ReplaceAll::reps: {FindRoot[rho      == 2 rho - 1, {rho, 0.5, 1.}, WorkingPrecision -> 30]} is neither a list of replacement rules nor a valid dispatch table, and so cannot be used for replacing.
+
+                                           -7      1. + a
+FindRoot::nlnum: The function value {-2. 10   + 0.5      } is not a list of numbers with dimensions {1} at {rho} = {0.5}.
+
+                               a + 1
+ReplaceAll::reps: {FindRoot[rho      == 2 rho - 1, {rho, 0.5, 1.}, WorkingPrecision -> 30]} is neither a list of replacement rules nor a valid dispatch table, and so cannot be used for replacing.
+
+                                           -7      1. + a
+FindRoot::nlnum: The function value {-2. 10   + 0.5      } is not a list of numbers with dimensions {1} at {rho} = {0.5}.
+
+General::stop: Further output of FindRoot::nlnum will be suppressed during this calculation.
+
+                               a + 1
+ReplaceAll::reps: {FindRoot[rho      == 2 rho - 1, {rho, 0.5, 1.}, WorkingPrecision -> 30]} is neither a list of replacement rules nor a valid dispatch table, and so cannot be used for replacing.
+
+General::stop: Further output of ReplaceAll::reps will be suppressed during this calculation.
+
+NMaximize::precw: The precision of the argument function (1.0001 <= a <= 20) is less than WorkingPrecision (20).
+
+                                                            2.8689995562868766399
+FindRoot::precw: The precision of the argument function (rho                      == -1 + 2 rho) is less than WorkingPrecision (30.).
+
+                                                            2.03075
+FindRoot::precw: The precision of the argument function (rho        == -1 + 2 rho) is less than WorkingPrecision (30.).
+
+                                                            2.6770086787436695452
+FindRoot::precw: The precision of the argument function (rho                      == -1 + 2 rho) is less than WorkingPrecision (30.).
+
+General::stop: Further output of FindRoot::precw will be suppressed during this calculation.
+max over a in (1,20] of a*rho0^a : 10.00000476841933050309307873249053955078`20.

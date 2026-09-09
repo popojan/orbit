@@ -1,6 +1,6 @@
 # Documentation Index
 
-**Generated:** 2026-09-09 17:51:26
+**Generated:** 2026-09-09 20:21:50
 
 ## Theorems (Master References)
 
@@ -70,6 +70,7 @@
 
 ## Recent Sessions (Last 10)
 
+- [The map α ↦ C(α) seen from outside lattice-path counting](sessions/2026-09-09-c-alpha-map-outside-view/README.md) *(2026-09-09)*
 - [Column representation and the Sparre Andersen formula for C(α)](sessions/2026-09-09-spitzer-column-formula/README.md) *(2026-09-09)*
 - [C(α) at irrational slopes: countability argument and an LLL test (2026-09-09)](sessions/2026-09-09-c-alpha-transcendence/README.md) *(2026-09-09)*
 - [Jump prefactor: exact tilt identity and the q^{-3/2} law (2026-09-09)](sessions/2026-09-09-jump-prefactor-tilt-identity/README.md) *(2026-09-09)*
@@ -79,7 +80,6 @@
 - [Egyptian Telescoping: Seed-Expansion Asymmetry, Quadratic Self-Similarity = Pell Unit, Mixed-Pool Unmixing, and the Information-Theoretic Verdict on Header-Free Multiplexing](sessions/2026-08-14-egypt-selfsimilarity-multiplexing/README.md) *()*
 - [Proposal: Upgrade of `egyptian-fractions-telescoping.tex`](sessions/2026-08-14-egypt-selfsimilarity-multiplexing/paper-upgrade-proposal.md) *()*
 - [Sine-Product Roughness Detector: Closed Forms, Egyptian-Relation Moments, and the Derivative Dichotomy](sessions/2026-07-24-sine-product-derivative-dichotomy/README.md) *()*
-- [Egyptian-Relation Moment Calculus for the Sine-Product Detector](sessions/2026-07-24-sine-product-derivative-dichotomy/egyptian-moments.md) *()*
 
 ## Navigation
 
