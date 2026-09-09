@@ -313,4 +313,25 @@ written; then (4). Old text stays in git history.
 - `scripts/05_algebraic_crosscheck_32.wl` — exact RootReduce cross-check of the 3/2 polynomial; palindromic-remark check.
 - `scripts/06_ratio_minpolys.wl` — LLL survey of minimal polynomials of σ/σ⁻ for 16 slopes (degree cap 24).
 - `scripts/07_bizley_identity.wl` — jump-ratio series = Bizley's path-count GF (formal identity to t⁸, numeric checks).
+- `scripts/08_series_highprec.wl` — 50-digit series values (φ, √2, √3, e, π, Bessel ratio); reproduces the paper's 45-digit DP values.
+- `scripts/09_revision_checks.wl` — checks of the fresh mathematics in the revision (see below).
 - `scripts/*.out` — saved outputs.
+
+## 10. Review checks of the revision (`scripts/09_revision_checks.wl`)
+
+- **Algebraicity route (Banderier–Flajolet excursions), slope 3/2:** kernel z u⁵ − u² + z = 0
+  for steps +3 (right), −2 (up); E(z) = −u₁u₂/z expands to 1 + 2z⁵ + 23z¹⁰ + 377z¹⁵ + 7229z²⁰ +
+  151491z²⁵, exactly Bizley's Φ_k; at z = 1/2 there are exactly two small roots, E(1/2) agrees
+  with σ/σ̃(3/2) to 28 digits, and the minimal polynomial computed from the exact roots is
+  x⁶ + 2x⁵ + 16x³ + 32x − 64. Independent confirmation of Theorem [jump ratio = Bizley] and of
+  the algebraicity argument.
+- **Theorem [Exact jump]:** ε(p/q) = J/(b C⁻) − 1 ≥ 0 at all 11 convergents tested;
+  ε/(√q μ^q) decreases 0.74 → 0.04 (bound B√q μ^q holds with B < 1);
+  ε/(μ^q/2^{3/2}) → 1.05 at 55/34 and 99/70 (the m = 2 term dominates, as claimed).
+- **Theorems [Left limit], [Right flatness]:** for 3/2, 2, 5/3 and ε = 1/(qK), K = 10, 20, 40,
+  the first index at which the two series differ is ≥ N + 1 (theorem claims ≥ N), and the actual
+  differences are 10²–10³ times smaller than the bounds μ^N/(N(1−μ)) (Chernoff is loose,
+  bound valid).
+- Not checkable numerically: the attribution of the weak-ladder form of Sparre Andersen's
+  theorem to Feller II XII.7 (library check), and the uniformity of Stirling constants on compact
+  slope sets (routine by hand).
