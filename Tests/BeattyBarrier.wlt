@@ -175,6 +175,77 @@ VerificationTest[
 ]
 
 (* ============================================================ *)
+(* BeattyBarrierSeries: symbolic k-term truncation of the series *)
+(* ============================================================ *)
+
+(* exact rational slope: terms are exact; slope 3/2, two terms:
+   P(S_1 > 1) = 1/4, P(S_2 > 3) = 3/16, exponent 1/4 + 3/32 = 11/32 *)
+VerificationTest[
+  BeattyBarrierSeries[3/2, 2],
+  Exp[-11/32]/2,
+  TestID -> "BeattyBarrierSeries-slope32-two-terms"
+]
+
+VerificationTest[
+  BeattyBarrierSeries[3/2, 2, "Form" -> "Exponent"],
+  11/32,
+  TestID -> "BeattyBarrierSeries-exponent-form"
+]
+
+(* weak vs strict barrier in the first column at slope 2: caps 2 and 1 *)
+VerificationTest[
+  {BeattyBarrierSeries[2, 1], BeattyBarrierSeries[2, 1, "Barrier" -> "Strict"]},
+  {Exp[-1/8]/2, Exp[-1/4]/2},
+  TestID -> "BeattyBarrierSeries-weak-vs-strict"
+]
+
+(* zero terms: the unconstrained value 1/2 *)
+VerificationTest[
+  BeattyBarrierSeries[GoldenRatio, 0],
+  1/2,
+  TestID -> "BeattyBarrierSeries-zero-terms"
+]
+
+(* symbolic slope: the expression depends on the slope through Floor, and specializes correctly *)
+VerificationTest[
+  With[{e = BeattyBarrierSeries[\[Alpha], 3]},
+    {FreeQ[e, \[Alpha]], FreeQ[e, Floor], (e /. \[Alpha] -> 3/2) == BeattyBarrierSeries[3/2, 3]}],
+  {False, False, True},
+  TestID -> "BeattyBarrierSeries-symbolic-slope"
+]
+
+(* symbolic number of terms: an inactive sum that activates to the explicit truncation *)
+VerificationTest[
+  With[{e = BeattyBarrierSeries[\[Alpha], k]},
+    {!FreeQ[e, Inactive[Sum]],
+     Activate[e /. {\[Alpha] -> 2, k -> 5}] == BeattyBarrierSeries[2, 5]}],
+  {True, True},
+  TestID -> "BeattyBarrierSeries-symbolic-order"
+]
+
+(* error bound: 0 <= truncation - C(alpha) <= bound, numerically and after symbolic substitution *)
+VerificationTest[
+  With[{ab = BeattyBarrierSeries[2, 40, "ErrorBound" -> True]},
+    {Length[ab], 0 <= N[ab[[1]], 20] - BeattyBarrierConstant[2] <= N[ab[[2]], 20]}],
+  {2, True},
+  TestID -> "BeattyBarrierSeries-error-bound-numeric"
+]
+
+VerificationTest[
+  With[{ab = BeattyBarrierSeries[\[Alpha], 30, "ErrorBound" -> True] /. \[Alpha] -> 5/2},
+    0 <= N[ab[[1]], 20] - BeattyBarrierConstant[5/2] <= N[ab[[2]], 20]],
+  True,
+  TestID -> "BeattyBarrierSeries-error-bound-symbolic"
+]
+
+(* the truncations converge to the constant *)
+VerificationTest[
+  Abs[N[BeattyBarrierSeries[3, 120], 20] - BeattyBarrierConstant[3]] < 10^-12,
+  True,
+  TestID -> "BeattyBarrierSeries-converges"
+]
+
+(* ============================================================ *)
 (* BeattyBarrierJump: J(p/q) = C(p/q) - C^-(p/q)                *)
 (* ============================================================ *)
 

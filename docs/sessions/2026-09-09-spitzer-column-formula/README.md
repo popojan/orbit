@@ -248,6 +248,13 @@ c_n(s) = c_n(s−1) + c_{n−1}(s), σ_n = Σ c_n(s)2^{−(n+s)}), and the DP me
 rounds it. Bonus: the paper's Lemma [First ruin in a column] is now an exact test,
 σ_{x−1} − σ_x = BeattyBallotCount[1/α, x]·2^{−(x+⌊αx⌋)}, including the ballot number at x = q.
 
+**Symbolic truncation** (`BeattyBarrierSeries[α, k]`, Jan's request): the k-term truncation as an
+explicit expression, ½exp(−Σ_{n≤k}(1 − I_{1/2}(n, ⌊nα⌋+1))/n), exact for rational α, symbolic in
+α otherwise (the slope enters only through Floor[n α]); symbolic k gives an `Inactive[Sum]` over
+\[FormalN]; `"Form" -> "Exponent"` returns the partial sum of −log 2C; `"ErrorBound" -> True`
+returns {approximation, bound} with 0 ≤ approximation − C(α) ≤ (e^B − 1)/2,
+B = μ^{k+1}/((k+1)(1−μ)), as a closed expression in α. Nine tests.
+
 **Convention decision:** the ballot functions keep the staircase ⌊x/α⌋ (paper
 `beatty-ballot.tex`, hits at convergent numerators; 67 session scripts use it); the barrier
 functions take the barrier paper's slope α > 1 with y ≤ ⌊αx⌋. Flipping the ballot convention
