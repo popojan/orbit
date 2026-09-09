@@ -332,6 +332,10 @@ written; then (4). Old text stays in git history.
   the first index at which the two series differ is ≥ N + 1 (theorem claims ≥ N), and the actual
   differences are 10²–10³ times smaller than the bounds μ^N/(N(1−μ)) (Chernoff is loose,
   bound valid).
-- Not checkable numerically: the attribution of the weak-ladder form of Sparre Andersen's
-  theorem to Feller II XII.7 (library check), and the uniformity of Stirling constants on compact
-  slope sets (routine by hand).
+- **Sparre Andersen identity itself** (`scripts/10_sparre_andersen_formal.wl`): for α = 2, 3/2,
+  5/3 the ladder-epoch distributions computed by exact rational DP satisfy
+  1 − Σ P(τ⁺ = n)sⁿ = exp(−Σ sⁿ/n·P(S_n > αn)) and the weak version with ≥, coefficient by
+  coefficient to order 40. The content of the cited theorem is thus verified for the walks
+  used; only the attribution (Feller II, XII.7) is a library matter.
+- **Uniform Stirling constants:** made explicit in the paper's proof via Robbins' bounds
+  e^{1/(12n+1)} < n!/(√(2πn)(n/e)ⁿ) < e^{1/(12n)} (commit after e6db80c).
