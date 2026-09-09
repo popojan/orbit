@@ -5,6 +5,29 @@
 
 ---
 
+## September 9, 2026 (evening): Column representation + Sparre Andersen — explicit C(α) for every real slope, exact jumps, κ(α) = C(α)
+
+### Status
+✅ PROVEN (classical identity, column representation exact) + 🔬 VERIFIED to 15–28 digits: `2C(α) = exp(−Σ_{n≥1} P(S_n > ⌊αn⌋)/n)`, S_n = sum of n i.i.d. Geometric(1/2) column up-counts, P(S_n ≤ m) = I_{1/2}(n, m+1). Strict barrier (C⁻) with P(S_n ≥ αn). Session `sessions/2026-09-09-spitzer-column-formula/`.
+
+### Summary
+1. **Why (n,n):** recap traced to 2026-04-11 Finding 10 (Catalan convention, A127927 hit, GF-diagonal technique). The endpoint only fixes the fair coin; all N-step walks from the origin /2ᴺ converge to C(α) exponentially (diagonal: O(1/n)). Paper conventions unified to ⌊αx⌋, period q (4 edits, compiles).
+2. **α* clarified:** hull of one free walk; barrier enters only as the threshold α* ≤ α (weak ⟹ CDF, right-continuous); strict = C⁻.
+3. **Sparre Andersen series** makes the Beatty word ⌊αn⌋ the literal input of C; C(φ) = 0.268433656297, C(√2) = 0.210868174592 reproduce the 47-digit DP values; C(√3) = 0.2890061023, C(π) = 0.4563566879 new. Left jump / right flatness / irrational modulus all readable termwise (sketches).
+4. **Exact jumps:** σ/σ⁻(p/q) = exp(Σ_m C(m(p+q),mp)/(m(p+q)) 2^{−m(p+q)}) = root-of-unity-filtered log of GKP's generalized binomial series B_t, t = (p+q)/p; radius condition ⟺ μ(α) < 1. Integers: σ/σ⁻(k) = 2ρ_k = 2/τ_k, J(2) = (7−3√5)/4 (independent re-proof of Cor. integer). 3/2: minimal polynomial x⁶+2x⁵+16x³+32x−64, confirmed exactly by RootReduce of the paper's C(3/2)/(C(3/2)−J(3/2)).
+5. **κ(α) = C(α):** J(p/q) = C⁻(p/q)(e^Λ − 1) = C⁻·b·(1+O(√q μ^q)) with b the ballot term ⟹ κ(p/q) = C⁻(p/q)(1+O(q^{3/2}μ^q)) ⟹ κ(φ) = C(φ) = 0.2684 (was "≈0.267, closed form unknown"), κ(√2) = C(√2). Convergent check: J/b → C with the predicted correction 1 + μ^q/2^{3/2} (1.0304 at 55/34 and 99/70).
+6. **Erratum:** paper's Remark [Palindromic symmetry] claims 1 − C is a root of the palindromic polynomial; it is 1/C (checked exactly). Not yet fixed.
+7. **Literature:** σ-series is Sparre Andersen/Spitzer (Feller II XII.7; "generalized Sparre Andersen" for lattice walks in Majumdar et al.); **jump ratio σ/σ⁻ = Bizley's 1954 generating function Φ(t) = exp(Σ C(j(p+q),jp)/(j(p+q)) t^j) at t = 2^{−(p+q)}** (Banderier–Wallner 2019 Thm 2.1; formal identity checked to t⁸; Bizley's own m=3,n=2 example = our 3/2 terms), = expected number of line contacts of a surviving walk; the gap walk is the Gerber/Shiu/Dickson compound-binomial risk model with Geometric(1/2) claims and a *real* premium rate (integer rates only in print; Grigutis–Šiaulys use Spitzer for integer rates). Banderier–Wallner's announced "irrational slope" companion never appeared (both homepages checked). No prior source combines Sparre Andersen with a Beatty threshold.
+8. **Minimal polynomials of σ/σ⁻ (LLL survey):** genuine for 3/2 (deg 6), 5/2 (deg 9), 4/3 (deg 20); degree > 24 for p+q ≥ 8; no pattern. Verdict: low added value beyond the 3/2 example; exact route would be RootReduce on the boundary-system values.
+
+### Verification
+`sessions/2026-09-09-spitzer-column-formula/scripts/01–07` with saved `.out` files; pre-registered H1–H9 all confirmed.
+
+### Open
+Paper revision (agreed in principle; additive vs restructure of §7–10 under discussion, plan in session README; literature framing now settled: Sparre Andersen for σ, Bizley for the jump, risk-model reading of the Beatty staircase). Deterministic E[α*] from the series. Fix palindromic remark.
+
+---
+
 ## September 9, 2026: Jump of C(α) is a ballot number — q^{-3/2} prefactor PROVEN; papers errata pass; primorial v0.2.0
 
 ### Status

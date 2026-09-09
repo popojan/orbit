@@ -1,6 +1,6 @@
 # Documentation Index
 
-**Generated:** 2026-07-10 20:21:39
+**Generated:** 2026-09-09 14:28:54
 
 ## Theorems (Master References)
 
@@ -40,8 +40,10 @@
 - [Generating Functions Quick Course](learning/generating-functions-course.md)
 - [Hölder Conjugates](learning/hoelder-conjugates.md)
 - [Ideal Theory Quick Course](learning/ideal-theory-course.md)
+- [Irregular Primes, Vandiver's Conjecture, and the Glaisher Bridge to Fermat Quotients](learning/irregular-primes-vandiver-conjecture.md)
 - [Jonathan Hanke](learning/jonathan-hanke.md)
 - [Andrey Nikolayevich Kolmogorov (1903-1987)](learning/kolmogorov-complexity.md)
+- [Reading Primes Off One Rational Number: the Lambert-Series Digit Sieve](learning/lambert-digit-sieve.md)
 - [L-Functions, Class Numbers, and Chebyshev Geometry](learning/L-function-geometry-bridge.md)
 - [Lissajous ↔ Chebyshev $T_{n+1} - xT_n$ Lobe Chain](learning/lissajous-chebyshev-lobes-chain.md)
 - [Lissajousovy křivky: Historie objevu](learning/lissajous-historie-cz.md)
@@ -68,16 +70,16 @@
 
 ## Recent Sessions (Last 10)
 
-- [`riseX`/`errf`: a smoother running average, an exact closed-form next-prime solve, and why it does *not* beat gap independence](sessions/2026-07-10-risex-local-calibration-primes/README.md) *()*
-- [Sum of inverses vs. inverse of sum, and the Blaschke map hiding in the ceiling family](sessions/2026-07-09-zeta-count-smoothed-ceilings/sum-of-inverses-and-blaschke-conjugation.md) *(2026-07-09)*
-- [Zeta-zero counting as a sum of smoothed ceilings](sessions/2026-07-09-zeta-count-smoothed-ceilings/README.md) *(2026-07-09)*
-- [A broken `σ`-dial that still finds the zeros](sessions/2026-07-09-zeta-count-smoothed-ceilings/broken-sigma-dial-beurling-weight.md) *(2026-07-09)*
-- [Box-averaging the truncated critical-line log sum: a surprisingly good, closed-form smoothing](sessions/2026-07-09-zeta-count-smoothed-ceilings/box-average-smoothing-truncated-logzeta.md) *(2026-07-09)*
-- [Chain-pronic √-Engel series: telescoping, the +1 numerator cascade, and the radicand fan](sessions/2026-07-08-chain-pronic-sqrt-engel/README.md) *()*
-- [Primorial weight spectrum: the forgotten factorial, the ψ−θ correction, and frozen-digit loss windows](sessions/2026-07-08-primorial-weight-spectrum/README.md) *()*
-- [Literature: denominators of harmonic-type partial sums vs. lcm — where our windows fit](sessions/2026-07-08-primorial-weight-spectrum/literature-harmonic-denominators.md) *()*
-- [Variance of Ranks: T_n/6, the Order-9 Denominator Recurrence, and the Rank-Statistics Zoo](sessions/2026-07-06-rank-variance-denominators/README.md) *()*
-- [Variance-of-Ranks Divided by n Is a Joukowski Map](sessions/2026-07-07-variance-nearest-integer-joukowski/README.md) *()*
+- [Column representation and the Sparre Andersen formula for C(α)](sessions/2026-09-09-spitzer-column-formula/README.md) *()*
+- [C(α) at irrational slopes: countability argument and an LLL test (2026-09-09)](sessions/2026-09-09-c-alpha-transcendence/README.md) *(2026-09-09)*
+- [Jump prefactor: exact tilt identity and the q^{-3/2} law (2026-09-09)](sessions/2026-09-09-jump-prefactor-tilt-identity/README.md) *(2026-09-09)*
+- [Lerch ↔ von Mangoldt, and the weight ladder of a Leibniz kernel](sessions/2026-06-23-lerch-vonmangoldt-weight-ladder/README.md) *()*
+- [Convex form of the primorial recurrence: the $(-1)^n$ conjugate](sessions/2026-08-26-convex-recurrence-conjugate/README.md) *()*
+- [Geometric Eratosthenes: what a bouncing-token sieve does and does not tell us](sessions/2026-08-26-geometric-eratosthenes-ca/README.md) *()*
+- [Egyptian Telescoping: Seed-Expansion Asymmetry, Quadratic Self-Similarity = Pell Unit, Mixed-Pool Unmixing, and the Information-Theoretic Verdict on Header-Free Multiplexing](sessions/2026-08-14-egypt-selfsimilarity-multiplexing/README.md) *()*
+- [Proposal: Upgrade of `egyptian-fractions-telescoping.tex`](sessions/2026-08-14-egypt-selfsimilarity-multiplexing/paper-upgrade-proposal.md) *()*
+- [Sine-Product Roughness Detector: Closed Forms, Egyptian-Relation Moments, and the Derivative Dichotomy](sessions/2026-07-24-sine-product-derivative-dichotomy/README.md) *()*
+- [Egyptian-Relation Moment Calculus for the Sine-Product Detector](sessions/2026-07-24-sine-product-derivative-dichotomy/egyptian-moments.md) *()*
 
 ## Navigation
 

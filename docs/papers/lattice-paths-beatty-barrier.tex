@@ -54,6 +54,12 @@ We then prove that $C$ exists for every real slope, as half the survival
 probability of a fair-coin gap walk; equivalently $2C$ is the distribution
 function of the maximal up/right ratio $\alpha^* = \max_t u_t/(\tau_t+1)$
 of the walk, an almost surely rational random variable.
+Read column by column the walk is a sum of independent geometric
+variables, and Sparre Andersen's formula gives the explicit series
+$2C(\alpha) = \exp\bigl(-\sum_{n \geq 1} P(S_n > \alpha n)/n\bigr)$ with
+$S_n$ negative binomial: the slope enters only through its Beatty
+sequence $\floor{\alpha n}$, and $C$ is computable to any precision at
+every real slope.
 This determines the regularity of $C$ completely:
 $C$ is monotone and right-continuous, has a left jump at every rational with an
 algebraic closed form (the same walk with a sharpened barrier), is flat to
@@ -62,12 +68,14 @@ irrational with a stretched-exponential modulus set by the Diophantine type,
 and is a \emph{pure jump function}: $C(\beta) - C(\alpha) = \sum_{r \in
 (\alpha,\beta]} J(r)$; being strictly increasing, it takes transcendental
 values at all but countably many slopes.
-The jumps are ballot numbers in disguise,
-$J(p/q) = \kappa(p/q)\,\frac{(p+q-1)!}{p!\,q!}\,2^{-(p+q)}\,(1+o(1))$ with an
-algebraic factor $\kappa \in [\sigma_{\min}/2, 1]$, so that
+The jumps are ballot numbers in disguise: the ratio $C/C^-$ at $p/q$
+is Bizley's generating function for lattice paths below the line of
+slope $p/q$, evaluated at $2^{-(p+q)}$, whence
+$J(p/q) = C^-(p/q)\,\frac{(p+q-1)!}{p!\,q!}\,2^{-(p+q)}\,
+(1+O(\sqrt{q}\,\mu^{q}))$ and
 $J(p/q) \asymp q^{-3/2}\mu(p/q)^{q}$ with
 $\mu(\alpha) = (\alpha+1)^{\alpha+1}/(2^{\alpha+1}\alpha^{\alpha})$, the
-Cram\'er tilt rate of the column chain.
+Cram\'er rate of the column chain.
 A martingale on the smooth gap $\alpha(\tau+1) - u$ gives the two-sided
 bound $(1 - \rho_0^{\alpha})/2 < C(\alpha) \le 1 - \rho_0(\alpha)$, where
 $\rho_0^{\alpha+1} = 2\rho_0 - 1$: the smooth envelope interpolating the
@@ -154,16 +162,26 @@ $O(\log^2 n/n)$; this makes the boundary-system values of
 Section~\ref{sec:rational} theorems rather than conjectures.
 Survival at slope $\alpha$ means $\alpha \geq \alpha^* := \max_t
 u_t/(\tau_t+1)$, so $2C$ is the distribution function of this almost surely
-rational random variable (Proposition~\ref{prop:alphastar}), and the
-regularity of $C$ is the law of $\alpha^*$: the pure-jump structure
-$C(\beta) - C(\alpha) = \sum_{r \in (\alpha, \beta]} J(r)$ is immediate, and
-coupling arguments (Section~\ref{sec:regularity}) add the quantitative
-part --- a left jump at every rational with an algebraic closed form,
-flatness to infinite order from the right, and a stretched-exponential
-modulus of continuity at irrationals.
-Section~\ref{sec:jumps} determines the size of the jumps: the first-ruin
-probability at the end of a period is a ballot number, whence
-$J(p/q) \asymp q^{-3/2}\mu(p/q)^q$ with an explicit constant.
+rational random variable (Proposition~\ref{prop:alphastar}).
+Counting the up-steps column by column turns survival into
+$S_n \leq \alpha n$ for all $n$, where $S_n$ is a sum of $n$ independent
+geometric variables, and the Sparre Andersen formula of fluctuation
+theory gives $C$ explicitly (Theorem~\ref{thm:spitzer}):
+$2C(\alpha) = \exp\bigl(-\sum_{n \geq 1} P(S_n > \floor{\alpha n})/n\bigr)$.
+The slope enters only through its Beatty sequence, the series converges
+geometrically, and the regularity of $C$ is the law of $\alpha^*$ read off
+term by term (Section~\ref{sec:regularity}): the pure-jump structure
+$C(\beta) - C(\alpha) = \sum_{r \in (\alpha, \beta]} J(r)$ is immediate,
+and comparing the series at two slopes gives the quantitative part --- a
+left jump at every rational with an algebraic closed form, flatness to
+infinite order from the right, and a stretched-exponential modulus of
+continuity at irrationals.
+Section~\ref{sec:jumps} determines the jumps exactly: the ratio $C/C^-$ at
+$p/q$ is Bizley's generating function for paths below the line of slope
+$p/q$, evaluated at $2^{-(p+q)}$, whence
+$J(p/q) = C^-(p/q)\,b(p/q)\,(1 + O(\sqrt q\,\mu^q))$ with
+$b = \frac{(p+q-1)!}{p!\,q!}2^{-(p+q)}$ the ballot number and
+$J \asymp q^{-3/2}\mu(p/q)^q$.
 Finally, a martingale on the smooth gap $\alpha(\tau + 1) - u$ shows that
 the analytic interpolation $1 - \rho_0(\alpha)$ of the multinacci values
 is an upper bound for $C$, attained exactly at the integers
@@ -378,12 +396,12 @@ probability.
 \subsection{Rational and irrational barriers}
 
 For a general slope $\alpha > 0$, the barrier becomes the Beatty staircase
-$S(x) = \floor{x/\alpha}$, and the path count
+$S(x) = \floor{\alpha x}$, and the path count
 $a_\alpha(n) = \#\{\text{paths from $(1,0)$ to $(n,n)$ under } S\}$
 still grows as $C(\alpha) \cdot 4^n / \sqrt{\pi n}$ for $\alpha > 1$.
 
-For rational $\alpha = p/q$ (in lowest terms), the staircase $\floor{qx/p}$
-has period~$p$ and the height increments within each period follow a
+For rational $\alpha = p/q$ (in lowest terms), the staircase $\floor{px/q}$
+has period~$q$ and the height increments within each period follow a
 Sturmian pattern~\cite{Lothaire2002}.
 The asymptotic constant $C(p/q)$ depends not just on the slope $p/q$ but
 on the internal structure of this pattern --- the sequence of
@@ -698,8 +716,8 @@ to $+\infty$).
 For integer slopes, the random walk $\{+k, -1\}$ has uniform steps:
 every position is equivalent.
 For a rational slope $p/q$ with $p > q \geq 1$ and $\gcd(p, q) = 1$,
-the Beatty staircase $S(x) = \floor{qx/p}$ has a periodic pattern
-of height increments within each period of length~$p$.
+the Beatty staircase $S(x) = \floor{px/q}$ has a periodic pattern
+of height increments within each period of length~$q$.
 The corresponding random walk inherits this periodicity, leading to a
 \emph{position-dependent} ruin problem.
 
@@ -708,8 +726,9 @@ The corresponding random walk inherits this periodicity, leading to a
 For the ruin analysis it is convenient to transpose the picture and
 follow the \emph{gap} between the path and the barrier as a function
 of the number of right-steps taken.
-The gap gained per right-step is governed by the transposed staircase
-$\floor{p\,\tau/q}$, whose \emph{rise sequence}
+The gap gained per right-step is governed by the same staircase
+$\floor{p\,\tau/q}$, now read as a function of the column~$\tau$, whose
+\emph{rise sequence}
 \[
 r_j = \floor{p(j+1)/q} - \floor{pj/q},
 \qquad j = 0, 1, 2, \ldots
@@ -1069,6 +1088,245 @@ $P(\alpha^* > \alpha) = 1 - 2C(\alpha)$ lies between
 $\rho_0(\alpha)^{\alpha+1}$ and $\rho_0(\alpha)^{\alpha}$
 (Theorem~\ref{conj:upper-bound}).
 \end{remark}
+
+\subsection{The column representation and the Sparre Andersen formula}
+\label{subsec:spitzer}
+
+The survival event has a second description, in terms of the columns of
+the path, which turns $\sigma$ into an explicit series.
+
+\begin{lemma}[Column representation]\label{lem:columnrep}
+Let $G_x$ be the number of up-steps the free walk makes in column~$x$,
+i.e.\ between its $(x-1)$-st and $x$-th right-step ($x \geq 1$; the walk
+starts at $(1,0)$, so column~$1$ begins at time~$0$).
+The $G_x$ are independent and geometric, $P(G_x = g) = 2^{-(g+1)}$ for
+$g \geq 0$, with mean~$1$, and the partial sums
+$S_n = G_1 + \cdots + G_n$ are negative binomial:
+\begin{equation}\label{eq:negbin}
+P(S_n = k) = \binom{n+k-1}{k}\,2^{-(n+k)},
+\qquad
+P(S_n \leq m) = I_{1/2}(n, m+1),
+\end{equation}
+$I$ the regularized incomplete beta function.
+For every real $\alpha > 1$,
+\[
+\{\text{the free walk survives at slope } \alpha\}
+\;=\; \{S_n \leq \alpha n \text{ for all } n \geq 1\},
+\qquad
+\alpha^* \;=\; \sup_{n \geq 1} \frac{S_n}{n} .
+\]
+\end{lemma}
+
+\begin{proof}
+Between two right-steps the coin produces up-steps until the first $R$,
+a geometric number of them, independently of the past.
+In column~$x$ (after $\tau = x - 1$ right-steps) the number of up-steps
+made so far ranges from $S_{x-1}$ to $S_x$, and the condition
+$u_t \leq \alpha(\tau_t + 1) = \alpha x$ is most restrictive at the top
+of the column, where $u = S_x$; since $S_x$ is an integer,
+$S_x \leq \floor{\alpha x}$ is the same as $S_x \leq \alpha x$.
+The formula for $\alpha^*$ is the same observation applied to
+Proposition~\ref{prop:alphastar}.
+\end{proof}
+
+In the language of risk theory, $\alpha n - S_n$ is the surplus of a
+discrete-time insurer who receives the premium~$\alpha$ per period and
+pays i.i.d.\ geometric claims, started from surplus~$0$: a Sparre
+Andersen risk process with a \emph{real} premium rate.
+The compound binomial model of Gerber~\cite{Gerber1988},
+Shiu~\cite{Shiu1989} and Dickson~\cite{Dickson1994}
+(see~\cite{LiLuGarrido2009} for a survey) is the case of an integer
+premium; a non-integer premium rate is exactly what produces the Beatty
+staircase on the lattice.
+
+We shall also need the \emph{strict} survival event
+$\{S_n < \alpha n \text{ for all } n \geq 1\}$, whose probability we
+denote by $\tilde\sigma(\alpha)$.
+For irrational $\alpha$ the two events coincide and
+$\tilde\sigma = \sigma$; for $\alpha = p/q$ they differ exactly in the
+columns $q \mid n$, where $\alpha n$ is an integer, so
+$\tilde\sigma(p/q)$ is the survival probability of the sharpened system
+of Definition~\ref{def:sharp} below (the barrier lowered by one unit in
+phase~$0$), and Theorem~\ref{thm:left} identifies it with the left limit
+of $\sigma$ at $p/q$.
+
+Write
+\begin{equation}\label{eq:mu}
+\mu(\alpha) \;=\; \inf_{0 < e^\theta < 2}
+\frac{e^{-\theta\alpha}}{2 - e^{\theta}}
+\;=\; \frac{(\alpha+1)^{\alpha+1}}{2^{\alpha+1}\,\alpha^{\alpha}},
+\qquad e^{\theta^*} = \frac{2\alpha}{\alpha + 1},
+\end{equation}
+the Cram\'er rate of the column chain; $\mu$ decreases from $\mu(1) = 1$
+to $0$ on $[1, \infty)$, since $\frac{d}{d\alpha}\log\mu(\alpha) =
+\log\frac{\alpha+1}{2\alpha} < 0$.
+Markov's inequality applied to $e^{\theta S_n}$, with
+$E\,e^{\theta G} = 1/(2 - e^\theta)$ for $e^\theta < 2$, gives the
+Chernoff bound
+\begin{equation}\label{eq:chernoffcol}
+P(S_n \geq \beta n) \;\leq\; \mu(\beta)^{\,n}
+\qquad (\beta \geq 1,\ n \geq 1).
+\end{equation}
+
+\begin{theorem}[Sparre Andersen formula]\label{thm:spitzer}
+For every real $\alpha > 1$,
+\begin{equation}\label{eq:spitzer}
+\sigma(\alpha) = \exp\Bigl(-\sum_{n \geq 1} \frac{P(S_n > \alpha n)}{n}\Bigr),
+\qquad
+\tilde\sigma(\alpha) = \exp\Bigl(-\sum_{n \geq 1} \frac{P(S_n \geq \alpha n)}{n}\Bigr),
+\end{equation}
+with the probabilities given by~\eqref{eq:negbin}.
+Both series converge geometrically, the tail after $N$ terms being at
+most $\mu(\alpha)^{N+1}/\bigl((N+1)(1 - \mu(\alpha))\bigr)$.
+Consequently $2C(\alpha) = \sigma(\alpha)$ depends on $\alpha$ only
+through the Beatty sequence $(\floor{\alpha n})_{n \geq 1}$, and is
+computable to any precision at every real slope.
+\end{theorem}
+
+\begin{proof}
+$X_n = S_n - \alpha n$ is a random walk with i.i.d.\ steps
+$G_n - \alpha$ of mean $1 - \alpha < 0$.
+Sparre Andersen's theorem~\cite{SparreAndersen1954, Spitzer1956},
+\cite[Ch.~XII.7]{Feller1971}, states that the first strict ascending
+ladder epoch $\tau^+ = \min\{n \geq 1 : X_n > 0\}$ satisfies
+\[
+1 - E\,s^{\tau^+} \;=\;
+\exp\Bigl(-\sum_{n \geq 1} \frac{s^n}{n}\,P(X_n > 0)\Bigr),
+\qquad 0 \leq s < 1,
+\]
+and that the weak ladder epoch $\min\{n \geq 1 : X_n \geq 0\}$ satisfies
+the same identity with $P(X_n \geq 0)$.
+Letting $s \uparrow 1$ gives
+$P(\tau^+ = \infty) = \exp(-\sum_n P(X_n > 0)/n)$, which is the first
+formula, since $\{\tau^+ = \infty\}$ is the survival event of
+Lemma~\ref{lem:columnrep}; likewise the second.
+The sums converge because
+$P(X_n \geq 0) = P(S_n \geq \alpha n) \leq \mu(\alpha)^n$
+by~\eqref{eq:chernoffcol}, which also gives the tail bound.
+\end{proof}
+
+\begin{corollary}[Values at irrational slopes]\label{cor:values}
+Truncating~\eqref{eq:spitzer} after
+$N = \lceil D \ln 10 / |\ln \mu(\alpha)| \rceil$ terms gives $C(\alpha)$
+to $D$ decimal digits.
+For example:
+
+\smallskip
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+$\alpha$ & $C(\alpha)$ & $\mu(\alpha)$ \\
+\midrule
+$\sqrt2$ & $0.210868174592091049628512311019$ & $0.9649$ \\
+$\varphi$ & $0.268433656297249835629080126665$ & $0.9290$ \\
+$\sqrt3$ & $0.289006102306664587538303450346$ & $0.9055$ \\
+$I_0(2)/I_1(2)$ & $0.215917632493259131412223640005$ & $0.9620$ \\
+$e$ & $0.417382646492581018652576691171$ & $0.6620$ \\
+$\pi$ & $0.456356687899475922448526144706$ & $0.5591$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smallskip\noindent
+The values at $\varphi$ and $\sqrt2$ agree with the $45$-digit values
+obtained by exact dynamic programming in Remark~\ref{rem:lll}, and at
+rational slopes the series reproduces the algebraic constants of
+Section~\ref{sec:rational} (for instance $C(2) = 1/\varphi^2$ and $C(3/2)$,
+the root of~\eqref{eq:C32-poly}) to all computed digits.
+\end{corollary}
+
+The two series of~\eqref{eq:spitzer} differ only where $\alpha n$ is an
+integer, and their ratio is a classical generating function.
+
+\begin{theorem}[The jump ratio is Bizley's series]\label{thm:bizley}
+Let $\alpha = p/q > 1$ in lowest terms, let $\Phi_k$ be the number of
+monotone lattice paths from $(0,0)$ to $(kq, kp)$ that stay weakly below
+the line $y = \alpha x$, and $\Phi_{p/q}(t) = \sum_{k \geq 0} \Phi_k t^k$.
+Then
+\begin{equation}\label{eq:bizleyratio}
+\frac{\sigma(p/q)}{\tilde\sigma(p/q)}
+\;=\; \exp\Bigl(\sum_{m \geq 1} \frac{P(S_{mq} = mp)}{mq}\Bigr)
+\;=\; \exp\Bigl(\sum_{m \geq 1} \frac{1}{m(p+q)}\binom{m(p+q)}{mp}\,
+      2^{-m(p+q)}\Bigr)
+\;=\; \Phi_{p/q}\bigl(2^{-(p+q)}\bigr),
+\end{equation}
+the last equality being Bizley's formula~\cite{Bizley1954},
+\cite[Thm.~2.1]{BanderierWallner2019}.
+In particular $\sigma/\tilde\sigma$ is algebraic.
+For an integer slope $k$, $\Phi_k(t) = \sum_{j} \frac{1}{kj+1}
+\binom{(k+1)j}{j} t^j$ is the Fuss--Catalan series, $\Phi = 1 + t\,\Phi^{k+1}$,
+and
+\[
+\frac{\sigma(k)}{\tilde\sigma(k)} \;=\; 2\rho_k ,
+\]
+twice the ruin probability of the $\{+k, -1\}$ walk.
+\end{theorem}
+
+\begin{proof}
+Subtracting the exponents in~\eqref{eq:spitzer},
+$P(S_n \geq \alpha n) - P(S_n > \alpha n) = P(S_n = \alpha n)$ vanishes
+unless $pn/q$ is an integer, i.e.\ $q \mid n$; for $n = mq$,
+\eqref{eq:negbin} and $\binom{N-1}{K} = \frac{N-K}{N}\binom{N}{K}$ give
+$P(S_{mq} = mp)/(mq) = \frac{1}{m(p+q)}\binom{m(p+q)}{mp}2^{-m(p+q)}$,
+the middle expression.
+Bizley's theorem is the identity of formal power series
+$\sum_k \Phi_k t^k = \exp\bigl(\sum_{j \geq 1}
+\frac{1}{j(p+q)}\binom{j(p+q)}{jp} t^j\bigr)$, obtained by classifying the
+paths from $(0,0)$ to $(jq, jp)$ by their contacts with the line and
+applying the cycle lemma to each block; at $t = 2^{-(p+q)}$ both sides
+converge, since $\Phi_k 2^{-k(p+q)} \leq P(S_{kq} = kp) \leq \mu^{kq}$
+and the exponent is bounded by the same terms.
+Algebraicity: the paths counted by $\Phi_k$ are the excursions of length
+$k(p+q)$ of the one-dimensional walk with steps $+p$ (right) and $-q$
+(up), whose height $px - qy$ is nonnegative exactly below the line, and
+the excursion generating function of a walk with finitely many integer
+steps is algebraic~\cite{BanderierFlajolet2002}; it is a series in
+$z^{p+q}$, and $\Phi_{p/q}(t)$ is that series with $t = z^{p+q}$.
+For $q = 1$ the paths below $y = kx$ ending on the line are counted by
+the Fuss--Catalan numbers, whose generating function is the generalized
+binomial series $\mathcal B_{k+1}$ of~\cite[\S5.4]{GrahamKnuthPatashnik1994},
+$\Phi = 1 + t\Phi^{k+1}$, increasing on $[0, k^k/(k+1)^{k+1}]$ from
+$\Phi(0) = 1$ to $(k+1)/k$.
+The point $t = 2^{-(k+1)}$ lies in that interval for $k \geq 2$, and
+substituting $\Phi = 2u$ turns $\Phi = 1 + 2^{-(k+1)}\Phi^{k+1}$ into the
+ruin equation $u^{k+1} - 2u + 1 = 0$ with $u \in (\tfrac12, 1)$; by
+Proposition~\ref{prop:ruin-root} the only such root is $\rho_k$.
+\end{proof}
+
+\begin{remark}[Contacts with the line]
+Bizley's companion series $\Psi_{p/q}(t) = 1 - 1/\Phi_{p/q}(t)$ counts
+the paths to $(kq, kp)$ with no contact between the endpoints, so
+$\theta := \Psi_{p/q}(2^{-(p+q)})$ is the probability that the walk
+started at $(0,0)$ returns to a lattice point of the line before ever
+crossing it, and $\sigma/\tilde\sigma = 1/(1 - \theta)$ is the expected
+number of lattice points of the line, the origin included, visited by a
+walk conditioned to survive weakly.
+The $m = 1$ term of~\eqref{eq:bizleyratio},
+$\frac{1}{p+q}\binom{p+q}{p}2^{-(p+q)} = \frac{(p+q-1)!}{p!\,q!}2^{-(p+q)}$,
+is the rational Catalan number of the first period; it reappears in
+Section~\ref{sec:jumps} as the leading term of the jump.
+For $k$ integer the theorem gives
+$\tilde\sigma(k) = \sigma(k)/(2\rho_k) = (1-\rho_k)/\rho_k = \tau_k - 1$,
+which is Corollary~\ref{cor:integer} below, there derived from the
+sharpened boundary system.
+\end{remark}
+
+\begin{example}[Slope $3/2$]\label{ex:bizley32}
+Bizley's own worked example (his $m = 3$, $n = 2$) lists the exponents
+$F_1 = 2$, $F_2 = 21$, $F_3 = 1001/3$; these are the terms of
+\eqref{eq:bizleyratio} for slope $3/2$, and $\Phi_k = 1, 2, 23, 377,
+7229, \ldots$.
+At $t = 2^{-5}$ the series gives
+$\sigma(3/2)/\tilde\sigma(3/2) = 1.1215389406437605\ldots$, the root of
+\[
+x^6 + 2x^5 + 16x^3 + 32x - 64 = 0
+\]
+(equivalently $y = \sigma/(2\tilde\sigma)$ satisfies $y^6 + y^5 + 2y^3 + y - 1 = 0$,
+the analogue of the multinacci equation $y^k + \cdots + y - 1 = 0$
+satisfied by $y = \rho_k$ at integer slopes); the same polynomial results
+from the exact values $C(3/2)$ of~\eqref{eq:C32-poly} and $J(3/2)$ of
+Section~\ref{sec:jumps} by eliminating the two roots.
+\end{example}
 
 \subsection{The path-count identification}
 
