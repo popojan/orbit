@@ -263,6 +263,45 @@ content; the only genuine semantic fact is that the *diagonal* endpoint (n,n) is
 slope ≤ 1, which is a property of the target, not of the parameter. Bridge documented in the
 module header: a_α(n) = BeattyBallotCount[1/α, {n, n}].
 
+## 12. Dropping the floor gives the smooth envelope (Jan's question, `scripts/11_floorfree_envelope.wl`)
+
+**Question:** is the floor in the series needed for both barrier options?
+**Pre-registered expectation:** dropping it gives some smooth interpolant through the integer
+values, not necessarily anything known.
+**Result (🔬 24 digits at 3/2, 5/2, 8/5, φ, 2; limited by FindRoot precision):**
+
+```
+½ exp(−Σ_n (1 − I_{1/2}(n, αn + 1))/n) = U(α) = 1 − ρ₀(α)          (weak, floor removed)
+½ exp(−Σ_n (1 − I_{1/2}(n, αn))/n)     = L(α) = (1 − ρ₀(α)^α)/2    (strict, floor removed)
+```
+
+with ρ₀^{α+1} = 2ρ₀ − 1 the paper's smooth root. The floor is therefore not a technicality:
+it is exactly what separates C from its smooth envelope. The two series coincide when αn ∈ ℤ
+for all n, i.e. at integer slopes, where U = C and L = C⁻ (the paper's equality cases).
+
+**Proof sketch (✅ modulo writing it out):**
+- Poisson embedding: 1 − I_{1/2}(n, b) = P(Γ_n > Γ_b) for independent Gamma(n), Gamma(b)
+  (Beta–Gamma). For b = ⌊αn⌋ + 1 this is P(S_n > ⌊αn⌋) (event order of two rate-1 Poisson
+  processes = fair coin); for real b = αn it is P(W_n > 0) for the continuous walk
+  W_n = Σ_{i≤n}(E_i − A_i), E_i ~ Exp(1), A_i ~ Gamma(α), mean 1 − α < 0.
+- Strict: Sparre Andersen for W gives P(sup_{n≥1} W_n ≤ 0) = exp(−Σ P(W_n > 0)/n). Upward
+  jumps of W are Exp(1), so ascending ladder heights are Exp(1) and P(sup W > x) = (1−θ*)e^{−θ*x}
+  with θ* the Lundberg root of (1−θ)(1+θ)^α = 1. Substituting ρ₀ = 1/(1+θ*) turns this into
+  ρ₀^{α+1} = 2ρ₀ − 1, and P(sup W ≤ 0) = θ* = 1 − ρ₀^α = 2L(α).
+- Weak: 1 − I_{1/2}(n, αn+1) = P(Γ_n > Γ_{αn} + E_0) = P(W_n > E_0) = E[(1 − e^{−W_n})⁺], and
+  Spitzer's formula for the supremum, E[e^{−M}] = exp(−Σ E[(1 − e^{−W_n})⁺]/n), gives
+  E[e^{−M}] = P(M ≤ E_0) = 1 − (1−θ*)/(1+θ*) = 2θ*/(1+θ*) = 2(1 − ρ₀) = 2U(α).
+- Consequence: the smooth band L ≤ C⁻ ≤ C ≤ U (paper, Theorem [Smooth upper bound] and
+  Corollary [smooth band], proved there by a martingale) follows termwise, since I_{1/2}(n, ·)
+  is increasing and ⌊αn⌋ + 1 ≤ αn + 1, ⌈αn⌉ ≥ αn.
+
+**Paclet:** `BeattyBarrierSeries[α, k, "Floor" -> False]` gives the floor-free truncation (same
+error bound, since the Chernoff rate of W is the same μ(α): inf_θ 1/((1−θ)(1+θ)^α) = μ(α)).
+Two tests (convergence to U and L at 3/2; coincidence at slope 2).
+
+**Not done:** writing the proof into the paper as a Proposition ("the smooth envelope is the
+floor-free series") with the termwise re-proof of the band. Jan's call.
+
 ## Adversarial notes
 
 - The Sparre Andersen identity is textbook; the contribution is the column representation

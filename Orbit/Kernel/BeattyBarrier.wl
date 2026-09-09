@@ -89,9 +89,18 @@ Options:
                                    0 <= -Log[2 C(alpha)] - partial sum <= bound  (\"Exponent\")
                                  for alpha > 1, from the tail estimate
                                  Sum_{n>k} mu^n/n <= mu^(k+1)/((k+1)(1 - mu)), mu = mu(alpha).
+  \"Floor\" -> False                replaces the integer cap Floor[n alpha] by the real n alpha
+                                 (Ceiling[n alpha] - 1 by n alpha - 1 for \"Strict\"): the terms
+                                 become P(Gamma(n) > Gamma(n alpha + 1)) (resp. P(Gamma(n) > Gamma(n alpha))),
+                                 the Poisson embedding with continuous up-mass, and the series
+                                 converges to the smooth envelope U(alpha) = 1 - rho0(alpha)
+                                 (resp. L(alpha) = (1 - rho0^alpha)/2), rho0^(alpha+1) = 2 rho0 - 1,
+                                 which coincides with C (resp. C^-) exactly at integer slopes.
+                                 The same error bound applies.
 
 Examples:
   BeattyBarrierSeries[3/2, 2]                      (* -> Exp[-11/32]/2 *)
+  BeattyBarrierSeries[3/2, 400, \"Floor\" -> False] // N   (* -> 0.280260..., = 1 - rho0(3/2) *)
   BeattyBarrierSeries[\[Alpha], 3]
   BeattyBarrierSeries[2, 40, \"ErrorBound\" -> True]";
 
@@ -282,11 +291,18 @@ BeattyBarrierConstant[alpha_?NumericQ, OptionsPattern[]] /; TrueQ[alpha > 1] :=
 BeattyBarrierSeries::barrier = "Unknown \"Barrier\" value `1`; use \"Weak\" or \"Strict\".";
 BeattyBarrierSeries::form = "Unknown \"Form\" value `1`; use \"Constant\" or \"Exponent\".";
 
-Options[BeattyBarrierSeries] = {"Barrier" -> "Weak", "Form" -> "Constant", "ErrorBound" -> False};
+Options[BeattyBarrierSeries] = {"Barrier" -> "Weak", "Form" -> "Constant", "ErrorBound" -> False,
+  "Floor" -> True};
 
-(* n-th term of -Log[2 C(alpha)] = Sum P(S_n > cap_n)/n, P(S_n <= m) = BetaRegularized[1/2, n, m+1] *)
-seriesTerm[alpha_, n_, strict_] :=
-  (1 - BetaRegularized[1/2, n, columnCap[alpha, n, strict] + 1])/n;
+(* n-th term of -Log[2 C(alpha)] = Sum P(S_n > cap_n)/n, P(S_n <= m) = BetaRegularized[1/2, n, m+1].
+   With "Floor" -> False the integer cap Floor[alpha n] (resp. Ceiling[alpha n] - 1) is replaced by
+   the real alpha n (resp. alpha n - 1): the terms become P(Gamma(n) > Gamma(alpha n + 1)) (resp.
+   P(Gamma(n) > Gamma(alpha n))), the Poisson embedding of the walk with continuous up-mass, and the
+   series converges to the smooth envelope U(alpha) = 1 - rho0 (resp. L(alpha) = (1 - rho0^alpha)/2),
+   rho0^(alpha+1) = 2 rho0 - 1. *)
+seriesTerm[alpha_, n_, strict_, floor_] :=
+  (1 - BetaRegularized[1/2, n,
+     If[floor, columnCap[alpha, n, strict] + 1, If[strict, alpha n, alpha n + 1]]])/n;
 
 (* tail of the exponent after k terms: Sum_{n>k} mu^n/n <= mu^(k+1)/((k+1)(1-mu)) *)
 seriesTail[alpha_, k_] := With[{mu = cramerRate[alpha]}, mu^(k + 1)/((k + 1) (1 - mu))];
@@ -297,9 +313,10 @@ BeattyBarrierSeries[alpha_, k_, OptionsPattern[]] :=
     If[strict === $Failed, Return[$Failed]];
     If[!MatchQ[form, "Constant" | "Exponent"],
       Message[BeattyBarrierSeries::form, form]; Return[$Failed]];
-    expo = If[IntegerQ[k] && k >= 0,
-      Sum[seriesTerm[alpha, n, strict], {n, 1, k}],
-      Inactive[Sum][seriesTerm[alpha, \[FormalN], strict], {\[FormalN], 1, k}]];
+    expo = With[{floor = TrueQ[OptionValue["Floor"]]},
+      If[IntegerQ[k] && k >= 0,
+        Sum[seriesTerm[alpha, n, strict, floor], {n, 1, k}],
+        Inactive[Sum][seriesTerm[alpha, \[FormalN], strict, floor], {\[FormalN], 1, k}]]];
     expr = If[form === "Constant", Exp[-expo]/2, expo];
     If[TrueQ[OptionValue["ErrorBound"]],
       tail = seriesTail[alpha, k];

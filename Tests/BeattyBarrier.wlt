@@ -245,6 +245,25 @@ VerificationTest[
   TestID -> "BeattyBarrierSeries-converges"
 ]
 
+(* without the floor the series converges to the smooth envelope: weak -> U = 1 - rho0,
+   strict -> L = (1 - rho0^alpha)/2, rho0 the larger sub-unit root of rho^(alpha+1) = 2 rho - 1;
+   for 3/2: rho0^5 = (2 rho0 - 1)^2, rho0 = Root[#^4 + #^3 + #^2 - 3 # + 1 &, 2] = 0.71974... *)
+VerificationTest[
+  With[{rho0 = Root[#^4 + #^3 + #^2 - 3 # + 1 &, 2]},
+    {Abs[N[BeattyBarrierSeries[3/2, 400, "Floor" -> False], 20] - (1 - rho0)] < 10^-9,
+     Abs[N[BeattyBarrierSeries[3/2, 400, "Floor" -> False, "Barrier" -> "Strict"], 20]
+         - (1 - rho0^(3/2))/2] < 10^-9}],
+  {True, True},
+  TestID -> "BeattyBarrierSeries-floor-free-smooth-envelope"
+]
+
+(* at integer slopes the floor is invisible: floor-free and exact truncations coincide *)
+VerificationTest[
+  BeattyBarrierSeries[2, 6, "Floor" -> False] == BeattyBarrierSeries[2, 6],
+  True,
+  TestID -> "BeattyBarrierSeries-floor-free-integer-slope"
+]
+
 (* ============================================================ *)
 (* BeattyBarrierJump: J(p/q) = C(p/q) - C^-(p/q)                *)
 (* ============================================================ *)
