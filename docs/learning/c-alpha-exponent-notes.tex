@@ -1,0 +1,630 @@
+% c-alpha-exponent-notes.tex -- explanatory notes (OpTeX, Unicode math).
+% Compile from this directory:  for i in 1 2 3; do optex c-alpha-exponent-notes.tex; done
+% Figures: figures/c-alpha-sector-reflection.png, figures/c-alpha-exponent-lambda.png
+%          (docs/sessions/2026-09-09-c-alpha-map-outside-view/scripts/05_notes_figures.wl)
+
+\loadmath{[texgyrepagella-math]}   % Unicode math; swap the file name to try another OpenType math font
+\fontfam[Equity]
+\margins/1 a4 (2.4,2.4,2.4,2.4)cm
+\typosize[10.5/13]
+\emergencystretch=2em
+\raggedbottom
+\hyperlinks \Blue \Blue
+\def\Blue{\setrgbcolor{0 0 .55}}
+\def\DarkGrey{\setrgbcolor{.35 .35 .35}}
+
+% tabular figures inside tables only
+\let\_plaintable=\table
+\def\table#1#2{{\setff{+tnum}\rm\_plaintable{#1}{#2}}}
+
+\def\Q{{\bbchar Q}}
+\def\R{{\bbchar R}}
+\def\Z{{\bbchar Z}}
+\def\floor#1{\lfloor #1\rfloor}
+\def\ceil#1{\lceil #1\rceil}
+\def\binom#1#2{{#1\choose #2}}
+\def\P{{\rm P}}
+\def\E{{\rm E}}
+\def\eqd{\mathrel{\buildrel d\over =}}
+
+\def\prop{\medskip\bgroup\it \numberedpar A{Proposition}}
+\def\endprop{\par\egroup\medskip}
+\def\rem{\medskip\bgroup \numberedpar A{Remark}}
+\def\endrem{\par\egroup\medskip}
+\def\proof{\smallskip\noindent{\it Proof.}\ }
+\def\endproof{\ \hfill$\square$\par\medskip}
+\def\note#1{\medskip{\typoscale[850/850]\DarkGrey #1\par}\medskip}
+
+% equation numbers carry the section number: OpTeX resets \_dnum in every \sec
+\def\_thednum{(\_the\_secnum.\_the\_dnum)}
+
+\tit The exponent of the barrier constant
+
+\centerline{\it Running means of a geometric sequence, an Euler product over the rationals,}
+\centerline{\it and the coordinate $\Lambda = -\log 2C$}
+\medskip
+\centerline{Explanatory notes for the orbit project, 9 September 2026}
+\bigskip
+
+\noindent
+These notes expand three items of the session
+\code{docs/sessions/2026-09-09-c-alpha-map-outside-view} in full detail.
+Everything is a consequence of a single formula, the Sparre Andersen series for the
+barrier constant $C(\alpha)$ of the paper {\it Lattice Paths under Beatty Barriers}, read in
+the coordinate $\Lambda(\alpha) = -\log 2C(\alpha)$. Section~\ref[setup] fixes notation and
+recalls that formula. Section~\ref[part1] is the running-mean story: $C$ itself, not $2C$, is
+a survival probability, and the supremum and the infimum of the running mean of an
+i.i.d.\ geometric sequence are related by a reciprocal duality. Section~\ref[part2] is the
+Euler product: $2C(\alpha)$ is a product over all rationals above $\alpha$ of reciprocal
+Bizley values. Section~\ref[part3] collects what the coordinate $\Lambda$ buys and what it does
+not. Section~\ref[numerics] lists the numerical checks behind every claim.
+
+\label[setup]
+\sec The column walk and the Sparre Andersen exponent
+
+Throughout, $\alpha > 1$ is the slope of the barrier $y \le \floor{\alpha x}$, and
+$C(\alpha)$ is the constant in the path count $a_\alpha(n) \sim C(\alpha)\,4^n/\sqrt{\pi n}$.
+The paper identifies $2C(\alpha)$ with the survival probability $\sigma(\alpha)$ of the
+fair-coin gap walk started at $(1,0)$, and reads that walk column by column.
+
+\secc The column representation
+
+Toss a fair coin; $R$ moves right, $U$ moves up. Let $G_x$ be the number of $U$'s in
+column $x$, that is between the $(x-1)$-st and the $x$-th $R$. Since the coin is fair and
+memoryless, the $G_x$ are independent and geometric on $\{0,1,2,\dots\}$,
+$$
+\P(G_x = g) = 2^{-(g+1)},\qquad \E\,G_x = 1,
+$$
+and the partial sums $S_n = G_1 + \cdots + G_n$, the number of up-steps made before the
+$n$-th right-step, are negative binomial:
+\label[negbin]
+$$
+\P(S_n = k) = \binom{n+k-1}{k}\,2^{-(n+k)},\qquad
+\P(S_n \le m) = I_{1/2}(n,\,m+1),
+\eqmark
+$$
+with $I$ the regularized incomplete beta function. The barrier condition is most
+restrictive at the top of each column, where the height is $S_n$ and the allowance is
+$\floor{\alpha n}$, so
+\label[alphastar]
+$$
+\{\hbox{the walk survives at slope }\alpha\} = \{S_n \le \alpha n \hbox{ for all } n \ge 1\}
+= \{\alpha^* \le \alpha\},\qquad
+\alpha^* := \sup_{n\ge1} {S_n\over n}.
+\eqmark
+$$
+The random variable $\alpha^*$ is the {\it maximal running mean} of the geometric sequence.
+By the strong law $S_n/n \to 1$, so the supremum is attained at a finite $n$ and $\alpha^*$
+is rational almost surely; $\alpha^* > 1$ because the centred walk $S_n - n$ is recurrent.
+Hence $2C(\alpha) = \sigma(\alpha) = \P(\alpha^* \le \alpha)$: {\it twice the barrier constant is the
+distribution function of the maximal running mean.}
+
+\secc The Sparre Andersen formula
+
+For a random walk $X_n$ with i.i.d.\ steps, Sparre Andersen's theorem (Feller~II, XII.7)
+gives the probability that the walk never becomes positive,
+\label[sa]
+$$
+\P(X_n \le 0 \hbox{ for all } n\ge 1) = \exp\Bigl(-\sum_{n\ge1} {\P(X_n > 0)\over n}\Bigr),
+\eqmark
+$$
+and the same with $<$ and $\ge$ exchanged. Applied to $X_n = S_n - \alpha n$ this is the
+paper's Theorem [Sparre Andersen formula]:
+\label[saC]
+$$
+2C(\alpha) = \exp\Bigl(-\sum_{n\ge1} {\P(S_n > \alpha n)\over n}\Bigr),\qquad
+2C^-(\alpha) = \exp\Bigl(-\sum_{n\ge1} {\P(S_n \ge \alpha n)\over n}\Bigr),
+\eqmark
+$$
+where $C^-$ is the left limit, the constant of the strict barrier. The slope enters only
+through the integers $\floor{\alpha n}$, and the series converges geometrically with the
+Cramér rate $\mu(\alpha) = (\alpha+1)^{\alpha+1}/(2^{\alpha+1}\alpha^\alpha) < 1$.
+
+\note{Where does the $1/n$ come from? Spitzer's combinatorial lemma: among the $n$ cyclic
+rotations of a step sequence with positive total, at least one and typically exactly one
+rotation has all partial sums positive. Summing the indicator of ``$X_n > 0$ and the walk is
+at a strict ladder epoch'' over rotations produces the factor $1/n$, and the exponential
+comes from the renewal structure of ladder epochs. We take the theorem as given.}
+
+\secc The exponent as a weighted lattice-point count
+
+Define the {\it exponent}
+\label[lambdadef]
+$$
+\Lambda(\alpha) := -\log 2C(\alpha) = \sum_{n\ge1} {\P(S_n > \alpha n)\over n}
+= \sum_{n\ge1}\ \sum_{k > \alpha n} {1\over n}\binom{n+k-1}{k}2^{-(n+k)}.
+\eqmark
+$$
+The identity $\binom{n+k-1}{k}/n = (n+k-1)!/(k!\,n!) = \binom{n+k}{n}/(n+k)$ turns the
+summand into a function that is {\it symmetric} in $n$ and $k$:
+\label[w]
+$$
+w(n,k) := {1\over n+k}\binom{n+k}{n}\,2^{-(n+k)},\qquad w(n,k) = w(k,n),
+\qquad
+\Lambda(\alpha) = \sum_{n\ge1}\ \sum_{k>\alpha n} w(n,k).
+\eqmark
+$$
+Two readings of the weight. Probabilistically, $\binom{n+k}{n}2^{-(n+k)}$ is the probability
+that the coin walk from the origin is at the lattice point $(n,k)$ after $n+k$ steps, so
+$w(n,k)$ is that probability divided by the time; and $\Lambda(\alpha)$ is the expected
+harmonically weighted time the walk spends strictly above the line $k = \alpha n$, one
+term per column. Combinatorially, $\binom{n+k}{n}/(n+k)$ is the cycle-lemma weight: for
+coprime $(n,k)$ it is the number of lattice paths from the origin to $(n,k)$ that stay
+weakly below the segment, the rational Catalan number.
+
+\medskip
+\centerline{\picw=9.2cm \inspic{figures/c-alpha-sector-reflection.png}}
+\label[figsector]
+\caption/f The weight $w(n,k)$ on the lattice (disc area grows with $w$), the line
+$k = \alpha n$ for $\alpha = 3/2$ and its mirror image $k = n/\alpha$. Blue points are
+the sector that $\Lambda(\alpha)$ sums over; red points are its reflection across the
+diagonal; circled points lie on the ray of slope $3/2$ and form the atom of the ray
+measure at $3/2$, Section~\ref[part2]. The weight is symmetric under the reflection, so the
+blue and the red sums are equal.
+\medskip
+
+\label[part1]
+\sec Part 1: the running mean of an i.i.d.\ geometric sequence
+
+\secc The reflection identity
+
+The sector $\{(n,k): n\ge1,\ k>\alpha n\}$ is mapped by $(n,k)\mapsto(k,n)$ onto
+$\{(n,k): k\ge1,\ n>\alpha k\} = \{(n,k): n\ge1,\ 1\le k<n/\alpha\}$; note that
+$k > \alpha n > 1$ forces $k\ge2$, so no boundary point with $k = 0$ is involved. Because
+$w$ is symmetric the two sums agree, and the inner sum over $1\le k<n/\alpha$ is a lower
+tail of $S_n$ with its $k=0$ term removed:
+$$
+\sum_{1\le k<n/\alpha} w(n,k) = {1\over n}\Bigl(\P(S_n < n/\alpha) - \P(S_n = 0)\Bigr)
+= {1\over n}\Bigl(\P(S_n < n/\alpha) - 2^{-n}\Bigr).
+$$
+Summing over $n$ and using $\sum_{n\ge1} 2^{-n}/n = \log 2$,
+\label[reflLambda]
+$$
+\Lambda(\alpha) = \sum_{n\ge1}{\P(S_n < n/\alpha)\over n} - \log 2 .
+\eqmark
+$$
+The $\log 2$ cancels the factor $2$ in $2C = e^{-\Lambda}$.
+
+\label[refl]
+\prop
+[(reflection identity)] For every real $\alpha>1$,
+\label[refleq]
+$$
+C(\alpha) = \exp\Bigl(-\sum_{n\ge1} {\P(S_n < n/\alpha)\over n}\Bigr),
+\qquad
+C^-(\alpha) = \exp\Bigl(-\sum_{n\ge1} {\P(S_n \le n/\alpha)\over n}\Bigr).
+\eqmark
+$$
+\endprop
+
+\proof
+The first formula of \ref[refleq] is \ref[reflLambda] exponentiated. For the second, run the same
+reflection on the strict series in \ref[saC]: the sector $k \ge \alpha n$ reflects to
+$k \le n/\alpha$, and $\P(S_n \le n/\alpha)$ replaces $\P(S_n < n/\alpha)$.
+\endproof
+
+Compare \ref[saC] and \ref[refleq]: the same function is an {\it upper}-tail series against the
+Beatty sequence $\floor{\alpha n}$ and a {\it lower}-tail series against the Beatty sequence
+$\ceil{n/\alpha}$ of the reciprocal slope, because $\P(S_n<n/\alpha) = \P(S_n \le \ceil{n/\alpha}-1)
+= I_{1/2}(n, \ceil{n/\alpha})$. The rate of the reflected series is $\mu(\alpha)^{1/\alpha}$
+(the symmetric weight at the point $(n, n/\alpha)$ decays like $\mu(\alpha)^{n/\alpha}$), so
+it needs $\alpha$ times more terms for the same precision; the paclet keeps the direct
+series.
+
+\secc Probabilistic meaning: the minimal running mean
+
+Sparre Andersen's theorem in its descending form says that for a walk $X_n$ with i.i.d.\
+steps
+$$
+\P(X_n \ge 0 \hbox{ for all } n\ge1) = \exp\Bigl(-\sum_{n\ge1}{\P(X_n<0)\over n}\Bigr).
+$$
+With $X_n = S_n - n/\alpha$, whose drift $1 - 1/\alpha$ is positive, the right-hand side is
+exactly the first formula of Proposition~\ref[refl]. Writing
+$$
+\beta^* := \inf_{n\ge1} {S_n\over n}\in[0,1]
+$$
+for the {\it minimal running mean}, we obtain
+\label[Cinf]
+$$
+C(\alpha) = \P\bigl(S_n \ge n/\alpha \hbox{ for all } n\bigr) = \P\bigl(\beta^* \ge 1/\alpha\bigr),
+\qquad
+C^-(\alpha) = \P\bigl(\beta^* > 1/\alpha\bigr).
+\eqmark
+$$
+So $C$ itself is a survival probability, of the same walk against the reciprocal slope,
+and no factor $2$ is needed.
+
+\secc Why the value domain is $[0,1/2)$
+
+The infimum has an atom at zero: $\beta^* = 0$ if and only if some $S_n = 0$, that is
+$G_1 = 0$, an event of probability $1/2$. On the complementary event $G_1\ge1$ every $S_n$
+is positive and $S_n/n\to1$, so the infimum is a minimum over finitely many positive
+numbers and $\beta^*>0$. Therefore
+$$
+C(\alpha) = \P(\beta^*\ge 1/\alpha) \le \P(\beta^*>0) = \P(G_1\ge1) = 1/2,
+$$
+with $C(\alpha)\to1/2$ as $\alpha\to\infty$: the whole range $[0,1/2)$ of $C$ is the
+positive part of the law of the minimal running mean, and the missing half is the atom
+of $\beta^*$ at $0$. In the lattice picture the atom is the forced first step of a path from
+$(0,0)$ under the barrier $y\le\alpha x$: its first step must be $R$, and a path from
+$(0,0)$ is a path from $(1,0)$ with that step prepended.
+
+\secc The supremum and the infimum are reciprocal in law
+
+Put the two descriptions together: $\P(\alpha^*\le\alpha) = 2C(\alpha) = 2\,\P(\beta^*\ge1/\alpha)$,
+and $2\,\P(\beta^*\ge1/\alpha) = \P(\beta^*\ge1/\alpha)/\P(\beta^*>0) = \P(\beta^*\ge1/\alpha \mid \beta^*>0)$.
+Hence
+$$
+\P(\alpha^*\le\alpha) = \P\Bigl({1\over\beta^*}\le\alpha\ \Big|\ G_1\ge1\Bigr)\qquad(\alpha>1),
+$$
+that is, $\alpha^*$ has the law of $1/\beta^*$ conditioned on $G_1\ge1$. Conditioning a
+geometric variable on being positive and subtracting one gives a geometric variable again,
+so under the condition $(S_n)_{n\ge1}$ has the law of $(1+S_n)_{n\ge1}$ with a fresh
+sequence. This yields a statement with no conditioning left.
+
+\label[dual]
+\prop
+[(reciprocal duality)] For $S_n$ the partial sums of i.i.d.\ Geometric($1/2$)
+variables on $\{0,1,2,\dots\}$,
+$$
+\sup_{n\ge1}{S_n\over n}\ \eqd\ \sup_{n\ge1}{n\over 1+S_n},
+\eqmark
+$$
+and both suprema are attained, rational, and larger than $1$ almost surely.
+\endprop
+
+\proof
+$\sup_n n/(1+S_n) = 1/\inf_n (1+S_n)/n$, and $\inf_n(1+S_n)/n$ is the law of $\beta^*$ given
+$G_1\ge1$ by the remark above; then apply the displayed identity.
+\endproof
+
+Both sides are checked in Section~\ref[numerics] by simulation, atom by atom.
+
+\secc What the identity is, and what it is not
+
+In lattice-path language Proposition~\ref[dual] is elementary: reflect the path in the
+diagonal. The reflection swaps $R$ and $U$, so it swaps the column counts $G_x$ (up-steps
+between consecutive right-steps) with the row counts $H_j$ (right-steps between consecutive
+up-steps), which are again i.i.d.\ Geometric($1/2$); the condition ``below the line of
+slope $\alpha$ at every up-step time'' becomes ``above the line of slope $1/\alpha$ at every
+right-step time''. The cost of the reflection is the forced first step, which is the factor
+$2$, which is the atom of $\beta^*$ at $0$.
+
+What is not elementary is the shape the identity takes in the {\it series}: an upper-tail
+harmonic sum against $\floor{\alpha n}$ equals a lower-tail harmonic sum against
+$\ceil{n/\alpha}$ plus $\log 2$. Nothing in the two Beatty sequences suggests this; it is the
+symmetry of the weight $w$ that carries it, and $w$ is symmetric because
+$\binom{n+k}{n} = \binom{n+k}{k}$.
+
+\rem
+[(biased coin, not checked numerically)] For a coin with $\P(U)=p$ the column counts are
+geometric with ratio $p$ and the row counts geometric with ratio $1-p$; the same reflection
+gives $\P(\sup_n S^{(G)}_n/n\le\alpha) = \P(\inf_n S^{(H)}_n/n\ge1/\alpha)/(1-p)$. The two
+suprema are then of different sequences, and the duality of Proposition~\ref[dual] is
+special to $p=1/2$.
+\endrem
+
+\label[part2]
+\sec Part 2: the Euler product over the rationals
+
+\secc Regrouping the sector sum by rays
+
+Every lattice point $(n,k)$ with $n,k\ge1$ lies on exactly one ray through the origin:
+with $d=\gcd(n,k)$, $q=n/d$ and $p=k/d$, it is the point $(mq,mp)$ with $m=d$ on the ray of
+slope $p/q$ in lowest terms. The points strictly above the line of slope $\alpha$ are the
+points of the rays with $p/q>\alpha$, so the double sum \ref[w] can be summed ray by ray. All
+terms are positive and the total $\Lambda(\alpha)$ is finite, so the regrouping is legitimate:
+\label[raysum]
+$$
+\Lambda(\alpha) = \sum_{r\in\Q,\ r>\alpha} \lambda(r),\qquad
+\lambda(p/q) := \sum_{m\ge1} w(mq,mp) = \sum_{m\ge1} {1\over m(p+q)}\binom{m(p+q)}{mp}\,2^{-m(p+q)}.
+\eqmark
+$$
+The ray sum $\lambda(p/q)$ depends on $p$ and $q$ only, and by symmetry of $w$ it satisfies
+$\lambda(p/q) = \lambda(q/p)$.
+
+\secc The ray sum is a logarithm of Bizley's series
+
+Bizley (1954) counts the lattice paths from $(0,0)$ to $(kq,kp)$ that stay weakly below
+the line of slope $p/q$; if $\Phi_k$ is their number then
+\label[bizley]
+$$
+\Phi_{p/q}(t) := \sum_{k\ge0}\Phi_k\,t^k
+= \exp\Bigl(\sum_{j\ge1}{1\over j(p+q)}\binom{j(p+q)}{jp}\,t^j\Bigr).
+\eqmark
+$$
+At $t = 2^{-(p+q)}$ the exponent is exactly the ray sum, hence
+\label[lambdaPhi]
+$$
+\lambda(p/q) = \log\Phi_{p/q}\bigl(2^{-(p+q)}\bigr).
+\eqmark
+$$
+The paper's Theorem [The jump ratio is Bizley's series] says $\sigma/\tilde\sigma = C/C^- =
+\Phi_{p/q}(2^{-(p+q)})$ at every rational slope. In the exponent coordinate this reads
+$$
+\Lambda^-(p/q) - \Lambda(p/q) = \log{C(p/q)\over C^-(p/q)} = \lambda(p/q):
+$$
+{\it the jump of $\Lambda$ at $p/q$ is the ray sum.} For an integer slope $k$ the Bizley
+series is the Fuss--Catalan series, $\Phi = 1 + t\,\Phi^{k+1}$, and $\Phi_k(2^{-(k+1)}) =
+2\rho_k = 2/\tau_k$ with $\tau_k$ the $k$-nacci constant.
+
+\secc The product
+
+\label[euler]
+\prop
+[(Euler product over the rationals)] For every real $\alpha>1$,
+$$
+2C(\alpha) = \prod_{r\in\Q,\ r>\alpha}\ {1\over\Phi_r\bigl(2^{-(p_r+q_r)}\bigr)},
+\qquad
+2C^-(\alpha) = \prod_{r\in\Q,\ r\ge\alpha}\ {1\over\Phi_r\bigl(2^{-(p_r+q_r)}\bigr)},
+\eqmark
+$$
+where $r = p_r/q_r$ in lowest terms; the products converge absolutely, and the integer
+factors are $\Phi_k = 2/\tau_k$. Separating them,
+$$
+2C(\alpha) = \prod_{k\in\Z,\ k>\alpha}{\tau_k\over2}\ \cdot\ \prod_{r\in\Q\setminus\Z,\ r>\alpha}{1\over\Phi_r(2^{-(p_r+q_r)})}.
+$$
+\endprop
+
+\proof
+Exponentiate \ref[raysum] with \ref[lambdaPhi]: $2C = e^{-\Lambda} = \prod_{r>\alpha}e^{-\lambda(r)}$.
+Absolute convergence is the finiteness of $\sum_{r>\alpha}\lambda(r) = \Lambda(\alpha)$. The
+strict version uses the strict series, whose sector is $k\ge\alpha n$ and includes the ray
+of slope $\alpha$ itself when $\alpha$ is rational.
+\endproof
+
+Sanity checks. As $\alpha\to\infty$ the product is empty and $2C(\infty) = 1$, correct.
+As $\alpha\to1^+$ infinitely many rays with $\lambda(r)$ not small enter (Section~\ref[nu]
+below) and the product tends to $0$, which is $C(1) = 0$, the Catalan regime. Dropping factors
+raises the product, so the integer factors alone give an upper bound; at $\alpha=2$,
+$\prod_{k\ge3}\tau_k/2 = 0.8572$ against $2C(2) = 2/\varphi^2 = 0.7639$: the non-integer
+rationals carry a substantial part of the product. Numerically, the truncated product
+over $q\le Q$ reproduces $2C$ within the Sparre Andersen tail bound
+$\mu^{Q+1}/((Q+1)(1-\mu))$ at $\alpha = 3$, $5/2$, $2$ (Section~\ref[numerics]).
+
+\note{Reading the product. Every multinacci constant $\tau_k$ with $k>\alpha$ is a factor
+of $2C(\alpha)$, and every non-integer rational above $\alpha$ contributes the reciprocal of
+a Bizley value, an algebraic number of degree growing with $p+q$. The value at an
+irrational slope is thus an explicit infinite product of algebraic numbers indexed by the
+rationals above it. This is the multiplicative form of the paper's pure-jump theorem
+$C(\beta)-C(\alpha) = \sum_{r\in(\alpha,\beta]}J(r)$; the difference is that the additive atoms
+$J(r) = C^-(r)\,(e^{\lambda(r)}-1)$ carry the non-local factor $C^-(r)$, whereas the
+multiplicative atoms $e^{\lambda(r)}$ are local, determined by the ray alone.}
+
+\label[nu]
+\secc The ray measure
+
+The regrouping defines a purely atomic measure on the positive reals,
+\label[nudef]
+$$
+\nu := \sum_{n,k\ge1} w(n,k)\,\delta_{k/n} = \sum_{r\in\Q_{>0}}\lambda(r)\,\delta_r,
+\qquad
+\Lambda(\alpha) = \nu\bigl((\alpha,\infty)\bigr),\quad
+\Lambda^-(\alpha) = \nu\bigl([\alpha,\infty)\bigr).
+\eqmark
+$$
+Its properties are those of the weight:
+
+\begitems
+\style o
+* {\it Inversion symmetry.} $w(n,k) = w(k,n)$ means $\nu(A) = \nu(1/A)$ for every Borel set
+  $A$. In particular $\Lambda(\alpha) = \nu((0,1/\alpha))$, which is the reflection identity
+  \ref[reflLambda] once more, now without the $\log2$ because $\nu$ excludes the boundary
+  points $k=0$.
+* {\it The atom at slope $1$.} $\lambda(1) = \sum_m \binom{2m}{m}/(2m\,4^m) = \log 2$, from
+  $\sum_m\binom{2m}{m}x^m/m = 2\log\bigl(2/(1+\sqrt{1-4x})\bigr)$ at $x=1/4$. The excluded
+  boundary rays $k=0$ and $n=0$ would carry $\log 2$ each, by $\sum 2^{-n}/n = \log 2$.
+* {\it Infinite mass near $1$.} $\nu((1,1+\varepsilon)) = \infty$ for every $\varepsilon>0$:
+  for $n\ll\varepsilon^{-2}$ the central limit theorem gives $\P(S_n>(1+\varepsilon)n)\approx1/2$,
+  and $\sum 1/(2n)$ diverges. This is $\Lambda(1^+)=\infty$, i.e.\ $C(1)=0$.
+* {\it Finite mass above every $\alpha>1$}, with the geometric tail $\nu((\alpha,\infty)) \le
+  \sum_n\mu(\alpha)^n/n = -\log(1-\mu(\alpha))$.
+* {\it Size of an atom.} The first term of the ray sum is the ballot number
+  $b(p/q) = \binom{p+q}{p}2^{-(p+q)}/(p+q)$ and the rest is $O(\mu^{2q})$, so
+  $\lambda(p/q) = b(p/q)(1+O(\mu(p/q)^q)) \asymp q^{-3/2}\mu(p/q)^q$ uniformly on compact
+  slope intervals. This is the paper's jump asymptotics stripped of the prefactor $C^-$.
+\enditems
+
+\label[part3]
+\sec Part 3: the coordinate $\Lambda = -\log 2C$ and its consequences
+
+The value domain of $C$ is $[0,1/2)$, of $2C$ it is $[0,1)$, and of $\Lambda = -\log 2C$ it
+is $(0,\infty)$. In $\Lambda$ the function is decreasing, right-continuous, and, since $2C$ is,
+a pure jump function: $\Lambda(\alpha) = \sum_{r>\alpha}\lambda(r)$ is the tail function of the
+atomic measure $\nu$, and the Lebesgue--Stieltjes measure of $-\Lambda$ on $(1,\infty)$ is
+$\nu$ restricted to $(1,\infty)$. The figure shows the graph.
+
+\medskip
+\centerline{\picw=13.5cm \inspic{figures/c-alpha-exponent-lambda.png}}
+\label[figlambda]
+\caption/f The exponent $\Lambda(\alpha) = -\log 2C(\alpha)$ at all rational slopes with
+$q\le10$ in $(1.2,4]$: blue the value $\Lambda(p/q)$, red the left limit $\Lambda^-(p/q)$,
+joined by the jump $\lambda(p/q)$. The grey band is the smooth band of the paper in this
+coordinate, $-\log(1-\rho_0^{\alpha+1}) \le \Lambda(\alpha) < -\log(1-\rho_0^{\alpha})$, touched
+by the values at the integers.
+\medskip
+
+\secc Consequence A: the jumps become local
+
+In the coordinate $C$ the atom at $p/q$ is $J(p/q) = C^-(p/q)\,(\Phi_{p/q}(2^{-(p+q)})-1)$,
+and $C^-(p/q)$ needs the $q\times q$ boundary system of the paper, that is the whole
+Sturmian word of the slope. In the coordinate $\Lambda$ the atom is $\lambda(p/q) = \log\Phi_{p/q}(2^{-(p+q)})$,
+a ray sum, and it is determined by the master equation $(2t-1)^q = t^{p+q}$ alone: the
+session's Proposition [jump ratio] shows
+$$
+e^{\lambda(p/q)} = \Phi_{p/q}\bigl(2^{-(p+q)}\bigr) = 2\,\bigl|t_1t_2\cdots t_q\bigr|^{1/q},
+$$
+with $t_1,\dots,t_q$ the $q$ roots of the master equation inside the unit disc, because the
+master equation is the Banderier--Flajolet kernel equation $u^{p+q}-2u^q+1=0$ of the walk
+with steps $+p$ and $-q$ in the variable $t=u^q$, and the excursion generating function of
+that walk is $E(z) = ((-1)^{q-1}/z)\prod u_i(z)$, evaluated at $z=1/2$. In particular
+$e^{\lambda(p/q)}/2$ is an algebraic unit at every rational slope, generalising $\rho_k = 1/\tau_k$.
+
+\secc Consequence B: the inversion symmetry
+
+$\Lambda(\alpha) = \nu((\alpha,\infty)) = \nu((0,1/\alpha))$ is Part~1. In words: the exponent of the
+weak survival probability at slope $\alpha$ equals the mass of the ray measure below the
+reciprocal slope, and the strict version closes the interval at $1/\alpha$. Nothing of
+this is visible in the coordinate $C$, where the same statement needs the factor $2$ and
+the passage from $\sup$ to $\inf$.
+
+\secc Consequence C: the two ends of the range
+
+{\it Large slopes.} The $n=1$ term of \ref[lambdadef] is $\P(G_1>\alpha) = 2^{-\floor\alpha-1}$;
+the $n=2$ term is $\P(S_2>2\alpha)/2 = (\floor{2\alpha}+2)\,2^{-\floor{2\alpha}-3}$, of relative size
+$O(\alpha\,2^{-\alpha})$, and later terms are smaller still. So
+$$
+\Lambda(\alpha) = 2^{-\floor\alpha-1}\bigl(1+O(\alpha\,2^{-\alpha})\bigr),\qquad
+1-2C(\alpha) = \P(\alpha^*>\alpha) = 2^{-\floor\alpha-1}\bigl(1+O(\alpha\,2^{-\alpha})\bigr):
+$$
+for large thresholds the maximal running mean exceeds $\alpha$ essentially only through
+the first column, and $\Lambda$ is a step function of $\floor\alpha$ up to exponentially small
+corrections. Numerically $\Lambda(\alpha)\,2^{\floor\alpha+1}$ is $1.226$, $1.064$, $1.019$, $1.006$ at
+$\alpha = 4$, $6$, $8$, $10$ (Section~\ref[numerics]); the excess is mostly the $n=2$ term,
+$(\floor{2\alpha}+2)\,2^{-\floor{2\alpha}-3}\big/2^{-\floor\alpha-1} = 10/64$ at $\alpha=4$.
+
+{\it Slopes near $1$.} For $\alpha = 1+\varepsilon$ the terms with $n\ll\varepsilon^{-2}$ are
+close to $1/2\cdot{1\over n}$ and the terms with $n\gg\varepsilon^{-2}$ are exponentially
+small, so heuristically $\Lambda(1+\varepsilon) = \log(1/\varepsilon) + O(1)$ and
+$2C(1+\varepsilon)\asymp\varepsilon$. This matches the paper's phase-transition remark
+$q\,C((q+1)/q)\to1$, which would make the $O(1)$ tend to $-\log2$; the measured values of
+$\Lambda(1+\varepsilon)+\log\varepsilon$ at $\varepsilon = 1/5, 1/10, 1/20$ are $-0.266$, $-0.398$, $-0.490$,
+moving slowly in that direction.
+
+\secc Consequence D: bounds and the envelope
+
+The paper's smooth band $L\le C^-\le C\le U$ with $U = 1-\rho_0$ and $L = (1-\rho_0^\alpha)/2$,
+$\rho_0^{\alpha+1} = 2\rho_0-1$, becomes in the exponent coordinate
+$$
+-\log\bigl(1-\rho_0(\alpha)^{\alpha+1}\bigr) \le \Lambda(\alpha) \le \Lambda^-(\alpha) \le -\log\bigl(1-\rho_0(\alpha)^{\alpha}\bigr),
+$$
+with equality on the left exactly at the integers and on the right exactly at the
+integers' left limits. The earlier session showed that the lower curve is the {\it same
+series with the floor removed}: replacing the integer cap $\floor{\alpha n}$ by the real
+number $\alpha n$ in \ref[lambdadef] gives $\sum_n\P(\Gamma_n>\Gamma_{\alpha n+1})/n =
+-\log(1-\rho_0^{\alpha+1})$ exactly, the Poisson embedding of the walk with continuous
+up-mass. So in $\Lambda$ the envelope is literally the sector sum \ref[w] with the lattice
+replaced by a continuum, and the staircase is the discretisation error.
+
+The band has width $\log\bigl((1-\rho_0^{\alpha+1})/(1-\rho_0^{\alpha})\bigr)\approx\rho_0^\alpha(1-\rho_0)$,
+which shrinks like $2^{-\alpha}$; the coordinate $-\log(1-2C) = -\log\P(\alpha^*>\alpha)$ used
+in the paper's figure is the one in which the band has asymptotically constant width
+$\log 2$ and the integer staircase is visible uniformly. The two coordinates serve
+different purposes: $\Lambda$ for the atomic structure, $-\log\rho$ for the large-slope
+staircase.
+
+\secc Consequence E: computing in the exponent
+
+The partial sums of \ref[lambdadef] are what the paclet returns for the exponent form,
+and the Euler factors are Bizley values:
+
+\begtt
+(* k-term partial sum of Lambda(alpha), and with the tail bound *)
+BeattyBarrierSeries[alpha, k, "Form" -> "Exponent"]
+BeattyBarrierSeries[alpha, k, "Form" -> "Exponent", "ErrorBound" -> True]
+(* Euler factor exp(lambda(p/q)) *)
+BizleyGeneratingFunction[p/q, 2^-(p + q)]
+(* Lambda(alpha) itself *)
+-Log[2 BeattyBarrierConstant[alpha]]
+\endtt
+
+\noindent
+The tail after $k$ terms is at most $\mu^{k+1}/((k+1)(1-\mu))$, and in $\Lambda$ the truncation
+error is additive, whereas in $C$ it is $1/2(e^{\rm tail}-1)$.
+
+\secc What the coordinate does not do
+
+$\Lambda$ does not linearise the dependence on $\alpha$: it is still a function of the Beatty
+sequence, with the same left jumps, the same right flatness of infinite order, and the same
+stretched-exponential modulus at irrationals as $C$. Nor does it change the algebraic
+status of the values: $\Lambda(p/q) = -\log 2C(p/q)$ is the logarithm of an algebraic number,
+and the transcendence question at irrational slopes is unchanged. The devil's staircase
+of the session, the inverse function of $2C$, lives in the probability coordinate and not
+here.
+
+\label[numerics]
+\sec Numerical checks
+
+All numbers come from the scripts 01, 02 and 05 in the session folder named on the
+first page and from the paclet module \code{BeattyBarrier.wl}.
+
+\medskip
+\noindent{\bf Reflection identity} (Proposition~\ref[refl]), 25 working digits; ``reflected''
+is the series of \ref[refleq] truncated at the rate $\mu^{1/\alpha}$:
+
+\medskip
+\table{p{0.14\hsize}p{0.30\hsize}p{0.30\hsize}p{0.14\hsize}}{
+\crl
+slope & $C(\alpha)$ & reflected series & difference \cr
+\crl
+$3/2$ & 0.251848165836286463 & 0.251848165836286463 & $<10^{-25}$ \cr
+$2$ & 0.381966011250105152 & 0.381966011250105152 & $<10^{-25}$ \cr
+$3$ & 0.456310987307923638 & 0.456310987307923638 & $<10^{-24}$ \cr
+$5/3$ & 0.284123009122526828 & 0.284123009122526828 & $<10^{-25}$ \cr
+$\sqrt2$ & 0.210868174592091050 & 0.210868174592091050 & $<10^{-25}$ \cr
+$\varphi$ & 0.268433656297249836 & 0.268433656297249836 & $<10^{-25}$ \cr
+$\pi$ & 0.456356687899475922 & 0.456356687899475922 & $<10^{-24}$ \cr
+\crl
+}
+\medskip
+
+\noindent
+The strict series reproduces $C^-$ to the same precision at the rational slopes and
+coincides with $C$ at the irrational ones.
+
+\medskip
+\noindent{\bf Reciprocal duality} (Proposition~\ref[dual]), $10^5$ sequences of $200$
+geometric variables, empirical atom frequencies against $2J(r) = \P(\alpha^*=r)$ from the
+boundary systems:
+
+\medskip
+\table{p{0.12\hsize}p{0.20\hsize}p{0.22\hsize}p{0.16\hsize}p{0.14\hsize}}{
+\crl
+atom $r$ & $\sup S_n/n$ & $\sup n/(1+S_n)$ & $2J(r)$ & std.\ error \cr
+\crl
+$2$ & 0.1458 & 0.1458 & 0.1459 & 0.0011 \cr
+$3$ & 0.0732 & 0.0725 & 0.0733 & 0.0008 \cr
+$3/2$ & 0.0538 & 0.0541 & 0.0546 & 0.0007 \cr
+$4$ & 0.0353 & 0.0344 & 0.0349 & 0.0006 \cr
+$4/3$ & 0.0283 & 0.0271 & 0.0276 & 0.0005 \cr
+$5/3$ & 0.0241 & 0.0232 & 0.0235 & 0.0005 \cr
+$8/5$ & 0.0095 & 0.0094 & 0.0093 & 0.0003 \cr
+$5/2$ & 0.0249 & 0.0229 & 0.0241 & 0.0005 \cr
+\crl
+}
+\medskip
+
+\noindent{\bf Euler product} (Proposition~\ref[euler]), rays with $q\le Q$ and $p\le260$,
+each ray sum to $10^{-40}$:
+
+\medskip
+\table{p{0.10\hsize}p{0.08\hsize}p{0.26\hsize}p{0.20\hsize}p{0.20\hsize}}{
+\crl
+$\alpha$ & $Q$ & $\Lambda(\alpha)$ & $\Lambda-\sum_{r>\alpha}\lambda(r)$ & tail bound \cr
+\crl
+$3$ & 60 & 0.091433531646749973 & $1.2\cdot10^{-17}$ & $5.5\cdot10^{-16}$ \cr
+$5/2$ & 100 & 0.192672259177450565 & $2.4\cdot10^{-18}$ & $9.5\cdot10^{-17}$ \cr
+$2$ & 140 & 0.269276469559261586 & $4.3\cdot10^{-13}$ & $1.8\cdot10^{-12}$ \cr
+\crl
+}
+\medskip
+
+\noindent
+The closed version $\sum_{r\ge\alpha}\lambda(r)$ reproduces $\Lambda^-$ with the same
+differences; the integer factors $\Phi_k(2^{-(k+1)})$ agree with $2/\tau_k$ to 15 digits for
+$k=2,\dots,6$; and $\lambda(1) = \log2$ is exact (\code{Sum} evaluates to \code{Log[4]/2}).
+
+\medskip
+\noindent{\bf Large slopes} (Consequence~C), 15 working digits:
+$\Lambda(\alpha)\,2^{\floor\alpha+1} = 1.2257$, $1.1207$, $1.0638$, $1.0340$, $1.0191$, $1.0057$ at
+$\alpha = 4, 9/2, 6, 13/2, 8, 10$; and $\Lambda(1+\varepsilon)+\log\varepsilon = -0.266$, $-0.398$,
+$-0.490$ at $\varepsilon = 1/5, 1/10, 1/20$ (Consequence~C, near $1$).
+
+\medskip
+\noindent{\bf Sources.} Paper: Lemma [Column representation], Theorem [Sparre Andersen
+formula], Theorem [The jump ratio is Bizley's series], Theorem [Exact jump], Theorem
+[Smooth upper bound]. Session README hypotheses H1 (reflection), H2 (Euler product), H3
+(jump ratio as geometric mean of master roots), all confirmed; pre-registration commit
+\code{9653319}, results commit \code{fd990a1}.
+
+\bye
