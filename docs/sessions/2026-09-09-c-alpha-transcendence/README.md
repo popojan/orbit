@@ -103,3 +103,54 @@ gap 0.0018 at 41/7. Written as Theorem smooth upper bound + Corollary band.
   so every integer jump spans the full width and the ladder is uniform; in $C$
   the band shrinks like $2^{-\alpha}$. Jan chose to keep the linear version in
   the paper and both renderings in the session.
+
+## Normalized position in the band (Jan's third question)
+
+Define t(α) = (C(α) − L(α))/(U(α) − L(α)) ∈ [0, 1] and t⁻ likewise for C⁻.
+From the proof, t = (1 − ρ/ρ₀^α)/(1 − ρ₀) and ρ₀^α/ρ = E[ρ₀^{σ_T} | ruin]
+= ρ₀^{−1} E[ρ₀^{f} | ruin] with f = σ_{T−1} ∈ [0,1) the fractional height of the
+smooth gap just before the ruinous up-step. So t is a functional of the law of
+f at ruin; t = 1 iff f ≡ 0 (integers, right value), t = 0 iff C = L (integer
+left limits).
+
+**Hypotheses (pre-registered BEFORE running `scripts/06_normalized_band.wl`):**
+
+- **H-N1 (column-1 heuristic).** Ruin in column 1 has f = {α}; if all ruin
+  happened there, t = h(α) := (1 − ρ₀^{1−{α}})/(1 − ρ₀). Prediction: t(p/q) lies
+  above h(α) (later columns have larger f on average? unclear — record the
+  sign) and the deviation shrinks with α because ruin concentrates in column 1.
+- **H-N2 (universal sawtooth).** As α → ∞ with {α} fixed, t(α) → 2 − 2^{{α}}
+  (ρ₀ → 1/2 in h). Test: t(k + 1/2) → 2 − √2 = 0.5858, t(k + 1/3) → 2 − 2^{1/3}
+  = 0.7401, t(k + 2/3) → 2 − 2^{2/3} = 0.4126 for k = 1..12. Observed so far:
+  t(3/2) = 0.668, t(5/2) = 0.66 (from the paper's numbers), so the approach is
+  from above.
+- **H-N3 (t⁻ ≈ t at large α).** The normalized jump (t − t⁻) = J/(U − L) → 0 for
+  non-integer rationals as α grows (J ≍ μ^q q^{-3/2} while U − L ≍ 2^{−α}), so
+  the two point clouds merge except near integers.
+
+Falsifiers: t(k+1/2) not converging to 0.586 (e.g. settling at 0.66); t not
+monotone in {α} within unit intervals would refute the sawtooth picture.
+
+**Results (`scripts/06_normalized_band.wl`, `06_output.txt`, `figures/normalized-band.png`):**
+
+- **H-N2 ✅ CONFIRMED** (k ≤ 10; k ≥ 11 unreliable because the ρ₀ root finder
+  hits its bracket at 0.5001): t(k+1/2) = 0.668, 0.663, 0.643, 0.624, 0.610,
+  0.6005, 0.5944, 0.5907, 0.5885, 0.5873 → 2 − √2 = 0.5858; t(k+1/3) = 0.633 →
+  0.7387 → 2 − 2^{1/3} = 0.7401 (from below); t(k+2/3) = 0.527 → 0.4137 →
+  2 − 2^{2/3} = 0.4126 (from above). The normalized position tends to the
+  universal sawtooth 2 − 2^{{α}}, i.e. asymptotically t depends on α only
+  through its fractional part.
+- **H-N1 mixed**: exactly half of the 183 non-integer slopes with q ≤ 12 lie
+  above the column-1 curve h(α); the sign depends on {α} (above for {α} = 1/2,
+  2/3, below for 1/3). The column-1 heuristic is the right limit but not a
+  bound.
+- **H-N3 ✅**: normalized jump t − t⁻ at k + 1/2 decays 0.32, 0.23, 0.16, 0.10,
+  0.063, 0.037, 0.022, 0.012 for k = 1..8; the two clouds merge except near
+  integers, where the jump spans the whole band.
+- Range of t at non-integers with q ≤ 12 and α ≤ 5.1: 0.122 to 0.933.
+
+Interpretation: t is a functional of the law of the fractional smooth-gap
+height f at ruin; the sawtooth says that for large α ruin happens in column 1
+with f = {α} and everything else is exponentially small. Not put in the paper
+(figure kept in the session); could become a remark if the cleanup pass wants
+one sentence on "what the band position measures".

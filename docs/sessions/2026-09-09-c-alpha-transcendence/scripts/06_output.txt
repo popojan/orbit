@@ -1,0 +1,36 @@
+slopes: 187
+t range at non-integers: {0.1220329289306933305`6., 0.9332386000634370444`6.}   t^- range: {0.1220329247809389055`6., 0.9332385983994971099`6.}
+H-N1 sign: fraction of non-integer slopes with t > h(alpha): 0.5027322404371584699`3.
+=== H-N2: t(k + f) for f = 1/2, 1/3, 2/3 ===
+
+FindRoot::reged: The point {0.5001} is at the edge of the search region {0.5001000000000000, 0.999900000000000} in coordinate 1 and the computed search direction points outside the region.
+
+FindRoot::reged: The point {0.5001} is at the edge of the search region {0.5001000000000000, 0.999900000000000} in coordinate 1 and the computed search direction points outside the region.
+
+FindRoot::reged: The point {0.5001} is at the edge of the search region {0.5001000000000000, 0.999900000000000} in coordinate 1 and the computed search direction points outside the region.
+
+FindRoot::reged: The point {0.5001} is at the edge of the search region {0.5001000000000000, 0.999900000000000} in coordinate 1 and the computed search direction points outside the region.
+f = 1/2  limit 2-2^f = 0.5857864376269049512`5.:  {{1, 0.6679486722853089776`4.}, {2, 0.6626840640793482568`4.}, {3, 0.6429710356178693076`4.}, {4, 0.6243384597649532439`4.}, {5, 0.6101690767523415421`4.}, {6, 0.6005189889366121016`4.}, {7, 0.5943986834754330456`4.}, {8, 0.5907015333015807594`4.}, {9, 0.5885424986718135758`4.}, {10, 0.5873115086586788935`4.}, {11, 0.6953355889461481}, {12, -1.8897065443048482}}
+
+FindRoot::reged: The point {0.5001} is at the edge of the search region {0.5001000000000000, 0.999900000000000} in coordinate 1 and the computed search direction points outside the region.
+
+FindRoot::reged: The point {0.5001} is at the edge of the search region {0.5001000000000000, 0.999900000000000} in coordinate 1 and the computed search direction points outside the region.
+
+FindRoot::reged: The point {0.5001} is at the edge of the search region {0.5001000000000000, 0.999900000000000} in coordinate 1 and the computed search direction points outside the region.
+
+FindRoot::reged: The point {0.5001} is at the edge of the search region {0.5001000000000000, 0.999900000000000} in coordinate 1 and the computed search direction points outside the region.
+f = 1/3  limit 2-2^f = 0.7400789501051269215`5.:  {{1, 0.6325442149598219587`4.}, {2, 0.6730176766547589138`4.}, {3, 0.6915607230236021454`4.}, {4, 0.7062096465018586906`4.}, {5, 0.7179804397968179142`4.}, {6, 0.726477126236823374`4.}, {7, 0.7320566960703392304`4.}, {8, 0.7354864806419028718`4.}, {9, 0.7375041021454306552`4.}, {10, 0.7386566178577956694`4.}, {11, 0.7619392417471635}, {12, -12.526462944386658}}
+
+FindRoot::reged: The point {0.5001} is at the edge of the search region {0.5001000000000000, 0.999900000000000} in coordinate 1 and the computed search direction points outside the region.
+
+FindRoot::reged: The point {0.5001} is at the edge of the search region {0.5001000000000000, 0.999900000000000} in coordinate 1 and the computed search direction points outside the region.
+
+FindRoot::reged: The point {0.5001} is at the edge of the search region {0.5001000000000000, 0.999900000000000} in coordinate 1 and the computed search direction points outside the region.
+
+FindRoot::reged: The point {0.5001} is at the edge of the search region {0.5001000000000000, 0.999900000000000} in coordinate 1 and the computed search direction points outside the region.
+f = 2/3  limit 2-2^f = 0.4125989480318007426`5.:  {{1, 0.5269742054039924564`4.}, {2, 0.5005481625926284572`4.}, {3, 0.4697617388048193648`4.}, {4, 0.4470142208327420492`4.}, {5, 0.4325386098848833727`4.}, {6, 0.4239318034032480497`4.}, {7, 0.4189688776802697235`4.}, {8, 0.4161493896879345307`4.}, {9, 0.414562902099982604`4.}, {10, 0.4136775369396330904`4.}, {11, 0.5891752131214794}, {12, -0.6989974278377143}}
+=== H-N3: normalized jump t - t^- at k+1/2 ===
+{{1, 0.3189666499040947334`3.}, {2, 0.2289129359681356055`3.}, {3, 0.1559569017141886737`3.}, {4, 0.1010068794507033243`3.}, {5, 0.062531471852032525`3.}, {6, 0.0373105752228732232`3.}, {7, 0.0216365328614276495`3.}, {8, 0.0122806509873945747`3.}}
+
+FindRoot::reged: The point {0.9999} is at the edge of the search region {0.5001000000000000, 0.999900000000000} in coordinate 1 and the computed search direction points outside the region.
+written figures/normalized-band.tex
