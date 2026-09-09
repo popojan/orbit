@@ -3,7 +3,8 @@
 PAPERS = chebyshev-integral-identity primorial-formula chebyshev-sqrt-iteration \
          egyptian-fractions-telescoping fibonacci-fractions involution-decomposition \
          sign-cosine-identity lissajous-class-numbers chebyshev-pell-tower \
-         beatty-ballot ruin-multinacci-bridge
+         beatty-ballot lattice-paths-beatty-barrier ballot-closed-form \
+         giza-convergents spiral-for-e egypt-sqrt-series
 PDFS = $(addsuffix .pdf,$(PAPERS))
 
 .PHONY: all clean

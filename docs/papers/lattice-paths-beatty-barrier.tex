@@ -29,8 +29,10 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\R}{\mathbb{R}}
+\newcommand{\dnorm}[1]{\left\| #1 \right\|}
 
-\title{Lattice Paths, Ruin Probabilities, and Multinacci Constants}
+\title{Lattice Paths under Beatty Barriers:\\
+Ruin Theory, Multinacci Constants, and a Pure-Jump Asymptotic Constant}
 \author{Jan Popelka\thanks{Email: popojan@protonmail.com. Code: \url{https://github.com/popojan/orbit}}}
 \date{}
 
@@ -41,27 +43,33 @@
 \begin{abstract}
 The Catalan numbers count lattice paths from $(1,0)$ to $(n,n)$ that stay
 below the diagonal $y = x$.
-When the diagonal is replaced by a steeper barrier $y = kx$ for integer
-$k \geq 2$, the path count grows as $C_k \cdot 4^n / \sqrt{\pi n}$,
-where $C_k$ is a constant depending on the slope.
-We show that $C_k = 1 - 1/\tau_k$, where $\tau_k$ is the $k$-step
-Fibonacci constant (golden ratio for $k = 2$, tribonacci constant for
-$k = 3$, etc.).
-The proof passes through three domains --- combinatorics, probability,
-and algebra --- each contributing one step of a short argument.
-For rational slopes $p/q$, we extend the result using
-Sturmian random walks: $C(p/q)$ is an algebraic number determined by
-the master equation $(2t-1)^q = t^{p+q}$ and a $q \times q$ boundary
-system.
-Martingale arguments on the ruin process give unconditional sandwich
-bounds $\tfrac{1}{2} - 2^{-\alpha} \leq C(\alpha) \leq
-(1 - \rho_0^{\alpha+2})/2$ for all slopes $\alpha > 1$, where
-$\rho_0$ is the smooth ruin root.
-This framework reveals a graph of connections between lattice path
-enumeration, classical ruin theory, and the theory of Pisot numbers,
-linking communities that have studied the same algebraic objects
-from different perspectives.
+When the diagonal is replaced by the Beatty staircase $y = \floor{\alpha x}$
+of a slope $\alpha > 1$, the path count grows as
+$C(\alpha)\, 4^n/\sqrt{\pi n}$.
+For integer slopes we show that $C(k) = 1 - 1/\tau_k$, where $\tau_k$ is the
+$k$-step Fibonacci (multinacci) constant, by a three-line argument through
+ruin theory; for rational slopes $p/q$ the constant is algebraic, determined by
+the master equation $(2t-1)^q = t^{p+q}$ and a $q \times q$ boundary system.
+We then prove that $C$ exists for every real slope, as half the survival
+probability of a fair-coin gap walk, and determine its regularity completely:
+$C$ is monotone and right-continuous, has a left jump at every rational with an
+algebraic closed form (the same walk with a sharpened barrier), is flat to
+infinite order from the right at every rational, is continuous at every
+irrational with a stretched-exponential modulus set by the Diophantine type,
+and is a \emph{pure jump function}: $C(\beta) - C(\alpha) = \sum_{r \in
+(\alpha,\beta]} J(r)$.
+The jumps are ballot numbers in disguise,
+$J(p/q) = \kappa(p/q)\,\frac{(p+q-1)!}{p!\,q!}\,2^{-(p+q)}\,(1+o(1))$ with an
+algebraic factor $\kappa \in [\sigma_{\min}/2, 1]$, so that
+$J(p/q) \asymp q^{-3/2}\mu(p/q)^{q}$ with
+$\mu(\alpha) = (\alpha+1)^{\alpha+1}/(2^{\alpha+1}\alpha^{\alpha})$, the
+Cram\'er tilt rate of the column chain.
+Martingale arguments give unconditional sandwich bounds
+$\tfrac12 - 2^{-\alpha} \le C(\alpha) \le (1 - \rho_0^{\alpha+2})/2$, and the
+smooth envelope $1 - \rho_0(\alpha)$ interpolating the multinacci values is
+conjectured to be an upper bound.
 \end{abstract}
+
 
 %======================================================================
 \section{Introduction}\label{sec:intro}
@@ -134,6 +142,22 @@ which reduces to the $k$-nacci equation when $q = 1$.
 Combined with a $q \times q$ linear boundary system, this shows that
 $C(p/q)$ is an algebraic number for every rational slope.
 
+\medskip\noindent\textbf{Real slopes.}
+The second half of the paper treats $C$ as a function on $(1, \infty)$.
+Theorem~\ref{thm:zero} identifies $C(\alpha)$, for every real $\alpha$, with
+half the survival probability of a fair-coin gap walk, with error
+$O(\log^2 n/n)$; this makes the boundary-system values of
+Section~\ref{sec:rational} theorems rather than conjectures.
+Coupling arguments then determine the regularity of $C$ completely
+(Section~\ref{sec:regularity}): a left jump at every rational with an
+algebraic closed form, flatness to infinite order from the right, continuity at
+irrationals, and --- through a Dirichlet-covering argument riding on the
+uniform flatness --- the pure-jump structure
+$C(\beta) - C(\alpha) = \sum_{r \in (\alpha, \beta]} J(r)$.
+Section~\ref{sec:jumps} determines the size of the jumps: the first-ruin
+probability at the end of a period is a ballot number, whence
+$J(p/q) \asymp q^{-3/2}\mu(p/q)^q$ with an explicit constant.
+
 \medskip\noindent\textbf{Two OEIS chains, one equation.}
 The identity~\eqref{eq:bridge-intro} connects two independently studied
 families of sequences in the OEIS~\cite{oeis}:
@@ -172,9 +196,13 @@ others.
 Section~\ref{sec:bridge} proves the bridge identity for integer slopes.
 Section~\ref{sec:rational} extends the result to rational slopes via
 the master equation.
-Section~\ref{sec:fractal} discusses the function $C(\alpha)$ for
-general real slopes, including convergent approximation, the
-transition to irrational slopes, and unconditional sandwich bounds
+Section~\ref{sec:real} proves the path-count identification for all real
+slopes and the nonsingularity of the boundary systems.
+Section~\ref{sec:regularity} establishes the one-sided regularity at
+rationals, continuity at irrationals and the pure-jump structure;
+Section~\ref{sec:jumps} the decay rate and ballot form of the jumps.
+Section~\ref{sec:fractal} collects the global picture: numerical
+illustrations, convergent approximation, and unconditional sandwich bounds
 obtained by martingale arguments.
 Section~\ref{sec:outlook} collects open questions.
 
@@ -838,14 +866,13 @@ starts at $x = 1$, giving phase $1$, not~$0$).
 
 \begin{remark}[The identification is a theorem]
 That the limit $a_{p/q}(n)\sqrt{\pi n}/4^n$ exists and
-equals~\eqref{eq:C-rational} is proven in the companion
-note~\cite{regularity-note}: Theorem~0 there shows
+equals~\eqref{eq:C-rational} is Theorem~\ref{thm:zero} below, which shows
 $a_\alpha(n)/\binom{2n-1}{n-1} \to \sigma(\alpha)$ (the survival
 probability of the free coin-flip gap walk) for \emph{every} real
 $\alpha > 1$, with error $O(\log^2 n / n)$, via a prefix-comparison
 estimate and Hoeffding's inequality for sampling without replacement;
-a martingale-uniqueness argument there also proves that the boundary
-system~\eqref{eq:boundary} is nonsingular and computes
+Proposition~\ref{prop:nonsing} proves by a martingale-uniqueness argument
+that the boundary system~\eqref{eq:boundary} is nonsingular and computes
 $\sigma(p/q) = 1 - \rho(s_0, j_0)$.
 The verification table below is therefore an implementation check.
 \end{remark}
@@ -934,8 +961,795 @@ The result correctly reduces to $C(k)$.
 \emph{Verified:} slope $4/2 \to C(2) = 1/\varphi^2$,
 slope $6/3 \to C(2) = 1/\varphi^2$, slope $6/2 \to C(3)$.
 
+
 %======================================================================
-\section{The fractal function \texorpdfstring{$C(\alpha)$}{C(α)}}
+\section{The asymptotic constant for real slopes}\label{sec:real}
+%======================================================================
+
+The boundary-system values of Section~\ref{sec:rational} define $C(p/q)$ for
+rational slopes.
+We now show that $C(\alpha)$ exists for every real $\alpha > 1$, identify it
+with a survival probability, and prove that the boundary systems are
+nonsingular; the coupling lemmas at the end of the section are the tools for
+the regularity results of Section~\ref{sec:regularity}.
+
+\subsection{Setup}
+
+Fix a slope $\alpha > 1$.
+A monotone path from $(1,0)$ to $(n,n)$ consists of $n-1$ right-steps
+($R$) and $n$ up-steps ($U$); it stays \emph{under the barrier} if
+$y \leq \alpha x$ at every lattice point visited, equivalently if the
+integer \emph{gap}
+\begin{equation}\label{eq:gap}
+s_t \;=\; \floor{\alpha(\tau_t + 1)} - u_t
+\end{equation}
+is nonnegative for all $t$, where $\tau_t$ and $u_t$ count the
+right-steps and up-steps among the first $t$ steps; this is the gap
+process~\eqref{eq:gap-process} of Section~\ref{sec:rational}, now for an
+arbitrary real slope.
+Let $a_\alpha(n)$ be the number of such paths; the unconstrained count
+is $a_\infty(n) = \binom{2n-1}{n-1} \sim 4^n/(2\sqrt{\pi n})$.
+
+The same gap process driven by an infinite sequence of independent
+fair coin flips ($R$ or $U$, probability $\tfrac12$ each) is the
+\emph{free walk}; it \emph{survives} if $s_t \geq 0$ for all $t$, and
+we write $\sigma(\alpha)$ for its survival probability.
+For rational $\alpha = p/q$ in lowest terms the rise sequence
+$r_j = \floor{\alpha(j+1)} - \floor{\alpha j}$ is $q$-periodic; the
+ruin probabilities $\rho(s, j)$ from height $s$ in phase
+$j = x \bmod q$ satisfy the periodic recursion~\eqref{eq:ruin-phase}, and
+$\sigma(p/q) = 1 - \rho(s_0, j_0)$ with $s_0 = \floor{p/q}$,
+$j_0 = 1$.
+
+Two elementary observations are used repeatedly.
+First, since $\floor{x} > x - 1$,
+\begin{equation}\label{eq:linbound}
+s_t \;>\; \alpha\,\tau_t - u_t + (\alpha - 1) .
+\end{equation}
+Second, monotonicity: if $\alpha' \leq \alpha''$ then
+$\floor{\alpha' m} \leq \floor{\alpha'' m}$ for all $m$, so under the
+common coin-flip coupling the gap processes satisfy
+$s'_t \leq s''_t$ pointwise and $\sigma(\alpha') \leq \sigma(\alpha'')$.
+
+\subsection{The path-count identification}
+
+\begin{lemma}[Prefix comparison]\label{lem:prefix}
+Let $P_n$ denote the uniform measure on the $\binom{2n-1}{n-1}$
+unconstrained paths and $P$ the fair-coin measure.
+For every event $A$ determined by the first $T$ steps, with
+$T \leq n^{1/2}$,
+\[
+\bigl|P_n(A) - P(A)\bigr| \;\leq\; c_0\,\frac{T^2}{n}
+\]
+for an absolute constant $c_0$.
+\end{lemma}
+
+\begin{proof}
+Set $m = 2n-1$, $k = n-1$.
+A fixed prefix of $T$ steps containing $r$ right-steps has
+$P_n$-probability $\binom{m-T}{k-r}/\binom{m}{k}$ and $P$-probability
+$2^{-T}$.
+Their ratio is
+\[
+2^{T}\,\frac{\binom{m-T}{k-r}}{\binom{m}{k}}
+= 2^{T}\,
+\frac{\prod_{i=0}^{r-1}(k-i)\;\prod_{j=0}^{T-r-1}(m-k-j)}
+     {\prod_{l=0}^{T-1}(m-l)}
+= \prod_{\text{$T$ factors}}
+\frac{1 - O(T/n)}{1 - O(T/n)}
+= 1 + O\!\left(\frac{T^2}{n}\right),
+\]
+uniformly over $0 \leq r \leq T$, since every numerator factor lies in
+$[\,n - T,\, n\,]$ and every denominator factor in
+$[\,2n - 1 - T,\, 2n - 1\,]$, while $2^T$ matches the $T$ factors of
+$\approx \tfrac12$.
+Summing over the atoms of $A$ gives the claim.
+\end{proof}
+
+\begin{lemma}[Late ruin under the bridge]\label{lem:bridgelate}
+Fix $\alpha > 1$.
+There are constants $c = c(\alpha) > 0$, $T_0 = T_0(\alpha)$ such that
+for all $n$ and all $T \geq T_0$,
+\[
+P_n\bigl(\exists\, t \in (T,\, 2n-1]:\ s_t < 0\bigr)
+\;\leq\; \frac{e^{-cT}}{1 - e^{-c}} .
+\]
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:linbound}, $s_t < 0$ forces
+$\tau_t < (t - \alpha + 1)/(1 + \alpha) \leq t/(1+\alpha)$.
+Under $P_n$ the count $\tau_t$ is hypergeometric (the number of
+right-steps in a sample of size $t$ drawn without replacement from
+$n-1$ rights and $n$ ups), with mean
+$t\,\frac{n-1}{2n-1} \geq \frac{t}{2} - \frac{1}{2}$.
+By Hoeffding's inequality for sampling without
+replacement~\cite{hoeffding1963}, $\tau_t$ obeys the binomial Chernoff
+bound:
+\[
+P_n\Bigl(\tau_t \leq \tfrac{t}{1+\alpha}\Bigr)
+\;\leq\; \exp\bigl(-2 t\,(\varepsilon_\alpha - O(1/t))^2\bigr),
+\qquad
+\varepsilon_\alpha = \tfrac12 - \tfrac{1}{1+\alpha}
+= \tfrac{\alpha - 1}{2(\alpha+1)} > 0 .
+\]
+Choose $T_0$ so that the exponent is $\leq -ct$ for $t \geq T_0$ with
+$c = \varepsilon_\alpha^2$, and sum over $t > T$.
+\end{proof}
+
+\begin{theorem}[Path-count identification]\label{thm:zero}
+For every real $\alpha > 1$,
+\[
+\lim_{n \to \infty} \frac{a_\alpha(n)}{a_\infty(n)} = \sigma(\alpha),
+\qquad\text{with}\qquad
+\Bigl|\frac{a_\alpha(n)}{a_\infty(n)} - \sigma(\alpha)\Bigr|
+= O\!\left(\frac{\log^2 n}{n}\right).
+\]
+Consequently $a_\alpha(n) \sim C(\alpha)\, 4^n/\sqrt{\pi n}$ with
+$C(\alpha) = \sigma(\alpha)/2$.
+\end{theorem}
+
+\begin{proof}
+$a_\alpha(n)/a_\infty(n) = P_n(\text{survival})$.
+Let $A_T = \{s_t \geq 0 \text{ for } t \leq T\}$, a prefix event.
+Then
+\[
+\bigl|P_n(\text{surv}) - \sigma\bigr|
+\leq \bigl|P_n(A_T) - P(A_T)\bigr|
++ P_n\bigl(A_T \setminus \text{surv}\bigr)
++ P\bigl(A_T \setminus \{\text{surv. forever}\}\bigr).
+\]
+The first term is $O(T^2/n)$ by Lemma~\ref{lem:prefix}; the second is
+$\leq B e^{-cT}$ by Lemma~\ref{lem:bridgelate}; the third is
+$\leq B' \lambda^{T}$ by the free late-contact bound
+(Lemma~\ref{lem:chernoff} below, applied with contact level $-1$).
+Taking $T = \lceil K \log n \rceil$ with $K$ large enough that
+$e^{-cT} + \lambda^T = O(1/n)$ makes all three terms
+$O(\log^2 n / n)$.
+\end{proof}
+
+\begin{remark}
+The $O(\log^2 n / n)$ rate is consistent with the empirical
+$1/n$-convergence of the normalized counts
+$a_\alpha(n)\sqrt{\pi n}/4^n$ used by the numerical estimators
+of Section~\ref{sec:rational}.
+Theorem~\ref{thm:zero} requires no rationality: it defines
+$C(\alpha)$ for every real slope, so the regularity statements below
+concern a genuine function on $(1, \infty)$.
+\end{remark}
+
+\begin{remark}[The finite-size constant]\label{rem:finitesize}
+The true error is asymptotically $c_1(\alpha)/n$, and the constant is
+explicit: expanding the prefix weight of Lemma~\ref{lem:prefix} to
+first order,
+$2^T\binom{m-T}{k-r}/\binom{m}{k} = 1 + \bigl(\tfrac{T}{2} - D -
+\tfrac{D^2}{2}\bigr)/m + O(T^4/m^2)$ with $D = 2r - T$ (the
+$R$--$U$ imbalance; the term has mean zero, as it must), whence
+\[
+c_1(\alpha) \;=\; \tfrac12 \lim_{T \to \infty}
+E\Bigl[\mathbf{1}_{\{\text{surv} \leq T\}}
+\Bigl(\tfrac{T}{2} - D_T - \tfrac{D_T^2}{2}\Bigr)\Bigr]
+\;=\; \tfrac12\,E\Bigl[D_R + \tfrac{D_R^2 - R}{2};\ \text{ruin}\Bigr],
+\]
+the second form by optional stopping at the ruin time $R$ (both
+$D_t$ and $D_t^2 - t$ are martingales vanishing at $0$; uniform
+integrability holds by the exponential ruin-tail).
+For $\alpha = 3/2$ an exact dynamic program gives
+$c_1 = 0.622225\ldots$, matching the independently measured
+$n\cdot(\text{normalized count} - \sigma) \to 0.622$.
+A closed form would follow from the joint ruin-time/position
+generating function of the periodic chain; we leave this open.
+\end{remark}
+
+\begin{proposition}[Nonsingularity of the boundary system]
+\label{prop:nonsing}
+For every rational $p/q$, the $q \times q$ boundary system~\eqref{eq:boundary}
+(and its sharpened variant of
+Definition~\ref{def:sharp} below) is nonsingular, and its solution is
+the probabilistic ruin function.
+\end{proposition}
+
+\begin{proof}
+The space $V$ of solutions of the interior recursion that decay as
+$s \to \infty$ has dimension $q$: it is the stable subspace of the
+associated linear transfer cocycle, spanned by the modes
+$A_j^{(i)} t_i^s$ of the $q$ sub-unit master-equation roots (with
+polynomial corrections at multiple roots), whose count with
+multiplicity is $q$ by Proposition~\ref{prop:q-roots}.
+The true ruin function $\rho$ lies in $V$ (ruin probabilities tend to
+$0$ as $s \to \infty$ by~\eqref{eq:linbound} and the strong law) and
+attains the boundary values $1$.
+Suppose $h \in V$ vanishes at all $q$ absorbing boundary states.
+Extend $h$ by $0$ to the absorbing states; interior harmonicity makes
+$h(s_{t \wedge \text{abs}}, j_{t \wedge \text{abs}})$ a bounded
+martingale.
+Almost surely the walk is either absorbed (where $h = 0$) or
+$s_t \to \infty$ (where $h \to 0$ by decay), so dominated convergence
+gives $h \equiv 0$.
+Hence the evaluation map $V \to \mathbb{R}^q$ at the boundary is
+injective, therefore bijective: the system is nonsingular and its
+unique solution is $\rho$.
+The same argument applies verbatim to the sharpened barrier.
+\end{proof}
+
+\subsection{Two coupling lemmas}
+
+\begin{lemma}[Column comparison]\label{lem:columns}
+Let $\alpha = p/q$ in lowest terms and $\varepsilon > 0$.
+\begin{enumerate}
+\item[(a)] For every $m \geq 1$:
+  $\floor{(\alpha - \varepsilon)m} \leq \floor{\alpha m} - [\,q \mid m\,]$,
+  with equality whenever $\varepsilon m < 1/q$.
+\item[(b)] For every $m$ with $\varepsilon m < 1/q$:
+  $\floor{(\alpha + \varepsilon)m} = \floor{\alpha m}$.
+\item[(c)] For irrational $\alpha$ and any $x$ with $|x - \alpha| =
+  \varepsilon$: $\floor{x m} = \floor{\alpha m}$ for all
+  $m < m_*(\varepsilon) := \min\{m \geq 1 : \dnorm{\alpha m} \leq
+  \varepsilon m\}$, where $\dnorm{\cdot}$ is the distance to the nearest
+  integer; $m_*(\varepsilon) \to \infty$ as $\varepsilon \to 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The fractional part of $\alpha m$ lies in
+$\{0, 1/q, \ldots, (q-1)/q\}$ and vanishes exactly when $q \mid m$.
+Subtracting $\varepsilon m > 0$ from an integer drops the floor by at
+least one; subtracting less than $1/q$ from a number with fractional
+part $\geq 1/q$ leaves the floor unchanged.
+(b) Adding $\varepsilon m < 1/q$ cannot push the fractional part
+($\leq (q-1)/q$) past $1$.
+(c) Immediate from the definition; $m_* \to \infty$ because
+$\dnorm{\alpha m} > 0$ for each fixed $m$.
+\end{proof}
+
+\begin{lemma}[Late-contact bound, free walk]\label{lem:chernoff}
+Fix $\alpha > 1$ and $\theta \in (0, \theta_0(\alpha))$, where
+$\theta_0$ is the positive root of
+$\lambda_\theta := \tfrac12(e^{-\theta\alpha} + e^{\theta}) = 1$.
+Then for every $c \geq 0$ and $T \geq 1$,
+\[
+P\bigl(\exists\, t \geq T:\ s_t \leq c\bigr)
+\;\leq\; \frac{e^{\theta(c - \alpha + 1)}}{1 - \lambda_\theta}\;
+\lambda_\theta^{\,T}.
+\]
+The same bound holds for any gap process whose allowance differs from
+\eqref{eq:gap} by a bounded amount $b$, with $c$ replaced by $c + b$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:linbound}, $s_t \leq c$ implies
+$Y_t := \alpha\tau_t - u_t \leq c - \alpha + 1$; $Y_t$ is an i.i.d.\
+sum with increments $+\alpha$ or $-1$, each with probability
+$\tfrac12$, and $E\,e^{-\theta\zeta} = \lambda_\theta < 1$ for small
+$\theta > 0$ since
+$\frac{d}{d\theta}\lambda_\theta|_{0} = \tfrac12(1 - \alpha) < 0$.
+Markov's inequality and the geometric series over $t \geq T$ give the
+claim.
+\end{proof}
+
+Since every column (right-step) consumes at least one coin flip,
+``after column $M$'' implies $t \geq M$, and
+Lemma~\ref{lem:chernoff} applies with $T = M$.
+
+%======================================================================
+\section{One-sided regularity and the pure-jump structure}\label{sec:regularity}
+%======================================================================
+
+\subsection{Left limit: the sharpened-barrier system}
+
+\begin{definition}\label{def:sharp}
+For $\alpha = p/q$, the \emph{sharpened system} is the periodic walk
+with gap process
+$\tilde s_t = \floor{\alpha(\tau_t+1)} - [\,q \mid (\tau_t+1)\,] - u_t$,
+i.e.\ the original walk with the absorbing barrier raised by one unit
+in the columns $q \mid m$ (phase $0$).
+Write $\tilde\sigma(p/q)$ for its survival probability and
+$\tilde\rho(s, j)$ for its ruin probabilities.
+\end{definition}
+
+\begin{proposition}\label{prop:sharp-solve}
+$\tilde\rho$ satisfies the same interior recursion as $\rho$, with the
+same sub-unit master-equation roots $t_i$ and phase amplitudes
+$A_j^{(i)}$ of~\eqref{eq:amplitudes}; the boundary system~\eqref{eq:boundary} changes in exactly
+one row: the phase-$0$ condition $\sum_i c_i A_0^{(i)}/t_i = 1$ is
+replaced by $\sum_i c_i A_0^{(i)} = 1$ (absorption at level $0$
+instead of $-1$).
+Consequently $\tilde\sigma(p/q) = 1 - \tilde\rho(s_0, j_0)$ is
+algebraic.
+For $q = 1$ the system collapses to $\tilde\rho(s) = \rho^{\,s}$.
+\end{proposition}
+
+\begin{proof}
+The interior recursion (conditioning on one coin flip) is untouched by
+the barrier modification, so the exponential ansatz and the master
+equation are unchanged.
+The absorbing states are $s = -1$ at phases $j \neq 0$ and $s = 0$ at
+phase $0$, giving the stated $q$ boundary rows; nonsingularity and the
+probabilistic identification follow from
+Proposition~\ref{prop:nonsing}.
+For $q = 1$: the single condition $\tilde\rho(0) = 1$ with
+$\tilde\rho(s) = c\,t^s$, $t = \rho$, forces $c = 1$.
+\end{proof}
+
+\begin{theorem}[Left limit]\label{thm:left}
+For every rational $p/q$ with $p > q \geq 1$, $\gcd(p,q) = 1$:
+\[
+\lim_{\varepsilon \to 0^+} \sigma(p/q - \varepsilon)
+= \tilde\sigma(p/q),
+\qquad\text{with}\qquad
+0 \leq \tilde\sigma - \sigma(p/q - \varepsilon)
+\leq A\,\lambda^{\,1/(q\varepsilon)}
+\]
+for explicit $A, \lambda < 1$ depending only on $p/q$.
+Hence $C^-(p/q) = \tfrac12\bigl(1 - \tilde\rho(s_0, j_0)\bigr)$ and
+the jump
+$J(p/q) = \tfrac12\bigl(\tilde\rho(s_0,j_0) - \rho(s_0,j_0)\bigr)$ is
+algebraic.
+\end{theorem}
+
+\begin{proof}
+Couple all walks on the same coin flips.
+By Lemma~\ref{lem:columns}(a), $s^{(\varepsilon)}_t \leq \tilde s_t$
+pointwise, so $\sigma(p/q - \varepsilon) \leq \tilde\sigma$; the left
+limit (which exists by monotonicity of $\sigma$ and is independent of
+the approach) is $\leq \tilde\sigma$.
+
+For the reverse inequality, set $M = \floor{1/(q\varepsilon)}$.
+By Lemma~\ref{lem:columns}(a) the two gap processes coincide while
+$\tau_t < M$.
+On the event $\{\tilde s \text{ survives}\} \setminus
+\{s^{(\varepsilon)} \text{ survives}\}$, ruin of $s^{(\varepsilon)}$
+occurs at some time $t$ with $\tau_t \geq M$, at which moment
+$\tilde s_t \leq \varepsilon \tau_t + 1$
+(the two allowances differ by at most $\varepsilon m + 1$ at column
+$m$).
+Partition the columns into dyadic blocks $\tau \in [2^i M, 2^{i+1} M)$:
+on block $i$ the defect is at most $2^{i+1}\varepsilon M + 1 \leq
+2^{i+1}/q + 1$, while $t \geq 2^i M$.
+Lemma~\ref{lem:chernoff} bounds the probability of block-$i$ contact by
+$B\,e^{\theta(2^{i+1}/q + 1)}\lambda_\theta^{\,2^i M}$.
+Choosing $\theta$ with $e^{2\theta/q} \lambda_\theta^{M} < 1$ (possible
+for $M \geq M_0(\theta)$), the sum over $i$ is dominated by a constant
+multiple of its first term, giving the bound
+$A \lambda_\theta^{\,M}$.
+\end{proof}
+
+\begin{corollary}[Integer slopes]\label{cor:integer}
+$1 - 2\,C^-(k) = \rho_k^{\,k}$, i.e.\
+$C^-(k) = (\tau_k - 1)/2$ and
+$J(k) = (\tau_k - 1)/(2\tau_k^{\,k+1}) \sim 2^{-(k+2)}$,
+where $\tau_k = 1/\rho_k$ is the multinacci constant.
+\end{corollary}
+
+\begin{proof}
+Proposition~\ref{prop:sharp-solve} with $q = 1$:
+$\tilde\rho(s_0) = \rho^{\,k}$ since $s_0 = k$; then
+$2 - \tau_k = \tau_k^{-k}$ (master equation) gives the stated forms.
+\end{proof}
+
+\subsection{Right flatness}
+
+\begin{theorem}[Right flatness]\label{thm:right}
+For every rational $p/q$ and $0 < \varepsilon < 1$:
+\[
+0 \;\leq\; \sigma(p/q + \varepsilon) - \sigma(p/q)
+\;\leq\; A\,\lambda^{\,1/(q\varepsilon)} .
+\]
+Consequently all one-sided right derivatives of $C$ at $p/q$ vanish:
+$C$ is flat to infinite order from the right.
+\end{theorem}
+
+\begin{proof}
+Monotonicity gives the left inequality.
+By Lemma~\ref{lem:columns}(b) the gap processes coincide while
+$\tau_t < M = \floor{1/(q\varepsilon)}$, so on
+$\{s^{(+\varepsilon)} \text{ survives}\} \setminus
+\{s \text{ survives}\}$ the unperturbed walk is ruined at a column
+$\geq M$ while carrying a bonus of at most $\varepsilon\tau + 1$;
+the dyadic-block argument of Theorem~\ref{thm:left} applies verbatim
+to the unperturbed walk's late contact, giving the bound.
+Flatness: $A e^{-\kappa/\varepsilon}/\varepsilon^n \to 0$ for every $n$,
+with $\kappa = |{\ln \lambda}|/q$.
+\end{proof}
+
+\begin{remark}
+The same argument applied below the jump gives
+$\tilde\sigma - \sigma(p/q - \varepsilon) \leq A\lambda^{1/(q\varepsilon)}$
+(Theorem~\ref{thm:left}): the approach to the \emph{left limit} is also
+exponentially fast.
+Near each rational, $C$ is therefore a two-level step function up to
+exponentially small corrections --- consistent with the geometric
+convergence (in $K$) of the continued-fraction ladders observed
+numerically.
+\end{remark}
+
+\subsection{Continuity at irrationals}
+
+\begin{theorem}\label{thm:irrational}
+$\sigma$ (hence $C$) is continuous at every irrational $\alpha$, with
+\[
+|\sigma(x) - \sigma(\alpha)| \;\leq\; A\,\lambda^{\,m_*(|x - \alpha|)},
+\]
+$m_*$ as in Lemma~\ref{lem:columns}(c).
+If $\alpha$ has Diophantine type $\kappa$ (i.e.\
+$\dnorm{\alpha m} \geq c\,m^{1-\kappa}$), then
+$m_*(\varepsilon) \geq (c/\varepsilon)^{1/\kappa}$ and the modulus is
+stretched-exponential; for bounded type (e.g.\ quadratic irrationals),
+$|\sigma(x) - \sigma(\alpha)| \leq A\,\lambda^{\,c/\sqrt{\varepsilon}}$.
+\end{theorem}
+
+\begin{proof}
+Identical coupling: the words agree up to column $m_*$, the defect/bonus
+beyond column $m$ is at most $\varepsilon m + 1$, and the dyadic
+late-contact argument gives the bound.
+\end{proof}
+
+\subsection{The pure-jump structure}
+
+We now show that the jumps are \emph{all} there is: the
+Lebesgue--Stieltjes measure of $C$ has no continuous component.
+The proof combines the two-sided exponential flatness with Dirichlet's
+approximation theorem; the decisive cancellation is that at scale
+$\delta = 1/(qQ)$ the flatness exponent $1/(q\delta)$ equals $Q$,
+\emph{uniformly in the denominator} $q$.
+
+\begin{lemma}[Uniform flatness constants]\label{lem:uniform}
+Let $[\alpha_0, \beta_0] \subset (1, \infty)$ be compact.
+There exist $A < \infty$ and $\lambda < 1$ such that for every rational
+$p/q \in [\alpha_0, \beta_0]$ and every $\varepsilon > 0$,
+\[
+C(p/q + \varepsilon) - C(p/q) \;\leq\; A\,\lambda^{1/(q\varepsilon)},
+\qquad
+C^-(p/q) - C(p/q - \varepsilon) \;\leq\; A\,\lambda^{1/(q\varepsilon)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Inspect the proofs of Theorems~\ref{thm:left} and~\ref{thm:right} with
+$M = \floor{1/(q\varepsilon)}$.
+Fix $\theta \in (0, \theta_0(\alpha_0))$ once for the whole interval;
+since $\lambda_\theta(\alpha) = \tfrac12(e^{-\theta\alpha} + e^\theta)$
+is decreasing in $\alpha$, the value
+$\lambda := \lambda_\theta(\alpha_0) < 1$ bounds it for all slopes in
+the interval, and the prefactor of Lemma~\ref{lem:chernoff} is bounded
+by $B = e^{\theta}/(1-\lambda)$ uniformly (slopes are bounded).
+In the dyadic-block sum the block-$i$ defect is at most
+$2^{i+1}\varepsilon M + 1 \leq 2^{i+1}/q + 1 \leq 2^{i+1} + 1$, so the
+sum is dominated by
+$B e^{\theta} \sum_i (e^{2\theta} \lambda^{M})^{2^i}
+\leq 2 B e^{\theta} e^{2\theta} \lambda^{M}$
+whenever $e^{2\theta}\lambda^{M} \leq \tfrac12$, i.e.\ for
+$M \geq M_0(\theta, \lambda)$ --- a uniform threshold.
+For $M < M_0$ the left-hand sides are at most the total variation
+$\tfrac12$, absorbed by enlarging $A$ to
+$\max(2Be^{3\theta}, \tfrac12 \lambda^{-M_0})$.
+\end{proof}
+
+\begin{theorem}[Pure jump structure]\label{thm:purejump}
+The continuous part of the Lebesgue--Stieltjes measure of $C$ vanishes
+on $(1, \infty)$: for all $1 < \alpha < \beta$,
+\[
+C(\beta) - C(\alpha) \;=\; \sum_{r \in (\alpha, \beta] \cap \mathbb{Q}}
+J(r) .
+\]
+In particular $C' = 0$ Lebesgue-almost everywhere, and $C$ is the
+distribution function of the purely atomic measure
+$\sum_{p/q} J(p/q)\,\delta_{p/q}$ with the algebraic weights of
+Theorem~\ref{thm:left}.
+\end{theorem}
+
+\begin{proof}
+Write $\mu_C = \mu_{\mathrm{atom}} + \mu_{\mathrm{cont}}$ with
+$\mu_{\mathrm{atom}} = \sum_r J(r)\delta_r$ ($C$ is monotone and
+right-continuous, so this is the usual decomposition; the atoms sit at
+the rationals by Theorems~\ref{thm:left}--\ref{thm:irrational}).
+Fix a compact $[\alpha_0, \beta_0] \subset (1,\infty)$ and let
+$A, \lambda$ be as in Lemma~\ref{lem:uniform}.
+
+Let $Q \geq 1$.
+By Dirichlet's approximation theorem, every $x \in [\alpha_0, \beta_0]$
+satisfies $|x - p/q| < 1/(qQ)$ for some rational $p/q$ with
+$q \leq Q$; hence the intervals
+$I_{p/q} = \bigl(p/q - \tfrac{1}{qQ},\; p/q + \tfrac{1}{qQ}\bigr)$,
+taken over rationals in $[\alpha_0 - 1, \beta_0 + 1]$ with $q \leq Q$,
+cover $[\alpha_0, \beta_0]$.
+There are at most $(\beta_0 - \alpha_0 + 2)\sum_{q \leq Q} q
+\leq c\,Q^2$ of them.
+
+Since $\mu_{\mathrm{cont}}$ has no atoms,
+\[
+\mu_{\mathrm{cont}}(I_{p/q})
+= \mu_{\mathrm{cont}}\bigl(I_{p/q} \setminus \{p/q\}\bigr)
+\leq \Bigl[C\bigl(\tfrac{p}{q} + \tfrac{1}{qQ}\bigr) - C\bigl(\tfrac{p}{q}\bigr)\Bigr]
++ \Bigl[C^-\bigl(\tfrac{p}{q}\bigr) - C\bigl(\tfrac{p}{q} - \tfrac{1}{qQ}\bigr)\Bigr]
+\;\leq\; 2A\,\lambda^{Q},
+\]
+where the final step uses Lemma~\ref{lem:uniform} with
+$\varepsilon = 1/(qQ)$, so that $1/(q\varepsilon) = Q$ ---
+\emph{independently of} $q$.
+Therefore
+\[
+\mu_{\mathrm{cont}}\bigl([\alpha_0, \beta_0]\bigr)
+\;\leq\; c\,Q^2 \cdot 2A\,\lambda^{Q}
+\;\xrightarrow[Q \to \infty]{}\; 0 .
+\]
+Exhausting $(1,\infty)$ by compacts gives $\mu_{\mathrm{cont}} = 0$.
+The a.e.\ vanishing derivative follows since a monotone pure-jump
+function has $C' = 0$ off the (countable) atom set union a Lebesgue-null
+set.
+\end{proof}
+
+\begin{remark}
+A numerical sum rule is the quantitative
+shadow of Theorem~\ref{thm:purejump}: on $(27/20, 29/20]$ the exact
+jumps with $q \leq 60$ account for $95.10\%$ of $\Delta C$, and the
+extrapolated tail matches the remainder to $6.6 \times 10^{-6}$.
+Note that flatness alone does not imply the theorem --- Minkowski's
+question-mark function is flat at every rational yet continuous; the
+covering argument needs the \emph{quantitative} uniform rate of
+Lemma~\ref{lem:uniform}.
+\end{remark}
+
+%======================================================================
+\section{The size of the jumps}\label{sec:jumps}
+%======================================================================
+
+\subsection{The exact decay rate}
+
+\begin{theorem}[Contact rate]\label{thm:rate}
+For $\alpha > 1$ let
+\[
+\mu(\alpha) \;=\; \inf_{0 < e^\theta < 2}
+\frac{e^{-\theta\alpha}}{2 - e^{\theta}}
+\;=\; \frac{(\alpha+1)^{\alpha+1}}{2^{\alpha+1}\,\alpha^{\alpha}},
+\qquad e^{\theta^*} = \frac{2\alpha}{\alpha + 1},
+\]
+and for $c_0 \geq 0$ let
+$K_m = \{\exists\, t:\ \tau_t = m,\ s_t \leq c_0\}$ be the event that
+the gap drops to $c_0$ or below while in column $m$.
+Then
+\[
+P(K_m) \;\leq\; e^{\theta^*(c_0 + 1)}\,\mu(\alpha)^{\,m+1},
+\qquad
+P\bigl(K_m \cap \{\text{survival}\}\bigr) \;\geq\;
+\mu(\alpha)^{\,m}\, e^{-c\sqrt{m}} \quad (m \geq m_0),
+\]
+so $\lim_m \frac{1}{m}\log P(K_m \cap \{\text{survival}\}) = \log
+\mu(\alpha)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bound.}
+The up-steps between consecutive right-steps are i.i.d.\
+$\mathrm{Geom}(\tfrac12)$ variables $G_j$ ($P(G = g) = 2^{-g-1}$,
+$E e^{\theta G} = 1/(2 - e^\theta)$ for $e^\theta < 2$).
+The gap while in column $m$ is $\floor{\alpha(m+1)} - u$, so $K_m$
+forces $U_{m+1} := G_1 + \cdots + G_{m+1} \geq \alpha(m+1) - 1 - c_0$.
+Markov's inequality with $e^{\theta U}$ gives
+$P(K_m) \leq e^{\theta(c_0 + 1)}\bigl[e^{-\theta\alpha}/(2 -
+e^\theta)\bigr]^{m+1}$; optimize $\theta = \theta^*$.
+
+\emph{Lower bound.}
+Let $Q$ retile the first $m+1$ inter-arrival variables as
+$\mathrm{Geom}$ with mean $\alpha$ (success probability
+$1/(1+\alpha)$ --- precisely the $\theta^*$-tilt of
+$\mathrm{Geom}(\tfrac12)$), leaving the rest of the randomness
+untouched.
+On any event where $U_{m+1} \leq \alpha(m+1) + K\sqrt{m}$ the
+Radon--Nikodym derivative satisfies
+$dP/dQ \geq \mu(\alpha)^{m+1} e^{-\theta^* K\sqrt{m}}$.
+Under $Q$ the column increments $r_j - G_j$ have mean zero and finite
+variance, and we exhibit a $Q$-scenario of probability
+$\geq e^{-c'\sqrt{m}}$ inside $K_m \cap \{U \leq \alpha(m+1) +
+K\sqrt{m}\}$ with survival up to column $m$:
+force $G_j = 0$ for the first $k_0 = \lceil c_1\sqrt{m}\rceil$ columns
+($Q$-cost $(1+\alpha)^{-k_0}$), lifting the gap to height
+$\asymp \sqrt{m}$; by Kolmogorov's inequality the zero-drift middle
+section stays positive with probability $\geq \tfrac12$ for a suitable
+$c_1$; finally force $\asymp \sqrt{m}$ heavy columns at the end to
+bring the gap back below $c_0$ at column $m$ ($Q$-cost again
+$e^{-c''\sqrt{m}}$).
+After column $m$ the original measure resumes; survival from a
+bounded gap costs a further constant factor
+$\sigma_{\min}(\alpha) > 0$ (force a bounded number of right-steps,
+then Lemma~\ref{lem:chernoff}).
+Combining, $P(K_m \cap \text{survival}) \geq
+E_Q[\mathbf{1}\,dP/dQ]\,\sigma_{\min} \geq \mu^{m} e^{-c\sqrt{m}}$.
+\end{proof}
+
+\begin{corollary}[Jump decay]\label{cor:jumpdecay}
+For every rational $p/q$ in a compact slope interval,
+\[
+c_1\, e^{-c\sqrt{q}}\;\mu(p/q)^{\,q}
+\;\leq\; J(p/q) \;\leq\;
+c_2\, \mu(p/q)^{\,q},
+\]
+i.e.\ $J(p/q) = \mu(p/q)^{\,q\,(1 + o(1))}$.
+In particular the jump series $\sum J$ converges geometrically in $q$
+and the pre-asymptotic plateau $J \approx c/q^2$ observed for small $q$
+must cross over to exponential decay (numerically at
+$q^* \sim (\alpha - 1)^{-2}$).
+\end{corollary}
+
+\begin{proof}
+By the renewal formula (a one-row Sherman--Morrison perturbation of
+the boundary system~\eqref{eq:boundary}, cf.\
+Proposition~\ref{prop:sharp-solve}),
+$J = H_0 (1 - \rho(0,0))/(2 h(0,0))$, where $H_0$ is the probability
+of absorption at the phase-$0$ boundary state, $h(0,0) \in
+[\tfrac12, 1]$, and $1 - \rho(0,0) \in (\sigma_{\min}, 1)$.
+Absorption at phase $0$ requires the gap to reach $-1$ in a column
+divisible by $q$, the first opportunity being column $q$; so
+$H_0 \leq \sum_{j \geq 1} P(K_{jq}) \leq B \mu^{q}$ by
+Theorem~\ref{thm:rate} (upper), and
+$H_0 \geq P(K_q \cap \text{ruin in column } q)
+\geq \mu^{q} e^{-c\sqrt{q}}$ by the lower construction with a final
+forced dip below $-1$ within column $q$.
+\end{proof}
+
+\subsection{The jump as a ballot number}
+
+The renewal formula used in Corollary~\ref{cor:jumpdecay} expresses the
+jump through $H_0$, the probability that the free walk is absorbed at the
+phase-$0$ boundary state, i.e.\ that its first ruin happens in a column
+$x$ with $q \mid x$.
+This probability is a lattice path count, and at the first phase-$0$
+column it is a ballot number.
+Write $\mathrm{DP}_\alpha(x)$ for the number of monotone lattice paths
+from $(1,0)$ to $(x, \floor{\alpha x})$ that stay weakly below the
+staircase $m \mapsto \floor{\alpha m}$ (the quantity studied
+in~\cite{PopelkaBeattyBallot2026}).
+
+\begin{lemma}[First ruin in a column]\label{lem:firstruin}
+Let $F_x$ be the probability that the first ruin of the free walk of
+slope $\alpha$ occurs in column $x$. Then
+\[
+F_x \;=\; \mathrm{DP}_\alpha(x)\; 2^{-(x + \floor{\alpha x})} .
+\]
+For $\alpha = p/q$ in lowest terms and $x = q$,
+\[
+F_q \;=\; \frac{(p+q-1)!}{p!\,q!}\; 2^{-(p+q)}
+\;=\; \frac{1}{q}\binom{p+q-1}{p}\, 2^{-(p+q)} .
+\]
+\end{lemma}
+
+\begin{proof}
+A coin-flip sequence whose first ruin happens in column $x$ consists of
+$x - 1$ right-steps and $\floor{\alpha x} + 1$ up-steps, the last flip
+being the up-step that takes the gap to $-1$; every proper prefix keeps
+the gap nonnegative, i.e.\ the lattice point $(m, u)$ reached after
+$m - 1$ right-steps and $u$ up-steps satisfies $u \leq \floor{\alpha m}$.
+Removing the final up-step is a bijection onto the paths counted by
+$\mathrm{DP}_\alpha(x)$, and each flip sequence has probability
+$2^{-(x-1)-(\floor{\alpha x}+1)}$.
+For $\alpha = p/q$ and $x = q$ the endpoint is $(q, p)$ with
+$\gcd(p,q) = 1$, and on lattice points the staircase $\floor{px/q}$
+coincides with the constraint $y \leq px/q$.
+Since $(0,1)$ lies above that line, every path from $(0,0)$ to $(q,p)$
+weakly below it starts with a right-step, so their number equals
+$\mathrm{DP}_{p/q}(q)$; by the cycle
+lemma~\cite[Thm.~10.4.1]{Krattenthaler2015} that number is
+$\frac{1}{p+q}\binom{p+q}{p} = \frac{(p+q-1)!}{p!\,q!}$.
+\end{proof}
+
+\begin{theorem}[Ballot form of the jump]\label{thm:ballotjump}
+For every rational $p/q > 1$ in lowest terms,
+\[
+J(p/q) \;=\; \kappa(p/q)\;\frac{(p+q-1)!}{p!\,q!}\;2^{-(p+q)}\;
+\bigl(1 + \varepsilon(p/q)\bigr),
+\qquad
+\kappa(p/q) = \frac{1 - \rho(0,0)}{2\,h(0,0)}
+\in \Bigl[\frac{\sigma_{\min}}{2},\; 1\Bigr],
+\]
+where $\rho(0,0)$ is the ruin probability from the dip state (gap $0$,
+phase $0$), $h(0,0)$ the probability of absorption at the phase-$0$
+boundary from that state (both algebraic, as in the renewal formula),
+and $0 \leq \varepsilon(p/q) \leq B\, q^{3/2}\mu(p/q)^{q}$ uniformly on
+compact slope intervals.
+Consequently, with $\alpha = p/q$,
+\[
+J(p/q) \;=\; \kappa(p/q)\;
+\frac{\mu(\alpha)^{q}}{\sqrt{2\pi\,\alpha(\alpha+1)}}\;
+q^{-3/2}\,\bigl(1 + O(q^{-1})\bigr),
+\]
+so $J(p/q) \asymp q^{-3/2}\mu(p/q)^{q}$: the polynomial prefactor left
+open in Corollary~\ref{cor:jumpdecay} is exactly $q^{-3/2}$.
+\end{theorem}
+
+\begin{proof}
+By the renewal formula, $J = H_0\,(1-\rho(0,0))/(2h(0,0))$ with
+$H_0 = \sum_{j \geq 1} F_{jq}$.
+Lemma~\ref{lem:firstruin} gives the $j = 1$ term.
+Ruin in column $jq$ forces the gap to touch $0$ in that column, so
+$F_{jq} \leq P(K_{jq})$ with $c_0 = 0$, and the upper bound of
+Theorem~\ref{thm:rate} gives $\sum_{j \geq 2} F_{jq} \leq B'\mu^{2q}$;
+dividing by the closed form $F_q \geq c\,\mu^{q} q^{-3/2}$ (Stirling,
+below) yields the bound on $\varepsilon$.
+The bounds on $\kappa$ are those recorded in the proof of
+Corollary~\ref{cor:jumpdecay}: from the dip state the very next flip is
+a ruinous up-step with probability $\tfrac12$, so $h(0,0) \geq \tfrac12$,
+while $1 - \rho(0,0) \geq \sigma_{\min}$.
+Finally, Stirling's formula for $\binom{p+q}{p}$ with $p = \alpha q$
+gives $\binom{p+q}{p}2^{-(p+q)} = \mu(\alpha)^{q}\,
+(2\pi q\,\alpha/(1+\alpha))^{-1/2}(1 + O(q^{-1}))$, and dividing by
+$p + q = (1+\alpha)q$ produces the stated constant, since
+$(1+\alpha)\sqrt{\alpha/(1+\alpha)} = \sqrt{\alpha(1+\alpha)}$.
+\end{proof}
+
+\begin{remark}[Tilt identity]\label{rem:tilt}
+Under the tilted measure $Q$ of Theorem~\ref{thm:rate} (up-steps per
+column geometric with mean $\alpha$), the likelihood ratio $dP/dQ$ on the
+event $\{$first ruin in column $x\}$ is exactly
+$\mu^{x}\,\frac{2}{1+\alpha}\,e^{-\theta^*(1 - \{\alpha x\})}$, because
+the total number of up-steps at that moment is $\floor{\alpha x} + 1$.
+Hence $F_x = \mu^{x}\,\frac{2}{1+\alpha}\,e^{-\theta^*(1-\{\alpha x\})}\,
+Q(\tau = x)$, and at $x = q$, where $e^{\theta^*} = 2\alpha/(1+\alpha)$
+cancels the prefactor, $Q(\tau = q) = \alpha\,F_q\,\mu^{-q}
+\to \sqrt{\alpha/(2\pi(1+\alpha))}\;q^{-3/2}$: the local first-passage
+probability of the zero-drift column walk at the end of a period is a
+ballot number in disguise.
+The identity was verified to $47$ digits by exact dynamic programming
+for six slopes and all columns $x \leq 96$.
+\end{remark}
+
+Numerically, $J/F_q = \kappa(1+\varepsilon)$ decreases along the
+Fibonacci convergents from $0.383$ at $8/5$ to $0.2686$ at $144/89$,
+and along the $\sqrt2$ convergents from $0.292$ at $17/12$ to $0.2110$
+at $239/169$; the ballot factor $F_q\,q^{3/2}\mu^{-q}$ equals $0.19375$
+at $377/233$ against the limit $(2\pi\varphi(\varphi+1))^{-1/2} =
+0.19383$, and $0.21590$ at $3363/2378$ against
+$(2\pi\sqrt2(\sqrt2+1))^{-1/2} = 0.21591$.
+
+\subsection{Numerical checks}
+
+The closed form of Theorem~\ref{thm:left} was tested against one-sided
+ladder extrapolations at 25 rationals (the continued-fraction ladders of Section~\ref{subsec:kinks}); it agrees within each measurement's accuracy,
+down to $6 \times 10^{-11}$ at $8/5$ and $4 \times 10^{-9}$ at $5/3$.
+Exact example: for $3/2$ (sub-unit roots $0.43691$, $0.71974$, both
+real),
+\[
+J(3/2) = 0.0272922840\ldots,
+\qquad
+64x^6 - 896x^5 + 4336x^4 - 7688x^3 + 2100x^2 - 528x + 13 = 0 .
+\]
+
+The exponential rates of Theorems~\ref{thm:left}--\ref{thm:right} are
+visible as geometric convergence of the CF-extension ladders
+$x_K \to p/q$ (where $\varepsilon_K = 1/(q\,q_K)$, so
+$\lambda^{1/(q\varepsilon)} = \lambda^{q_K}$): measured per-column
+contraction $\mu$ versus the per-flip Chernoff bound
+$\lambda_{\theta^*}$:
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+slope & measured $\mu$ (above-ladder, $q_K \leq 83$) & bound $\lambda_{\theta^*}$ \\
+\midrule
+$3/2$ & $0.929$--$0.934$ & $0.9801$ \\
+$5/3$ & $0.899$--$0.903$ & $0.9689$ \\
+$4/3$ & $0.955$--$0.960$ & $0.9898$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smallskip\noindent
+(The measured rates drift slowly upward with $K$, suggesting a nearby
+asymptotic value; all are comfortably below the proven per-flip bound.)
+The asymptotic contraction rates match the Cram\'er rate of
+Theorem~\ref{thm:rate}: after the empirical $q^{-3/2}$ prefactor
+correction, the ladders give $0.9532$ vs $\mu(3/2) = 0.95090$,
+$0.9212$ vs $\mu(5/3) = 0.91914$, $0.97878$ vs $\mu(4/3) = 0.97640$
+(all within $0.3\%$), and the exact jumps along the $\sqrt2$-convergent
+slopes $17/12 \to 239/169$ give
+$\mu_{\mathrm{emp}} = 0.96466$ vs $\mu(\sqrt2) = 0.964920$
+(within $2.7 \times 10^{-4}$).
+The polynomial prefactor $q^{-3/2}$ is identified exactly in
+Theorem~\ref{thm:ballotjump}.
+
+
+
+%======================================================================
+\section{The global picture: numerics, bounds, and the smooth envelope}
   \label{sec:fractal}
 %======================================================================
 
@@ -944,30 +1758,30 @@ slope $\alpha \in (1, \infty)$.
 Its basic properties are:
 
 \begin{enumerate}
-\item \textbf{Monotonicity:} $C$ is strictly increasing
-  (Lemma~\ref{lem:mono} proves the non-strict version at the walk
-  level).
-  A steeper barrier is easier to avoid, so more paths survive.
+\item \textbf{Monotonicity:} $C$ is strictly increasing: non-strictly
+  by Lemma~\ref{lem:mono} (a steeper barrier is easier to avoid, so
+  more paths survive), strictly because every rational carries a
+  positive jump (Theorem~\ref{thm:left}) and the rationals are dense.
 \item \textbf{Boundary values:} $C(1) = 0$ (barrier on the diagonal
   --- Catalan regime, certain ruin) and
   $\lim_{\alpha \to \infty} C(\alpha) = 1/2$ (no barrier).
 \item \textbf{Algebraic at rationals:} $C(p/q) \in \overline{\Q}$ for
   every rational $p/q > 1$ (Theorem~\ref{thm:algebraic}).
-\item \textbf{Left-jump hierarchy:} at every rational slope tested,
-  $C$ is continuous from the right but jumps from the left:
-  $C^-(p/q) := \lim_{\alpha \to (p/q)^-} C(\alpha) < C(p/q)$, with
-  jump magnitude governed by the denominator
-  (Section~\ref{subsec:kinks}).
-  At irrationals, the nearby jumps are small and $C$ appears
-  continuous.
+\item \textbf{Regularity:} at every rational $C$ is continuous from the
+  right and flat to infinite order (Theorem~\ref{thm:right}) but jumps
+  from the left, $C^-(p/q) < C(p/q)$, with an algebraic jump
+  (Theorem~\ref{thm:left}) of size $\asymp q^{-3/2}\mu(p/q)^q$
+  (Theorem~\ref{thm:ballotjump}); at every irrational $C$ is continuous
+  (Theorem~\ref{thm:irrational}); and $C$ is a pure jump function
+  (Theorem~\ref{thm:purejump}).
 \end{enumerate}
 
 The jump structure makes $C(\alpha)$ a ``devil's staircase''-like
 object, though it differs from the classical staircase in two ways:
 it is \emph{strictly} increasing (the classical devil's staircase is
 constant on a set of full measure), and it is \emph{not continuous} ---
-its singular structure includes a pure jump component supported on
-the rationals.
+its Lebesgue--Stieltjes measure is purely atomic, with the atoms at the
+rationals.
 Figure~\ref{fig:C-alpha} shows $C(\alpha)$ computed at rational
 slopes with denominators up to~$12$.
 
@@ -1196,20 +2010,18 @@ from the right but \emph{discontinuous from the left}:
 C^-(p/q) \;:=\; \lim_{\alpha \to (p/q)^-} C(\alpha)
 \;<\; C(p/q) \;=\; \lim_{\alpha \to (p/q)^+} C(\alpha).
 \]
-This was established computationally (June 2026) by evaluating the
+This is Theorem~\ref{thm:left} together with Theorem~\ref{thm:right}.
+Numerically the one-sided limits were first obtained by evaluating the
 boundary system of Section~\ref{sec:rational} along the two
 continued-fraction extension families
 $[a_0; a_1, \ldots, a_n, K]$ and $[a_0; a_1, \ldots, a_n{-}1, 1, K]$,
 which approach $p/q$ from opposite sides as $K \to \infty$, and
 cross-validating the one-sided values against the lattice-path counts
-themselves (agreement to ${\sim}6$ digits).%
-\footnote{Verification scripts:
-\texttt{docs/sessions/2026-06-11-tv-map-c-alpha-kinks/} in the
-companion repository. Since $C$ is monotone, the one-sided limits
-exist and do not depend on the approach family.}
-Earlier drafts of this paper described these singularities as kinks
-(corners); the corner appearance in coarse rational surveys is an
-artifact of secant slopes taken across the left jumps.
+themselves (agreement to ${\sim}6$ digits); since $C$ is monotone, the
+one-sided limits exist and do not depend on the approach family.
+Earlier drafts described these singularities as kinks (corners); the
+corner appearance in coarse rational surveys is an artifact of secant
+slopes taken across the left jumps.
 
 Measured jumps $J(p/q) = C(p/q) - C^-(p/q)$:
 
@@ -1242,15 +2054,14 @@ Three observations:
   diverges.
   The jump law must therefore decay below $c/q^2$ for typical
   rationals (deeper continued fractions).
-  The companion note~\cite{regularity-note} identifies it exactly:
+  Theorem~\ref{thm:ballotjump} identifies it exactly:
   $J(p/q) = \kappa(p/q)\,\frac{(p+q-1)!}{p!\,q!}\,2^{-(p+q)}\,
   (1 + O(q^{3/2}\mu^q))$ with $\kappa(p/q) \in [\sigma_{\min}/2, 1]$
   algebraic --- the first-ruin probability at the end of the first
   period is a ballot number --- so that
   $J(p/q) \asymp q^{-3/2}\mu(p/q)^{q}$ and the $c/q^2$ plateau above is
   pre-asymptotic.
-\item \textbf{Right flatness:} a coupling argument (companion
-  note~\cite{regularity-note}) gives
+\item \textbf{Right flatness:} a coupling argument (Theorem~\ref{thm:right}) gives
   $0 \leq C(p/q + \varepsilon) - C(p/q) \leq A\,e^{-\kappa/\varepsilon}$
   with explicit $\kappa > 0$: $C$ is flat to \emph{infinite order} from
   the right at every rational --- a Minkowski-question-mark-like
@@ -1278,37 +2089,23 @@ probability, while the value itself is governed by the first power
 ($C(k) = 1 - \rho_k$).
 Asymptotically $J(k) \sim 2^{-(k+2)}$.
 
-The integer formula is the $q = 1$ case of a \textbf{general closed
-form}.
-For $x = p/q - \varepsilon$ with $\varepsilon \to 0^+$, the Beatty
-allowance drops by exactly one unit, $\floor{x m} = \floor{(p/q)m} - 1$,
-precisely in the columns $q \mid m$ (where $\{(p/q)m\} = 0$); the
-left limit is therefore the constant of the \emph{same} periodic
-Sturmian walk with a sharpened absorbing barrier --- level $0$ at
-phase $j = 0$, level $-1$ at phases $j = 1, \ldots, q-1$.
-Writing $\tilde\rho(s, j)$ for the ruin probability of this modified
-system (same roots $t_i$ and amplitudes $A_j^{(i)}$ as
-in~\eqref{eq:amplitudes}, with the phase-$0$ boundary row of the
-system~\eqref{eq:boundary} replaced by
-$\sum_i c_i A_0^{(i)} = 1$):
-\[
-C^-(p/q) \;=\; \frac{1 - \tilde\rho(s_0, j_0)}{2},
-\qquad\text{hence}\qquad
-J(p/q) \;=\; \frac{\tilde\rho(s_0, j_0) - \rho(s_0, j_0)}{2}
-\]
-is algebraic for every rational slope.
-Verified against measured one-sided limits at all 25 tested
-rationals, with agreement down to $6 \times 10^{-11}$ where ladder
-extrapolations are sharpest ($8/5$, $5/3$).
-For $q = 1$ the modified system collapses to
-$\tilde\rho(s) = \rho^s$, recovering $1 - 2C^-(k) = \rho_k^k$.
-Example: $J(3/2) = 0.0272922840\ldots$ has minimal polynomial
-$64x^6 - 896x^5 + 4336x^4 - 7688x^3 + 2100x^2 - 528x + 13$.
+The integer formula is the $q = 1$ case of the general closed form of
+Theorem~\ref{thm:left}: for $x = p/q - \varepsilon$ the Beatty allowance
+drops by exactly one unit precisely in the columns $q \mid m$, so the left
+limit is the constant of the \emph{same} periodic Sturmian walk with the
+absorbing barrier raised to level $0$ in phase $0$
+(Definition~\ref{def:sharp}), and
+$J(p/q) = \tfrac12(\tilde\rho(s_0, j_0) - \rho(s_0, j_0))$ is algebraic for
+every rational slope.
+The closed form was verified against the measured one-sided limits at all
+25 tested rationals, with agreement down to $6 \times 10^{-11}$ where the
+ladder extrapolations are sharpest ($8/5$, $5/3$); for $q = 1$ the modified
+system collapses to $\tilde\rho(s) = \rho^s$, recovering
+$1 - 2C^-(k) = \rho_k^k$.
 
-At irrational $\alpha$, the same coupling argument proves continuity,
-with a stretched-exponential modulus governed by the Diophantine type
-of $\alpha$~\cite{regularity-note}; smoothness at irrationals is not
-claimed.
+At irrational $\alpha$ the same coupling argument proves continuity, with a
+stretched-exponential modulus governed by the Diophantine type of $\alpha$
+(Theorem~\ref{thm:irrational}); smoothness at irrationals is not claimed.
 
 \subsection{Approximation by convergents}
 
@@ -1715,6 +2512,15 @@ connections between areas that have been studied largely independently:
   determines the position-dependent step structure of the ruin
   problem, leading to the master equation.
 
+\item \textbf{Ruin theory $\leftrightarrow$ Regularity:}
+  The identification of $C$ with a survival probability
+  (Theorem~\ref{thm:zero}) turns questions about the function $C$
+  into coupling questions about one walk with a moving barrier; the
+  left jumps, the right flatness, the continuity at irrationals and the
+  pure-jump structure all follow from the fact that a perturbation of the
+  slope by $\varepsilon$ changes the barrier only from column
+  $1/(q\varepsilon)$ on.
+
 \item \textbf{Exact counts $\leftrightarrow$ Asymptotics:}
   The Beatty Ballot Theorem~\cite{PopelkaBeattyBallot2026} shows that
   exact ballot numbers $B(p,q)$ appear at convergent positions.
@@ -1727,7 +2533,9 @@ connections between areas that have been studied largely independently:
 
 \begin{enumerate}
 \item \textbf{Irrational slopes.}
-  What replaces the master equation for irrational~$\alpha$?
+  Theorem~\ref{thm:zero} defines $C(\alpha)$ as a survival probability
+  for every real $\alpha$, but what replaces the master equation as a
+  \emph{defining equation} for irrational~$\alpha$?
   For the golden ratio $\alpha = \varphi$, the Sturmian word is
   generated by the Fibonacci substitution $a \to ab$, $b \to a$.
   The transfer matrix product over Fibonacci-length segments satisfies
@@ -1769,6 +2577,21 @@ connections between areas that have been studied largely independently:
   Understanding this spectral geometry --- particularly its behavior as
   $q \to \infty$ along convergents of an irrational slope --- may
   illuminate the irrational-slope question.
+
+\item \textbf{The smooth envelope.}
+  Conjecture~\ref{conj:upper-bound}, $C(\alpha) \leq 1 - \rho_0(\alpha)$
+  with equality exactly at integers, is supported by every rational slope
+  with $q \leq 12$ but unproved; the unconditional bound of
+  Proposition~\ref{prop:upper-unconditional} misses it by one factor of
+  $\rho_0$ in the exponent.
+
+\item \textbf{Constants of the jump law.}
+  The algebraic factor $\kappa(p/q) = (1-\rho(0,0))/(2h(0,0))$ of
+  Theorem~\ref{thm:ballotjump} converges numerically along convergent
+  families ($\approx 0.267$ for $\varphi$, $\approx 0.211$ for
+  $\sqrt2$); a description of the limit $\kappa(\alpha)$ for irrational
+  $\alpha$, and a closed form for the finite-size constant $c_1(\alpha)$ of
+  Remark~\ref{rem:finitesize}, are open.
 \end{enumerate}
 
 %======================================================================
