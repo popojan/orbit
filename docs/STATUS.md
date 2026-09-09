@@ -26,6 +26,9 @@
 ### Paper revision — DONE (2026-09-09 evening, 3 commits)
 `lattice-paths-beatty-barrier.tex` (33 pp, compiles clean): new §7.2 column representation + Sparre Andersen series + Bizley jump ratio + values table; §8 proofs by termwise series comparison (explicit rate μ(p/q)); §9 collapsed into Theorem [Exact jump] with κ replaced by C⁻ and error √q μ^q; palindromic remark fixed; κ(α) open item closed. Framing: Sparre Andersen (Feller II XII.7) for σ, Bizley 1954 / Banderier–Wallner Thm 2.1 for the jump, Gerber–Shiu–Dickson risk model with real premium rate for the Beatty staircase.
 
+### Paclet
+New module `Orbit/Kernel/BeattyBarrier.wl` (test-first, 30 tests, suite 497/497): `BeattyBarrierConstant`, `BeattyBarrierJump`, `BizleyCount`, `BizleyGeneratingFunction`; `BeattyBallotCount`/`BeattyBallotQ` moved from PellEquation.wl unchanged (ballot convention ⌊x/α⌋ kept, barrier functions use the paper's slope α > 1; bridge a_α(n) = BeattyBallotCount[1/α, {n,n}]).
+
 ### Open
 Deterministic E[α*] (rational sum converges only like Q^{−1/2}; MC value kept in the paper). Release/PDF for the revised paper (Jan's call; PDFs are not committed).
 

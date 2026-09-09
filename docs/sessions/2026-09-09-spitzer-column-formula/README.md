@@ -233,6 +233,21 @@ Verdict: beyond one worked example (3/2, cross-checked exactly in script 05) the
 numbers, not structure. If exact polynomials are wanted for more slopes, the right route is
 RootReduce on the paper's exact C and C⁻ (boundary systems), not LLL.
 
+## 11. Paclet module `Orbit/Kernel/BeattyBarrier.wl` (test-first, 497/497)
+
+`BeattyBarrierConstant[α]` (Sparre Andersen series; `"Barrier" -> "Strict"` gives C⁻;
+`Method -> "DynamicProgramming"` is an independent column DP), `BeattyBarrierJump[p/q]`,
+`BizleyCount[p/q, k]`, `BizleyGeneratingFunction[p/q, t]`. `BeattyBallotCount` and
+`BeattyBallotQ` moved here verbatim from PellEquation.wl.
+
+**Convention decision:** the ballot functions keep the staircase ⌊x/α⌋ (paper
+`beatty-ballot.tex`, hits at convergent numerators; 67 session scripts use it); the barrier
+functions take the barrier paper's slope α > 1 with y ≤ ⌊αx⌋. Flipping the ballot convention
+would be a one-line change (S = Floor[alpha x]) but a pure relabeling α ↔ 1/α, no semantic
+content; the only genuine semantic fact is that the *diagonal* endpoint (n,n) is unreachable for
+slope ≤ 1, which is a property of the target, not of the parameter. Bridge documented in the
+module header: a_α(n) = BeattyBallotCount[1/α, {n, n}].
+
 ## Adversarial notes
 
 - The Sparre Andersen identity is textbook; the contribution is the column representation
