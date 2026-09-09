@@ -21,344 +21,386 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{Number-Theoretic Coincidences in the Great Pyramids of Giza}
+\title{Number-Theoretic Coincidences in the Giza Pyramids:\\
+An Evaluation with Uncertainties}
 \author{Jan Popelka}
-\date{December 2025}
+\date{Version 0.2.0 --- September 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-The three pyramids at Giza exhibit remarkable number-theoretic patterns in their dimensional ratios. We demonstrate that their height-to-base ratios correspond to three consecutive convergents of $\sqrt{\varphi}/2$, where $\varphi = (1+\sqrt{5})/2$ is the golden ratio. Furthermore, we show that the dimensions of Khufu's pyramid encode the fundamental solution to a Pell equation and form a Dedekind cut approximating $\sqrt{7/11}$.
+The height-to-base ratios usually quoted for the three Giza pyramids, $7/11$,
+$2/3$ and $5/8$, are three consecutive convergents of $\sqrt{\varphi}/2$, the
+ratio of the ``golden'' (Kepler) pyramid, and Khufu's dimensions $280 \times 440$
+cubits satisfy $280 \cdot 440 + 1 = 351^2$, i.e.\ $(351, 440)$ solves
+$x^2 - \frac{7}{11}y^2 = 1$. This note evaluates both observations against
+Petrie's 1883 survey with its stated uncertainties. The results are negative.
+Khufu's and Khafre's ratios are exactly reproduced, with zero free parameters,
+by the attested Egyptian slope unit, the \emph{seked}, at $5\tfrac12$ and
+$5\tfrac14$ palms; Petrie's data cannot distinguish $7/11$ from $2/\pi$ or from
+$\sqrt{\varphi}/2$. Menkaure's ratio is $0.617$--$0.622$ on Petrie's own numbers
+(base $201.4$ cubits, not $200$), so the third ``convergent'' $5/8$ is a
+rounding artefact, and without it the remaining pair $2/3, 7/11$ is equally a
+convergent pair of $2/\pi$. The consecutive-convergent property is equivalent to
+the target lying in the interval $(12/19, 7/11)$ and carries no information
+about which constant, if any, was intended. The Pell coincidence reduces to
+$7 \cdot 11 = 9^2 - 4$: the fundamental unit of $\mathbb{Q}(\sqrt{77})$ is
+$(9 + \sqrt{77})/2$, whose cube is $351 + 40\sqrt{77}$, so $k = 40$ is the
+unique scale making $h \cdot b + 1$ a square; given the seked, this is a single
+coincidence of probability roughly one in ten, and the other two pyramids fail
+the same test. The arithmetic is correct; its evidential weight about the
+builders' intentions is negligible.
 \end{abstract}
 
-\section{The Golden Pyramid}
+\section{Introduction}
 
-Consider a pyramid with a square base of side length $2$ and slant height equal to the golden ratio $\varphi$. We call this the \emph{golden pyramid} or \emph{Kepler pyramid}.
+Version 0.1.0 of this note (December 2025) presented two observations as
+``remarkable'': that the ratios $2/3$, $5/8$, $7/11$ are consecutive convergents
+of $\sqrt{\varphi}/2$, and that $(351, 440)$ is the fundamental solution of a
+Pell-type equation with coefficient $7/11$. Both statements are true as
+arithmetic. What was missing, as Tom Heinzl pointed out in answer to the
+author's question on the History of Science and Mathematics Stack
+Exchange~\cite{hsm-giza}, were error bars, the standard literature
+(Herz-Fischler~\cite{herzfischler2000}, Livio~\cite{livio2002},
+Rossi~\cite{rossi2004}), and a comparison with the one design mechanism that is
+actually attested in Egyptian sources, the seked. This version supplies all
+three and reverses the conclusion.
 
-\begin{proposition}[Height-to-base ratio of golden pyramid]
-If a pyramid has unit half-base and slant height $\varphi$, then its height-to-base ratio is $\sqrt{\varphi}/2$.
+\subsection{The golden pyramid}
+
+\begin{proposition}\label{prop:golden}
+A pyramid with unit half-base and slant height $\varphi = (1+\sqrt5)/2$ has
+height $\sqrt{\varphi}$ and height-to-base ratio $\sqrt{\varphi}/2 = 0.63601\ldots$
 \end{proposition}
 
 \begin{proof}
-Let $h$ denote the height and consider the right triangle formed by the half-base (length 1), height $h$, and slant height $\varphi$.
-
-By the Pythagorean theorem:
-\begin{align*}
-1^2 + h^2 &= \varphi^2 \\
-h^2 &= \varphi^2 - 1 \\
-h^2 &= \varphi \quad \text{(since $\varphi^2 = \varphi + 1$)} \\
-h &= \sqrt{\varphi}
-\end{align*}
-
-Therefore, the height-to-base ratio is:
-\[
-\frac{h}{b} = \frac{h}{2} = \frac{\sqrt{\varphi}}{2} \approx 0.6360098\ldots \qedhere
-\]
+By Pythagoras, $h^2 = \varphi^2 - 1 = \varphi$, using $\varphi^2 = \varphi + 1$.
 \end{proof}
 
-This ratio defines the geometric ideal for a pyramid whose slant edges follow the golden proportion. The question of whether the golden ratio was deliberately incorporated into ancient pyramids has been extensively debated \cite{livio2002}.
+This is the ``Kepler triangle'' pyramid; the history of the claim that Khufu's
+pyramid realises it is traced in detail by Herz-Fischler~\cite{herzfischler2000},
+and Livio~\cite{livio2002} discusses why the golden ratio is the less likely of
+the two classical candidates, the other being $\pi$ through the identity
+$4b/h = 2\pi$ with $\pi \approx 22/7$. Both candidates are numerically very
+close to $7/11$:
+\[
+\sqrt{\varphi}/2 = 0.63601, \qquad 7/11 = 0.63636, \qquad 2/\pi = 0.63662 .
+\]
 
-\section{Dimensions of the Giza Pyramids}
+\section{Petrie's data with uncertainties}\label{sec:data}
 
-The three main pyramids at Giza were constructed during Egypt's Fourth Dynasty (circa 2580--2510 BCE) \cite{britannica-giza} and exhibit precise dimensional relationships.
-
-\subsection{Absolute Dimensions}
-
-Based on Flinders Petrie's 1883 survey \cite{petrie1883} using the royal cubit (20.62 inches = 52.4 cm):
+All numbers below are from Petrie's survey~\cite{petrie1883}, cited by section
+number of the online transcription~\cite{petrie-online}; the royal cubit is
+Petrie's $20.620 \pm 0.005$ inches, derived from the King's Chamber, and
+confirmed within $0.05\%$ by the 2015 GPS survey of the Great Pyramid's
+footprint~\cite{dash2015}. Heights are not measurable directly (the apices are
+gone) and are inferred from the casing angle; the angle is therefore the
+quantity that carries the uncertainty.
 
 \begin{table}[h]
 \centering
-\begin{tabular}{@{}lccccc@{}}
+\begin{tabular}{@{}llllll@{}}
 \toprule
-Pyramid & Pharaoh & Dates (BCE) & Height & Base & Ratio \\
+Pyramid & Base (in) & Base (cubits) & Casing angle & Height (in) & Section \\
 \midrule
-Khufu & Khufu & c. 2580--2560 & 280 & 440 & 7/11 \\
-Khafre & Khafre & c. 2520--2494 & 274 & 411 & 2/3 \\
-Menkaure & Menkaure & c. 2490--2472 & 125 & 200 & 5/8 \\
+Khufu & $9068.8 \pm 0.5$ & $439.8$ & $51^\circ 52' \pm 2'$ & $5776.0 \pm 7.0$ & \S 24--25 \\
+Khafre & $8474.9$ & $411.0$ & $53^\circ 10' \pm 4'$ & $5664 \pm 13$ & \S 67 \\
+Menkaure & $4153.6 \pm 3.0$ & $201.4$ & $51^\circ 0' \pm 10'$ (angles) & $2564 \pm 15$ & \S 80--82 \\
+ & & & $51^\circ 10' 30'' \pm 1' 20''$ (courses) & $2580.8 \pm 2.0$ & \\
 \bottomrule
 \end{tabular}
-\caption{The three Giza pyramids (heights and bases in cubits)}
-\label{tab:dimensions}
+\caption{Petrie's base lengths, casing angles and derived heights. For Menkaure
+Petrie calls the angle data ``rather divergent'' (individual determinations
+range from $50^\circ 42'$ to $51^\circ 58'$) and adopts the value inferred from
+the granite course heights.}
+\label{tab:petrie}
 \end{table}
 
-In metric units, Khufu has a height of 146.7~m and base of 230.6~m; Khafre has a height of 143.6~m and base of 215.4~m; Menkaure has a height of 65.5~m and base of 104.8~m.
-
-\subsection{Height-to-Base Ratios}
-
-The three ratios are:
-\begin{align*}
-\text{Khufu:} \quad &\frac{280}{440} = \frac{7}{11} = 0.636363\ldots \\
-\text{Khafre:} \quad &\frac{274}{411} = \frac{2}{3} = 0.666666\ldots \\
-\text{Menkaure:} \quad &\frac{125}{200} = \frac{5}{8} = 0.625
-\end{align*}
-
-Comparing to the golden pyramid ratio:
-\[
-\frac{\sqrt{\varphi}}{2} = 0.6360098\ldots
-\]
-
-\section{The Convergent Structure}
-
-\begin{theorem}[Giza pyramids as convergents]
-The ratios 2/3, 5/8, and 7/11 are three consecutive convergents of the continued fraction expansion of $\sqrt{\varphi}/2$.
-\end{theorem}
-
-\begin{proof}
-The continued fraction of $\sqrt{\varphi}/2$ is:
-\[
-\sqrt{\varphi}/2 = [0; 1, 1, 1, 2, 1, 22, 1, \ldots]
-\]
-
-Computing successive convergents:
-\begin{align*}
-p_0/q_0 &= 0/1 \\
-p_1/q_1 &= 1/1 \\
-p_2/q_2 &= 1/2 \\
-p_3/q_3 &= 2/3 \quad \text{\textbf{(Khafre)}} \\
-p_4/q_4 &= 5/8 \quad \text{\textbf{(Menkaure)}} \\
-p_5/q_5 &= 7/11 \quad \text{\textbf{(Khufu)}} \\
-p_6/q_6 &= 159/250
-\end{align*}
-
-These convergents provide the best rational approximations to $\sqrt{\varphi}/2$ at each level of denominator complexity.
-\end{proof}
+The height-to-base ratio is $h/b = \tfrac12\tan\theta$. Propagating Petrie's
+angle uncertainties gives the intervals in Table~\ref{tab:intervals}.
 
 \begin{table}[h]
 \centering
-\begin{tabular}{@{}lccc@{}}
+\begin{tabular}{@{}llll@{}}
 \toprule
-Convergent & Value & Error from $\sqrt{\varphi}/2$ & Pyramid \\
+Pyramid & Angle used & $h/b$ interval & Candidates inside \\
 \midrule
-1/2 & 0.5 & 21.4\% & -- \\
-2/3 & 0.6667 & 4.8\% & Khafre \\
-5/8 & 0.625 & 1.7\% & Menkaure \\
-\textbf{7/11} & \textbf{0.6364} & \textbf{0.056\%} & \textbf{Khufu} \\
-159/250 & 0.636 & 0.0015\% & -- \\
+Khufu & $51^\circ 52' \pm 2'$ (final) & $[0.6361,\; 0.6377]$ & $7/11$, $2/\pi$; $\sqrt{\varphi}/2 = 0.63601$ just outside \\
+Khufu & $51^\circ 50' 40'' \pm 1'$ (north face) & $[0.6360,\; 0.6368]$ & $7/11$, $2/\pi$, $\sqrt{\varphi}/2$ \\
+Khafre & $53^\circ 10' \pm 4'$ & $[0.6659,\; 0.6692]$ & $2/3$ \\
+Menkaure & $51^\circ 0' \pm 10'$ & $[0.6138,\; 0.6211]$ & neither $5/8$ nor $7/11$ \\
+Menkaure & $51^\circ 10' 30'' \pm 1' 20''$ & $[0.6208,\; 0.6218]$ & neither $5/8$ nor $7/11$ \\
 \bottomrule
 \end{tabular}
-\caption{Convergents of $\sqrt{\varphi}/2$ and their relative approximation errors}
-\label{tab:convergents}
+\caption{Height-to-base intervals from Petrie's angles. Note that $5/8 = 0.625$
+lies outside both Menkaure intervals, by about $1\sigma$ for the divergent
+direct angle measurements and by many $\sigma$ for the course-based value.}
+\label{tab:intervals}
 \end{table}
 
-\begin{remark}
-Khufu's pyramid was constructed \emph{first} (c. 2580--2560 BCE) and uses the \emph{best} approximation (7/11, error 0.056\%). The later pyramids—Khafre (c. 2520--2494 BCE) and Menkaure (c. 2490--2472 BCE)—use cruder convergents (2/3 and 5/8, errors 4.8\% and 1.7\% respectively). This chronological pattern suggests the first pyramid achieved optimal precision, and later constructions represent simplified or scaled-down implementations rather than progressive refinement.
-\end{remark}
+Three facts follow.
 
-\section{The Brahmagupta--Bhaskara Equation Connection}
+\begin{enumerate}
+\item \textbf{Khufu and Khafre are exact.} $7/11$ and $2/3$ lie inside the
+  intervals; in cubits, $280/440$ and $274.7/411.0$ agree with Petrie to
+  $0.1\%$ and $0.3\%$.
+\item \textbf{Khufu does not discriminate.} $7/11$, $2/\pi$ and (marginally)
+  $\sqrt{\varphi}/2$ all sit inside Petrie's $\pm 2'$ window, which spans
+  $0.0016$ in $h/b$. Distinguishing the Kepler pyramid from the $\pi$ pyramid
+  requires $10^{-3}$ relative accuracy in the base, as Livio notes and Heinzl
+  repeats~\cite{livio2002,hsm-giza}; the monument itself does not provide it.
+\item \textbf{Menkaure is not $5/8$.} The figure $125 \times 200$ cubits rounds
+  Petrie's base of $201.4$ cubits to $200$, an error of $0.7\%$ that is larger
+  than the whole distinction being claimed. Petrie's ratio is $0.617$--$0.622$;
+  the widely quoted slope $51^\circ 20' 25''$ is exactly $\arctan(1.25)$ and
+  is therefore \emph{derived} from $125/200$, not measured. No small-denominator
+  fraction is singled out: $18/29 = 0.6207$ and $23/37 = 0.6216$ fit as well as
+  anything, and the nearest quarter-palm seked, $5$ palms $2\tfrac12$ digits
+  ($h/b = 28/45 = 0.6222$), is about $2\sigma$ above the course-based interval.
+\end{enumerate}
 
-The dimensions of Khufu's pyramid reveal an even deeper number-theoretic structure.
+\section{The seked hypothesis}\label{sec:seked}
 
-\subsection{Fundamental Solution to the Varga Prakriti}
+Egyptian architects specified a slope by its \emph{seked}: the horizontal run,
+in palms, per one cubit ($7$ palms, $28$ digits) of rise
+\cite{gillings1972,rossi2004}. Problems 56--60 of the Rhind Mathematical
+Papyrus~\cite{rhind} compute sekeds in palms and digits, so the natural design
+grid is quarter-palm steps $s = m/4$, giving
+\begin{equation}\label{eq:seked}
+\frac{h}{b} = \frac{7}{2s} = \frac{14}{m}.
+\end{equation}
+Table~\ref{tab:seked} lists the grid. Khufu's $7/11$ is $s = 5\tfrac12$,
+Khafre's $2/3$ is $s = 5\tfrac14$; both are standard values in Rossi's
+classification of pyramid slopes~\cite{rossi2004}. Menkaure's Petrie ratio
+corresponds to $s \approx 5.63$ palms, between $5\tfrac12$ and $5\tfrac34$.
 
-Khufu's dimensions share the modulus $40$ cubits $\approx 21$ meters:
-\begin{align*}
-\text{Height:} \quad 280 &= 7 \times 40 \\
-\text{Base:} \quad 440 &= 11 \times 40
-\end{align*}
-Taking the base $y = 440$ as the second coordinate, the quantity
-$1 + \frac{7}{11}\, y^2 = 1 + 7 \cdot 11 \cdot 40^2 = 123201 = 351^2$ is a perfect
-square. Nothing else determines $351$: it is forced by $440$ and the slope $7/11$.
-Equivalently, the modulus $40$ itself is the $y$-coordinate of a solution of the
-classical Pell equation for $D = 7 \cdot 11 = 77$.
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}rlrll@{}}
+\toprule
+Seked $s$ (palms) & $h/b = 14/m$ & $D = pq$ & Pell scales $k \le 500$ & Smallest $h \times b$ \\
+\midrule
+$4$ & $7/8$ & $56$ & $2,\ 60$ & $14 \times 16$ \\
+$4\tfrac12$ & $7/9$ & $63$ & $1,\ 16,\ 255$ & $7 \times 9$ \\
+$5$ & $7/10$ & $70$ & $30$ & $210 \times 300$ \\
+$5\tfrac14$ & $2/3$ & $6$ & $2,\ 20,\ 198$ & $4 \times 6$ \quad (Khafre: $k = 137$) \\
+$5\tfrac12$ & $7/11$ & $77$ & $40$ & $280 \times 440$ \quad (Khufu: $k = 40$) \\
+$5$ p.\ $2\tfrac12$ d. & $28/45$ & $1260$ & $2,\ 284$ & $56 \times 90$ \\
+$5\tfrac34$ & $14/23$ & $322$ & $18$ & $252 \times 414$ \\
+$6$ & $7/12$ & $84$ & $6$ & $42 \times 72$ \\
+$7$ & $1/2$ & $2$ & $2,\ 12,\ 70,\ 408$ & $2 \times 4$ \\
+$7\tfrac12$ & $7/15$ & $105$ & $4,\ 328$ & $28 \times 60$ \\
+\bottomrule
+\end{tabular}
+\caption{Quarter-palm sekeds, the reduced ratio $p/q$, and the scales
+$k$ for which $(pk, qk)$ satisfies $h \cdot b + 1 = \square$, i.e.\ the
+$y$-solutions of $x^2 - pq\,y^2 = 1$ (Section~\ref{sec:pell}). Integrality in
+cubits holds for every integer $k$; it never forces $k$.}
+\label{tab:seked}
+\end{table}
 
-\begin{theorem}[Khufu dimensions solve the Brahmagupta--Bhaskara equation]
-The pair $(x, y) = (351, 40)$ is the fundamental solution of the Diophantine equation of type studied by Brahmagupta (628 CE) and Bhaskara II (1150 CE), called \emph{varga prakriti} (square-nature) in Sanskrit:
-\[
-x^2 - 77\, y^2 = 1 .
-\]
-Equivalently, with $y = 440 = 11 \times 40$, the pair $(351, 440)$ satisfies $x^2 - \frac{7}{11}\, y^2 = 1$.
-This equation type is sometimes called ``Pell's equation'' due to Euler's misattribution to John Pell (17th century), though Pell made no significant contributions to its solution.
-\end{theorem}
+The seked model has no free parameter: given the unit system, it predicts a
+finite list of ratios, and two of the three Giza ratios are on the list within
+Petrie's errors. Any competing explanation must beat this.
 
-\begin{proof}
-Direct computation: $351^2 = 123201 = 77 \cdot 1600 + 1 = 77 \cdot 40^2 + 1$, and multiplying $y$ by $11$ turns $77\, y^2$ into $\frac{7}{11}\,(11y)^2$.
-Fundamentality follows from the continued fraction $\sqrt{77} = [8; \overline{1, 3, 2, 3, 1, 16}]$: the convergent preceding the end of the first period is $351/40$, and no solution with $0 < x < 351$ exists. Bhaskara's \emph{chakravala} (cyclic) method, developed in the 12th century, provides an efficient algorithm for finding such solutions.
-\end{proof}
+\section{The convergent observation}\label{sec:convergents}
 
-\subsection{The Dedekind Cut Property}
-
-The pyramid dimensions themselves form bounds that approximate $\sqrt{7/11}$.
-
-\begin{proposition}[Pyramid dimensions as Dedekind cut]
-The ratios formed by Khufu's height and base bracket $\sqrt{7/11}$:
-\[
-\frac{280}{351} < \sqrt{\frac{7}{11}} < \frac{351}{440}
-\]
+\begin{proposition}\label{prop:convergents}
+$\sqrt{\varphi}/2 = [0; 1, 1, 1, 2, 1, 22, 1, \ldots]$, with convergents
+$0, 1, 1/2, 2/3, 5/8, 7/11, 159/250, \ldots$; in particular $2/3$, $5/8$, $7/11$
+are the consecutive convergents $p_3/q_3$, $p_4/q_4$, $p_5/q_5$.
 \end{proposition}
-
-\begin{proof}
-Computing the three values:
-\begin{align*}
-\frac{280}{351} &= 0.7977207977\ldots \\
-\sqrt{\frac{7}{11}} &= 0.7977240352\ldots \\
-\frac{351}{440} &= 0.7977272727\ldots
-\end{align*}
-
-Both inequalities hold:
-\begin{itemize}
-\item $280/351 = 0.79772080\ldots < 0.79772404\ldots = \sqrt{7/11}$ (lower bound)
-\item $\sqrt{7/11} = 0.79772404\ldots < 0.79772727\ldots = 351/440$ (upper bound)
-\end{itemize}
-
-The pyramid dimensions provide tight bounds for $\sqrt{7/11}$, with errors of $0.0004\%$ (lower) and $0.00004\%$ (upper).
-\end{proof}
-
-\begin{remark}
-This bracketing property shows that the pyramid dimensions $(280, 440)$ encode not only the rational approximation $7/11$ to $\sqrt{\varphi}/2$, but also provide a Dedekind cut for $\sqrt{7/11}$ when normalized by the Pell solution component $351$.
-\end{remark}
-
-\subsection{Summary of Khufu's Number-Theoretic Properties}
-
-The dimensions of the Great Pyramid simultaneously encode:
-
-\begin{enumerate}
-\item \textbf{Convergent approximation:} $7/11 = p_5/q_5$ is a convergent of $\sqrt{\varphi}/2$, with relative error $0.056\%$
-\item \textbf{Diophantine solution:} $(351, 40)$ is the fundamental solution of $x^2 - 77y^2 = 1$; equivalently $351^2 - \frac{7}{11}\cdot 440^2 = 1$
-\item \textbf{Dedekind cut:} $\frac{280}{351} < \sqrt{\frac{7}{11}} < \frac{351}{440}$ brackets the algebraic number with $0.0004\%$ precision
-\item \textbf{Simple modulus:} Both dimensions are multiples of 40 cubits ($\approx$21 m)
-\end{enumerate}
-
-\section{Measurement Methodology and Uncertainty}
-
-\subsection{Historical Context: Petrie's Survey (1880--1883)}
-
-Sir William Matthew Flinders Petrie's survey of the Giza plateau, published in \emph{The Pyramids and Temples of Gizeh} (1883), remains the foundation for pyramid metrology. Petrie traveled to Egypt intending to verify Charles Piazzi Smyth's theory that biblical prophecy was encoded in pyramid measurements. His meticulous work instead \emph{disproved} Smyth's "pyramid inch" hypothesis, establishing modern archaeological standards.
-
-\subsection{The Royal Cubit Standard}
-
-Petrie determined the Egyptian royal cubit from multiple independent sources:
-
-\begin{table}[h]
-\centering
-\begin{tabular}{@{}lc@{}}
-\toprule
-Source & Cubit length \\
-\midrule
-King's Chamber dimensions & 20.620 $\pm$ 0.005 inches \\
-Isaac Newton's estimate & 20.63 inches \\
-Surviving cubit sticks (museum specimens) & 523--539 mm \\
-\bottomrule
-\end{tabular}
-\caption{Independent estimates of the royal cubit}
-\end{table}
-
-\textbf{Adopted value:} 20.62 inches = 52.4 cm
-
-The consistency across these independent measurements validates this estimate despite potential circularity in deriving the cubit from pyramid dimensions assumed to be whole numbers.
-
-\subsection{Primary Measurements}
-
-Petrie's direct measurements in British inches:
-
-\begin{table}[h]
-\centering
-\begin{tabular}{@{}lccc@{}}
-\toprule
-Pyramid & Base (inches) & Cubits & Uncertainty \\
-\midrule
-Khufu & 9068.8 & 439.8 $\approx$ 440 & $\pm$7.8 inches \\
-Khafre & 8474.9 & 410.8 $\approx$ 411 & -- \\
-Menkaure & 4153.6 & 201.3 $\approx$ 200 & -- \\
-\bottomrule
-\end{tabular}
-\caption{Petrie's base measurements and cubit conversions}
-\end{table}
-
-\subsection{Height Determination}
-
-The original pyramid heights cannot be measured directly—the capstones have been missing since antiquity. Heights are calculated from:
-\begin{enumerate}
-\item Remaining casing stone fragments (determining slope)
-\item Base measurements (directly measured)
-\item Pythagorean extrapolation: $h = (b/2) \tan\theta$
-\end{enumerate}
-
-For Khufu, the estimated height is approximately 5776 inches (280 cubits), yielding a slope angle of $51.867^\circ \pm 0.036^\circ$ (1$\sigma$).
-
-\subsection{Uncertainty Analysis}
-
-Error propagation from Petrie's measurements:
 
 \begin{table}[h]
 \centering
 \begin{tabular}{@{}lcc@{}}
 \toprule
-Source & Relative error & Contribution \\
+Convergent & Value & Relative error to $\sqrt{\varphi}/2$ \\
 \midrule
-Base measurement & 0.086\% & $\pm$7.8"/9068.8" \\
-Height estimate & 0.12\% & Slope extrapolation \\
-Cubit definition & 0.024\% & $\pm$0.005"/20.62" \\
-\midrule
-Combined (slope angle) & & $\pm$0.036° (1$\sigma$) \\
+$1/2$ & $0.5$ & $21.4\%$ \\
+$2/3$ & $0.6667$ & $4.8\%$ \\
+$5/8$ & $0.625$ & $1.7\%$ \\
+$7/11$ & $0.6364$ & $0.056\%$ \\
+$159/250$ & $0.636$ & $0.0015\%$ \\
 \bottomrule
 \end{tabular}
-\caption{Error budget for slope angle determination}
+\caption{Convergents of $\sqrt{\varphi}/2$.}
 \end{table}
 
-\subsection{Independent Verification: King's Chamber}
+Three observations dissolve the ``remarkable'' reading.
 
-The King's Chamber provides crucial independent evidence. Located deep within the pyramid, its polished granite walls are not subject to weathering:
+\begin{corollary}[The window]\label{cor:window}
+A real number $x$ has $2/3$, $5/8$, $7/11$ as three consecutive convergents if
+and only if its continued fraction begins $[0; 1, 1, 1, 2, 1, \ldots]$, i.e.\ if
+and only if $x \in (12/19, 7/11) = (0.6316, 0.6364)$.
+\end{corollary}
 
-\begin{itemize}
-\item \textbf{Length:} 412.24" = 20 cubits (exactly)
-\item \textbf{Width:} 206.12" = 10 cubits (exactly)
-\item \textbf{Height:} 230.09" = $\sqrt{125}$ = $5\sqrt{5}$ cubits (11.18 cubits)
-\end{itemize}
+\begin{proof}
+The convergent $2/3$ forces $a_1 = a_2 = a_3 = 1$, then $5/8$ forces $a_4 = 2$
+and $7/11$ forces $a_5 = 1$; the set of reals with this prefix is the interval
+between $[0;1,1,1,2,1] = 7/11$ and $[0;1,1,1,2,2] = 12/19$.
+\end{proof}
 
-The body diagonal equals exactly 25 cubits, forming a 3:4:5 Pythagorean triple scaled by 5. This provides direct evidence that the Egyptians worked with $\sqrt{5}$, independent of exterior slope measurements.
+So the observation is equivalent to ``the target lies in a window of width
+$0.005$'', and it is satisfied by every constant in that window, not by
+$\sqrt{\varphi}/2$ specifically. The window is set by the three rationals alone.
 
-\subsection{Methodological Circularity}
+\begin{remark}[$\pi$ does as well]
+$2/\pi = [0; 1, 1, 1, 3, 31, \ldots]$ has convergents $2/3, 7/11, 219/344$, so
+$5/8$ is a semiconvergent rather than a convergent of $2/\pi$. Once Menkaure's
+$5/8$ is removed (Section~\ref{sec:data}), the remaining pair $2/3, 7/11$ is a
+consecutive convergent pair of $2/\pi$ just as much as of $\sqrt{\varphi}/2$.
+The whole discrimination between the two constants rested on the one data
+point that is not supported by the survey.
+\end{remark}
 
-Petrie's methodology contains potential circularity:
-\begin{enumerate}
-\item Assume Egyptians designed in whole cubits
-\item Measure structures in inches
-\item Calculate cubit length to yield round numbers
-\item Apply to other structures
-\end{enumerate}
+\begin{remark}[Simplest fractions]
+Under the seked hypothesis the convergent property is automatic: the rationals
+$14/m$ with $m$ near $22$ are exactly the simplest fractions in the range of
+structurally sensible slopes, and the simplest fractions near any target are its
+convergents and semiconvergents. The property therefore adds nothing to what
+the seked already explains.
+\end{remark}
 
-However, this circularity is broken by agreement with surviving cubit sticks ($\pm$1\% variation around 524 mm), internal chamber dimensions (King's Chamber: 10$\times$20$\times$$5\sqrt{5}$), consistency across dozens of independent structures, and modern GPS verification \cite{dash2015} showing agreement within 0.05\%.
+\section{The absolute size: $h \cdot b + 1 = 351^2$}\label{sec:pell}
 
-\subsection{Chronological Gap}
+Khufu's dimensions satisfy
+\begin{equation}\label{eq:pell}
+280 \cdot 440 + 1 = 123201 = 351^2,
+\qquad\text{equivalently}\qquad
+351^2 - \tfrac{7}{11}\cdot 440^2 = 1 .
+\end{equation}
+In version 0.1.0 this was phrased as ``$(351, 440)$ is the fundamental solution
+of $x^2 - \frac{7}{11}y^2 = 1$'' and as the Dedekind cut
+$280/351 < \sqrt{7/11} < 351/440$. Both are restatements
+of~\eqref{eq:pell}: writing $h = 7k$, $b = 11k$, the condition $h \cdot b + 1 =
+x^2$ reads $x^2 - 77k^2 = 1$, so the coefficient $7/11$ is not an independent
+ingredient, it is $h/b$, and the content is one Diophantine coincidence between
+two numbers.
 
-The surviving cubit rods date from the 18th--22nd Dynasties (circa 1350--850 BCE), approximately 1000 years \emph{after} the pyramids. However, these later rods show "mistakes" and "clumsily drawn graduations" \cite{monnier2016}, suggesting they are ceremonial copies of an earlier, more precise standard. The pyramid's construction precision (0.1\%) exceeds rod variation (1\%), consistent with a lost master standard.
+\begin{proposition}\label{prop:rd}
+$77 = 9^2 - 4$. The fundamental unit of $\mathbb{Q}(\sqrt{77})$ is
+$\varepsilon = (9 + \sqrt{77})/2$, and $\varepsilon^3 = 351 + 40\sqrt{77}$ is the
+fundamental solution of $x^2 - 77y^2 = 1$. In general, if $q - p = 4$ with $p, q$
+odd and $n = (p+q)/2$, then $pq = n^2 - 4$ and
+\[
+\Bigl(\frac{n + \sqrt{pq}}{2}\Bigr)^{3} = \frac{n^3 - 3n}{2} + \frac{n^2 - 1}{2}\sqrt{pq},
+\]
+so the smallest scale with $h \cdot b + 1 = \square$ is $k = (n^2-1)/2$; for
+$n = 9$ this is $k = 40$.
+\end{proposition}
+
+\begin{proof}
+$\varepsilon$ has norm $(n^2 - pq)/4 = 1$, and the cube is a direct expansion;
+$\sqrt{77} = [8; \overline{1, 3, 2, 3, 1, 16}]$ confirms that $351/40$ is the
+first convergent solving the Pell equation and that no solution with
+$0 < x < 351$ exists.
+\end{proof}
+
+So $k = 40$ is indeed the unique physically realisable scale at which a
+$7/11$-pyramid satisfies~\eqref{eq:pell}, and this is forced by nothing deeper
+than $11 - 7 = 4$. The question is only whether the builders' choice of $k = 40$
+is evidence that they knew this.
+
+\begin{remark}[Probability]
+Given the seked (which explains $7/11$ independently), the scale $k$ is a free
+choice. For the largest pyramid a base between $400$ and $500$ cubits is
+plausible, i.e.\ $k \in \{37, \ldots, 45\}$, nine values of which exactly one is
+a Pell $y$. The coincidence has probability of order one in ten. It does not
+recur: Khafre has $k = 137$ (a prime, not a round number, and not among the
+Pell scales $2, 20, 198$ for $D = 6$), and Menkaure with the nominal
+$125 \times 200$ has $k = 25$, not among $3, 114$ for $D = 40$. One hit in three
+trials at the ten-percent level is what chance predicts. If instead one drops
+the seked and treats $h, b$ as arbitrary numbers near $280, 440$, the chance
+that $h \cdot b + 1$ is a square is about $1/(2 \cdot 351) \approx 1/700$; but
+that null is wrong, because $7/11$ is explained without reference to $k$.
+\end{remark}
+
+\begin{remark}[Look-elsewhere]
+The other natural lengths of Khufu's pyramid are not integers: apothem
+$\sqrt{280^2 + 220^2} = 356.09$, edge $\sqrt{280^2 + 2\cdot 220^2} = 418.57$,
+base diagonal $440\sqrt2 = 622.25$ cubits. The one quantity that comes out
+integral, $\sqrt{h \cdot b} = 350.9986$, is the least geometric of them: there
+is no attested reason for a builder to consider the rectangle $h \times b$.
+Testing half a dozen such quantities and finding one hit at the percent level
+is the expected outcome.
+\end{remark}
+
+\begin{remark}[The $\pi$ coincidence is the same coincidence]
+The often-quoted $4b/h = 1760/280 = 44/7 = 2 \cdot (22/7)$ is not an additional
+fact: it is seked $5\tfrac12$ rewritten with $\pi \approx 22/7$.
+\end{remark}
+
+\section{The cubit and integrality}
+
+The case for integer cubit dimensions is strong and does not depend on any of
+the above. Petrie's cubit of $20.620 \pm 0.005$ inches is fixed by the King's
+Chamber, whose granite walls are unweathered: length $412.24''$ and width
+$206.12''$ are $20$ and $10$ cubits to $0.1\%$, and the height $230.09''$ is
+$11.16$ cubits, within $0.2\%$ of $5\sqrt5$, which would make the space
+diagonal $25$ cubits, a $3{:}4{:}5$ triple scaled by $5$. Surviving cubit rods
+(New Kingdom, roughly a millennium later) scatter by about $1\%$ around
+$524$~mm~\cite{monnier2016}; the pyramid's own precision ($0.1\%$) exceeds the
+rods', consistent with a lost master standard. Integrality of $280$ and $440$
+is therefore not in doubt. What integrality establishes is the ratio $7/11$ and
+its seked; it says nothing about why $k = 40$.
 
 \section{Discussion}
 
-\subsection{Interpretation}
+\paragraph{What the data support.}
+Khufu's and Khafre's slopes are sekeds $5\tfrac12$ and $5\tfrac14$; Menkaure's
+is about $5.6$ palms and is not cleanly on the quarter-palm grid at Petrie's
+precision. All three monuments were designed in whole cubits. This is the
+consensus position of Herz-Fischler, Livio and Rossi, reached from the
+historical side; the present evaluation reaches it from the numerical side.
 
-The convergent structure presents a tension between two perspectives:
+\paragraph{What the data do not support.}
+That any irrational constant was intended. The convergent triple is an
+interval statement (Corollary~\ref{cor:window}) built on an unsupported third
+data point; the Pell identity is one coincidence at the ten-percent level with
+no motive and an anachronistic mechanism, integer solutions of $x^2 - Dy^2 = 1$
+being first treated systematically by Brahmagupta in 628~CE~\cite{mactutor-pell}.
+The suggestion that ``the approximation is the point'', a single ratio gesturing
+at both $\varphi$ and $\pi$, is unfalsifiable and is recorded here only as such.
 
-\textbf{If the ratios arose independently,} the pattern is extraordinary. The probability that three ratios chosen without reference to each other would all be consecutive convergents of $\sqrt{\varphi}/2$ is vanishingly small. The additional property that Khufu's dimensions encode the fundamental solution to a Brahmagupta--Bhaskara equation compounds the improbability. Under this interpretation, the pattern suggests either remarkable coincidence or sophisticated mathematical knowledge.
-
-\textbf{If builders sought simple fractions near a target slope,} the convergent structure is expected rather than surprising. The seked system naturally produces simple fractions, and structurally optimal slopes fall in the range 5--5.6 palms. In this range, the simplest rational approximations with small denominators are precisely 2/3, 5/8, and 7/11—the convergents emerge inevitably as the best approximations. Under this interpretation, the pattern reflects practical construction constraints rather than number-theoretic sophistication.
-
-The historical context complicates both interpretations. The pyramids were constructed circa 2580--2510 BCE, predating documented knowledge of the golden ratio $\varphi$ (first rigorously studied by Euclid c. 300 BCE), continued fractions (developed by Bombelli, 1572), and Diophantine equations of type $x^2 - Dy^2 = 1$ seeking integer solutions (Diophantus c. 250 CE; systematically solved by Brahmagupta, 628 CE; Bhaskara II's \emph{chakravala} method, 1150 CE; Fermat, 1657; Euler, 1732) \cite{mactutor-pell}. These massive construction projects—each requiring decades and involving thousands of workers—represent deliberate architectural design rather than experimentation.
-
-Surviving Egyptian mathematical texts on papyrus \cite{rhind,vymazalova2006} served primarily administrative and pedagogical purposes—teaching scribes calculations for taxation, grain storage, and construction logistics. If higher mathematical knowledge existed, it may have been encoded directly in monumental architecture rather than in perishable documents. The sophistication of the King's Chamber dimensions ($5\sqrt{5}$ cubits height) suggests geometric knowledge beyond what appears in hieratic mathematical texts, though this does not definitively establish whether builders understood the convergent structure as such or arrived at it through other means.
-
-\subsection{The Seked System}
-
-The Egyptians measured pyramid slopes using \emph{seked}: the horizontal displacement (in palms) per cubit of vertical rise \cite{rossi2004}. One royal cubit equals 7 palms.
-
-For Khufu's pyramid:
-\[
-\text{seked} = \frac{220 \text{ cubits (half-base)}}{280 \text{ cubits (height)}} \times 7 \text{ palms/cubit} = 5.5 \text{ palms}
-\]
-
-This equals exactly 5 palms + 2 digits (where 1 palm = 4 digits), a simple measurement achievable with rope and surveying tools.
+\paragraph{What would change the assessment.}
+Textual evidence, which the administrative and pedagogical papyri
+\cite{rhind,vymazalova2006} do not provide; or a pre-registered survey of all
+Old Kingdom pyramids with well-measured dimensions (Rossi's appendix is the
+natural data set) showing more hits of $h \cdot b + 1 = \square$, or of any
+other fixed integrality condition, than chance allows. The three Giza pyramids
+give one hit in three at $p \approx 0.1$.
 
 \section{Conclusion}
 
-The three pyramids at Giza exhibit a convergent structure, with height-to-base ratios corresponding to successive best rational approximations to the golden pyramid ratio $\sqrt{\varphi}/2$. The dimensions of Khufu's pyramid additionally encode the fundamental solution to a Brahmagupta--Bhaskara equation and form a Dedekind cut approximating $\sqrt{7/11}$.
+The arithmetic of version 0.1.0 stands, corrected: $2/3$, $5/8$, $7/11$ are
+consecutive convergents of $\sqrt{\varphi}/2$, and $280 \cdot 440 + 1 = 351^2$.
+As statements about the pyramids, the first collapses to ``the target lies in
+$(12/19, 7/11)$'' and loses its third member to the survey data, and the second
+is a one-in-ten coincidence explained by $7 \cdot 11 = 9^2 - 4$. The seked
+explains everything that is measured with nothing left to explain. The
+observation that started this note is a true property of three small fractions,
+not of the Fourth Dynasty.
 
-Whether this structure reflects sophisticated number-theoretic knowledge, practical seked constraints naturally producing simple fractions, or some combination of both, cannot be definitively determined from the archaeological record. What remains observable is the mathematical coherence of the dimensional relationships and the precision with which ancient Egyptian architects executed their designs.
+\begin{remark}[Revision history]
+Version 0.2.0 corrects the following errors of version 0.1.0: the displayed
+continued fraction of $\sqrt{\varphi}/2$ was wrong (it listed
+$[0;1,1,1,1,1,2,3,5,\ldots]$); the error column of the convergent table mixed
+absolute and relative errors; Menkaure's ratio $5/8$ was taken from rounded
+cubit values although Petrie's base is $201.4$ cubits; the Pell statement was
+derived through a circular display ($351 \cdot 280/351$) and is now stated as
+$(351, 40)$ for $D = 77$; and the conclusion has been reversed in the light of
+uncertainties and of the seked literature.
+\end{remark}
 
 \section*{Acknowledgments}
 
-This work was inspired by explorations in the $\gamma$-framework developed as part of the Orbit mathematical paclet \cite{orbit-paclet}.
+Tom Heinzl's answer on the History of Science and Mathematics Stack
+Exchange~\cite{hsm-giza}, with the references to Livio, Rossi and
+Herz-Fischler and his own review of Rossi's book, prompted this revision.
+Computations were checked with the Orbit paclet~\cite{orbit-paclet}.
 
 \bibliographystyle{plain}
 \bibliography{references}
