@@ -23,8 +23,11 @@
 ### Verification
 `sessions/2026-09-09-spitzer-column-formula/scripts/01–07` with saved `.out` files; pre-registered H1–H9 all confirmed.
 
+### Paper revision — DONE (2026-09-09 evening, 3 commits)
+`lattice-paths-beatty-barrier.tex` (33 pp, compiles clean): new §7.2 column representation + Sparre Andersen series + Bizley jump ratio + values table; §8 proofs by termwise series comparison (explicit rate μ(p/q)); §9 collapsed into Theorem [Exact jump] with κ replaced by C⁻ and error √q μ^q; palindromic remark fixed; κ(α) open item closed. Framing: Sparre Andersen (Feller II XII.7) for σ, Bizley 1954 / Banderier–Wallner Thm 2.1 for the jump, Gerber–Shiu–Dickson risk model with real premium rate for the Beatty staircase.
+
 ### Open
-Paper revision (agreed in principle; additive vs restructure of §7–10 under discussion, plan in session README; literature framing now settled: Sparre Andersen for σ, Bizley for the jump, risk-model reading of the Beatty staircase). Deterministic E[α*] from the series. Fix palindromic remark.
+Deterministic E[α*] (rational sum converges only like Q^{−1/2}; MC value kept in the paper). Release/PDF for the revised paper (Jan's call; PDFs are not committed).
 
 ---
 

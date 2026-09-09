@@ -1,6 +1,6 @@
 # Documentation Index
 
-**Generated:** 2026-09-09 14:28:54
+**Generated:** 2026-09-09 16:15:39
 
 ## Theorems (Master References)
 
@@ -70,7 +70,7 @@
 
 ## Recent Sessions (Last 10)
 
-- [Column representation and the Sparre Andersen formula for C(α)](sessions/2026-09-09-spitzer-column-formula/README.md) *()*
+- [Column representation and the Sparre Andersen formula for C(α)](sessions/2026-09-09-spitzer-column-formula/README.md) *(2026-09-09)*
 - [C(α) at irrational slopes: countability argument and an LLL test (2026-09-09)](sessions/2026-09-09-c-alpha-transcendence/README.md) *(2026-09-09)*
 - [Jump prefactor: exact tilt identity and the q^{-3/2} law (2026-09-09)](sessions/2026-09-09-jump-prefactor-tilt-identity/README.md) *(2026-09-09)*
 - [Lerch ↔ von Mangoldt, and the weight ladder of a Leibniz kernel](sessions/2026-06-23-lerch-vonmangoldt-weight-ladder/README.md) *()*

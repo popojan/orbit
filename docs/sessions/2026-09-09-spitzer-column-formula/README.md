@@ -244,10 +244,30 @@ RootReduce on the paper's exact C and C⁻ (boundary systems), not LLL.
   remains the efficient algebraic route.
 - Regularity re-derivations in §4 are sketches; the paper's coupling proofs stand.
 
-## Paper revision plan (Jan agreed in principle; form under discussion)
+## Paper revision — DONE (three commits, 2026-09-09 evening)
 
-Not a pure appendix. Proposed targeted restructure of the second half, keeping §2–6 and the
-path-count identification theorem untouched:
+Executed as a targeted restructure of the second half in three stages, each compiled and
+committed separately (stage A `46eedf6`, stage B `bdff875`, stage C see git log):
+
+- **A (additive):** new §7.2 "The column representation and the Sparre Andersen formula" —
+  Lemma column representation, Theorem Sparre Andersen (σ and σ̃ series, tail bound), Corollary
+  values at irrational slopes (30-digit table for √2, φ, √3, I₀(2)/I₁(2), e, π; `scripts/08`
+  confirms the paper's 45-digit DP values of C(φ), C(√2) to all digits), Theorem jump ratio =
+  Bizley's series (algebraic; 2ρ_k at integers), contacts remark, slope-3/2 example; abstract
+  and introduction updated; six bib entries added (all verified).
+- **B:** §8 proofs of Left limit / Right flatness / Continuity at irrationals replaced by termwise
+  series comparison with explicit bounds μ^N/(N(1−μ)), N = ⌈1/(qε)⌉ (rate μ(p/q) on both sides);
+  §9 Contact-rate theorem, Jump-decay corollary and Ballot-form theorem collapsed into Theorem
+  [Exact jump] J = C⁻(Φ(2^{−(p+q)})−1) = C⁻·b·(1+O(√q μ^q)); cycle lemma and tilt identity kept
+  as remarks; the paper's own J/b numbers (0.2686 at 144/89, 0.2110 at 239/169) now read as
+  κ(α) = C(α).
+- **C:** §6 palindromic remark corrected (1/C, not 1−C); §10 kinks bullets, hierarchy table and
+  §11 summary/open questions updated (κ(α) item closed, Bizley bullet added).
+
+Not done, deliberately: deterministic E[α*] (rational sum converges only like Q^{−1/2}, MC kept);
+CF-ladder examples in §10.2 kept (they illustrate the pure-jump mechanism, not just numerics).
+
+The original plan, for the record:
 
 1. New subsection after Prop. [The maximal ratio]: column representation, Sparre Andersen series
    for σ and σ⁻, jump-ratio series, algebraicity via B_t, integer case 2ρ_k. Headline formula

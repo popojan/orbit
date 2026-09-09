@@ -941,13 +941,12 @@ The coefficients $(1, -10, 39, -69, 39, -10, 1)$ are
 polynomial.
 
 \begin{remark}[Palindromic symmetry]
-The palindromic structure of~\eqref{eq:C32-poly} means that if $C$
-is a root, then so is $1 - C$.
-This has a natural probabilistic interpretation: the symmetry
-$C \leftrightarrow 1 - C$ corresponds to exchanging ``paths that
-stay below'' and ``paths that cross'' the barrier.
-Whether the minimal polynomial of $C(p/q)$ is palindromic for all
-rational slopes is an open question.
+The palindromic structure of~\eqref{eq:C32-poly} means that if $C$ is a
+root, then so is $1/C$; indeed $1/C(3/2) = 3.9706\ldots$ is its largest
+real root.
+We know of no probabilistic meaning of the reciprocal root, and whether
+the minimal polynomial of $C(p/q)$ is palindromic for all rational
+slopes is an open question.
 \end{remark}
 
 \subsection{Verification}
@@ -999,9 +998,10 @@ slope $6/3 \to C(2) = 1/\varphi^2$, slope $6/2 \to C(3)$.
 The boundary-system values of Section~\ref{sec:rational} define $C(p/q)$ for
 rational slopes.
 We now show that $C(\alpha)$ exists for every real $\alpha > 1$, identify it
-with a survival probability, and prove that the boundary systems are
-nonsingular; the coupling lemmas at the end of the section are the tools for
-the regularity results of Section~\ref{sec:regularity}.
+with a survival probability, express that probability as an explicit series
+(the column representation of Section~\ref{subsec:spitzer}, the tool for the
+regularity results of Section~\ref{sec:regularity}), and prove that the
+boundary systems are nonsingular.
 
 \subsection{Setup}
 
@@ -1489,7 +1489,7 @@ unique solution is $\rho$.
 The same argument applies verbatim to the sharpened barrier.
 \end{proof}
 
-\subsection{Two coupling lemmas}
+\subsection{Two auxiliary lemmas}
 
 \begin{lemma}[Column comparison]\label{lem:columns}
 Let $\alpha = p/q$ in lowest terms and $\varepsilon > 0$.
@@ -1543,10 +1543,6 @@ $\frac{d}{d\theta}\lambda_\theta|_{0} = \tfrac12(1 - \alpha) < 0$.
 Markov's inequality and the geometric series over $t \geq T$ give the
 claim.
 \end{proof}
-
-Since every column (right-step) consumes at least one coin flip,
-``after column $M$'' implies $t \geq M$, and
-Lemma~\ref{lem:chernoff} applies with $T = M$.
 
 %======================================================================
 \section{One-sided regularity and the pure-jump structure}\label{sec:regularity}
@@ -2063,17 +2059,16 @@ Three observations:
   The jump law must therefore decay below $c/q^2$ for typical
   rationals (deeper continued fractions).
   Theorem~\ref{thm:ballotjump} identifies it exactly:
-  $J(p/q) = \kappa(p/q)\,\frac{(p+q-1)!}{p!\,q!}\,2^{-(p+q)}\,
-  (1 + O(q^{3/2}\mu^q))$ with $\kappa(p/q) \in [\sigma_{\min}/2, 1]$
-  algebraic --- the first-ruin probability at the end of the first
-  period is a ballot number --- so that
+  $J(p/q) = C^-(p/q)\,\frac{(p+q-1)!}{p!\,q!}\,2^{-(p+q)}\,
+  (1 + O(\sqrt q\,\mu^q))$ --- the first-ruin probability at the end of
+  the first period is a ballot number --- so that
   $J(p/q) \asymp q^{-3/2}\mu(p/q)^{q}$ and the $c/q^2$ plateau above is
   pre-asymptotic.
-\item \textbf{Right flatness:} a coupling argument (Theorem~\ref{thm:right}) gives
-  $0 \leq C(p/q + \varepsilon) - C(p/q) \leq A\,e^{-\kappa/\varepsilon}$
-  with explicit $\kappa > 0$: $C$ is flat to \emph{infinite order} from
-  the right at every rational --- a Minkowski-question-mark-like
-  flatness.
+\item \textbf{Right flatness:} comparing the series~\eqref{eq:spitzer}
+  at $p/q$ and at $p/q + \varepsilon$ (Theorem~\ref{thm:right}) gives
+  $0 \leq C(p/q + \varepsilon) - C(p/q) \leq A\,\mu(p/q)^{1/(q\varepsilon)}$:
+  $C$ is flat to \emph{infinite order} from the right at every rational
+  --- a Minkowski-question-mark-like flatness.
   The observed geometric decay of the one-sided difference quotients
   (per-column contraction $\mu \approx 0.93$ at $3/2$) realizes this
   bound.
@@ -2111,7 +2106,7 @@ ladder extrapolations are sharpest ($8/5$, $5/3$); for $q = 1$ the modified
 system collapses to $\tilde\rho(s) = \rho^s$, recovering
 $1 - 2C^-(k) = \rho_k^k$.
 
-At irrational $\alpha$ the same coupling argument proves continuity, with a
+At irrational $\alpha$ the same series comparison proves continuity, with a
 stretched-exponential modulus governed by the Diophantine type of $\alpha$
 (Theorem~\ref{thm:irrational}); smoothness at irrationals is not claimed.
 
@@ -2225,13 +2220,15 @@ Rational $p/q$ & the master equation $(2t-1)^q = t^{p+q}$ of degree
   $p+q-1$ together with the $q \times q$ boundary
   system~\eqref{eq:boundary} & algebraic
   (Theorem~\ref{thm:algebraic}) \\[2pt]
-Irrational $\alpha$ & the survival probability of the gap
-  walk~\eqref{eq:gap} (Theorem~\ref{thm:zero}); equivalently the jump
-  series $C(\alpha) = C(\alpha_0) + \sum_{r \in (\alpha_0, \alpha]} J(r)$
-  over the rationals (Theorem~\ref{thm:purejump}), with algebraic terms
+Irrational $\alpha$ & the Sparre Andersen series
+  $2C(\alpha) = \exp\bigl(-\sum_n P(S_n > \floor{\alpha n})/n\bigr)$
+  (Theorem~\ref{thm:spitzer}), an explicit function of the Beatty
+  sequence of~$\alpha$; equivalently the jump series
+  $C(\alpha) = C(\alpha_0) + \sum_{r \in (\alpha_0, \alpha]} J(r)$ over
+  the rationals (Theorem~\ref{thm:purejump}), with algebraic terms
   $J(r) \asymp q^{-3/2}\mu(r)^{q}$ (Theorem~\ref{thm:ballotjump}) &
-  a limit of algebraic numbers; no finite defining equation is known;
-  algebraicity open \\
+  computable to any precision; a limit of algebraic numbers; no finite
+  defining equation is known; algebraicity open \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -2246,15 +2243,16 @@ For irrational slopes, the periodicity argument that produces the
 master equation breaks down: the Sturmian word is aperiodic, the
 transfer operator becomes infinite-dimensional, and the
 ``$q \times q$ boundary system'' has $q = \infty$.
-What survives is the probabilistic definition and the jump series:
+What survives is the probabilistic definition and two series: the
+Sparre Andersen series of Theorem~\ref{thm:spitzer}, in which $\alpha$
+enters only through $\floor{\alpha n}$, and the jump series, in which
 $C(\alpha)$ is the value at any rational base point $\alpha_0 < \alpha$
 plus the sum of the algebraic jumps of all rationals in
-$(\alpha_0, \alpha]$, a series that converges geometrically in the
-denominators.
-This is a defining \emph{formula} for $C(\alpha)$, but not a defining
-equation: it expresses $C(\alpha)$ as a limit of algebraic numbers of
-unbounded degree, and whether that limit is itself algebraic for any
-irrational $\alpha$ is open (Section~\ref{sec:outlook}).
+$(\alpha_0, \alpha]$, converging geometrically in the denominators.
+These are defining \emph{formulas} for $C(\alpha)$, but not a defining
+equation: the jump series expresses $C(\alpha)$ as a limit of algebraic
+numbers of unbounded degree, and whether that limit is itself algebraic
+for any irrational $\alpha$ is open (Section~\ref{sec:outlook}).
 The cardinality of the algebraic numbers settles the generic case.
 
 \begin{corollary}[Transcendence for all but countably many slopes]
@@ -2661,12 +2659,20 @@ connections between areas that have been studied largely independently:
 
 \item \textbf{Ruin theory $\leftrightarrow$ Regularity:}
   The identification of $C$ with a survival probability
-  (Theorem~\ref{thm:zero}) turns questions about the function $C$
-  into coupling questions about one walk with a moving barrier; the
-  left jumps, the right flatness, the continuity at irrationals and the
-  pure-jump structure all follow from the fact that a perturbation of the
-  slope by $\varepsilon$ changes the barrier only from column
-  $1/(q\varepsilon)$ on.
+  (Theorem~\ref{thm:zero}) and the column representation
+  (Lemma~\ref{lem:columnrep}) turn $C$ into the Sparre Andersen series
+  $\exp(-\sum_n P(S_n > \floor{\alpha n})/n)$, a function of the Beatty
+  sequence of the slope; the left jumps, the right flatness, the
+  continuity at irrationals and the pure-jump structure all follow from
+  the fact that a perturbation of the slope by $\varepsilon$ changes the
+  Beatty sequence only from index $1/(q\varepsilon)$ on.
+
+\item \textbf{Fluctuation theory $\leftrightarrow$ Lattice paths:}
+  The ratio $C/C^-$ at a rational slope is Bizley's 1954 generating
+  function for lattice paths below the line of that slope, evaluated at
+  $2^{-(p+q)}$ (Theorem~\ref{thm:bizley}); the jump is a classical
+  path-counting series in a probabilistic role, and the ballot number of
+  Theorem~\ref{thm:ballotjump} is its first term.
 
 \item \textbf{Exact counts $\leftrightarrow$ Asymptotics:}
   The Beatty Ballot Theorem~\cite{PopelkaBeattyBallot2026} shows that
@@ -2681,8 +2687,10 @@ connections between areas that have been studied largely independently:
 \begin{enumerate}
 \item \textbf{Irrational slopes.}
   Theorem~\ref{thm:zero} defines $C(\alpha)$ as a survival probability
-  for every real $\alpha$, but what replaces the master equation as a
-  \emph{defining equation} for irrational~$\alpha$?
+  for every real $\alpha$, and Theorem~\ref{thm:spitzer} gives it as an
+  explicit series in the Beatty sequence of $\alpha$; but what replaces
+  the master equation as a \emph{defining equation} for
+  irrational~$\alpha$?
   For the golden ratio $\alpha = \varphi$, the Sturmian word is
   generated by the Fibonacci substitution $a \to ab$, $b \to a$.
   The transfer matrix product over Fibonacci-length segments satisfies
@@ -2698,10 +2706,10 @@ connections between areas that have been studied largely independently:
   being fixed points of substitutions.
 
 \item \textbf{Palindromic structure.}
-  The minimal polynomial of $C(3/2)$ is palindromic (self-reciprocal).
-  Does this hold for all rational slopes?
-  If so, the palindromic symmetry $C \leftrightarrow 1 - C$ might
-  encode a duality in the ruin problem.
+  The minimal polynomial of $C(3/2)$ is palindromic (self-reciprocal),
+  so $1/C(3/2)$ is a conjugate of $C(3/2)$.
+  Does this hold for all rational slopes, and does the reciprocal root
+  have a meaning in the ruin problem?
 
 \item \textbf{Degree growth.}
   For rational $p/q$, the degree of the minimal polynomial of $C(p/q)$
@@ -2728,13 +2736,13 @@ connections between areas that have been studied largely independently:
   $q \to \infty$ along convergents of an irrational slope --- may
   illuminate the irrational-slope question.
 
-\item \textbf{Constants of the jump law.}
-  The algebraic factor $\kappa(p/q) = (1-\rho(0,0))/(2h(0,0))$ of
-  Theorem~\ref{thm:ballotjump} converges numerically along convergent
-  families ($\approx 0.267$ for $\varphi$, $\approx 0.211$ for
-  $\sqrt2$); a description of the limit $\kappa(\alpha)$ for irrational
-  $\alpha$, and a closed form for the finite-size constant $c_1(\alpha)$ of
-  Remark~\ref{rem:finitesize}, are open.
+\item \textbf{The finite-size constant.}
+  A closed form for the constant $c_1(\alpha)$ of
+  Remark~\ref{rem:finitesize} is open.
+  (The analogous constant of the jump law, formerly an unexplained limit
+  along convergent families, $\approx 0.267$ for $\varphi$ and
+  $\approx 0.211$ for $\sqrt2$, is $C(\alpha)$ itself by
+  Theorem~\ref{thm:ballotjump}.)
 \end{enumerate}
 
 %======================================================================
