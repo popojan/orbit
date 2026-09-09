@@ -58,6 +58,12 @@ that the jumps decay at the exact exponential rate
 $J(p/q) = \mu(p/q)^{\,q(1+o(1))}$ with
 $\mu(\alpha) = (\alpha+1)^{\alpha+1}/(2^{\alpha+1}\alpha^{\alpha})$,
 the Cram\'er tilt rate of the column chain.
+The jump is then identified with a ballot number:
+$J(p/q) = \kappa(p/q)\,\frac{(p+q-1)!}{p!\,q!}\,2^{-(p+q)}\,(1 + \varepsilon)$
+with an algebraic factor $\kappa(p/q) \in [\sigma_{\min}/2,\, 1]$ and
+$\varepsilon = O(q^{3/2}\mu^q)$, whence the sharp law
+$J(p/q) = \kappa(p/q)\,\mu(p/q)^{q}\,q^{-3/2}\,(2\pi\alpha(\alpha+1))^{-1/2}
+(1 + O(1/q))$, $\alpha = p/q$.
 \end{abstract}
 
 \section{Setup}
@@ -664,6 +670,119 @@ $H_0 \geq P(K_q \cap \text{ruin in column } q)
 forced dip below $-1$ within column $q$.
 \end{proof}
 
+\section{The jump as a ballot number}
+
+The renewal formula used in Corollary~\ref{cor:jumpdecay} expresses the
+jump through $H_0$, the probability that the free walk is absorbed at the
+phase-$0$ boundary state, i.e.\ that its first ruin happens in a column
+$x$ with $q \mid x$.
+This probability is a lattice path count, and at the first phase-$0$
+column it is a ballot number.
+Write $\mathrm{DP}_\alpha(x)$ for the number of monotone lattice paths
+from $(1,0)$ to $(x, \floor{\alpha x})$ that stay weakly below the
+staircase $m \mapsto \floor{\alpha m}$ (the quantity studied
+in~\cite{beatty}).
+
+\begin{lemma}[First ruin in a column]\label{lem:firstruin}
+Let $F_x$ be the probability that the first ruin of the free walk of
+slope $\alpha$ occurs in column $x$. Then
+\[
+F_x \;=\; \mathrm{DP}_\alpha(x)\; 2^{-(x + \floor{\alpha x})} .
+\]
+For $\alpha = p/q$ in lowest terms and $x = q$,
+\[
+F_q \;=\; \frac{(p+q-1)!}{p!\,q!}\; 2^{-(p+q)}
+\;=\; \frac{1}{q}\binom{p+q-1}{p}\, 2^{-(p+q)} .
+\]
+\end{lemma}
+
+\begin{proof}
+A coin-flip sequence whose first ruin happens in column $x$ consists of
+$x - 1$ right-steps and $\floor{\alpha x} + 1$ up-steps, the last flip
+being the up-step that takes the gap to $-1$; every proper prefix keeps
+the gap nonnegative, i.e.\ the lattice point $(m, u)$ reached after
+$m - 1$ right-steps and $u$ up-steps satisfies $u \leq \floor{\alpha m}$.
+Removing the final up-step is a bijection onto the paths counted by
+$\mathrm{DP}_\alpha(x)$, and each flip sequence has probability
+$2^{-(x-1)-(\floor{\alpha x}+1)}$.
+For $\alpha = p/q$ and $x = q$ the endpoint is $(q, p)$ with
+$\gcd(p,q) = 1$, and on lattice points the staircase $\floor{px/q}$
+coincides with the constraint $y \leq px/q$.
+Since $(0,1)$ lies above that line, every path from $(0,0)$ to $(q,p)$
+weakly below it starts with a right-step, so their number equals
+$\mathrm{DP}_{p/q}(q)$; by the cycle
+lemma~\cite[Thm.~10.4.1]{Krattenthaler2015} that number is
+$\frac{1}{p+q}\binom{p+q}{p} = \frac{(p+q-1)!}{p!\,q!}$.
+\end{proof}
+
+\begin{theorem}[Ballot form of the jump]\label{thm:ballotjump}
+For every rational $p/q > 1$ in lowest terms,
+\[
+J(p/q) \;=\; \kappa(p/q)\;\frac{(p+q-1)!}{p!\,q!}\;2^{-(p+q)}\;
+\bigl(1 + \varepsilon(p/q)\bigr),
+\qquad
+\kappa(p/q) = \frac{1 - \rho(0,0)}{2\,h(0,0)}
+\in \Bigl[\frac{\sigma_{\min}}{2},\; 1\Bigr],
+\]
+where $\rho(0,0)$ is the ruin probability from the dip state (gap $0$,
+phase $0$), $h(0,0)$ the probability of absorption at the phase-$0$
+boundary from that state (both algebraic, as in the renewal formula),
+and $0 \leq \varepsilon(p/q) \leq B\, q^{3/2}\mu(p/q)^{q}$ uniformly on
+compact slope intervals.
+Consequently, with $\alpha = p/q$,
+\[
+J(p/q) \;=\; \kappa(p/q)\;
+\frac{\mu(\alpha)^{q}}{\sqrt{2\pi\,\alpha(\alpha+1)}}\;
+q^{-3/2}\,\bigl(1 + O(q^{-1})\bigr),
+\]
+so $J(p/q) \asymp q^{-3/2}\mu(p/q)^{q}$: the polynomial prefactor left
+open in Corollary~\ref{cor:jumpdecay} is exactly $q^{-3/2}$.
+\end{theorem}
+
+\begin{proof}
+By the renewal formula, $J = H_0\,(1-\rho(0,0))/(2h(0,0))$ with
+$H_0 = \sum_{j \geq 1} F_{jq}$.
+Lemma~\ref{lem:firstruin} gives the $j = 1$ term.
+Ruin in column $jq$ forces the gap to touch $0$ in that column, so
+$F_{jq} \leq P(K_{jq})$ with $c_0 = 0$, and the upper bound of
+Theorem~\ref{thm:rate} gives $\sum_{j \geq 2} F_{jq} \leq B'\mu^{2q}$;
+dividing by the closed form $F_q \geq c\,\mu^{q} q^{-3/2}$ (Stirling,
+below) yields the bound on $\varepsilon$.
+The bounds on $\kappa$ are those recorded in the proof of
+Corollary~\ref{cor:jumpdecay}: from the dip state the very next flip is
+a ruinous up-step with probability $\tfrac12$, so $h(0,0) \geq \tfrac12$,
+while $1 - \rho(0,0) \geq \sigma_{\min}$.
+Finally, Stirling's formula for $\binom{p+q}{p}$ with $p = \alpha q$
+gives $\binom{p+q}{p}2^{-(p+q)} = \mu(\alpha)^{q}\,
+(2\pi q\,\alpha/(1+\alpha))^{-1/2}(1 + O(q^{-1}))$, and dividing by
+$p + q = (1+\alpha)q$ produces the stated constant, since
+$(1+\alpha)\sqrt{\alpha/(1+\alpha)} = \sqrt{\alpha(1+\alpha)}$.
+\end{proof}
+
+\begin{remark}[Tilt identity]\label{rem:tilt}
+Under the tilted measure $Q$ of Theorem~\ref{thm:rate} (up-steps per
+column geometric with mean $\alpha$), the likelihood ratio $dP/dQ$ on the
+event $\{$first ruin in column $x\}$ is exactly
+$\mu^{x}\,\frac{2}{1+\alpha}\,e^{-\theta^*(1 - \{\alpha x\})}$, because
+the total number of up-steps at that moment is $\floor{\alpha x} + 1$.
+Hence $F_x = \mu^{x}\,\frac{2}{1+\alpha}\,e^{-\theta^*(1-\{\alpha x\})}\,
+Q(\tau = x)$, and at $x = q$, where $e^{\theta^*} = 2\alpha/(1+\alpha)$
+cancels the prefactor, $Q(\tau = q) = \alpha\,F_q\,\mu^{-q}
+\to \sqrt{\alpha/(2\pi(1+\alpha))}\;q^{-3/2}$: the local first-passage
+probability of the zero-drift column walk at the end of a period is a
+ballot number in disguise.
+The identity was verified to $47$ digits by exact dynamic programming
+for six slopes and all columns $x \leq 96$.
+\end{remark}
+
+Numerically, $J/F_q = \kappa(1+\varepsilon)$ decreases along the
+Fibonacci convergents from $0.383$ at $8/5$ to $0.2686$ at $144/89$,
+and along the $\sqrt2$ convergents from $0.292$ at $17/12$ to $0.2110$
+at $239/169$; the ballot factor $F_q\,q^{3/2}\mu^{-q}$ equals $0.19375$
+at $377/233$ against the limit $(2\pi\varphi(\varphi+1))^{-1/2} =
+0.19383$, and $0.21590$ at $3363/2378$ against
+$(2\pi\sqrt2(\sqrt2+1))^{-1/2} = 0.21591$.
+
 The closed form of Theorem~\ref{thm:left} was tested against one-sided
 ladder extrapolations at 25 rationals (all slopes measured in the
 companion session); it agrees within each measurement's accuracy,
@@ -706,8 +825,8 @@ $0.9212$ vs $\mu(5/3) = 0.91914$, $0.97878$ vs $\mu(4/3) = 0.97640$
 slopes $17/12 \to 239/169$ give
 $\mu_{\mathrm{emp}} = 0.96466$ vs $\mu(\sqrt2) = 0.964920$
 (within $2.7 \times 10^{-4}$).
-The sharp polynomial prefactor ($q^{-3/2}$ empirically) is not proven
-here.
+The polynomial prefactor $q^{-3/2}$ is identified exactly in
+Theorem~\ref{thm:ballotjump}.
 
 \begin{remark}[Status]
 With Theorem~\ref{thm:zero} (path-count identification) and
@@ -717,9 +836,13 @@ $\to$ one-sided regularity, closed-form jumps, pure-jump structure and
 exact decay rate} is self-contained.
 The numerical agreement tables (here and in~\cite{bridge}) serve as
 implementation checks, no longer as evidence for the identification.
-Open: the sharp polynomial prefactor in Theorem~\ref{thm:rate}
-(empirically $q^{-3/2}$), and a closed form for the finite-size
-constant $c_1(\alpha)$ of Remark~\ref{rem:finitesize}.
+Theorem~\ref{thm:ballotjump} closes the prefactor question: the jump at
+$p/q$ is the ballot number $\frac{1}{q}\binom{p+q-1}{p}$ over $2^{p+q}$,
+up to the algebraic factor $\kappa(p/q) \in [\sigma_{\min}/2, 1]$.
+Open: a closed form for the finite-size constant $c_1(\alpha)$ of
+Remark~\ref{rem:finitesize}, and the limit of $\kappa(p_k/q_k)$ along
+convergent families (numerically $\approx 0.267$ for $\varphi$ and
+$\approx 0.211$ for $\sqrt2$).
 \end{remark}
 
 \begin{thebibliography}{9}
@@ -728,6 +851,14 @@ J.~Popelka,
 \emph{Lattice paths under Beatty staircases: ruin theory and multinacci
 constants} (working title),
 companion survey, \texttt{ruin-multinacci-bridge}, 2026.
+\bibitem{beatty}
+J.~Popelka,
+\emph{Beatty ballot theorem: lattice paths below irrational staircases},
+companion note, \texttt{beatty-ballot}, 2026.
+\bibitem{Krattenthaler2015}
+C.~Krattenthaler,
+\emph{Lattice path enumeration}, in: Handbook of Enumerative
+Combinatorics (M.~B\'ona, ed.), CRC Press, 2015, pp.~589--678.
 \bibitem{hoeffding}
 W.~Hoeffding,
 \emph{Probability inequalities for sums of bounded random variables},
