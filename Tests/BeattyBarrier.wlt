@@ -1,0 +1,380 @@
+BeginTestSection["BeattyBarrier"]
+
+(* ============================================================ *)
+(* BeattyBarrierConstant: C(alpha) via the Sparre Andersen series *)
+(*   barrier y <= Floor[alpha x], walk from (1,0), slope alpha > 1 *)
+(* ============================================================ *)
+
+(* integer slopes: C(k) = 1 - 1/tau_k, multinacci *)
+VerificationTest[
+  Abs[BeattyBarrierConstant[2] - 1/GoldenRatio^2] < 10^-15,
+  True,
+  TestID -> "BeattyBarrierConstant-slope2-golden"
+]
+
+VerificationTest[
+  Abs[BeattyBarrierConstant[3] - Root[#^3 - 4 #^2 + 6 # - 2 &, 1]] < 10^-15,
+  True,
+  TestID -> "BeattyBarrierConstant-slope3-cubic-root"
+]
+
+(* rational slope 3/2: degree-6 algebraic value from the boundary system *)
+VerificationTest[
+  Abs[BeattyBarrierConstant[3/2] -
+      Root[#^6 - 10 #^5 + 39 #^4 - 69 #^3 + 39 #^2 - 10 # + 1 &, 1]] < 10^-15,
+  True,
+  TestID -> "BeattyBarrierConstant-slope32-degree6-root"
+]
+
+(* irrational slope: 45 digits of C(phi) from exact dynamic programming (paper, Remark lll) *)
+VerificationTest[
+  Abs[BeattyBarrierConstant[GoldenRatio, WorkingPrecision -> 50] -
+      0.268433656297249835629080126665117111276220900`50] < 10^-44,
+  True,
+  TestID -> "BeattyBarrierConstant-phi-45digits"
+]
+
+VerificationTest[
+  Abs[BeattyBarrierConstant[Sqrt[2], WorkingPrecision -> 50] -
+      0.210868174592091049628512311018633334058850271`50] < 10^-44,
+  True,
+  TestID -> "BeattyBarrierConstant-sqrt2-45digits"
+]
+
+(* strict barrier = left limit C^-(alpha) *)
+VerificationTest[
+  Abs[BeattyBarrierConstant[3/2, "Barrier" -> "Strict", WorkingPrecision -> 25] -
+      0.22455588184189684427544960872824`25] < 10^-18,
+  True,
+  TestID -> "BeattyBarrierConstant-strict-slope32"
+]
+
+(* integer slopes: C^-(k) = (tau_k - 1)/2 *)
+VerificationTest[
+  Abs[BeattyBarrierConstant[2, "Barrier" -> "Strict"] - (GoldenRatio - 1)/2] < 10^-15,
+  True,
+  TestID -> "BeattyBarrierConstant-strict-slope2"
+]
+
+(* at irrational slopes the strict and weak barriers coincide term by term *)
+VerificationTest[
+  BeattyBarrierConstant[Sqrt[2], "Barrier" -> "Strict"] ==
+    BeattyBarrierConstant[Sqrt[2]],
+  True,
+  TestID -> "BeattyBarrierConstant-strict-equals-weak-irrational"
+]
+
+(* independent column dynamic programming agrees with the series *)
+VerificationTest[
+  Abs[BeattyBarrierConstant[3/2, Method -> "DynamicProgramming", WorkingPrecision -> 12] -
+      BeattyBarrierConstant[3/2, WorkingPrecision -> 12]] < 10^-9,
+  True,
+  TestID -> "BeattyBarrierConstant-DP-agrees-series"
+]
+
+VerificationTest[
+  Abs[BeattyBarrierConstant[2, Method -> "DynamicProgramming", "Barrier" -> "Strict",
+        WorkingPrecision -> 12] - (GoldenRatio - 1)/2] < 10^-8,
+  True,
+  TestID -> "BeattyBarrierConstant-DP-strict-slope2"
+]
+
+(* boundary behaviour: no survival at or below the diagonal, 1/2 at infinity *)
+VerificationTest[
+  {BeattyBarrierConstant[1], BeattyBarrierConstant[1/2]},
+  {0, 0},
+  TestID -> "BeattyBarrierConstant-slope-le-1-is-zero"
+]
+
+VerificationTest[
+  Abs[BeattyBarrierConstant[40] - 1/2] < 10^-10,
+  True,
+  TestID -> "BeattyBarrierConstant-large-slope-half"
+]
+
+(* monotone in the slope *)
+VerificationTest[
+  Less @@ BeattyBarrierConstant /@ {5/4, 3/2, 5/3, 2, 5/2, 3},
+  True,
+  TestID -> "BeattyBarrierConstant-monotone"
+]
+
+(* bridge to the diagonal path count: a_alpha(n) = BeattyBallotCount[1/alpha, {n, n}] ~ C 4^n/Sqrt[Pi n] *)
+VerificationTest[
+  Abs[BeattyBallotCount[1/2, {200, 200}] Sqrt[Pi 200]/4^200 - BeattyBarrierConstant[2]] < 2 10^-3,
+  True,
+  TestID -> "BeattyBarrierConstant-diagonal-count-bridge"
+]
+
+(* unknown method *)
+VerificationTest[
+  BeattyBarrierConstant[2, Method -> "Nonsense"],
+  $Failed,
+  {BeattyBarrierConstant::method},
+  TestID -> "BeattyBarrierConstant-bad-method"
+]
+
+(* ============================================================ *)
+(* BeattyBarrierJump: J(p/q) = C(p/q) - C^-(p/q)                *)
+(* ============================================================ *)
+
+VerificationTest[
+  Abs[BeattyBarrierJump[2] - (7 - 3 Sqrt[5])/4] < 10^-15,
+  True,
+  TestID -> "BeattyBarrierJump-slope2-closed-form"
+]
+
+VerificationTest[
+  Abs[BeattyBarrierJump[3/2, WorkingPrecision -> 25] -
+      0.0272922839943896186391087557399579`25] < 10^-18,
+  True,
+  TestID -> "BeattyBarrierJump-slope32-paper-value"
+]
+
+(* jump = difference of weak and strict constants *)
+VerificationTest[
+  Abs[BeattyBarrierJump[5/3] -
+      (BeattyBarrierConstant[5/3] - BeattyBarrierConstant[5/3, "Barrier" -> "Strict"])] < 10^-15,
+  True,
+  TestID -> "BeattyBarrierJump-equals-difference"
+]
+
+(* integer slopes: J(k) = (tau_k - 1)/(2 tau_k^(k+1)) *)
+VerificationTest[
+  With[{tau = Max[Cases[x /. NSolve[x^3 == x^2 + x + 1, x, WorkingPrecision -> 30], _Real]]},
+    Abs[BeattyBarrierJump[3] - (tau - 1)/(2 tau^4)] < 10^-15],
+  True,
+  TestID -> "BeattyBarrierJump-slope3-multinacci"
+]
+
+(* no jump at irrational slopes *)
+VerificationTest[
+  BeattyBarrierJump[Sqrt[2]],
+  0,
+  TestID -> "BeattyBarrierJump-irrational-zero"
+]
+
+(* inexact rational input is rationalized with a message *)
+VerificationTest[
+  Abs[BeattyBarrierJump[1.5] - BeattyBarrierJump[3/2]] < 10^-12,
+  True,
+  {BeattyBarrierJump::inexact},
+  TestID -> "BeattyBarrierJump-inexact-input"
+]
+
+(* ============================================================ *)
+(* BizleyCount / BizleyGeneratingFunction                        *)
+(*   Phi_k = #paths (0,0)->(kq,kp) weakly below y = (p/q) x      *)
+(* ============================================================ *)
+
+(* Bizley's own example m = 3, n = 2 *)
+VerificationTest[
+  BizleyCount[3/2, All, 5],
+  {1, 2, 23, 377, 7229, 151491},
+  TestID -> "BizleyCount-slope32-sequence"
+]
+
+(* integer slope k: Fuss-Catalan numbers *)
+VerificationTest[
+  BizleyCount[2, All, 6],
+  Table[Binomial[3 k, k]/(2 k + 1), {k, 0, 6}],
+  TestID -> "BizleyCount-slope2-fuss-catalan"
+]
+
+VerificationTest[
+  BizleyCount[5/3, 2],
+  525,
+  TestID -> "BizleyCount-slope53-k2"
+]
+
+(* agrees with the lattice-path DP (paths from (0,0) start with a forced right-step) *)
+VerificationTest[
+  {BizleyCount[3/2, 3], BizleyCount[5/3, 2]},
+  {BeattyBallotCount[2/3, {6, 9}], BeattyBallotCount[3/5, {6, 10}]},
+  TestID -> "BizleyCount-agrees-BeattyBallotCount"
+]
+
+(* truncated generating function, symbolic t *)
+VerificationTest[
+  BizleyGeneratingFunction[3/2, t, 3],
+  1 + 2 t + 23 t^2 + 377 t^3,
+  TestID -> "BizleyGeneratingFunction-truncated-symbolic"
+]
+
+(* value at 2^-(p+q) is the jump ratio sigma/sigma~, algebraic of degree 6 for 3/2 *)
+VerificationTest[
+  Abs[BizleyGeneratingFunction[3/2, 2^-5] -
+      Root[#^6 + 2 #^5 + 16 #^3 + 32 # - 64 &, 2]] < 10^-15,
+  True,
+  TestID -> "BizleyGeneratingFunction-slope32-degree6"
+]
+
+(* integer slopes: Phi_k(2^-(k+1)) = 2 rho_k, twice the ruin probability *)
+VerificationTest[
+  And @@ Table[
+    With[{tau = Max[Cases[x /. NSolve[x^k == Sum[x^j, {j, 0, k - 1}], x, WorkingPrecision -> 30], _Real]]},
+      Abs[BizleyGeneratingFunction[k, 2^-(k + 1)] - 2/tau] < 10^-15],
+    {k, 2, 5}],
+  True,
+  TestID -> "BizleyGeneratingFunction-integer-2rho"
+]
+
+(* jump ratio identity: C/C^- = Phi(2^-(p+q)) *)
+VerificationTest[
+  Abs[BeattyBarrierConstant[5/2]/BeattyBarrierConstant[5/2, "Barrier" -> "Strict"] -
+      BizleyGeneratingFunction[5/2, 2^-7]] < 10^-14,
+  True,
+  TestID -> "BizleyGeneratingFunction-jump-ratio-identity"
+]
+
+(* outside the radius of convergence *)
+VerificationTest[
+  BizleyGeneratingFunction[3/2, 1/10],
+  $Failed,
+  {BizleyGeneratingFunction::diverge},
+  TestID -> "BizleyGeneratingFunction-diverges"
+]
+
+(* ============================================ *)
+(* BeattyBallotCount: paths under Beatty staircase *)
+(* ============================================ *)
+
+(* Convergent hits — should equal ballot numbers *)
+VerificationTest[
+  BeattyBallotCount[Sqrt[7], 8],
+  Binomial[8 + 3 - 1, 3] / 8, (* = 15, convergent 8/3 *)
+  TestID -> "BeattyBallotCount-sqrt7-conv8"
+]
+
+VerificationTest[
+  BeattyBallotCount[Pi, 22],
+  Binomial[22 + 7 - 1, 7] / 22, (* = 53820, convergent 22/7 *)
+  TestID -> "BeattyBallotCount-pi-conv22"
+]
+
+VerificationTest[
+  BeattyBallotCount[GoldenRatio, 8],
+  Binomial[8 + 5 - 1, 5] / 8, (* = 99, shadow: 8/5 convergent, S(8)=4, B(8,5)=99 *)
+  SameTest -> Equal,
+  TestID -> "BeattyBallotCount-phi-conv8"
+]
+
+(* Shadow hits — DP = B(p, S(p)+1) *)
+VerificationTest[
+  BeattyBallotCount[Sqrt[7], 5],
+  Binomial[5 + 2 - 1, 2] / 5, (* = 3, shadow: 5/2 convergent *)
+  TestID -> "BeattyBallotCount-sqrt7-shadow5"
+]
+
+(* Non-convergent — NOT a ballot number *)
+VerificationTest[
+  BeattyBallotCount[Pi, 9],
+  15, (* direct DP value, not B(9,2)=5 nor B(9,3)=55/3 *)
+  TestID -> "BeattyBallotCount-pi-nonconv9"
+]
+
+(* Explicit target form *)
+VerificationTest[
+  BeattyBallotCount[Sqrt[7], {8, 3}],
+  BeattyBallotCount[Sqrt[7], 8],
+  TestID -> "BeattyBallotCount-explicit-target"
+]
+
+(* Trivial case *)
+VerificationTest[
+  BeattyBallotCount[Pi, 1],
+  1,
+  TestID -> "BeattyBallotCount-trivial"
+]
+
+(* Agrees with PellBallotCount at convergent for alpha = Sqrt[d] *)
+VerificationTest[
+  BeattyBallotCount[Sqrt[2], 3],
+  PellBallotCount[2, 3], (* both = 2 = C_2 *)
+  TestID -> "BeattyBallotCount-agrees-PellBallot-d2"
+]
+
+(* Sequence form: All counts in single DP pass *)
+VerificationTest[
+  BeattyBallotCount[Pi, All, 5],
+  Table[BeattyBallotCount[Pi, k], {k, 1, 5}],
+  TestID -> "BeattyBallotCount-All-pi-5"
+]
+
+VerificationTest[
+  BeattyBallotCount[Sqrt[7], All, 8],
+  Table[BeattyBallotCount[Sqrt[7], k], {k, 1, 8}],
+  TestID -> "BeattyBallotCount-All-sqrt7-8"
+]
+
+VerificationTest[
+  BeattyBallotCount[GoldenRatio, All, 1],
+  {1},
+  TestID -> "BeattyBallotCount-All-trivial"
+]
+
+(* BeattyBallotCount[alpha, All, {n, m}]: fixed-height row *)
+
+(* entry at convergent column must match the scalar form *)
+VerificationTest[
+  BeattyBallotCount[Pi, All, {22, 7}][[22]],
+  BeattyBallotCount[Pi, 22],
+  TestID -> "BeattyBallotCount-All-nm-pi-convergent"
+]
+
+(* leading entries where Floor[x/Pi] < 7 must be zero *)
+VerificationTest[
+  Take[BeattyBallotCount[Pi, All, {22, 7}], 21],
+  Table[0, {21}],
+  TestID -> "BeattyBallotCount-All-nm-pi-zeros"
+]
+
+(* row at height 0 is all ones *)
+VerificationTest[
+  BeattyBallotCount[Pi, All, {5, 0}],
+  {1, 1, 1, 1, 1},
+  TestID -> "BeattyBallotCount-All-nm-height0"
+]
+
+(* consistency: row at height S(n) must match All-n form *)
+VerificationTest[
+  BeattyBallotCount[Sqrt[7], All, {8, Floor[8/Sqrt[7]]}][[8]],
+  BeattyBallotCount[Sqrt[7], 8],
+  TestID -> "BeattyBallotCount-All-nm-sqrt7-conv8"
+]
+
+(* ============================================ *)
+(* BeattyBallotQ                                *)
+(* ============================================ *)
+
+VerificationTest[
+  BeattyBallotQ[Pi, 22],
+  True,
+  TestID -> "BeattyBallotQ-pi-conv22-True"
+]
+
+VerificationTest[
+  BeattyBallotQ[Pi, 9],
+  False,
+  TestID -> "BeattyBallotQ-pi-nonconv9-False"
+]
+
+VerificationTest[
+  BeattyBallotQ[Pi, 25],
+  True, (* semi-convergent *)
+  TestID -> "BeattyBallotQ-pi-semiconv25-True"
+]
+
+VerificationTest[
+  BeattyBallotQ[Sqrt[7], 5],
+  True, (* shadow convergent *)
+  TestID -> "BeattyBallotQ-sqrt7-shadow5-True"
+]
+
+VerificationTest[
+  BeattyBallotQ[Sqrt[7], 6],
+  False,
+  TestID -> "BeattyBallotQ-sqrt7-nonconv6-False"
+]
+
+EndTestSection[]

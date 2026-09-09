@@ -10,6 +10,7 @@ Get["Orbit`Primorials`"];
 Get["Orbit`SemiprimeFactorization`"];
 Get["Orbit`ModularFactorials`"];
 Get["Orbit`PellEquation`"];
+Get["Orbit`BeattyBarrier`"];
 Get["Orbit`SquareRootRationalizations`"];
 Get["Orbit`ChebyshevIntegralTheorem`"];
 Get["Orbit`LegacyPolynomials`"];

@@ -1,0 +1,355 @@
+(* ::Package:: *)
+
+(* BeattyBarrier: monotone lattice paths under a Beatty staircase.
+
+   Two families of functions live here, with two (reciprocal) slope conventions,
+   each matching the paper that introduced it:
+
+   * Ballot counts (BeattyBallotCount, BeattyBallotQ; paper beatty-ballot.tex):
+       staircase S(x) = Floor[x/alpha], walk from (1,0), hits at convergent numerators of alpha.
+   * Barrier constant (BeattyBarrierConstant, BeattyBarrierJump, BizleyCount,
+     BizleyGeneratingFunction; paper lattice-paths-beatty-barrier.tex):
+       barrier y <= Floor[alpha x] with slope alpha > 1, walk from (1,0),
+       a_alpha(n) = #paths to (n,n) ~ C(alpha) 4^n/Sqrt[Pi n].
+
+   Bridge: a_alpha(n) = BeattyBallotCount[1/alpha, {n, n}].
+
+   C(alpha) is computed from the column representation of the fair-coin walk
+   (up-steps per column i.i.d. Geometric(1/2), partial sums S_n negative binomial)
+   through the Sparre Andersen formula
+       2 C(alpha) = Exp[-Sum_{n>=1} P(S_n > alpha n)/n],
+   the strict barrier (left limit C^-) using P(S_n >= alpha n), and the jump at a
+   rational slope from Bizley's generating function
+       C(p/q)/C^-(p/q) = Phi_{p/q}(2^-(p+q)),  Phi_{p/q}(t) = Sum_k Phi_k t^k,
+   Phi_k the number of paths (0,0) -> (kq, kp) weakly below y = (p/q) x. *)
+
+BeginPackage["Orbit`"];
+
+BeattyBarrierConstant::usage = "BeattyBarrierConstant[alpha] gives the asymptotic constant C(alpha) of the
+number of monotone lattice paths from (1,0) to (n,n) staying weakly below the barrier
+y <= Floor[alpha x], a_alpha(n) ~ C(alpha) 4^n/Sqrt[Pi n], for any real slope alpha > 1.
+For alpha <= 1 the result is 0.
+
+C(alpha) is half the survival probability of the fair-coin gap walk and is computed from
+the Sparre Andersen series 2 C(alpha) = Exp[-Sum P(S_n > alpha n)/n], S_n a sum of n
+independent Geometric(1/2) variables, which converges geometrically with ratio
+mu(alpha) = (alpha+1)^(alpha+1)/(2^(alpha+1) alpha^alpha).
+
+Options:
+  WorkingPrecision -> 20      digits of the result
+  \"Barrier\" -> \"Weak\"         paths may touch the barrier (C, right-continuous value)
+  \"Barrier\" -> \"Strict\"       paths stay strictly below (the left limit C^-(alpha);
+                              equal to C at irrational slopes)
+  Method -> \"Series\"           Sparre Andersen series (default)
+  Method -> \"DynamicProgramming\"  independent column dynamic programming
+
+Convention: alpha is the slope y/x of the barrier line, as in lattice-paths-beatty-barrier.tex;
+the ballot functions use the reciprocal convention, a_alpha(n) = BeattyBallotCount[1/alpha, {n, n}].
+
+Examples:
+  BeattyBarrierConstant[2]                        (* -> 0.381966..., = 1/GoldenRatio^2 *)
+  BeattyBarrierConstant[GoldenRatio, WorkingPrecision -> 40]
+  BeattyBarrierConstant[3/2, \"Barrier\" -> \"Strict\"]   (* -> C^-(3/2) = 0.224555... *)";
+
+BeattyBarrierJump::usage = "BeattyBarrierJump[p/q] gives the jump J(p/q) = C(p/q) - C^-(p/q) of the
+barrier constant at the rational slope p/q > 1, computed as C^-(p/q) (Phi(2^-(p+q)) - 1) with
+Phi = BizleyGeneratingFunction[p/q, 2^-(p+q)]. Returns 0 at irrational slopes and for p/q <= 1.
+An inexact real argument is rationalized (with a message).
+
+Option: WorkingPrecision -> 20.
+
+Examples:
+  BeattyBarrierJump[2]      (* -> 0.0729490..., = (7 - 3 Sqrt[5])/4 *)
+  BeattyBarrierJump[3/2]    (* -> 0.0272922839... *)";
+
+BizleyCount::usage = "BizleyCount[p/q, k] gives the number Phi_k of monotone lattice paths from (0,0)
+to (k q, k p) that stay weakly below the line y = (p/q) x, for a positive rational p/q in lowest
+terms (Bizley 1954): Sum_k Phi_k t^k = Exp[Sum_j Binomial[j(p+q), j p]/(j(p+q)) t^j].
+For an integer slope these are the Fuss-Catalan numbers Binomial[(k+1) j, j]/(k j + 1).
+
+BizleyCount[p/q, All, k] gives {Phi_0, ..., Phi_k}.
+
+Examples:
+  BizleyCount[3/2, All, 4]   (* -> {1, 2, 23, 377, 7229} *)
+  BizleyCount[2, 3]          (* -> 12 *)";
+
+BizleyGeneratingFunction::usage = "BizleyGeneratingFunction[p/q, t] evaluates Bizley's generating function
+Phi(t) = Sum_k BizleyCount[p/q, k] t^k = Exp[Sum_j Binomial[j(p+q), j p]/(j(p+q)) t^j] at a
+numeric t inside the radius of convergence 2^-(p+q)/mu(p/q)^q. At t = 2^-(p+q) the value is the
+jump ratio C(p/q)/C^-(p/q); for an integer slope k it equals 2 rho_k, twice the ruin
+probability of the {+k, -1} walk.
+
+BizleyGeneratingFunction[p/q, t, order] gives the truncated series Sum_{k<=order} Phi_k t^k
+for symbolic t.
+
+Option: WorkingPrecision -> 20.
+
+Examples:
+  BizleyGeneratingFunction[3/2, 2^-5]      (* -> 1.12153894..., root of x^6+2x^5+16x^3+32x-64 *)
+  BizleyGeneratingFunction[2, 1/8]         (* -> Sqrt[5] - 1 = 2/GoldenRatio *)
+  BizleyGeneratingFunction[3/2, t, 3]      (* -> 1 + 2 t + 23 t^2 + 377 t^3 *)";
+
+BeattyBallotCount::usage = "BeattyBallotCount[alpha, n] counts monotonic lattice paths
+from (1,0) to (n, Floor[n/alpha]) staying weakly below the Beatty staircase
+S(x) = Floor[x/alpha].
+
+BeattyBallotCount[alpha, {n, m}] counts paths to explicit target (n, m) under
+the same staircase (requires m <= Floor[n/alpha]).
+
+BeattyBallotCount[alpha, All, n] returns {count_1, ..., count_n} in a single DP pass,
+where count_k = BeattyBallotCount[alpha, k]. Linear in the cost of the largest call.
+
+BeattyBallotCount[alpha, All, {n, m}] returns the row at fixed height m of the full
+lattice path count matrix: {c_1, ..., c_n} where c_x = number of paths from (1,0)
+to (x, m) staying under the staircase. Entries with Floor[x/alpha] < m are 0.
+
+Uses dynamic programming. For alpha = Sqrt[d], this generalizes PellBallotCount
+(the boundary is the Beatty staircase instead of the Pell hyperbola).
+
+By the Beatty Ballot Theorem, BeattyBallotCount[alpha, p] equals the ballot number
+Binomial[p+q-1, q]/p precisely when p/q is a convergent or semi-convergent of alpha.
+
+Examples:
+  BeattyBallotCount[Sqrt[7], 8]        (* -> 15 = B(8,3), convergent 8/3 *)
+  BeattyBallotCount[Pi, 22]            (* -> 53820 = B(22,7), convergent 22/7 *)
+  BeattyBallotCount[Pi, 9]             (* -> 15, not a ballot number *)
+  BeattyBallotCount[GoldenRatio, 13]   (* -> 9690 = B(13,8), convergent *)
+  BeattyBallotCount[Pi, All, 5]        (* -> {1, 1, 3, 7, 15} *)
+  BeattyBallotCount[Pi, All, {22, 7}]  (* -> row at height 7, entry 22 = 53820 *)";
+
+BeattyBallotQ::usage = "BeattyBallotQ[alpha, n] returns True if BeattyBallotCount[alpha, n]
+equals a ballot number B(n, q) for q = Floor[n/alpha] or q = Floor[n/alpha] + 1.
+
+True iff n is a convergent or semi-convergent numerator of alpha.
+
+Examples:
+  BeattyBallotQ[Pi, 22]     (* -> True, convergent *)
+  BeattyBallotQ[Pi, 9]      (* -> False *)
+  BeattyBallotQ[Pi, 25]     (* -> True, semi-convergent *)";
+
+Begin["`Private`"];
+
+(* ================================================================== *)
+(* Helpers                                                             *)
+(* ================================================================== *)
+
+cramerRate[a_] := (a + 1)^(a + 1)/(2^(a + 1) a^a);
+
+digitsOf[wp_] := If[wp === MachinePrecision, 16, Ceiling[wp]];
+
+(* number of terms so that the geometric tail with ratio r is below 10^-digits *)
+termsFor[r_?NumericQ, digits_] := Max[1, Ceiling[(digits + 2) Log[10]/(-Log[N[r, 20]])]];
+
+(* P(S_n <= m) for S_n = sum of n i.i.d. Geometric(1/2) on {0,1,...} *)
+negBinCDF[n_, m_, wp_] := If[m < 0, 0, BetaRegularized[N[1/2, wp], n, m + 1]];
+
+(* allowed maximum of S_n in column n: weak barrier Floor[alpha n], strict Ceiling[alpha n] - 1 *)
+columnCap[alpha_, n_, strict_] := If[strict, Ceiling[alpha n] - 1, Floor[alpha n]];
+
+barrierStrictQ[opt_] := Switch[opt,
+  "Weak", False,
+  "Strict", True,
+  _, Message[BeattyBarrierConstant::barrier, opt]; $Failed];
+
+(* ================================================================== *)
+(* BeattyBarrierConstant                                               *)
+(* ================================================================== *)
+
+BeattyBarrierConstant::method = "Unknown Method `1`; use \"Series\" or \"DynamicProgramming\".";
+BeattyBarrierConstant::barrier = "Unknown \"Barrier\" value `1`; use \"Weak\" or \"Strict\".";
+
+Options[BeattyBarrierConstant] = {WorkingPrecision -> 20, Method -> "Series", "Barrier" -> "Weak"};
+
+(* Sparre Andersen series: -Log[sigma] = Sum P(S_n > cap_n)/n *)
+survivalSeries[alpha_, strict_, wp_] :=
+  Module[{digits = digitsOf[wp], nmax},
+    nmax = termsFor[cramerRate[alpha], digits];
+    Exp[-Sum[N[1 - negBinCDF[n, columnCap[alpha, n, strict], wp], wp]/n, {n, 1, nmax}]]
+  ];
+
+(* Column dynamic programming: dist[[s+1]] = P(S_n = s, survived through column n);
+   dist_n(s) = 1/2 dist_n(s-1) + 1/2 dist_{n-1}(s).  Survival after nmax columns is within
+   mu^(nmax+1)/(1-mu) of sigma. *)
+survivalDP[alpha_, strict_, wp_] :=
+  Module[{digits = digitsOf[wp], mu = N[cramerRate[alpha], 20], nmax, dist, cap, new, prev, half},
+    nmax = termsFor[mu, digits + Ceiling[Log10[1/(1 - mu)]]];
+    half = N[1/2, wp];
+    dist = {N[1, wp]};
+    Do[
+      cap = columnCap[alpha, n, strict];
+      new = ConstantArray[0, cap + 1];
+      prev = 0;
+      Do[
+        prev = half prev + half If[s < Length[dist], dist[[s + 1]], 0];
+        new[[s + 1]] = prev,
+        {s, 0, cap}];
+      dist = new,
+      {n, 1, nmax}];
+    Total[dist]
+  ];
+
+BeattyBarrierConstant[alpha_?NumericQ, OptionsPattern[]] /; TrueQ[alpha <= 1] := 0;
+
+BeattyBarrierConstant[alpha_?NumericQ, OptionsPattern[]] /; TrueQ[alpha > 1] :=
+  Module[{wp = OptionValue[WorkingPrecision], strict, sigma},
+    strict = barrierStrictQ[OptionValue["Barrier"]];
+    If[strict === $Failed, Return[$Failed]];
+    sigma = Switch[OptionValue[Method],
+      "Series", survivalSeries[alpha, strict, wp],
+      "DynamicProgramming", survivalDP[alpha, strict, wp],
+      _, Message[BeattyBarrierConstant::method, OptionValue[Method]]; Return[$Failed]];
+    N[sigma/2, wp]
+  ];
+
+(* ================================================================== *)
+(* BizleyCount / BizleyGeneratingFunction                              *)
+(* ================================================================== *)
+
+positiveRationalQ[r_] := (IntegerQ[r] || Head[r] === Rational) && r > 0;
+
+(* exponent coefficients F_j = Binomial[j(p+q), jp]/(j(p+q)) *)
+bizleyExponent[p_, q_, j_] := Binomial[j (p + q), j p]/(j (p + q));
+
+(* Phi_0..Phi_k from Phi' = F' Phi:  m Phi_m = Sum_{j=1}^m j F_j Phi_{m-j} *)
+bizleySequence[r_, k_] :=
+  Module[{p = Numerator[r], q = Denominator[r], F, Phi},
+    F = Table[bizleyExponent[p, q, j], {j, 1, k}];
+    Phi = ConstantArray[0, k + 1];
+    Phi[[1]] = 1;
+    Do[Phi[[m + 1]] = Sum[j F[[j]] Phi[[m - j + 1]], {j, 1, m}]/m, {m, 1, k}];
+    Phi
+  ];
+
+BizleyCount[r_?positiveRationalQ, All, k_Integer?NonNegative] := bizleySequence[r, k];
+BizleyCount[r_?positiveRationalQ, k_Integer?NonNegative] := Last[bizleySequence[r, k]];
+
+BizleyGeneratingFunction::diverge = "The series for slope `1` diverges at t = `2`; the radius of convergence is `3`.";
+
+Options[BizleyGeneratingFunction] = {WorkingPrecision -> 20};
+
+BizleyGeneratingFunction[r_?positiveRationalQ, t_, order_Integer?NonNegative] :=
+  bizleySequence[r, order] . t^Range[0, order];
+
+BizleyGeneratingFunction[r_?positiveRationalQ, t_?NumericQ, OptionsPattern[]] :=
+  Module[{wp = OptionValue[WorkingPrecision], p = Numerator[r], q = Denominator[r],
+          radius, ratio, nmax},
+    radius = 2^-(p + q)/cramerRate[r]^q;
+    ratio = N[Abs[t]/radius, 20];
+    If[ratio >= 1,
+      Message[BizleyGeneratingFunction::diverge, r, t, N[radius, 6]];
+      Return[$Failed]];
+    nmax = termsFor[ratio, digitsOf[wp]];
+    N[Exp[Sum[N[bizleyExponent[p, q, j] t^j, wp], {j, 1, nmax}]], wp]
+  ];
+
+(* ================================================================== *)
+(* BeattyBarrierJump                                                   *)
+(* ================================================================== *)
+
+BeattyBarrierJump::inexact = "Inexact slope `1` interpreted as the rational `2`.";
+
+Options[BeattyBarrierJump] = {WorkingPrecision -> 20};
+
+BeattyBarrierJump[r_Real, opts : OptionsPattern[]] :=
+  With[{rat = Rationalize[r, 0]},
+    Message[BeattyBarrierJump::inexact, r, rat];
+    BeattyBarrierJump[rat, opts]
+  ];
+
+BeattyBarrierJump[r_?positiveRationalQ, OptionsPattern[]] /; r > 1 :=
+  Module[{wp = OptionValue[WorkingPrecision], p = Numerator[r], q = Denominator[r], cMinus, phi},
+    cMinus = BeattyBarrierConstant[r, WorkingPrecision -> wp, "Barrier" -> "Strict"];
+    phi = BizleyGeneratingFunction[r, 2^-(p + q), WorkingPrecision -> wp];
+    N[cMinus (phi - 1), wp]
+  ];
+
+(* rational slopes <= 1 and irrational slopes carry no jump *)
+BeattyBarrierJump[r_?NumericQ, OptionsPattern[]] := 0;
+
+(* ================================================================== *)
+(* BeattyBallotCount: lattice paths under Beatty staircase (DP)        *)
+(* ================================================================== *)
+
+(* Two-argument form: explicit target (n, m) *)
+BeattyBallotCount[alpha_, {n_Integer, m_Integer}] /; n >= 1 && m >= 0 :=
+  Module[{S, dp},
+    If[m == 0, Return[1]];
+    S = Table[Min[Floor[x/alpha], m], {x, 1, n}];
+    If[m > S[[n]], Return[0]]; (* target above staircase *)
+    dp = Table[0, {n}, {m + 1}];
+    Do[
+      Do[
+        If[y <= S[[x]],
+          dp[[x, y + 1]] =
+            If[x == 1 && y == 0, 1, 0] +
+            If[x > 1 && y <= S[[x - 1]], dp[[x - 1, y + 1]], 0] +
+            If[y > 0, dp[[x, y]], 0]
+        ],
+        {y, 0, Min[m, S[[x]]]}],
+      {x, 1, n}];
+    dp[[n, m + 1]]
+  ]
+
+(* One-argument form: target = (n, S(n)) where S(n) = Floor[n/alpha] *)
+BeattyBallotCount[alpha_, n_Integer] /; n >= 1 :=
+  BeattyBallotCount[alpha, {n, Floor[n/alpha]}]
+
+(* Sequence form: all counts 1..n in a single DP pass *)
+BeattyBallotCount[alpha_, All, n_Integer] /; n >= 1 :=
+  Module[{S, mMax, dp, results},
+    S = Table[Floor[x/alpha], {x, 1, n}];
+    mMax = S[[n]];
+    If[mMax == 0, Return[Table[1, {n}]]];
+    dp = Table[0, {n}, {mMax + 1}];
+    results = Table[0, {n}];
+    Do[
+      Do[
+        If[y <= S[[x]],
+          dp[[x, y + 1]] =
+            If[x == 1 && y == 0, 1, 0] +
+            If[x > 1 && y <= S[[x - 1]], dp[[x - 1, y + 1]], 0] +
+            If[y > 0, dp[[x, y]], 0]
+        ],
+        {y, 0, Min[mMax, S[[x]]]}];
+      results[[x]] = dp[[x, S[[x]] + 1]],
+      {x, 1, n}];
+    results
+  ]
+
+(* Fixed-height row form: row at height m for all columns 1..n *)
+BeattyBallotCount[alpha_, All, {n_Integer, m_Integer}] /; n >= 1 && m >= 0 :=
+  Module[{S, dp, results},
+    If[m == 0, Return[Table[1, {n}]]];
+    S = Table[Min[Floor[x/alpha], m], {x, 1, n}];
+    dp = Table[0, {n}, {m + 1}];
+    results = Table[0, {n}];
+    Do[
+      Do[
+        If[y <= S[[x]],
+          dp[[x, y + 1]] =
+            If[x == 1 && y == 0, 1, 0] +
+            If[x > 1 && y <= S[[x - 1]], dp[[x - 1, y + 1]], 0] +
+            If[y > 0, dp[[x, y]], 0]
+        ],
+        {y, 0, S[[x]]}];
+      results[[x]] = dp[[x, m + 1]],
+      {x, 1, n}];
+    results
+  ]
+
+(* ================================================================== *)
+(* BeattyBallotQ: test if path count = ballot number                   *)
+(* ================================================================== *)
+
+BeattyBallotQ[alpha_, n_Integer] /; n >= 2 :=
+  Module[{s, count, b1, b2},
+    s = Floor[n/alpha];
+    count = BeattyBallotCount[alpha, n];
+    b1 = If[s >= 1 && GCD[n, s] == 1, Binomial[n + s - 1, s] / n, None];
+    b2 = If[GCD[n, s + 1] == 1, Binomial[n + s, s + 1] / n, None];
+    count === b1 || count === b2
+  ]
+
+End[];
+
+EndPackage[];
