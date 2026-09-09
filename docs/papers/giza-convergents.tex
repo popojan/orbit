@@ -108,7 +108,7 @@ The ratios 2/3, 5/8, and 7/11 are three consecutive convergents of the continued
 \begin{proof}
 The continued fraction of $\sqrt{\varphi}/2$ is:
 \[
-\sqrt{\varphi}/2 = [0; 1, 1, 1, 1, 1, 2, 3, 5, 1, 1, 4, \ldots]
+\sqrt{\varphi}/2 = [0; 1, 1, 1, 2, 1, 22, 1, \ldots]
 \]
 
 Computing successive convergents:
@@ -131,14 +131,14 @@ These convergents provide the best rational approximations to $\sqrt{\varphi}/2$
 \toprule
 Convergent & Value & Error from $\sqrt{\varphi}/2$ & Pyramid \\
 \midrule
-1/2 & 0.5 & 13.6\% & -- \\
-2/3 & 0.6667 & 3.1\% & Khafre \\
-5/8 & 0.625 & 1.1\% & Menkaure \\
+1/2 & 0.5 & 21.4\% & -- \\
+2/3 & 0.6667 & 4.8\% & Khafre \\
+5/8 & 0.625 & 1.7\% & Menkaure \\
 \textbf{7/11} & \textbf{0.6364} & \textbf{0.056\%} & \textbf{Khufu} \\
-159/250 & 0.636 & 0.001\% & -- \\
+159/250 & 0.636 & 0.0015\% & -- \\
 \bottomrule
 \end{tabular}
-\caption{Convergents of $\sqrt{\varphi}/2$ and their approximation errors}
+\caption{Convergents of $\sqrt{\varphi}/2$ and their relative approximation errors}
 \label{tab:convergents}
 \end{table}
 
@@ -152,37 +152,29 @@ The dimensions of Khufu's pyramid reveal an even deeper number-theoretic structu
 
 \subsection{Fundamental Solution to the Varga Prakriti}
 
-Consider the scaling of Khufu's dimensions from the reduced ratio 7/11:
+Khufu's dimensions share the modulus $40$ cubits $\approx 21$ meters:
 \begin{align*}
 \text{Height:} \quad 280 &= 7 \times 40 \\
 \text{Base:} \quad 440 &= 11 \times 40
 \end{align*}
-
-The modulus is 40 cubits $\approx$ 21 meters. Now scale the ratio $7/11$ to have denominator 440:
-\[
-\frac{7}{11} = \frac{280}{440} = \frac{351 \cdot 280/351}{440}
-\]
-
-This gives the pair $(x, y) = (351, 440)$ where $y = 11 \times 40$.
+Taking the base $y = 440$ as the second coordinate, the quantity
+$1 + \frac{7}{11}\, y^2 = 1 + 7 \cdot 11 \cdot 40^2 = 123201 = 351^2$ is a perfect
+square. Nothing else determines $351$: it is forced by $440$ and the slope $7/11$.
+Equivalently, the modulus $40$ itself is the $y$-coordinate of a solution of the
+classical Pell equation for $D = 7 \cdot 11 = 77$.
 
 \begin{theorem}[Khufu dimensions solve the Brahmagupta--Bhaskara equation]
-The pair $(x, y) = (351, 11 \times 40) = (351, 440)$ is the fundamental integer solution to the Diophantine equation of type studied by Brahmagupta (628 CE) and Bhaskara II (1150 CE), called \emph{varga prakriti} (square-nature) in Sanskrit:
+The pair $(x, y) = (351, 40)$ is the fundamental solution of the Diophantine equation of type studied by Brahmagupta (628 CE) and Bhaskara II (1150 CE), called \emph{varga prakriti} (square-nature) in Sanskrit:
 \[
-x^2 - \frac{7}{11} y^2 = 1
+x^2 - 77\, y^2 = 1 .
 \]
+Equivalently, with $y = 440 = 11 \times 40$, the pair $(351, 440)$ satisfies $x^2 - \frac{7}{11}\, y^2 = 1$.
 This equation type is sometimes called ``Pell's equation'' due to Euler's misattribution to John Pell (17th century), though Pell made no significant contributions to its solution.
 \end{theorem}
 
 \begin{proof}
-Direct computation:
-\begin{align*}
-351^2 - \frac{7}{11} \cdot 440^2 &= 123201 - \frac{7}{11} \cdot 193600 \\
-&= 123201 - 7 \cdot 17600 \\
-&= 123201 - 123200 \\
-&= 1
-\end{align*}
-
-To verify this is fundamental, note that $\gcd(351, 440) = 1$ and any smaller solution would have $x < 351$. The continued fraction algorithm for $\sqrt{7/11}$ produces this as the first non-trivial solution. Bhaskara's \emph{chakravala} (cyclic) method, developed in the 12th century, provides an efficient algorithm for finding such solutions.
+Direct computation: $351^2 = 123201 = 77 \cdot 1600 + 1 = 77 \cdot 40^2 + 1$, and multiplying $y$ by $11$ turns $77\, y^2$ into $\frac{7}{11}\,(11y)^2$.
+Fundamentality follows from the continued fraction $\sqrt{77} = [8; \overline{1, 3, 2, 3, 1, 16}]$: the convergent preceding the end of the first period is $351/40$, and no solution with $0 < x < 351$ exists. Bhaskara's \emph{chakravala} (cyclic) method, developed in the 12th century, provides an efficient algorithm for finding such solutions.
 \end{proof}
 
 \subsection{The Dedekind Cut Property}
@@ -222,8 +214,8 @@ This bracketing property shows that the pyramid dimensions $(280, 440)$ encode n
 The dimensions of the Great Pyramid simultaneously encode:
 
 \begin{enumerate}
-\item \textbf{Convergent approximation:} $7/11$ is the 6th convergent of $\sqrt{\varphi}/2$, giving 0.056\% error
-\item \textbf{Diophantine solution:} $(351, 440)$ is the fundamental integer solution to $x^2 - \frac{7}{11}y^2 = 1$
+\item \textbf{Convergent approximation:} $7/11 = p_5/q_5$ is a convergent of $\sqrt{\varphi}/2$, with relative error $0.056\%$
+\item \textbf{Diophantine solution:} $(351, 40)$ is the fundamental solution of $x^2 - 77y^2 = 1$; equivalently $351^2 - \frac{7}{11}\cdot 440^2 = 1$
 \item \textbf{Dedekind cut:} $\frac{280}{351} < \sqrt{\frac{7}{11}} < \frac{351}{440}$ brackets the algebraic number with $0.0004\%$ precision
 \item \textbf{Simple modulus:} Both dimensions are multiples of 40 cubits ($\approx$21 m)
 \end{enumerate}

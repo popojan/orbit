@@ -154,12 +154,11 @@ W(p) = 4 \cdot S(1, p/4) - 2.
 
 From Chattopadhyay et al.\ \cite{CRST2020}, Lemma~2(2): For $p \equiv 1 \pmod 4$, $S(1, p/4) = \frac{\sqrt{p}}{\pi} L(1, \chi_4 \chi_p)$. Combined with Dirichlet's class number formula \cite{IrelandRosen} $h(-4p) = \frac{\sqrt{4p}}{2\pi} L(1, \chi_4 \chi_p)$, we get $S(1, p/4) = h(-4p)/2 = h(-p)/2$ (since $\mathbb{Q}(\sqrt{-p}) = \mathbb{Q}(\sqrt{-4p})$ have the same class number for $p \equiv 1 \pmod 4$). Thus $W(p) = 4 \cdot \frac{h(-p)}{2} - 2 = 2h(-p) - 2$.
 
-\textbf{Case 2: $p \equiv 3 \pmod 4$.} Now $\chi(-1) = -1$, creating a perfect pairing symmetry. For $k \leftrightarrow p-k$:
-\begin{itemize}
-\item $\chi(p-k) = -\chi(k)$,
-\item $\operatorname{sign}\left(\cos\frac{(2(p-k)-1)\pi}{p}\right) = -\operatorname{sign}\left(\cos\frac{(2k-1)\pi}{p}\right)$.
-\end{itemize}
-The product $\chi(p-k) \cdot \operatorname{sign}_{p-k} = (-\chi(k))(-\operatorname{sign}_k) = \chi(k) \cdot \operatorname{sign}_k$. Since all $(p-1)$ terms pair up and contribute equally, only boundary effects at $k = (p \pm 1)/4$ determine the sum, yielding $W(p) = 2$.
+\textbf{Case 2: $p \equiv 3 \pmod 4$.} Write $p = 4m+3$. By the proof of Theorem~\ref{thm:main}, the sign is $+1$ on $A = \{1, \ldots, m+1\}$ and $C = \{3m+3, \ldots, 4m+2\}$, and $-1$ on $B = \{m+2, \ldots, 3m+2\}$. Now $\chi(-1) = -1$, so $\chi(p-k) = -\chi(k)$, and $C$ is the image of $\{1, \ldots, m\}$ under $k \mapsto p-k$. Hence $\Sigma_C = -\sum_{k=1}^{m} \chi(k)$ and
+\[
+\Sigma_A + \Sigma_C = \chi(m+1), \qquad \Sigma_B = -(\Sigma_A + \Sigma_C) = -\chi(m+1)
+\]
+by character orthogonality. Therefore $W(p) = \Sigma_A + \Sigma_C - \Sigma_B = 2\chi(m+1)$, and $m+1 = (p+1)/4 \equiv 4^{-1} \pmod p$ is a quadratic residue, so $W(p) = 2$.
 \end{proof}
 
 \begin{remark}[Novelty Assessment]

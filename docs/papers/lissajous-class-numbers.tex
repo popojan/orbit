@@ -100,8 +100,8 @@ Define the sign function
 \]
 This function partitions $\{1, \ldots, p-1\}$ into:
 \begin{align*}
-\mathcal{E} &= \{k : \sigma(k) = +1\} = \{1, \ldots, \lfloor p/4 \rfloor\} \cup \{\lceil 3p/4 \rceil, \ldots, p-1\} \quad \text{(``edge'' region)}, \\
-\mathcal{M} &= \{k : \sigma(k) = -1\} = \{\lfloor p/4 \rfloor + 1, \ldots, \lceil 3p/4 \rceil - 1\} \quad \text{(``middle'' region)}.
+\mathcal{E} &= \{k : \sigma(k) = +1\} = \{1, \ldots, \lfloor (p+1)/4 \rfloor\} \cup \{\lceil (3p+2)/4 \rceil, \ldots, p-1\} \quad \text{(``edge'' region)}, \\
+\mathcal{M} &= \{k : \sigma(k) = -1\} = \{\lfloor (p+1)/4 \rfloor + 1, \ldots, \lceil (3p+2)/4 \rceil - 1\} \quad \text{(``middle'' region)}.
 \end{align*}
 
 \subsection{Connection to Chebyshev Lobes}
@@ -159,13 +159,16 @@ By Theorem~\ref{thm:chi-preservation}, $\chi(x) = \chi(k^*(x))$. Since $x \mapst
 \[
 \sum_{x=1}^{p-1} \chi(x) \cdot \sigma(k^*(x)) = \sum_{k=1}^{p-1} \chi(k) \cdot \sigma(k) =: W(p).
 \]
-This is the character-weighted sign sum studied in \cite{Popelka2025sign}. Using the partition into regions where $\sigma = \pm 1$:
+This is the character-weighted sign sum $W(p)$ of \cite{Popelka2025sign}. Write $p = 4a+1$, so that $\mathcal{E} = \{1, \ldots, a\} \cup \{3a+2, \ldots, 4a\}$ and $\mathcal{M} = \{a+1, \ldots, 3a+1\}$, and let $S = S(1, p/4) = \sum_{k=1}^{a} \chi(k)$. The reflection $k \mapsto p - k$ maps $\{1, \ldots, a\}$ onto $\{3a+1, \ldots, 4a\}$, and $\chi(p-k) = \chi(k)$ for $p \equiv 1 \pmod 4$, so
 \[
-W(p) = \sum_{k \in \mathcal{E}} \chi(k) - \sum_{k \in \mathcal{M}} \chi(k) = 2 \sum_{k=1}^{\lfloor p/4 \rfloor} \chi(k) - \sum_{k=1}^{p-1} \chi(k) = 2 S(1, p/4),
+\sum_{k=3a+2}^{4a} \chi(k) = S - \chi(3a+1) = S - 1,
 \]
-where we used character orthogonality $\sum_{k=1}^{p-1} \chi(k) = 0$ and the symmetry $\chi(p-k) = \chi(k)$ for $p \equiv 1 \pmod 4$.
+because $3a+1 = (3p+1)/4 \equiv 4^{-1} \pmod p$ is a quadratic residue. Character orthogonality $\sum_{k=1}^{p-1} \chi(k) = 0$ then gives $\sum_{k \in \mathcal{M}} \chi(k) = -(2S - 1)$, hence
+\[
+W(p) = \sum_{k \in \mathcal{E}} \chi(k) - \sum_{k \in \mathcal{M}} \chi(k) = (2S - 1) + (2S - 1) = 4S - 2.
+\]
 
-By Dirichlet's classical result \cite{IrelandRosen}, $S(1, p/4) = h(-p)/2$ for $p \equiv 1 \pmod 4$. Thus $W(p) = 2 \cdot h(-p)/2 = h(-p)$, but we need to account for boundary effects. A careful analysis shows $W(p) = 2h(-p) - 2$, giving
+By Dirichlet's classical result \cite{IrelandRosen}, $S(1, p/4) = h(-p)/2$ for $p \equiv 1 \pmod 4$. Thus $W(p) = 2h(-p) - 2$, giving
 \[
 h(-p) = \frac{W(p) + 2}{2} = 1 + \frac{W(p)}{2}. \qedhere
 \]
@@ -221,7 +224,7 @@ For $p \equiv 1 \pmod 4$, let $\operatorname{QR}_\pm$ and $\operatorname{NQR}_\p
 \operatorname{QR}_+ - \operatorname{QR}_- &= \frac{A(p) + W(p)}{2}, \label{eq:qr-cluster}\\
 \operatorname{NQR}_+ - \operatorname{NQR}_- &= \frac{A(p) - W(p)}{2}, \label{eq:nqr-cluster}
 \end{align}
-where $A(p) = \sum_{k=1}^{p-1} \sigma(k) = -2$ is the unweighted sign sum.
+where $A(p) = \sum_{k=1}^{p-1} \sigma(k)$ is the unweighted sign sum, equal to $-2$ for $p \equiv 1 \pmod 4$ (and to $0$ for $p \equiv 3 \pmod 4$) by \cite{Popelka2025sign}.
 \end{proposition}
 
 \begin{proof}

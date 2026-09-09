@@ -48,7 +48,7 @@ The transfer matrix between consecutive convergents decomposes as
 a Toeplitz matrix minus a correction given by a finite sum of
 products of ballot numbers and binomial coefficients.
 For the step width $w = 1$, this correction collapses to a single
-binomial via the classical Rothe--Hagen identity.
+binomial coefficient.
 For $w \geq 2$, the correction is an irreducible terminating
 Saalsch\"utzian generalized hypergeometric function
 $\pFq{2w+2}{2w+1}(1)$.
@@ -124,13 +124,13 @@ Our main contributions are:
   uniform-staircase path count in the residual block.
 
 \item \textbf{Hypergeometric classification
-  (Theorem~\ref{thm:hypergeom}).}
+  (Proposition~\ref{thm:hypergeom}).}
   The correction~\eqref{eq:R7-intro} is a terminating $1$-balanced
   (Saalsch\"utzian) generalized hypergeometric function
   $\pFq{2w+2}{2w+1}(1)$.
-  For $w = 1$, it collapses via the Pfaff--Saalsch\"utz theorem to
-  the single binomial $\binom{d_0 + p_1 + d - 1 - s}{d}$ (the
-  Rothe--Hagen identity with parameter $b = 2$).
+  For $w = 1$, it collapses to the single binomial
+  $\binom{d_0 + p_1 + d - 1 - s}{d}$ (Theorem~\ref{thm:rothe-hagen},
+  by direct symbolic summation).
   For $w \geq 2$, no such collapse exists.
 
 \item \textbf{Self-similar hierarchy (Theorem~\ref{thm:selfsim}).}
@@ -140,7 +140,7 @@ Our main contributions are:
   matrices, whose inclusion--exclusion expansion terminates exactly
   at order $a_{k+1}$.
 
-\item \textbf{Rotation decomposition (Theorem~\ref{thm:rotation}).}
+\item \textbf{Rotation decomposition (Proposition~\ref{thm:rotation}, numerically verified).}
   For $w = 1$, the block transfer at non-canonical Sturmian
   positions decomposes as
   $M_r = \operatorname{sturmianBlock}(d_0{+}r,\, p{-}r,\, q{-}r)
@@ -500,9 +500,9 @@ block transfer matrix.
 \section{Hypergeometric classification}\label{sec:hypergeom}
 %======================================================================
 
-\subsection{The $w = 1$ collapse: Rothe--Hagen identity}
+\subsection{The $w = 1$ collapse}
 
-\begin{theorem}[Rothe--Hagen collapse]\label{thm:rothe-hagen}
+\begin{theorem}[The $w = 1$ collapse]\label{thm:rothe-hagen}
 For $w = 1$, the multi-term sum~\eqref{eq:R7} collapses to a
 single binomial:
 \begin{equation}\label{eq:w1-collapse}
@@ -511,27 +511,44 @@ single binomial:
 \end{theorem}
 
 \begin{proof}
-For $w = 1$, $p_1 = q_1 + 1$, and the sum~\eqref{eq:R7} becomes
+For $w = 1$, $p_1 = q_1 + 1$, and with $k = m - 1$ and
+$v_j(p) = \frac{p-j}{p}\binom{p+j-1}{j}$ the sum~\eqref{eq:R7}
+becomes $\sum_{k=0}^{d} t_k$ with
 \[
-  \sum_{m=1}^{d+1} v_{d-m+1}(p_1 - m)\,\binom{d_0 - 2 + 2m - s}{m-1}.
+  t_k = \frac{p_1 - d - 1}{p_1 - 1 - k}
+        \binom{p_1 + d - 2 - 2k}{d - k}
+        \binom{d_0 - s + 2k}{k},
+  \qquad
+  t_0 = \frac{p_1 - d - 1}{p_1 - 1}\binom{p_1 + d - 2}{d}.
 \]
-Substituting $v_j(p) = \frac{p-j}{p}\binom{p+j-1}{j}$ and
-simplifying, this is an instance of the Rothe--Hagen identity
-\cite{Rothe1793, Hagen1891}
+This is a hypergeometric term: writing $B = d_0 - s$,
 \[
-  \sum_{k=0}^{n} \frac{a}{a+bk}\binom{a+bk}{k}
-  \frac{c}{c+(n-k)b}\binom{c+(n-k)b}{n-k}
-  = \frac{a+c}{a+c+bn}\binom{a+c+bn}{n}
+  \frac{t_{k+1}}{t_k} =
+  \frac{(k - d)\,(k - p_1 + 1)\,
+        \bigl(k + \tfrac{B+1}{2}\bigr)\bigl(k + \tfrac{B+2}{2}\bigr)}
+       {(k + 1)\,(k + B + 1)\,
+        \bigl(k - \tfrac{p_1 + d - 2}{2}\bigr)
+        \bigl(k - \tfrac{p_1 + d - 3}{2}\bigr)},
 \]
-with parameters $b = 2$, evaluated at the appropriate $a$, $c$,
-$n$.
-The collapsed form~\eqref{eq:w1-collapse} has been verified
-symbolically for $d = 0, \ldots, 5$ with free $d_0$, $p_1$, $s$.
+so the sum is a terminating $\pFq{4}{3}(1)$.
+Symbolic summation (Mathematica's \texttt{Sum} with $d$, $d_0$,
+$p_1$, $s$ all symbolic) evaluates it to
+\[
+  \frac{(d + d_0 + p_1 - s - 1)!\,\bigl[(d-1)!\,(1 - p_1) + d!\bigr]}
+       {(d + 1 - p_1)\,(d-1)!\,d!\,(d_0 + p_1 - s - 1)!}
+  = \frac{(d + d_0 + p_1 - s - 1)!}{d!\,(d_0 + p_1 - s - 1)!},
+\]
+which is~\eqref{eq:w1-collapse}.
+The closed form was checked independently against direct evaluation
+of the sum at random integer parameter values with $d \leq 12$.
+We expect the identity to be an instance of the Rothe--Hagen
+convolution~\cite{Rothe1793, Hagen1891}, but we have not carried out
+that identification.
 \end{proof}
 
 \subsection{General $w$: Saalsch\"utzian hypergeometric}
 
-\begin{theorem}[Hypergeometric classification]%
+\begin{proposition}[Hypergeometric classification]%
 \label{thm:hypergeom}
 For general $w \geq 1$, the correction
 sum~\eqref{eq:R7} at $s = 0$ equals, up to a prefactor, a
@@ -561,7 +578,7 @@ $w$ & $\pFq{2w+2}{2w+1}(1)$ & Irreducible for $w \geq 2$ & Closed form \\
 \end{center}
 All instances satisfy the $1$-balanced condition
 $\sum(\text{upper}) - \sum(\text{lower}) + 1 = 0$.
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
 Mathematica's \texttt{Sum} evaluates the
@@ -670,7 +687,7 @@ $\floor{x/\alpha}$ is
 $r(x) = \#\{\text{consecutive rises starting at column } x\}$.
 \end{definition}
 
-\begin{theorem}[Rotation decomposition]\label{thm:rotation}
+\begin{proposition}[Rotation decomposition; numerically verified]\label{thm:rotation}
 For $w = 1$ and rotation $r$, the block transfer matrix decomposes
 as
 \begin{equation}\label{eq:rotation}
@@ -681,10 +698,12 @@ where $\operatorname{sturmianBlock}$ applies~\eqref{eq:R7} with
 shifted parameters and $\operatorname{riseProduct}$ is the
 composition of $r$ consecutive rise matrices from
 dimension~$d_0$.
-\end{theorem}
+\end{proposition}
 
-This has been verified for $\sqrt{2}$, $\sqrt{3}$, and $\varphi$
-at continued fraction levels $1$ through~$6$ with exact match.
+No proof is given here.
+The statement has been verified for $\sqrt{2}$, $\sqrt{3}$, and
+$\varphi$ at continued fraction levels $1$ through~$6$ with exact
+match.
 
 \begin{remark}
 The rotation $r$ is the only non-symbolic component in the
@@ -702,8 +721,8 @@ For $w \geq 2$, the irreducible Saalsch\"utzian
 $\pFq{2w+2}{2w+1}(1)$ of Section~\ref{sec:hypergeom} can be
 related back to the $w = 1$ case via a convolution.
 
-\begin{theorem}[$w$-reduction]\label{thm:wreduction}
-For any $w \geq 2$, the correction at $s = 0$ satisfies
+\begin{proposition}[$w$-reduction; established for $w = 2, 3, 4$]\label{thm:wreduction}
+For $w = 2, 3, 4$ (conjecturally for all $w \geq 2$), the correction at $s = 0$ satisfies
 \begin{equation}\label{eq:convolution}
   \Delta_w[d, 0] = \sum_{j=0}^{d} K_w[j;\, d_0, q_1]\,
   \Delta_1[d - j, 0],
@@ -716,11 +735,13 @@ Rothe--Hagen form and $K_w$ is a polynomial kernel with:
 \item Leading coefficient: $[q_1^d]\, K_w[d]
   = \binom{d_0 + w - 1}{w - 1}\cdot\frac{(w-1)^d}{d!}$.
 \end{enumerate}
-\end{theorem}
+\end{proposition}
 
 The kernel $K_w$ has been computed explicitly for $w = 2, 3, 4$
 and verified across $\sqrt{5}$, $\sqrt{6}$, $\sqrt{7}$ for
-$d_0 = 3, \ldots, 10$ with exact match in all $24$ test cases.
+$d_0 = 3, \ldots, 10$ with exact match in all $24$ test cases;
+the three formulas above were read off from these computations
+and are not proved for general~$w$.
 
 \begin{remark}
 The leading coefficient formula implies rapid decay:
@@ -740,7 +761,7 @@ For $w = 1$ and quadratic irrationals $\alpha = \sqrt{D}$, the
 continued fraction is eventually periodic, and the block corrections
 at successive levels exhibit a clean scaling law.
 
-\begin{theorem}[Fundamental unit scaling]\label{thm:scaling}
+\begin{proposition}[Fundamental unit scaling; proof sketch only]\label{thm:scaling}
 For $w = 1$, $\alpha = \sqrt{D}$ with periodic CF, the full-block
 correction at level $k$ satisfies
 \begin{equation}\label{eq:scaling}
@@ -750,7 +771,7 @@ where $\varepsilon$ is the fundamental unit of
 $\mathbb{Q}(\sqrt{D})$, $\bar{\varepsilon}$ is its algebraic
 conjugate, and $A_d$, $B_d$, $H_d$ depend on $d$, $s$, and the
 CF parameters.
-\end{theorem}
+\end{proposition}
 
 \begin{remark}
 This is \emph{not} a new method for computing $\varepsilon$ (the CF
@@ -772,13 +793,13 @@ At $d = 0$, the corrections alternate $1, 0, 1, 0, \ldots$
 
 \begin{enumerate}
 \item \textbf{Rotation decomposition for $w \geq 2$.}
-  Theorem~\ref{thm:rotation} is proved for $w = 1$.
+  Proposition~\ref{thm:rotation} is verified, not proved, for $w = 1$.
   Extending it to general $w$ requires a rotation-aware version of
   the multi-term sum~\eqref{eq:R7}.
 
 \item \textbf{Sub-leading kernel coefficients.}
   The three universal formulas for $K_w$ (degree, $K_w[0]$, leading
-  coefficient) are proved, but the sub-leading $q_1$-coefficients
+  coefficient) are established for $w = 2, 3, 4$ only, and the sub-leading $q_1$-coefficients
   have no known universal closed form.
 
 \item \textbf{SL$(2, \mathbb{Z})$ connection.}
