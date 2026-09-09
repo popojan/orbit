@@ -1080,7 +1080,7 @@ the slope of the tangent from $(-1, 0)$ to the upper convex hull of the
 infinite walk.
 The theorems below are statements about the law of this tangent: it is
 purely atomic on the rationals (Theorem~\ref{thm:purejump}), its atoms
-are, up to the algebraic factor $2\kappa$, the ballot probabilities
+are, up to the factor $2C^-(p/q)$, the ballot probabilities
 $\frac{1}{p+q}\binom{p+q}{p}2^{-(p+q)}$ (Theorem~\ref{thm:ballotjump}),
 its mass near each rational decays exponentially on both sides
 (Theorems~\ref{thm:left} and~\ref{thm:right}), and its survival function
@@ -1589,46 +1589,43 @@ $\tilde\rho(s) = c\,t^s$, $t = \rho$, forces $c = 1$.
 \end{proof}
 
 \begin{theorem}[Left limit]\label{thm:left}
-For every rational $p/q$ with $p > q \geq 1$, $\gcd(p,q) = 1$:
+For every rational $p/q$ with $p > q \geq 1$, $\gcd(p,q) = 1$, and every
+$0 < \varepsilon < p/q - 1$, with $N = \lceil 1/(q\varepsilon)\rceil$ and
+$\mu_\varepsilon = \mu(p/q - \varepsilon) < 1$:
 \[
-\lim_{\varepsilon \to 0^+} \sigma(p/q - \varepsilon)
-= \tilde\sigma(p/q),
-\qquad\text{with}\qquad
-0 \leq \tilde\sigma - \sigma(p/q - \varepsilon)
-\leq A\,\lambda^{\,1/(q\varepsilon)}
+0 \;\leq\; \tilde\sigma(p/q) - \sigma(p/q - \varepsilon)
+\;\leq\; \frac{\mu_\varepsilon^{\,N}}{N\,(1 - \mu_\varepsilon)} .
 \]
-for explicit $A, \lambda < 1$ depending only on $p/q$.
-Hence $C^-(p/q) = \tfrac12\bigl(1 - \tilde\rho(s_0, j_0)\bigr)$ and
-the jump
+Hence $\lim_{\varepsilon \to 0^+} \sigma(p/q - \varepsilon) =
+\tilde\sigma(p/q)$, the approach being exponentially fast in
+$1/(q\varepsilon)$ with rate $\mu_\varepsilon \to \mu(p/q)$;
+$C^-(p/q) = \tfrac12\bigl(1 - \tilde\rho(s_0, j_0)\bigr)$ and the jump
 $J(p/q) = \tfrac12\bigl(\tilde\rho(s_0,j_0) - \rho(s_0,j_0)\bigr)$ is
 algebraic.
 \end{theorem}
 
 \begin{proof}
-Couple all walks on the same coin flips.
-By Lemma~\ref{lem:columns}(a), $s^{(\varepsilon)}_t \leq \tilde s_t$
-pointwise, so $\sigma(p/q - \varepsilon) \leq \tilde\sigma$; the left
-limit (which exists by monotonicity of $\sigma$ and is independent of
-the approach) is $\leq \tilde\sigma$.
-
-For the reverse inequality, set $M = \floor{1/(q\varepsilon)}$.
-By Lemma~\ref{lem:columns}(a) the two gap processes coincide while
-$\tau_t < M$.
-On the event $\{\tilde s \text{ survives}\} \setminus
-\{s^{(\varepsilon)} \text{ survives}\}$, ruin of $s^{(\varepsilon)}$
-occurs at some time $t$ with $\tau_t \geq M$, at which moment
-$\tilde s_t \leq \varepsilon \tau_t + 1$
-(the two allowances differ by at most $\varepsilon m + 1$ at column
-$m$).
-Partition the columns into dyadic blocks $\tau \in [2^i M, 2^{i+1} M)$:
-on block $i$ the defect is at most $2^{i+1}\varepsilon M + 1 \leq
-2^{i+1}/q + 1$, while $t \geq 2^i M$.
-Lemma~\ref{lem:chernoff} bounds the probability of block-$i$ contact by
-$B\,e^{\theta(2^{i+1}/q + 1)}\lambda_\theta^{\,2^i M}$.
-Choosing $\theta$ with $e^{2\theta/q} \lambda_\theta^{M} < 1$ (possible
-for $M \geq M_0(\theta)$), the sum over $i$ is dominated by a constant
-multiple of its first term, giving the bound
-$A \lambda_\theta^{\,M}$.
+Compare the two series of Theorem~\ref{thm:spitzer} term by term, with
+$\beta = p/q - \varepsilon$.
+Since $\beta n < pn/q$, one has $\floor{\beta n} \leq \lceil pn/q\rceil - 1$,
+so $P(S_n > \beta n) = P(S_n > \floor{\beta n}) \geq
+P(S_n \geq \lceil pn/q\rceil) = P(S_n \geq pn/q)$ for every $n$:
+this is $\sigma(\beta) \leq \tilde\sigma(p/q)$.
+For $n < 1/(q\varepsilon)$ the two terms are equal: if $q \nmid n$ the
+fractional part of $pn/q$ is at least $1/q > \varepsilon n$, so
+$\floor{\beta n} = \floor{pn/q} = \lceil pn/q\rceil - 1$; if $q \mid n$
+then $0 < \varepsilon n < 1$ gives $\floor{\beta n} = pn/q - 1$.
+Hence
+\[
+0 \;\leq\; D := \log\tilde\sigma(p/q) - \log\sigma(\beta)
+\;=\; \sum_{n \geq N} \frac{P(S_n > \beta n) - P(S_n \geq pn/q)}{n}
+\;\leq\; \sum_{n \geq N} \frac{\mu_\varepsilon^{\,n}}{n}
+\;\leq\; \frac{\mu_\varepsilon^{\,N}}{N(1 - \mu_\varepsilon)}
+\]
+by~\eqref{eq:chernoffcol}, and
+$\tilde\sigma - \sigma(\beta) = \tilde\sigma\,(1 - e^{-D}) \leq D$.
+The identification $\tilde\sigma(p/q) = 1 - \tilde\rho(s_0, j_0)$ and
+the algebraicity are Proposition~\ref{prop:sharp-solve}.
 \end{proof}
 
 \begin{corollary}[Integer slopes]\label{cor:integer}
@@ -1647,10 +1644,11 @@ $2 - \tau_k = \tau_k^{-k}$ (master equation) gives the stated forms.
 \subsection{Right flatness}
 
 \begin{theorem}[Right flatness]\label{thm:right}
-For every rational $p/q$ and $0 < \varepsilon < 1$:
+For every rational $p/q > 1$ and $0 < \varepsilon < 1$, with
+$N = \lceil 1/(q\varepsilon)\rceil$ and $\mu = \mu(p/q)$:
 \[
 0 \;\leq\; \sigma(p/q + \varepsilon) - \sigma(p/q)
-\;\leq\; A\,\lambda^{\,1/(q\varepsilon)} .
+\;\leq\; \frac{\mu^{\,N}}{N\,(1 - \mu)} .
 \]
 Consequently all one-sided right derivatives of $C$ at $p/q$ vanish:
 $C$ is flat to infinite order from the right.
@@ -1658,26 +1656,29 @@ $C$ is flat to infinite order from the right.
 
 \begin{proof}
 Monotonicity gives the left inequality.
-By Lemma~\ref{lem:columns}(b) the gap processes coincide while
-$\tau_t < M = \floor{1/(q\varepsilon)}$, so on
-$\{s^{(+\varepsilon)} \text{ survives}\} \setminus
-\{s \text{ survives}\}$ the unperturbed walk is ruined at a column
-$\geq M$ while carrying a bonus of at most $\varepsilon\tau + 1$;
-the dyadic-block argument of Theorem~\ref{thm:left} applies verbatim
-to the unperturbed walk's late contact, giving the bound.
-Flatness: $A e^{-\kappa/\varepsilon}/\varepsilon^n \to 0$ for every $n$,
-with $\kappa = |{\ln \lambda}|/q$.
+The terms of the series~\eqref{eq:spitzer} for $\sigma(p/q + \varepsilon)$
+and for $\sigma(p/q)$ differ only when
+$\floor{(p/q + \varepsilon)n} > \floor{pn/q}$, which requires
+$\{pn/q\} + \varepsilon n \geq 1$; as $\{pn/q\} \leq 1 - 1/q$, this forces
+$\varepsilon n \geq 1/q$, i.e.\ $n \geq N$.
+Where they differ, the difference is at most
+$P(S_n > \floor{pn/q})/n \leq \mu^n/n$ by~\eqref{eq:chernoffcol}, so
+$0 \leq D := \log\sigma(p/q + \varepsilon) - \log\sigma(p/q) \leq
+\sum_{n \geq N}\mu^n/n \leq \mu^N/(N(1-\mu))$, and
+$\sigma(p/q+\varepsilon) - \sigma(p/q) = \sigma(p/q + \varepsilon)(1 - e^{-D})
+\leq D$.
+Flatness: $\mu^{1/(q\varepsilon)}/\varepsilon^{m} \to 0$ as
+$\varepsilon \to 0$ for every $m$.
 \end{proof}
 
 \begin{remark}
-The same argument applied below the jump gives
-$\tilde\sigma - \sigma(p/q - \varepsilon) \leq A\lambda^{1/(q\varepsilon)}$
-(Theorem~\ref{thm:left}): the approach to the \emph{left limit} is also
-exponentially fast.
-Near each rational, $C$ is therefore a two-level step function up to
-exponentially small corrections --- consistent with the geometric
-convergence (in $K$) of the continued-fraction ladders observed
-numerically.
+Theorems~\ref{thm:left} and~\ref{thm:right} say that near each rational
+$C$ is a two-level step function up to corrections of order
+$\mu(p/q)^{1/(q\varepsilon)}$ on both sides: the rate is the Cram\'er rate
+of the column chain, and it is the same on the two sides.
+This is the geometric convergence (in $K$) of the continued-fraction
+ladders $[a_0; \ldots, a_n, K] \to p/q$ observed numerically in
+Section~\ref{sec:jumps}, where $1/(q\varepsilon) = q_K$.
 \end{remark}
 
 \subsection{Continuity at irrationals}
@@ -1696,9 +1697,17 @@ $|\sigma(x) - \sigma(\alpha)| \leq A\,\lambda^{\,c/\sqrt{\varepsilon}}$.
 \end{theorem}
 
 \begin{proof}
-Identical coupling: the words agree up to column $m_*$, the defect/bonus
-beyond column $m$ is at most $\varepsilon m + 1$, and the dyadic
-late-contact argument gives the bound.
+Let $\varepsilon = |x - \alpha| \leq \varepsilon_0 < \alpha - 1$ and
+$m_* = m_*(\varepsilon)$.
+By Lemma~\ref{lem:columns}(c) the Beatty sequences of $x$ and $\alpha$
+agree for $n < m_*$, so the terms of the series~\eqref{eq:spitzer} for
+$\sigma(x)$ and $\sigma(\alpha)$ agree for $n < m_*$, while for
+$n \geq m_*$ each term is at most $\lambda^n/n$ with
+$\lambda = \mu(\alpha - \varepsilon_0)$, by~\eqref{eq:chernoffcol}.
+Hence $|\log\sigma(x) - \log\sigma(\alpha)| \leq \sum_{n \geq m_*}
+\lambda^n/n \leq \lambda^{m_*}/(m_*(1-\lambda))$, and
+$|\sigma(x) - \sigma(\alpha)| \leq |\log\sigma(x) - \log\sigma(\alpha)|$
+since both values lie in $(0, 1]$.
 \end{proof}
 
 \subsection{The pure-jump structure}
@@ -1749,107 +1758,99 @@ possible and was our original route; it is not needed.
 \section{The size of the jumps}\label{sec:jumps}
 %======================================================================
 
-\subsection{The exact decay rate}
+\subsection{The exact jump formula}
 
-\begin{theorem}[Contact rate]\label{thm:rate}
-For $\alpha > 1$ let
+Theorems~\ref{thm:spitzer} and~\ref{thm:bizley} give the jump in closed
+form.
+Write
+\begin{equation}\label{eq:ballotterm}
+b(p/q) \;:=\; \frac{(p+q-1)!}{p!\,q!}\,2^{-(p+q)}
+\;=\; \frac{1}{p+q}\binom{p+q}{p}\,2^{-(p+q)}
+\;=\; \frac{P(S_q = p)}{q}
+\end{equation}
+for the first term of the series in~\eqref{eq:bizleyratio}; it is a
+ballot number, the probability that the first ruin of the free walk
+occurs in column~$q$ (Lemma~\ref{lem:firstruin} below).
+
+\begin{theorem}[Exact jump]\label{thm:ballotjump}
+For every rational $p/q > 1$ in lowest terms,
 \[
-\mu(\alpha) \;=\; \inf_{0 < e^\theta < 2}
-\frac{e^{-\theta\alpha}}{2 - e^{\theta}}
-\;=\; \frac{(\alpha+1)^{\alpha+1}}{2^{\alpha+1}\,\alpha^{\alpha}},
-\qquad e^{\theta^*} = \frac{2\alpha}{\alpha + 1},
-\]
-and for $c_0 \geq 0$ let
-$K_m = \{\exists\, t:\ \tau_t = m,\ s_t \leq c_0\}$ be the event that
-the gap drops to $c_0$ or below while in column $m$.
-Then
-\[
-P(K_m) \;\leq\; e^{\theta^*(c_0 + 1)}\,\mu(\alpha)^{\,m+1},
+J(p/q) \;=\; C^-(p/q)\,\Bigl(\Phi_{p/q}\bigl(2^{-(p+q)}\bigr) - 1\Bigr)
+\;=\; C^-(p/q)\,\bigl(e^{\Lambda(p/q)} - 1\bigr),
 \qquad
-P\bigl(K_m \cap \{\text{survival}\}\bigr) \;\geq\;
-\mu(\alpha)^{\,m}\, e^{-c\sqrt{m}} \quad (m \geq m_0),
+\Lambda(p/q) := \sum_{m \geq 1} \frac{P(S_{mq} = mp)}{mq},
 \]
-so $\lim_m \frac{1}{m}\log P(K_m \cap \{\text{survival}\}) = \log
-\mu(\alpha)$.
+and, with $\alpha = p/q$ and $\mu = \mu(\alpha)$,
+\[
+J(p/q) \;=\; C^-(p/q)\; b(p/q)\;\bigl(1 + \varepsilon(p/q)\bigr),
+\qquad 0 \leq \varepsilon(p/q) \leq B\,\sqrt{q}\,\mu^{q},
+\]
+uniformly on compact slope intervals.
+Consequently
+\[
+J(p/q) \;=\; C^-(p/q)\;
+\frac{\mu(\alpha)^{q}}{\sqrt{2\pi\,\alpha(\alpha+1)}}\;
+q^{-3/2}\,\bigl(1 + O(q^{-1})\bigr),
+\qquad\text{so}\qquad
+J(p/q) \asymp q^{-3/2}\mu(p/q)^{q}
+\]
+uniformly on compact slope intervals.
 \end{theorem}
 
 \begin{proof}
-\emph{Upper bound.}
-The up-steps between consecutive right-steps are i.i.d.\
-$\mathrm{Geom}(\tfrac12)$ variables $G_j$ ($P(G = g) = 2^{-g-1}$,
-$E e^{\theta G} = 1/(2 - e^\theta)$ for $e^\theta < 2$).
-The gap while in column $m$ is $\floor{\alpha(m+1)} - u$, so $K_m$
-forces $U_{m+1} := G_1 + \cdots + G_{m+1} \geq \alpha(m+1) - 1 - c_0$.
-Markov's inequality with $e^{\theta U}$ gives
-$P(K_m) \leq e^{\theta(c_0 + 1)}\bigl[e^{-\theta\alpha}/(2 -
-e^\theta)\bigr]^{m+1}$; optimize $\theta = \theta^*$.
-
-\emph{Lower bound.}
-Let $Q$ retile the first $m+1$ inter-arrival variables as
-$\mathrm{Geom}$ with mean $\alpha$ (success probability
-$1/(1+\alpha)$ --- precisely the $\theta^*$-tilt of
-$\mathrm{Geom}(\tfrac12)$), leaving the rest of the randomness
-untouched.
-On any event where $U_{m+1} \leq \alpha(m+1) + K\sqrt{m}$ the
-Radon--Nikodym derivative satisfies
-$dP/dQ \geq \mu(\alpha)^{m+1} e^{-\theta^* K\sqrt{m}}$.
-Under $Q$ the column increments $r_j - G_j$ have mean zero and finite
-variance, and we exhibit a $Q$-scenario of probability
-$\geq e^{-c'\sqrt{m}}$ inside $K_m \cap \{U \leq \alpha(m+1) +
-K\sqrt{m}\}$ with survival up to column $m$:
-force $G_j = 0$ for the first $k_0 = \lceil c_1\sqrt{m}\rceil$ columns
-($Q$-cost $(1+\alpha)^{-k_0}$), lifting the gap to height
-$\asymp \sqrt{m}$; by Kolmogorov's inequality the zero-drift middle
-section stays positive with probability $\geq \tfrac12$ for a suitable
-$c_1$; finally force $\asymp \sqrt{m}$ heavy columns at the end to
-bring the gap back below $c_0$ at column $m$ ($Q$-cost again
-$e^{-c''\sqrt{m}}$).
-After column $m$ the original measure resumes; survival from a
-bounded gap costs a further constant factor
-$\sigma_{\min}(\alpha) > 0$ (force a bounded number of right-steps,
-then Lemma~\ref{lem:chernoff}).
-Combining, $P(K_m \cap \text{survival}) \geq
-E_Q[\mathbf{1}\,dP/dQ]\,\sigma_{\min} \geq \mu^{m} e^{-c\sqrt{m}}$.
-\end{proof}
-
-\begin{corollary}[Jump decay]\label{cor:jumpdecay}
-For every rational $p/q$ in a compact slope interval,
+$J = \tfrac12(\sigma - \tilde\sigma) = \tfrac12\tilde\sigma\,
+(\sigma/\tilde\sigma - 1)$ with $\tfrac12\tilde\sigma = C^-$ by
+Theorem~\ref{thm:left}; insert~\eqref{eq:bizleyratio}.
+The $m = 1$ term of $\Lambda$ is $b$ by~\eqref{eq:negbin}.
+For $m \geq 2$, \eqref{eq:chernoffcol} gives
+$P(S_{mq} = mp) \leq \mu^{mq}$, so
 \[
-c_1\, e^{-c\sqrt{q}}\;\mu(p/q)^{\,q}
-\;\leq\; J(p/q) \;\leq\;
-c_2\, \mu(p/q)^{\,q},
+0 \;\leq\; \Lambda - b \;\leq\; \sum_{m \geq 2} \frac{\mu^{mq}}{mq}
+\;\leq\; \frac{\mu^{2q}}{2q\,(1 - \mu^{q})},
 \]
-i.e.\ $J(p/q) = \mu(p/q)^{\,q\,(1 + o(1))}$.
-In particular the jump series $\sum J$ converges geometrically in $q$
-and the pre-asymptotic plateau $J \approx c/q^2$ observed for small $q$
-must cross over to exponential decay (numerically at
-$q^* \sim (\alpha - 1)^{-2}$).
-\end{corollary}
-
-\begin{proof}
-By the renewal formula (a one-row Sherman--Morrison perturbation of
-the boundary system~\eqref{eq:boundary}, cf.\
-Proposition~\ref{prop:sharp-solve}),
-$J = H_0 (1 - \rho(0,0))/(2 h(0,0))$, where $H_0$ is the probability
-of absorption at the phase-$0$ boundary state, $h(0,0) \in
-[\tfrac12, 1]$, and $1 - \rho(0,0) \in (\sigma_{\min}, 1)$.
-Absorption at phase $0$ requires the gap to reach $-1$ in a column
-divisible by $q$, the first opportunity being column $q$; so
-$H_0 \leq \sum_{j \geq 1} P(K_{jq}) \leq B \mu^{q}$ by
-Theorem~\ref{thm:rate} (upper), and
-$H_0 \geq P(K_q \cap \text{ruin in column } q)
-\geq \mu^{q} e^{-c\sqrt{q}}$ by the lower construction with a final
-forced dip below $-1$ within column $q$.
+and in particular $\Lambda \leq \Lambda_{\max} := -\log(1 - \mu_0)$ on a
+compact slope set with $\mu \leq \mu_0 < 1$, whence
+$0 \leq e^{\Lambda} - 1 - \Lambda \leq \tfrac12 e^{\Lambda_{\max}}\Lambda^2$.
+Stirling's formula for $\binom{p+q}{p}$ with $p = \alpha q$ gives
+$\binom{p+q}{p}2^{-(p+q)} = \mu^{q}\,(2\pi q\,\alpha/(1+\alpha))^{-1/2}
+(1 + O(q^{-1}))$, and dividing by $p + q = (1+\alpha)q$ yields
+$b = \mu^{q} q^{-3/2}(2\pi\alpha(1+\alpha))^{-1/2}(1 + O(q^{-1}))$,
+since $(1+\alpha)\sqrt{\alpha/(1+\alpha)} = \sqrt{\alpha(1+\alpha)}$;
+in particular $b \geq c\,\mu^{q} q^{-3/2}$ uniformly on compacts.
+Therefore
+\[
+0 \;\leq\; \varepsilon = \frac{e^{\Lambda} - 1 - b}{b}
+\;\leq\; \frac{\Lambda - b}{b} + \frac{e^{\Lambda_{\max}}}{2}\cdot
+\frac{2b^2 + 2(\Lambda - b)^2}{b}
+\;=\; O\bigl(\sqrt{q}\,\mu^{q}\bigr) + O\bigl(q^{-3/2}\mu^{q}\bigr)
+   + O\bigl(q^{-1/2}\mu^{3q}\bigr),
+\]
+which is the bound on $\varepsilon$; $\varepsilon \geq 0$ because
+$e^{\Lambda} - 1 \geq \Lambda \geq b$.
+The asymptotic form follows from that of $b$, and
+$J \asymp q^{-3/2}\mu^q$ because
+$L(p/q) \leq C^-(p/q) \leq \tfrac12$ with $L > 0$
+(Corollary~\ref{cor:band}).
 \end{proof}
+
+\begin{remark}
+The jump series $\sum J$ therefore converges geometrically in $q$, and
+the pre-asymptotic plateau $J \approx c/q^2$ observed for small $q$ in
+Section~\ref{subsec:kinks} must cross over to exponential decay
+(numerically at $q^* \sim (\alpha - 1)^{-2}$).
+Along the convergents $p_k/q_k$ of an irrational $\alpha$ the factor
+$C^-(p_k/q_k)$ tends to $C(\alpha)$ (Theorem~\ref{thm:irrational}), so
+the constant in front of the ballot number is the value of $C$ itself:
+$J(p_k/q_k) = C(\alpha)\,b(p_k/q_k)\,(1 + o(1))$.
+\end{remark}
 
 \subsection{The jump as a ballot number}
 
-The renewal formula used in Corollary~\ref{cor:jumpdecay} expresses the
-jump through $H_0$, the probability that the free walk is absorbed at the
-phase-$0$ boundary state, i.e.\ that its first ruin happens in a column
-$x$ with $q \mid x$.
-This probability is a lattice path count, and at the first phase-$0$
-column it is a ballot number.
+The leading term $b(p/q)$ of Theorem~\ref{thm:ballotjump} has a direct
+combinatorial meaning, which is how it was first found: it is the
+probability that the first ruin of the free walk happens at the end of
+the first period, and the cycle lemma that evaluates it is the $m = 1$
+case of Bizley's formula.
 Write $\mathrm{DP}_\alpha(x)$ for the number of monotone lattice paths
 from $(1,0)$ to $(x, \floor{\alpha x})$ that stay weakly below the
 staircase $m \mapsto \floor{\alpha m}$ (the quantity studied
@@ -1887,53 +1888,10 @@ lemma~\cite[Thm.~10.4.1]{Krattenthaler2015} that number is
 $\frac{1}{p+q}\binom{p+q}{p} = \frac{(p+q-1)!}{p!\,q!}$.
 \end{proof}
 
-\begin{theorem}[Ballot form of the jump]\label{thm:ballotjump}
-For every rational $p/q > 1$ in lowest terms,
-\[
-J(p/q) \;=\; \kappa(p/q)\;\frac{(p+q-1)!}{p!\,q!}\;2^{-(p+q)}\;
-\bigl(1 + \varepsilon(p/q)\bigr),
-\qquad
-\kappa(p/q) = \frac{1 - \rho(0,0)}{2\,h(0,0)}
-\in \Bigl[\frac{\sigma_{\min}}{2},\; 1\Bigr],
-\]
-where $\rho(0,0)$ is the ruin probability from the dip state (gap $0$,
-phase $0$), $h(0,0)$ the probability of absorption at the phase-$0$
-boundary from that state (both algebraic, as in the renewal formula),
-and $0 \leq \varepsilon(p/q) \leq B\, q^{3/2}\mu(p/q)^{q}$ uniformly on
-compact slope intervals.
-Consequently, with $\alpha = p/q$,
-\[
-J(p/q) \;=\; \kappa(p/q)\;
-\frac{\mu(\alpha)^{q}}{\sqrt{2\pi\,\alpha(\alpha+1)}}\;
-q^{-3/2}\,\bigl(1 + O(q^{-1})\bigr),
-\]
-so $J(p/q) \asymp q^{-3/2}\mu(p/q)^{q}$: the polynomial prefactor left
-open in Corollary~\ref{cor:jumpdecay} is exactly $q^{-3/2}$.
-\end{theorem}
-
-\begin{proof}
-By the renewal formula, $J = H_0\,(1-\rho(0,0))/(2h(0,0))$ with
-$H_0 = \sum_{j \geq 1} F_{jq}$.
-Lemma~\ref{lem:firstruin} gives the $j = 1$ term.
-Ruin in column $jq$ forces the gap to touch $0$ in that column, so
-$F_{jq} \leq P(K_{jq})$ with $c_0 = 0$, and the upper bound of
-Theorem~\ref{thm:rate} gives $\sum_{j \geq 2} F_{jq} \leq B'\mu^{2q}$;
-dividing by the closed form $F_q \geq c\,\mu^{q} q^{-3/2}$ (Stirling,
-below) yields the bound on $\varepsilon$.
-The bounds on $\kappa$ are those recorded in the proof of
-Corollary~\ref{cor:jumpdecay}: from the dip state the very next flip is
-a ruinous up-step with probability $\tfrac12$, so $h(0,0) \geq \tfrac12$,
-while $1 - \rho(0,0) \geq \sigma_{\min}$.
-Finally, Stirling's formula for $\binom{p+q}{p}$ with $p = \alpha q$
-gives $\binom{p+q}{p}2^{-(p+q)} = \mu(\alpha)^{q}\,
-(2\pi q\,\alpha/(1+\alpha))^{-1/2}(1 + O(q^{-1}))$, and dividing by
-$p + q = (1+\alpha)q$ produces the stated constant, since
-$(1+\alpha)\sqrt{\alpha/(1+\alpha)} = \sqrt{\alpha(1+\alpha)}$.
-\end{proof}
-
 \begin{remark}[Tilt identity]\label{rem:tilt}
-Under the tilted measure $Q$ of Theorem~\ref{thm:rate} (up-steps per
-column geometric with mean $\alpha$), the likelihood ratio $dP/dQ$ on the
+Under the tilted measure $Q$ under which the up-steps per column are
+geometric with mean $\alpha$ (the $\theta^*$-tilt of $\mathrm{Geom}(\tfrac12)$,
+cf.~\eqref{eq:mu}), the likelihood ratio $dP/dQ$ on the
 event $\{$first ruin in column $x\}$ is exactly
 $\mu^{x}\,\frac{2}{1+\alpha}\,e^{-\theta^*(1 - \{\alpha x\})}$, because
 the total number of up-steps at that moment is $\floor{\alpha x} + 1$.
@@ -1947,61 +1905,63 @@ The identity was verified to $47$ digits by exact dynamic programming
 for six slopes and all columns $x \leq 96$.
 \end{remark}
 
-Numerically, $J/F_q = \kappa(1+\varepsilon)$ decreases along the
-Fibonacci convergents from $0.383$ at $8/5$ to $0.2686$ at $144/89$,
-and along the $\sqrt2$ convergents from $0.292$ at $17/12$ to $0.2110$
-at $239/169$; the ballot factor $F_q\,q^{3/2}\mu^{-q}$ equals $0.19375$
-at $377/233$ against the limit $(2\pi\varphi(\varphi+1))^{-1/2} =
-0.19383$, and $0.21590$ at $3363/2378$ against
-$(2\pi\sqrt2(\sqrt2+1))^{-1/2} = 0.21591$.
+Numerically, $J/b = C^-(1 + \varepsilon)$ decreases along the Fibonacci
+convergents from $0.383$ at $8/5$ to $0.2686$ at $144/89$, and along the
+$\sqrt2$ convergents from $0.292$ at $17/12$ to $0.2110$ at $239/169$,
+approaching $C(\varphi) = 0.26843$ and $C(\sqrt2) = 0.21087$ as
+Theorem~\ref{thm:ballotjump} predicts; the correction is dominated by the
+$m = 2$ term of $\Lambda$, $\varepsilon \approx \mu^{q}/2^{3/2}$, which
+gives $1.030$ for the ratio $J/(b\,C(\alpha))$ at both $55/34$ and
+$99/70$, as observed.
+The ballot factor $b\,q^{3/2}\mu^{-q}$ equals $0.19375$ at $377/233$
+against the limit $(2\pi\varphi(\varphi+1))^{-1/2} = 0.19383$, and
+$0.21590$ at $3363/2378$ against $(2\pi\sqrt2(\sqrt2+1))^{-1/2} = 0.21591$.
 
 \subsection{Numerical checks}
 
 The closed form of Theorem~\ref{thm:left} was tested against one-sided
-ladder extrapolations at 25 rationals (the continued-fraction ladders of Section~\ref{subsec:kinks}); it agrees within each measurement's accuracy,
-down to $6 \times 10^{-11}$ at $8/5$ and $4 \times 10^{-9}$ at $5/3$.
+ladder extrapolations at 25 rationals (the continued-fraction ladders of
+Section~\ref{subsec:kinks}); it agrees within each measurement's
+accuracy, down to $6 \times 10^{-11}$ at $8/5$ and $4 \times 10^{-9}$ at
+$5/3$.
 Exact example: for $3/2$ (sub-unit roots $0.43691$, $0.71974$, both
 real),
 \[
 J(3/2) = 0.0272922840\ldots,
 \qquad
-64x^6 - 896x^5 + 4336x^4 - 7688x^3 + 2100x^2 - 528x + 13 = 0 .
+64x^6 - 896x^5 + 4336x^4 - 7688x^3 + 2100x^2 - 528x + 13 = 0 ,
 \]
+and $C(3/2)/C^-(3/2) = 1.1215389406\ldots$ is the root of
+$x^6 + 2x^5 + 16x^3 + 32x - 64$ of Example~\ref{ex:bizley32}, as it must
+be.
 
 The exponential rates of Theorems~\ref{thm:left}--\ref{thm:right} are
 visible as geometric convergence of the CF-extension ladders
 $x_K \to p/q$ (where $\varepsilon_K = 1/(q\,q_K)$, so
-$\lambda^{1/(q\varepsilon)} = \lambda^{q_K}$): measured per-column
-contraction $\mu$ versus the per-flip Chernoff bound
-$\lambda_{\theta^*}$:
+$\mu^{1/(q\varepsilon)} = \mu^{q_K}$): measured per-column contraction
+versus the rate $\mu(p/q)$ of~\eqref{eq:mu}:
 
 \begin{center}
 \begin{tabular}{lcc}
 \toprule
-slope & measured $\mu$ (above-ladder, $q_K \leq 83$) & bound $\lambda_{\theta^*}$ \\
+slope & measured contraction (above-ladder, $q_K \leq 83$) & $\mu(p/q)$ \\
 \midrule
-$3/2$ & $0.929$--$0.934$ & $0.9801$ \\
-$5/3$ & $0.899$--$0.903$ & $0.9689$ \\
-$4/3$ & $0.955$--$0.960$ & $0.9898$ \\
+$3/2$ & $0.929$--$0.934$ & $0.9509$ \\
+$5/3$ & $0.899$--$0.903$ & $0.9191$ \\
+$4/3$ & $0.955$--$0.960$ & $0.9764$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \smallskip\noindent
-(The measured rates drift slowly upward with $K$, suggesting a nearby
-asymptotic value; all are comfortably below the proven per-flip bound.)
-The asymptotic contraction rates match the Cram\'er rate of
-Theorem~\ref{thm:rate}: after the empirical $q^{-3/2}$ prefactor
-correction, the ladders give $0.9532$ vs $\mu(3/2) = 0.95090$,
-$0.9212$ vs $\mu(5/3) = 0.91914$, $0.97878$ vs $\mu(4/3) = 0.97640$
-(all within $0.3\%$), and the exact jumps along the $\sqrt2$-convergent
-slopes $17/12 \to 239/169$ give
-$\mu_{\mathrm{emp}} = 0.96466$ vs $\mu(\sqrt2) = 0.964920$
-(within $2.7 \times 10^{-4}$).
-The polynomial prefactor $q^{-3/2}$ is identified exactly in
-Theorem~\ref{thm:ballotjump}.
-
-
+The measured rates drift slowly upward with $K$ towards $\mu(p/q)$:
+after the $q^{-3/2}$ prefactor correction of
+Theorem~\ref{thm:ballotjump} the ladders give $0.9532$ vs
+$\mu(3/2) = 0.95090$, $0.9212$ vs $\mu(5/3) = 0.91914$, $0.97878$ vs
+$\mu(4/3) = 0.97640$ (all within $0.3\%$), and the exact jumps along the
+$\sqrt2$-convergent slopes $17/12 \to 239/169$ give
+$\mu_{\mathrm{emp}} = 0.96466$ vs $\mu(\sqrt2) = 0.964920$ (within
+$2.7 \times 10^{-4}$).
 
 %======================================================================
 \section{The global picture: numerics, bounds, and the smooth envelope}
@@ -2190,8 +2150,10 @@ $k$ & $p_k/q_k$ & side & $|C(p_k/q_k) - C(\varphi)|$ & same-side ratio \\
 \smallskip\noindent
 Here $C(\varphi) = 0.268433656297249835629\ldots$, computed to $47$
 digits by exact dynamic programming of the gap walk with the irrational
-staircase (the truncation tail is controlled by Theorem~\ref{thm:rate}),
-and the convergent values are the exact boundary-system constants.
+staircase (the truncation tail is controlled by~\eqref{eq:chernoffcol})
+and confirmed by the series of Theorem~\ref{thm:spitzer}
+(Corollary~\ref{cor:values}); the convergent values are the exact
+boundary-system constants.
 The decreasing same-side ratios confirm super-geometric convergence, and
 the pure-jump structure explains the asymmetry between the two sides.
 From above the error is essentially the jump at the convergent itself:
@@ -2319,8 +2281,8 @@ $C(\alpha)$ is the substantive open question.
 
 \begin{remark}[Numerical evidence]\label{rem:lll}
 Exact dynamic programming of the gap walk with the irrational staircase,
-truncated after $M$ columns with the tail controlled by
-Theorem~\ref{thm:rate}, gives
+truncated after $M$ columns with the tail controlled
+by~\eqref{eq:chernoffcol}, gives
 \begin{align*}
 C(\varphi) &= 0.268433656297249835629080126665117111276220900\ldots
   \quad (M = 1500,\ \text{tail} < 10^{-47}),\\
@@ -2335,6 +2297,9 @@ whereas a genuinely algebraic control (a root of $x^3 - 3x + 1$) is
 recovered with height $3$.
 This is consistent with transcendence and rules out low-degree,
 low-height algebraic values; it is not evidence about high degree.
+The series~\eqref{eq:spitzer} reproduces both values to all $45$ digits
+(Corollary~\ref{cor:values}), an independent check of the dynamic
+program.
 \end{remark}
 
 \subsection{Sandwich bounds via the gap process}
