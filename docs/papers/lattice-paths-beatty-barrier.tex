@@ -153,6 +153,15 @@ The ruin analysis of this walk
 which reduces to the $k$-nacci equation when $q = 1$.
 Combined with a $q \times q$ linear boundary system, this shows that
 $C(p/q)$ is an algebraic number for every rational slope.
+The boundary system solves in closed form,
+$C(p/q) = \prod(1 - y_i)$ over the $q$ roots of $y^{p+q} - 2y^q + 1$
+inside the unit disk (Theorem~\ref{thm:closedform}); the conjugates of
+$C(p/q)$ are the analogous products over arbitrary $q$-subsets of all
+$p+q-1$ roots, its norm is a power of $p - q$, and its minimal
+polynomial is palindromic exactly when $p = q + 1$
+(Theorem~\ref{thm:palindromic}: unconditional for $p + q \le 200$ and
+for integer slopes, in general modulo the Galois group of a trinomial
+whose irreducibility is a theorem of Schinzel).
 
 \medskip\noindent\textbf{Real slopes.}
 The second half of the paper treats $C$ as a function on $(1, \infty)$.
@@ -944,10 +953,397 @@ polynomial.
 The palindromic structure of~\eqref{eq:C32-poly} means that if $C$ is a
 root, then so is $1/C$; indeed $1/C(3/2) = 3.9706\ldots$ is its largest
 real root.
-We know of no probabilistic meaning of the reciprocal root, and whether
-the minimal polynomial of $C(p/q)$ is palindromic for all rational
-slopes is an open question.
+Section~\ref{subsec:closedform} explains this: $C(3/2) = (1-y_1)(1-y_2)$
+over the two roots of $y^5 - 2y^2 + 1 = (y-1)(y^4 + y^3 + y^2 - y - 1)$
+inside the unit disk, $1/C(3/2) = (1-y_3)(1-y_4)$ over the two outside,
+and the four factors multiply to $p - q = 1$.
+Palindromicity is a property of the slopes $p = q + 1$ and of no others
+(Theorem~\ref{thm:palindromic}).
 \end{remark}
+
+\subsection{The kernel-root closed form and the conjugates of \texorpdfstring{$C(p/q)$}{C(p/q)}}
+\label{subsec:closedform}
+
+The boundary system~\eqref{eq:boundary} can be solved in closed form.
+The key is to write the master equation in the variable $y$ with
+$t = y^q$.
+Let
+\begin{equation}\label{eq:kernelpoly}
+N(y) \;:=\; \frac{y^{p+q} - 2y^q + 1}{y - 1}
+\;=\; y^{p+q-1} + \cdots + y^{q} - y^{q-1} - \cdots - y - 1,
+\end{equation}
+a monic polynomial of degree $n := p + q - 1$ with $N(0) = -1$ and
+$N(1) = p - q$.
+
+\begin{lemma}\label{lem:ycoordinate}
+The polynomial $y^{p+q} - 2y^q + 1$ has $p+q$ distinct roots, and
+$y \mapsto t = y^q$ maps them bijectively onto the roots of
+$t^{p+q} = (2t-1)^q$, sending $y = 1$ to $t = 1$ and $|y| < 1$ to
+$|t| < 1$.
+Consequently $N$ has $n$ distinct roots $y_1, \ldots, y_n$, exactly $q$
+of which lie in the open unit disk; we write $S_0 := \{i : |y_i| < 1\}$,
+and $t_i = y_i^q$ ($i \in S_0$) are the sub-unit roots of
+Proposition~\ref{prop:q-roots}.
+\end{lemma}
+
+\begin{proof}
+If $y^{p+q} - 2y^q + 1 = 0$ then $t = y^q$ satisfies $2t - 1 = y^{p+q}$,
+so $(2t-1)^q = y^{q(p+q)} = t^{p+q}$.
+If two roots $y, y'$ have the same image then $y^q = y'^q$ and
+$y^{p+q} = 2t - 1 = y'^{p+q}$, so $(y/y')^{\gcd(q,\,p+q)} = y/y' = 1$.
+A repeated root would satisfy both $y^{p+q} - 2y^q + 1 = 0$ and
+$(p+q)y^{p+q} = 2q\,y^{q}$, hence $y^{p} = 2q/(p+q)$ and
+$y^{q} = (p+q)/(2p)$, so $y$ would be a positive real number with
+$q\log\frac{2q}{p+q} = p\log\frac{p+q}{2p}$, i.e.\
+$q\log(2q) + p\log(2p) = (p+q)\log(p+q)$, which contradicts the strict
+convexity of $x \mapsto x\log x$ when $p \neq q$.
+So the map is injective on $p+q$ distinct roots, and its image consists
+of $p+q$ distinct roots of the master polynomial of degree $p+q$, i.e.\
+of all of them; $|t| = |y|^q$ preserves the unit disk, and
+Proposition~\ref{prop:q-roots} counts $q$ roots inside it.
+\end{proof}
+
+For an index set $S \subseteq \{1, \ldots, n\}$ write
+$\Pi_S(y) := \prod_{i \in S}(y - y_i)$, so that $N = \Pi_S\,\Pi_{S^c}$,
+and put $N_- := \Pi_{S_0}$ and $N_+ := \Pi_{S_0^c}$ for the factors of
+$N$ carrying the roots inside and outside the unit circle.
+
+\begin{theorem}[Kernel-root closed form]\label{thm:closedform}
+For every coprime $p > q \geq 1$,
+\begin{equation}\label{eq:closedform}
+C(p/q) \;=\; \prod_{i \in S_0}(1 - y_i) \;=\; N_-(1).
+\end{equation}
+More generally, let $S$ be any $q$-element subset of $\{1, \ldots, n\}$
+and solve the boundary system~\eqref{eq:boundary} with the roots
+$y_i^q$, $i \in S$, in place of the sub-unit roots.
+The system is nonsingular, and the value
+$C_S := \bigl(1 - \sum_{i \in S} c_i A^{(i)}_{j_0} t_i^{s_0}\bigr)/2$
+read off as in~\eqref{eq:C-rational} is
+\[
+C_S \;=\; \prod_{i \in S}(1 - y_i) \;=\; \Pi_S(1).
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{The boundary matrix is a Vandermonde matrix.}
+Since $r_0 + \cdots + r_{j-1} = \floor{pj/q}$, the
+amplitude~\eqref{eq:amplitudes} telescopes to
+$A^{(i)}_j = (2t_i - 1)^j / t_i^{\,j + \floor{pj/q}}$; in particular
+$A^{(i)}_q = 1$, which is the master equation itself.
+With $t_i = y_i^q$ and $2t_i - 1 = y_i^{p+q}$,
+\[
+\frac{A^{(i)}_j}{t_i}
+\;=\; y_i^{(p+q)j - q(j + \floor{pj/q} + 1)}
+\;=\; y_i^{\,m_j - q},
+\qquad m_j := pj - q\floor{pj/q} = pj \bmod q .
+\]
+As $\gcd(p,q) = 1$, $j \mapsto m_j$ permutes $\{0, \ldots, q-1\}$, so
+after reordering the equations and substituting $b_i := c_i y_i^{-q}$
+the system~\eqref{eq:boundary} reads
+\begin{equation}\label{eq:vandermonde}
+\sum_{i \in S} b_i\, y_i^{\,k} \;=\; 1, \qquad k = 0, 1, \ldots, q - 1 .
+\end{equation}
+Its matrix is the Vandermonde matrix of the distinct nodes $y_i$,
+$i \in S$, hence nonsingular.
+(The Sturmian rise sequence, which makes~\eqref{eq:boundary} look
+irregular in the variable $t$, is exactly this permutation.)
+
+\emph{The solution is Lagrange interpolation.}
+Let $L_i$, $i \in S$, be the Lagrange basis polynomials for the nodes
+$\{y_i\}_{i \in S}$.
+For every polynomial $h$ of degree at most $q - 1$,
+$h = \sum_i h(y_i) L_i$; taking $h(y) = y^k$ and evaluating at $y = 1$
+gives $\sum_i y_i^k L_i(1) = 1$ for $k \leq q - 1$, so $b_i = L_i(1)$ is
+the unique solution of~\eqref{eq:vandermonde}.
+
+\emph{The read-out is an interpolation residue.}
+The weight $A^{(i)}_{j_0} t_i^{s_0}$ in~\eqref{eq:C-rational} equals
+$y_i^{\,p}$ in both cases: for $q \geq 2$, $j_0 = 1$ and
+$A^{(i)}_1 t_i^{s_0}
+= y_i^{p+q}\,y_i^{-q(\floor{p/q}+1)}\,y_i^{q\floor{p/q}} = y_i^{p}$;
+for $q = 1$, $j_0 = 0$, $A^{(i)}_0 = 1$ and $t_i^{s_0} = y_i^{p}$.
+Hence
+\[
+\rho_S \;:=\; \sum_{i \in S} c_i A^{(i)}_{j_0} t_i^{s_0}
+\;=\; \sum_{i \in S} L_i(1)\, y_i^{\,q}\, y_i^{\,p}
+\;=\; R_S(1),
+\]
+where $R_S := \sum_{i\in S} y_i^{p+q} L_i$ is the interpolant of
+$y \mapsto y^{p+q}$ at the nodes of $S$, i.e.\ the remainder of
+$y^{p+q}$ on division by $\Pi_S$: $y^{p+q} = Q_S\,\Pi_S + R_S$ with
+$\deg R_S \leq q - 1$.
+
+\emph{The quotient at $1$ is always $2$.}
+By~\eqref{eq:kernelpoly}, $y^{p+q} = (y-1)N(y) + 2y^q - 1
+= \Pi_S(y)\,(y-1)\Pi_{S^c}(y) + 2y^q - 1$, and since $\Pi_S$ is monic
+of degree $q$,
+$2y^q - 1 = 2\Pi_S(y) - \bigl[2(\Pi_S(y) - y^q) + 1\bigr]$ with the
+bracket of degree at most $q - 1$.
+By uniqueness of division with remainder,
+\[
+Q_S(y) = (y - 1)\,\Pi_{S^c}(y) + 2,
+\qquad
+R_S(y) = -2\bigl(\Pi_S(y) - y^q\bigr) - 1,
+\]
+so $Q_S(1) = 2$ whatever $S$, $p$ and $q$ are.
+Evaluating $y^{p+q} = Q_S \Pi_S + R_S$ at $y = 1$ gives
+$1 = 2\,\Pi_S(1) + \rho_S$, i.e.\ $C_S = (1 - \rho_S)/2 = \Pi_S(1)$.
+For $S = S_0$ this is~\eqref{eq:closedform}.
+\end{proof}
+
+The closed form is an instance of a general principle: generating
+functions of constrained lattice paths are symmetric functions of the
+small branches of the kernel~\cite[Metatheorem~8.8]{BanderierWallner2019},
+\cite{BanderierLacknerWallner2020}.
+Indeed $y^{p+q} - 2y^q + 1 = 0$ is the kernel equation
+$u^q = z(u^{p+q} + 1)$ of the walk with steps $+p$ and $-q$ at
+$z = \tfrac12$, the $y_i$ with $i \in S_0$ are its $q$ small branches
+specialised at $z = \tfrac12$ (no root crosses the unit circle for
+$0 < z < \tfrac12$, since $|z(u^{p+q} + 1)| < 1 = |u^q|$ there), and
+$C = \sum_k (-1)^k e_k(y_i : i \in S_0)$ is a specialisation of the
+elementary symmetric functions.
+What the theorem adds is the second half: the boundary-system values at
+\emph{all} $q$-subsets, which mix small and large roots, and are the
+conjugates of $C(p/q)$ (Theorem~\ref{thm:palindromic} below).
+
+\begin{corollary}[The two ends of the small-root factor]\label{cor:ends}
+$N_-(1) = C(p/q)$, $N_+(1) = (p - q)/C(p/q)$, and
+\[
+N_-(0) \;=\; (-1)^q \prod_{i \in S_0} y_i \;=\; -\,\frac{C(p/q)}{2\,C^-(p/q)},
+\]
+where $C^-(p/q) = \tilde\sigma(p/q)/2$ is the left limit of $C$ at $p/q$
+(Theorem~\ref{thm:left}).
+In particular the jump ratio of Theorem~\ref{thm:bizley} is
+$C/C^- = 2\prod_{i \in S_0}|y_i| = 2\,|t_1 \cdots t_q|^{1/q}$, twice the
+geometric mean of the moduli of the sub-unit master roots, and
+$C/(2C^-)$ is an algebraic unit.
+\end{corollary}
+
+\begin{proof}
+The first two identities are the theorem and $N_-(1)N_+(1) = N(1) = p-q$.
+For the third, the excursion generating function $E(z)$ of the
+$\{+p, -q\}$ walk in the proof of Theorem~\ref{thm:bizley} is, by the
+product formula of Banderier and Flajolet~\cite{BanderierFlajolet2002},
+$E(z) = \frac{(-1)^{q-1}}{z}\prod_{i=1}^{q} u_i(z)$ in terms of the $q$
+small branches of the kernel $u^q - z(u^{p+q} + 1)$; at $z = \tfrac12$
+the small branches are the $y_i$, $i \in S_0$, and
+$E(\tfrac12) = \Phi_{p/q}(2^{-(p+q)}) = C/C^-$ by
+Theorems~\ref{thm:bizley} and~\ref{thm:left}.
+So $\prod_{i \in S_0} y_i = (-1)^{q-1}\,C/(2C^-)$ and
+$N_-(0) = (-1)^q\prod_{i \in S_0} y_i = -C/(2C^-)$.
+Each $y_i$ is a unit because $N$ is monic with $N(0) = -1$, so the
+product is a unit; and $|t_1 \cdots t_q| = \prod_{i\in S_0}|y_i|^q$.
+\end{proof}
+
+\begin{corollary}[Norm of the subset products]\label{cor:norm}
+$\displaystyle\prod_{|S| = q} \Pi_S(1) = (p-q)^{\binom{n-1}{q-1}}$, the
+product running over all $q$-element subsets of $\{1, \ldots, n\}$.
+\end{corollary}
+
+\begin{proof}
+Each index lies in $\binom{n-1}{q-1}$ of the subsets, and
+$\prod_{i=1}^n (1-y_i) = N(1) = p - q$.
+\end{proof}
+
+\begin{theorem}[Conjugates, units and palindromes]\label{thm:palindromic}
+Let $p > q \geq 1$ be coprime, $n = p+q-1$, and let $G$ be the Galois
+group of $N$ over $\Q$, acting on the roots $y_1, \ldots, y_n$.
+\begin{enumerate}
+\item[(a)] $C(p/q)$ is an algebraic integer, and each of its conjugates is
+  one of the subset products $\Pi_S(1)$, $|S| = q$; hence
+  $\deg C(p/q) \leq \binom{n}{q}$.
+\item[(b)] If $p = q + 1$, then $S \mapsto S^c$ is an involution on the
+  $q$-subsets with $\Pi_S(1)\,\Pi_{S^c}(1) = N(1) = 1$.
+  In particular $C(p/q)$ is a unit, and $1/C(p/q) = N_+(1)$ is again a
+  subset product.
+\item[(c)] Suppose $G$ acts transitively on the $q$-element subsets of the
+  roots, which holds in particular when $G \supseteq A_n$.
+  Then the $\Pi_S(1)$ are exactly the conjugates of $C(p/q)$, each
+  occurring with the same multiplicity $k$, so that
+  $\prod_{|S|=q}\bigl(x - \Pi_S(1)\bigr)$ is the $k$-th power of the
+  minimal polynomial, $\deg C(p/q) = \binom{n}{q}/k$, and
+  \[
+  \bigl|\mathrm{N}_{\Q(C)/\Q}\,C(p/q)\bigr| \;=\; (p-q)^{\binom{n-1}{q-1}/k}.
+  \]
+  Consequently $C(p/q)$ is a unit $\iff$ its minimal polynomial is
+  self-reciprocal (palindromic up to sign) $\iff p = q+1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) The $y_i$ are algebraic integers, hence so is $C = \Pi_{S_0}(1)$, and
+$\sigma \in G$ sends $\Pi_{S_0}(1) = \prod_{i \in S_0}(1 - y_i)$ to
+$\Pi_{\sigma S_0}(1)$.
+(b) $|S^c| = n - q = q$ exactly when $p = q+1$, and
+$\Pi_S(1)\Pi_{S^c}(1) = N(1) = p - q = 1$; $N_+(1)$ is an algebraic
+integer, so $C$ is a unit.
+(c) $G$ permutes the multiset $\{\Pi_S(1)\}$ transitively on the index
+sets, so every value occurs with the same multiplicity $k$ and
+$P(x) := \prod_S (x - \Pi_S(1)) = m_C(x)^k$ for the minimal polynomial
+$m_C$.
+Comparing constant terms with Corollary~\ref{cor:norm},
+$|m_C(0)|^k = (p-q)^{\binom{n-1}{q-1}}$, and $|m_C(0)|$ is the absolute
+norm of $C$.
+It equals $1$ if and only if $p = q + 1$.
+A self-reciprocal monic polynomial has constant term $\pm1$, so
+palindromic $\Rightarrow$ unit $\Rightarrow p = q+1$; conversely, for
+$p = q+1$ the multiset $\{\Pi_S(1)\}$ is closed under $x \mapsto 1/x$
+by (b), so $P$ is self-reciprocal up to sign, and by unique
+factorisation so is $m_C$.
+\end{proof}
+
+The hypothesis in (c) has two parts, transitivity on the roots and
+transitivity on subsets.
+The first is a theorem.
+
+\begin{proposition}[Schinzel]\label{prop:schinzel}
+$N$ is irreducible over $\Q$ for every coprime $p > q \geq 1$ except
+$(p,q) = (5,2)$, where $N = (y^3 + y + 1)(y^3 + y^2 - 1)$.
+\end{proposition}
+
+\begin{proof}
+Schinzel~\cite[Th\'eor\`eme~1]{Schinzel1962} proved, by Ljunggren's
+method~\cite{Ljunggren1960}, that for integers $n > m > 0$ with
+$n \neq 2m$ the polynomial $(x^n - 2x^m + 1)/(x^{(n,m)} - 1)$ is
+irreducible except for $(n,m) = (7k, 2k)$ and $(7k, 5k)$, where it is the
+product of two irreducible factors.
+With $n = p+q$ and $m = q$ coprime the exceptions are $(p,q) = (5,2)$
+and $(2,5)$, and the second is excluded by $p > q$.
+(The general theory of reducible trinomials is
+in~\cite{Schinzel1965}.)
+\end{proof}
+
+The polynomial entered the literature through a question of
+Zarankiewicz: can four terms of the sequence $y, y^2, y^3, \ldots$ of
+powers of an irrational number form an arithmetic progression?
+Three of them, $y^a < y^b < y^c$, do exactly when
+$y^{c-a} - 2y^{b-a} + 1 = 0$; so the roots of the kernel polynomial are
+precisely the numbers whose powers $1, y^q, y^{p+q}$ are equally
+spaced, and the master equation $2t - 1 = y^{p+q}$ says that
+$t = y^q$ is the midpoint.
+For an integer slope this is the ruin equation $\rho^{k+1} = 2\rho - 1$:
+the ruin probability of the $\{+k, -1\}$ walk is the number whose
+powers $1, \rho, \rho^{k+1}$ are in arithmetic progression.
+
+For the second part of the hypothesis we have no general theorem, but
+the Galois group can be certified slope by slope.
+
+\begin{proposition}[Certified Galois groups]\label{prop:certified}
+For every coprime $p > q \geq 1$ with $p + q \leq 200$ other than
+$(5,2)$, the Galois group of $N$ is the full symmetric group $S_{p+q-1}$.
+\end{proposition}
+
+\begin{proof}
+Let $r$ be a prime not dividing the discriminant of $N$.
+By Dedekind's theorem the degrees of the irreducible factors of $N$
+modulo $r$ form the cycle type of an element of $G$.
+Suppose that type contains a part $c$ with $c$ prime and
+$n/2 < c \leq n - 3$; the other parts sum to $n - c < c$, so a suitable
+power of the Frobenius element is a $c$-cycle.
+A transitive group containing a $c$-cycle with $c > n/2$ prime is
+primitive: a block system with $n/b$ blocks of size $1 < b < n$ would be
+preserved by the $c$-cycle, which fixes every block because
+$n/b \leq n/2 < c$, and then acts on each block with order dividing $c$,
+which forces $b \geq c > n/2$, i.e.\ $b = n$.
+By Jordan's theorem a primitive group containing a $c$-cycle with
+$c \leq n - 3$ contains $A_n$, and a single Frobenius element of odd
+cycle type (one with $n - \#\text{parts}$ odd) then gives $G = S_n$.
+Transitivity is Proposition~\ref{prop:schinzel}.
+For each of the $6105$ coprime slopes with $p + q \leq 200$ and
+$p+q-1 \geq 8$ a certifying prime $r \leq 379$ and an odd Frobenius type
+(at a prime $\leq 47$) were found by factoring $N$ modulo successive
+primes, after at most $75$ and on average $8$ primes per slope; for the
+nine slopes with $p+q \leq 8$ other than $5/2$, where no prime lies in
+$(n/2, n-3]$, the same argument with a type $(1, n-1)$ (an $(n-1)$-cycle,
+giving $2$-transitivity) and a transposition or a $c$-cycle with
+$c \leq n-3$ prime does it, with primes up to $263$.
+The computation is exact and takes about two minutes with the Orbit
+paclet~\cite{orbit-paclet}; the bound $200$ is simply where it was
+stopped and can be pushed further at will, but no bound of this kind
+replaces Conjecture~\ref{conj:galois} below.
+\end{proof}
+
+\begin{corollary}\label{cor:palindromic-certified}
+For every coprime slope $p/q$ with $p + q \leq 200$, and for every
+integer slope, $C(p/q)$ is a unit $\iff$ its minimal polynomial is
+palindromic $\iff p = q + 1$.
+In particular, among the integer slopes only $C(2) = 1/\varphi^2$ has a
+palindromic minimal polynomial.
+\end{corollary}
+
+\begin{proof}
+For $p + q \leq 200$ combine Theorem~\ref{thm:palindromic}(c) with
+Proposition~\ref{prop:certified}, except at $5/2$, where the statement
+holds by direct computation: $C(5/2)$ has degree $9$, and its norm is
+$27$.
+For $q = 1$ the $q$-subsets are the singletons, transitivity on them
+is the irreducibility of $N$, and $N(y) = y^k + \cdots + y - 1$ is the
+reciprocal of the multinacci polynomial, irreducible by
+Proposition~\ref{prop:schinzel} (or classically).
+\end{proof}
+
+\begin{conjecture}\label{conj:galois}
+For every coprime $p > q \geq 1$ with $(p,q) \neq (5,2)$ the Galois group
+of $N$ is $S_{p+q-1}$; then Theorem~\ref{thm:palindromic}(c) holds
+unconditionally.
+\end{conjecture}
+
+\begin{remark}[The exceptional slope $5/2$]
+The two factors at $5/2$ are, up to $y \mapsto \pm y$, the reciprocals of
+the cubics $x^3 - x - 1$ and $x^3 - x^2 - 1$ of the plastic number
+$\rho_{\mathrm{pl}} = 1.3247\ldots$ and the supergolden ratio
+$\psi = 1.4656\ldots$: the sub-unit roots are $1/\rho_{\mathrm{pl}}$ and
+$-1/\psi$, whence
+\[
+C(5/2) \;=\; \Bigl(1 - \frac{1}{\rho_{\mathrm{pl}}}\Bigr)\Bigl(1 + \frac{1}{\psi}\Bigr)
+\;=\; 0.41237\ldots,
+\]
+a product of two cubic irrationalities from different fields, of degree
+$9 = 3 \cdot 3$ rather than $\binom{6}{2} = 15$.
+The $15$ subset products split into three Galois orbits, of sizes
+$3, 9, 3$ and norms $1, 27, 9$, and $C(5/2)$ lies in the middle one; the
+first orbit consists of units although $p - q = 3$, so no argument that
+ignores which orbit $C$ belongs to can prove the palindromic criterion.
+Among the $6115$ coprime slopes with $p + q \leq 200$ this is the only
+one at which $N$ is reducible, and by Proposition~\ref{prop:schinzel}
+the only one at all.
+\end{remark}
+
+\begin{example}[Degrees and norms]
+The table lists the degree of $C(p/q)$, computed exactly from the
+product $\prod_S (x - \Pi_S(1))$, against the bound $\binom{n}{q}$, and
+the absolute norm against $(p-q)^{\binom{n-1}{q-1}}$.
+
+\smallskip
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+$p/q$ & $n$ & $\binom{n}{q}$ & $\deg C$ & $|\mathrm{N}(C)|$
+  & $(p-q)^{\binom{n-1}{q-1}}$ & palindromic \\
+\midrule
+$2$   & $2$  & $2$   & $2$   & $1$ & $1$ & yes \\
+$3$   & $3$  & $3$   & $3$   & $2$ & $2$ & no \\
+$4$   & $4$  & $4$   & $4$   & $3$ & $3$ & no \\
+$3/2$ & $4$  & $6$   & $6$   & $1$ & $1$ & yes \\
+$5/2$ & $6$  & $15$  & $9$   & $3^3$ & $3^5$ & no \\
+$4/3$ & $6$  & $20$  & $20$  & $1$ & $1$ & yes \\
+$5/3$ & $7$  & $35$  & $35$  & $2^{15}$ & $2^{15}$ & no \\
+$7/2$ & $8$  & $28$  & $28$  & $5^{7}$ & $5^{7}$ & no \\
+$5/4$ & $8$  & $70$  & $70$  & $1$ & $1$ & yes \\
+$7/3$ & $9$  & $84$  & $84$  & $2^{56}$ & $4^{28}$ & no \\
+$6/5$ & $10$ & $252$ & $252$ & $1$ & $1$ & yes \\
+$7/6$ & $12$ & $924$ & $924$ & $1$ & $1$ & yes \\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallskip
+
+In every case with $N$ irreducible the degree attains the bound, i.e.\
+the subset products are pairwise distinct; whether this is always so is
+open.
+For $5/2$ the norm $3^3$ is the norm of the orbit of $C$, not the full
+product $3^5$.
+\end{example}
 
 \subsection{Verification}
 
@@ -1235,6 +1631,53 @@ Section~\ref{sec:rational} (for instance $C(2) = 1/\varphi^2$ and $C(3/2)$,
 the root of~\eqref{eq:C32-poly}) to all computed digits.
 \end{corollary}
 
+The double sum behind~\eqref{eq:spitzer} is symmetric in the two lattice
+directions, which gives a second expression for $C$ and a duality for
+the maximal ratio.
+
+\begin{corollary}[Reflection]\label{cor:reflection}
+For every $\alpha > 1$,
+\begin{align*}
+C(\alpha) &= \exp\Bigl(-\sum_{n\ge1}\frac{P(S_n < n/\alpha)}{n}\Bigr)
+= P\Bigl(\inf_{n\ge1}\frac{S_n}{n} \ge \frac1\alpha\Bigr),\\
+C^-(\alpha) &= \exp\Bigl(-\sum_{n\ge1}\frac{P(S_n \le n/\alpha)}{n}\Bigr)
+= P\Bigl(\inf_{n\ge1}\frac{S_n}{n} > \frac1\alpha\Bigr),
+\end{align*}
+where $C^- = \tilde\sigma/2$.
+Moreover $\sup_{n \ge 1} S_n/n$ and $\sup_{n\ge1} n/(1 + S_n)$ have the
+same distribution: $P\bigl(\sup_n n/(1+S_n) \le \alpha\bigr) = 2C(\alpha)
+= P(\alpha^* \le \alpha)$.
+\end{corollary}
+
+\begin{proof}
+By~\eqref{eq:negbin}, $P(S_n = k)/n = w(n,k) :=
+\frac{(n+k-1)!}{n!\,k!}\,2^{-(n+k)}$ is symmetric in $(n,k)$.
+Hence
+\begin{align*}
+\sum_{n \ge 1}\frac{P(S_n > \alpha n)}{n}
+&= \sum_{n\ge1}\sum_{k > \alpha n} w(n,k)
+= \sum_{k\ge1}\sum_{n > \alpha k} w(n,k)\\
+&= \sum_{n\ge1}\sum_{1 \le k < n/\alpha} w(n,k)
+= \sum_{n\ge1}\frac{P(S_n < n/\alpha) - 2^{-n}}{n},
+\end{align*}
+the second step renaming the summation variables and using the symmetry
+of $w$; and $\sum_n 2^{-n}/n = \ln 2$.
+So $\sigma = 2C = 2\exp(-\sum_n P(S_n < n/\alpha)/n)$, which is the first
+formula; the same computation with $\ge$ and $\le$ gives the second.
+The walk $X_n = S_n - n/\alpha$ has positive drift $1 - 1/\alpha$, and
+Sparre Andersen's theorem applied to the descending ladder epochs gives
+$P(X_n \ge 0 \text{ for all } n \ge 1) = \exp(-\sum_n P(X_n < 0)/n)$ and
+$P(X_n > 0 \text{ for all } n\ge1) = \exp(-\sum_n P(X_n \le 0)/n)$, which
+are the probabilistic forms.
+Finally, $\inf_n S_n/n \ge 1/\alpha$ forces $G_1 \ge 1$, an event of
+probability $\tfrac12$ on which $G_1 - 1$ is again geometric and
+independent of $G_2, G_3, \ldots$; writing $S_n = 1 + S_n'$ with $S'$ a
+copy of the walk, the event becomes $\sup_n n/(1 + S_n') \le \alpha$, so
+$C(\alpha) = \tfrac12 P(\sup_n n/(1+S_n) \le \alpha)$, while
+$2C(\alpha) = P(\sup_n S_n/n \le \alpha)$ by Proposition~\ref{prop:alphastar}
+and Lemma~\ref{lem:columnrep}.
+\end{proof}
+
 The two series of~\eqref{eq:spitzer} differ only where $\alpha n$ is an
 integer, and their ratio is a classical generating function.
 
@@ -1327,6 +1770,44 @@ satisfied by $y = \rho_k$ at integer slopes); the same polynomial results
 from the exact values $C(3/2)$ of~\eqref{eq:C32-poly} and $J(3/2)$ of
 Section~\ref{sec:jumps} by eliminating the two roots.
 \end{example}
+
+Grouping the lattice points of the double sum in
+Corollary~\ref{cor:reflection} by rays gives $C$ as a product over the
+rationals.
+
+\begin{corollary}[Euler product over the rationals]\label{cor:euler}
+For every real $\alpha > 1$,
+\[
+2C(\alpha) = \prod_{r \in \Q,\ r > \alpha} \Phi_r\bigl(2^{-(p_r+q_r)}\bigr)^{-1},
+\quad
+2C^-(\alpha) = \prod_{r \in \Q,\ r \ge \alpha} \Phi_r\bigl(2^{-(p_r+q_r)}\bigr)^{-1},
+\]
+where $r = p_r/q_r$ in lowest terms.
+The products converge absolutely, every factor is algebraic, and the
+factor at an integer $r = k$ is $\Phi_k(2^{-(k+1)}) = 2\rho_k = 2/\tau_k$.
+\end{corollary}
+
+\begin{proof}
+$-\ln 2C(\alpha) = \sum_{n\ge1}\sum_{k>\alpha n} w(n,k)$ with all terms
+positive.
+The lattice points $(n,k)$ on the ray $k/n = r = p/q$ (lowest terms) are
+$(mq, mp)$, $m \ge 1$, and they contribute
+$\sum_{m\ge1} w(mq, mp) = \sum_m P(S_{mq} = mp)/(mq)
+= \ln\Phi_{p/q}(2^{-(p+q)})$ by~\eqref{eq:bizleyratio}; regroup the
+positive series by rays $r > \alpha$.
+For $C^-$ replace $k > \alpha n$ by $k \ge \alpha n$, which adds the ray
+$r = \alpha$ when $\alpha$ is rational.
+\end{proof}
+
+The product is the pure-jump structure of Theorem~\ref{thm:purejump}
+below, written in the exponent coordinate $-\ln 2C$, where the jump at
+$r$ is $\ln\Phi_r(2^{-(p_r+q_r)})$: every multinacci constant above
+$\alpha$ is a factor of $2C(\alpha)$.
+Numerically, the product truncated to $p_r + q_r \le 150$ reproduces
+$C(\pi)$ to $2\cdot10^{-15}$, $C(\sqrt3)$ to $1.3\cdot10^{-5}$ and
+$C(\sqrt2)$ to $7\cdot10^{-4}$; the truncation error is governed by the
+Cram\'er rate, $\sum_{q > Q}\mu(\alpha)^{q}$, not by the size $2^{-(p+q)}$
+of the argument.
 
 \subsection{The path-count identification}
 
@@ -1996,6 +2477,20 @@ it is \emph{strictly} increasing (the classical devil's staircase is
 constant on a set of full measure), and it is \emph{not continuous} ---
 its Lebesgue--Stieltjes measure is purely atomic, with the atoms at the
 rationals.
+Its inverse, on the other hand, is a devil's staircase in the classical
+sense: the quantile function $Q := (2C)^{-1} : (0,1) \to (1,\infty)$ of
+$\alpha^*$ is continuous and non-decreasing, constant on the plateau
+$[2C^-(r), 2C(r)]$ of length $2J(r) = P(\alpha^* = r)$ above every
+rational $r > 1$, and singular, because the plateaus have total length
+$\sum_r 2J(r) = 1$ ($\alpha^*$ is almost surely rational).
+Its residual set on $[2C(a), 2C(b)]$, $1 < a < b$, has box dimension
+zero: by Besicovitch and Taylor~\cite{BesicovitchTaylor1954} the upper
+box dimension of a closed null set equals the convergence exponent of
+the lengths of its complementary intervals, and
+$\sum_{r \in (a,b]} J(r)^s < \infty$ for every $s > 0$, since there are
+at most $q(b-a)+1$ rationals of denominator $q$ in $(a,b]$ and
+$J(r) \le B\,q^{-3/2}\mu(a)^{q}$ there (Theorem~\ref{thm:ballotjump},
+$\mu$ decreasing).
 Figure~\ref{fig:C-alpha} shows $C(\alpha)$ and its left limits at all
 rational slopes with denominators up to~$12$, inside the band of
 Corollary~\ref{cor:band}.
@@ -2221,8 +2716,11 @@ Integer $k$ & one polynomial, $\rho^{k+1} - 2\rho + 1 = 0$, of degree
   $k$ & algebraic, $C = 1 - \rho$ \\[2pt]
 Rational $p/q$ & the master equation $(2t-1)^q = t^{p+q}$ of degree
   $p+q-1$ together with the $q \times q$ boundary
-  system~\eqref{eq:boundary} & algebraic
-  (Theorem~\ref{thm:algebraic}) \\[2pt]
+  system~\eqref{eq:boundary}; in closed form
+  $C = \prod_{|y_i| < 1}(1 - y_i)$ over the roots of $y^{p+q} - 2y^q + 1$
+  (Theorem~\ref{thm:closedform}) & algebraic
+  (Theorem~\ref{thm:algebraic}), of degree at most $\binom{p+q-1}{q}$
+  (Theorem~\ref{thm:palindromic}) \\[2pt]
 Irrational $\alpha$ & the Sparre Andersen series
   $2C(\alpha) = \exp\bigl(-\sum_n P(S_n > \floor{\alpha n})/n\bigr)$
   (Theorem~\ref{thm:spitzer}), an explicit function of the Beatty
@@ -2490,6 +2988,65 @@ $1$, which is not in phase $0$, with positive probability.
 For integers, $C^-(k) = L(k)$ is also Corollary~\ref{cor:integer}.
 \end{proof}
 
+The envelope functions have a second description: they are what the
+Sparre Andersen series of Theorem~\ref{thm:spitzer} becomes when the
+floor is dropped from the barrier.
+
+\begin{proposition}[The floor-free series is the smooth envelope]
+\label{prop:floorfree}
+For every real $\alpha > 1$,
+\[
+U(\alpha) = \frac12\exp\Bigl(-\sum_{n\ge1}\frac{1 - I_{1/2}(n, \alpha n + 1)}{n}\Bigr),
+\qquad
+L(\alpha) = \frac12\exp\Bigl(-\sum_{n\ge1}\frac{1 - I_{1/2}(n, \alpha n)}{n}\Bigr),
+\]
+whereas by~\eqref{eq:negbin} $2C(\alpha)$ and $2C^-(\alpha)$ are the same
+series with $\floor{\alpha n} + 1$ and $\ceil{\alpha n}$ in place of
+$\alpha n + 1$ and $\alpha n$.
+Since $I_{1/2}(n, \cdot)$ is increasing, $\floor{\alpha n} + 1 \le
+\alpha n + 1$ and $\ceil{\alpha n} \ge \alpha n$, the band
+$L \le C^- \le C \le U$ of Corollary~\ref{cor:band} follows term by
+term, with equality in the $n$-th term exactly when $\alpha n \in \Z$.
+\end{proposition}
+
+\begin{proof}
+For independent $\Gamma_a \sim \mathrm{Gamma}(a)$ and
+$\Gamma_b \sim \mathrm{Gamma}(b)$ the ratio $\Gamma_a/(\Gamma_a + \Gamma_b)$
+is $\mathrm{Beta}(a,b)$, so $1 - I_{1/2}(n, b) = P(\Gamma_n > \Gamma_b)$.
+Let $E_0, E_1, E_2, \ldots \sim \mathrm{Exp}(1)$ and
+$A_1, A_2, \ldots \sim \mathrm{Gamma}(\alpha)$ be independent and
+$W_n := \sum_{i \le n}(E_i - A_i)$, a random walk with continuous steps
+of mean $1 - \alpha < 0$; then $\Gamma_n = \sum_{i\le n} E_i$ and
+$\Gamma_{\alpha n} = \sum_{i \le n} A_i$ are admissible representations,
+and $1 - I_{1/2}(n, \alpha n) = P(W_n > 0)$.
+Sparre Andersen's theorem gives $\theta := P(\sup_{n \ge 1} W_n \le 0)
+= \exp(-\sum_n P(W_n > 0)/n)$.
+Let $M := \sup_{n \ge 0} W_n$ and let $\theta^* \in (0,1)$ be the
+Lundberg root, $E\,e^{\theta^*(E_1 - A_1)} = (1-\theta^*)^{-1}(1+\theta^*)^{-\alpha} = 1$.
+For $x > 0$ let $T_x$ be the first passage time of $W$ above $x$; by the
+memoryless property of $E_i$ the overshoot $W_{T_x} - x$ is
+$\mathrm{Exp}(1)$ and independent of $\{T_x < \infty\}$, and
+$e^{\theta^* W_n}$ is a martingale bounded by $e^{\theta^* x}$ before
+$T_x$ and tending to $0$ on $\{T_x = \infty\}$, so optional stopping
+gives $1 = e^{\theta^* x}(1-\theta^*)^{-1}P(T_x < \infty)$, i.e.\
+$P(M > x) = (1-\theta^*)e^{-\theta^* x}$, and letting $x \downarrow 0$,
+$\theta = \theta^*$.
+Substituting $\rho_0 = 1/(1+\theta^*)$ turns
+$(1-\theta^*)(1+\theta^*)^{\alpha} = 1$ into $\rho_0^{\alpha+1} = 2\rho_0 - 1$,
+the equation of the smooth root, and $\theta^* = 1 - \rho_0^{\alpha}
+= 2L(\alpha)$; this is the second formula.
+For the first, $1 - I_{1/2}(n, \alpha n + 1) = P(\Gamma_n > \Gamma_{\alpha n} + E_0)
+= P(W_n > E_0) = E\bigl[(1 - e^{-W_n})^+\bigr]$, and Spitzer's identity
+for the supremum~\cite{Spitzer1956},
+$E\,e^{-M} = \exp\bigl(-\sum_n E[(1 - e^{-W_n})^+]/n\bigr)$, gives
+\begin{align*}
+\exp\Bigl(-\sum_n \frac{1 - I_{1/2}(n, \alpha n + 1)}{n}\Bigr)
+&= E\,e^{-M} = P(M \le E_0)
+= \theta^* + (1-\theta^*)\frac{\theta^*}{1+\theta^*}\\
+&= \frac{2\theta^*}{1+\theta^*} = 2\theta^*\rho_0 = 2(1 - \rho_0) = 2U(\alpha).
+\end{align*}
+\end{proof}
+
 \begin{corollary}[Mean of the maximal ratio]\label{cor:mean}
 $E[\alpha^*] = 1 + \int_1^\infty \bigl(1 - 2C(\alpha)\bigr)\,d\alpha$ lies
 between $1 + \int_1^\infty \rho_0(\alpha)^{\alpha+1}\,d\alpha = 1.7497\ldots$
@@ -2611,17 +3168,21 @@ the elementary lower bound is tight at $\alpha = 1$.
 \end{corollary}
 
 \begin{remark}[Approximation by algebraic numbers]
-The convergent analysis shows that $C(\alpha)$ for irrational
-$\alpha$ is the limit of algebraic numbers $C(p_k/q_k)$ of
-increasing degree.
-This is reminiscent of Liouville's construction of transcendental
-numbers as limits of rationals with controlled approximation
-quality --- but here the approximants are algebraic of degree
-$d_k$ rather than rational (degree~$1$).
-The question ``is $C(\varphi) \approx 0.269$ algebraic or
-transcendental?'' is open;
-the super-geometric convergence of the algebraic approximants
-makes it difficult to distinguish the two cases numerically.
+For irrational $\alpha$, $C(\alpha)$ is the limit of the algebraic
+numbers $C(p_k/q_k)$ along the convergents, with error
+$\asymp q_k^{-3/2}\mu(\alpha)^{q_k}$ by Theorem~\ref{thm:ballotjump}.
+This is reminiscent of Liouville's construction of transcendental numbers
+as limits of rationals with controlled approximation quality, but the
+analogy stops there: by Theorem~\ref{thm:palindromic} the degree of
+$C(p_k/q_k)$ is (generically) $\binom{p_k+q_k-1}{q_k}$ and its norm has
+absolute value $(p_k - q_k)^{\binom{p_k+q_k-2}{q_k-1}}$, so for
+$\alpha = \varphi$ the degree grows like $2^{2.5\,q_k}$ while the error
+decays only like $2^{-0.106\,q_k}$ (at $377/233$: degree
+$3\cdot10^{174}$ for eleven correct digits).
+Approximants of exponentially growing degree and height carry no
+Diophantine information --- Roth- and Schmidt-type transcendence
+criteria need bounded degree --- so the question ``is $C(\varphi)
+\approx 0.268$ algebraic?'' is not touched by this representation.
 \end{remark}
 
 %======================================================================
@@ -2677,6 +3238,15 @@ connections between areas that have been studied largely independently:
   path-counting series in a probabilistic role, and the ballot number of
   Theorem~\ref{thm:ballotjump} is its first term.
 
+\item \textbf{Kernel roots $\leftrightarrow$ Algebraic number theory:}
+  $C(p/q)$ is the small-root factor of $y^{p+q} - 2y^q + 1$ evaluated
+  at $1$ (Theorem~\ref{thm:closedform}), its conjugates are the
+  $q$-subset products of all the roots, its norm is a power of $p - q$,
+  and it is a unit exactly at $p = q+1$ (Theorem~\ref{thm:palindromic});
+  the kernel polynomial is the trinomial whose irreducibility Schinzel
+  proved to settle Zarankiewicz's question on arithmetic progressions
+  among the powers of an irrational~\cite{Schinzel1962}.
+
 \item \textbf{Exact counts $\leftrightarrow$ Asymptotics:}
   The Beatty Ballot Theorem~\cite{PopelkaBeattyBallot2026} shows that
   exact ballot numbers $B(p,q)$ appear at convergent positions.
@@ -2699,6 +3269,13 @@ connections between areas that have been studied largely independently:
   The transfer matrix product over Fibonacci-length segments satisfies
   a matrix recurrence, but its spectral properties as a defining
   object for $C(\varphi)$ remain unclear.
+  The closed form of Theorem~\ref{thm:closedform} does not pass to the
+  limit: along the convergents of $\varphi$ the sub-unit roots of $N$
+  move onto the unit circle (numerically $\prod|y_i| \to \tfrac12$ and
+  $\sum(1 - |y_i|) \to \ln 2$, with arguments that become equidistributed),
+  so $\ln C$ is a limit of increasingly cancelling sums and no product
+  over kernel roots survives; what survives is the Euler product over the
+  rationals of Corollary~\ref{cor:euler}.
 
 \item \textbf{Algebraicity.}
   Is $C(\varphi) = 0.268433656\ldots$ algebraic or transcendental?
@@ -2707,18 +3284,27 @@ connections between areas that have been studied largely independently:
   contains any irrational at all.
   Quadratic irrationals are the natural candidates, their Sturmian words
   being fixed points of substitutions.
+  The convergent approximants are of no help here (Remark on
+  approximation by algebraic numbers in Section~\ref{sec:fractal}): their
+  degree $\binom{p_k+q_k-1}{q_k}$ explodes.
 
-\item \textbf{Palindromic structure.}
-  The minimal polynomial of $C(3/2)$ is palindromic (self-reciprocal),
-  so $1/C(3/2)$ is a conjugate of $C(3/2)$.
-  Does this hold for all rational slopes, and does the reciprocal root
-  have a meaning in the ruin problem?
+\item \textbf{The Galois group of the kernel polynomial.}
+  Is the Galois group of $N = (y^{p+q} - 2y^q + 1)/(y-1)$ the full
+  symmetric group $S_{p+q-1}$ for every coprime $p > q$ other than
+  $(5,2)$ (Conjecture~\ref{conj:galois})?
+  It is for $p + q \le 200$ (Proposition~\ref{prop:certified}), and it
+  would make the palindromic criterion of Theorem~\ref{thm:palindromic}
+  unconditional.
+  The Galois theory of trinomials $x^n + ax^m + b$ assumes the trinomial
+  itself to be irreducible, whereas ours has the rational root $1$.
 
-\item \textbf{Degree growth.}
-  For rational $p/q$, the degree of the minimal polynomial of $C(p/q)$
-  is bounded by the degree of the master equation ($p + q - 1$) but can
-  be larger (e.g., degree~6 for slope $3/2$ where $p + q - 1 = 4$).
-  What determines the degree of the minimal polynomial?
+\item \textbf{Distinctness of the conjugates.}
+  Are the $\binom{n}{q}$ subset products $\Pi_S(1)$ always pairwise
+  distinct?
+  If so, $\deg C(p/q) = \binom{p+q-1}{q}$ whenever the Galois group is
+  transitive on $q$-subsets; this is the case in all $43$ slopes for
+  which the product $\prod_S (x - \Pi_S(1))$ has been factored exactly
+  (degrees up to $969$).
 
 \item \textbf{OEIS entries.}
   The lattice path sequences for $k \geq 3$ (Example~\ref{ex:first-terms})
@@ -2738,6 +3324,9 @@ connections between areas that have been studied largely independently:
   Understanding this spectral geometry --- particularly its behavior as
   $q \to \infty$ along convergents of an irrational slope --- may
   illuminate the irrational-slope question.
+  In the variable $y$ the sub-unit roots are the small branches of the
+  kernel at $z = \tfrac12$, and Corollary~\ref{cor:ends} reads the two
+  constants $C$ and $C/(2C^-)$ off the two ends of their factor $N_-$.
 
 \item \textbf{The finite-size constant.}
   A closed form for the constant $c_1(\alpha)$ of
