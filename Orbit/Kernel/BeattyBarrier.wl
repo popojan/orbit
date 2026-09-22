@@ -44,6 +44,17 @@ Options:
   Method -> \"DynamicProgramming\"  independent column dynamic programming: the exact
                               finite-horizon value BeattyBarrierSurvival[alpha, n]/2 with n
                               chosen from WorkingPrecision, then rounded
+  Method -> \"KernelRoots\"      rational slopes and the weak barrier only:
+                              C(p/q) = Product (1 - y_i) over the q roots of modulus < 1 of
+                              (y^(p+q) - 2 y^q + 1)/(y - 1), the small branches of the
+                              Banderier-Flajolet kernel. One root-find, no truncation error
+  WorkingPrecision -> Infinity  exact algebraic result (\"KernelRoots\" only): C(p/q) is an
+                              algebraic integer of degree at most Binomial[p+q-1, q]
+  \"Reduce\" -> Automatic        collapse the exact product to a single Root when the degree is
+                              at most 120 (Automatic), always (True), or never (False).
+                              The unreduced form is a product over complex-conjugate small
+                              roots, so it is exactly real but numericizes with a 0.*I tail;
+                              RootReduce (or Re) removes it
 
 Convention: alpha is the slope y/x of the barrier line, as in lattice-paths-beatty-barrier.tex;
 the ballot functions use the reciprocal convention, a_alpha(n) = BeattyBallotCount[1/alpha, {n, n}].
@@ -251,10 +262,23 @@ BeattyBarrierSurvival[alpha_?NumericQ, All, n_Integer?Positive, OptionsPattern[]
 (* BeattyBarrierConstant                                               *)
 (* ================================================================== *)
 
-BeattyBarrierConstant::method = "Unknown Method `1`; use \"Series\" or \"DynamicProgramming\".";
+BeattyBarrierConstant::method =
+  "Unknown Method `1`; use \"Series\", \"DynamicProgramming\" or \"KernelRoots\".";
 BeattyBarrierConstant::barrier = "Unknown \"Barrier\" value `1`; use \"Weak\" or \"Strict\".";
+BeattyBarrierConstant::ratonly =
+  "Method -> \"KernelRoots\" needs a rational slope; `1` is not rational.";
+BeattyBarrierConstant::weakonly =
+  "Method -> \"KernelRoots\" implements the weak barrier only; use \"Series\" for C^-.";
+BeattyBarrierConstant::smallroots =
+  "Expected `1` roots of modulus < 1 for slope `2`, found `3`; raise WorkingPrecision.";
+BeattyBarrierConstant::exactmethod =
+  "WorkingPrecision -> Infinity needs Method -> \"KernelRoots\"; `1` is approximate by nature.";
+BeattyBarrierConstant::unreduced =
+  "C[`1`] has degree `2` over the rationals, above the reduction limit `3`; returning the \
+unreduced product of Root objects. Apply RootReduce, or set \"Reduce\" -> True, to collapse it.";
 
-Options[BeattyBarrierConstant] = {WorkingPrecision -> 20, Method -> "Series", "Barrier" -> "Weak"};
+Options[BeattyBarrierConstant] =
+  {WorkingPrecision -> 20, Method -> "Series", "Barrier" -> "Weak", "Reduce" -> Automatic};
 
 (* Sparre Andersen series: -Log[sigma] = Sum P(S_n > cap_n)/n *)
 survivalSeries[alpha_, strict_, wp_] :=
@@ -271,17 +295,72 @@ survivalDP[alpha_, strict_, wp_] :=
     N[columnDP[alpha, strict, nmax, False], wp]
   ];
 
+(* Kernel-root product: for a rational slope p/q the conjugates of C are the q-subset products
+   of (1 - y_i) over the roots of N(y) = (y^(p+q) - 2 y^q + 1)/(y - 1), and C itself is the
+   product over the q roots of modulus < 1 (the small branches of the Banderier-Flajolet
+   kernel).  One root-find of degree p+q-1 instead of a series or a DP.
+   See docs/sessions/2026-09-21-cs-closed-form-palindromic/. *)
+kernelPolyY[alpha_] :=
+  With[{p = Numerator[alpha], q = Denominator[alpha]},
+    Cancel[(\[FormalY]^(p + q) - 2 \[FormalY]^q + 1)/(\[FormalY] - 1)]];
+
+kernelRootsC[alpha_Rational | alpha_Integer, wp_] :=
+  Module[{q = Denominator[alpha], roots, small},
+    roots = \[FormalY] /. NSolve[kernelPolyY[alpha] == 0, \[FormalY],
+      WorkingPrecision -> wp + 10];
+    small = Select[roots, Abs[#] < 1 &];
+    If[Length[small] =!= q,
+      Message[BeattyBarrierConstant::smallroots, q, alpha, Length[small]];
+      Return[$Failed]];
+    Re[Times @@ (1 - small)]
+  ];
+
+(* Exact value: the same product taken over exact Root objects.  Selecting the small roots is
+   cheap at any slope; collapsing the product to a single Root is not, so it is done only when
+   the conjugate count Binomial[n, q] -- the degree of the result -- is at most
+   $kernelReduceLimit.  Measured RootReduce cost: 1 s at degree 91, 7 s at 120, 119 s at 210,
+   > 300 s at 252. *)
+$kernelReduceLimit = 120;
+
+kernelRootsExact[alpha_Rational | alpha_Integer, reduce_] :=
+  Module[{p = Numerator[alpha], q = Denominator[alpha], small, prod, nConj},
+    small = Select[SolveValues[kernelPolyY[alpha] == 0, \[FormalY]], Abs[#] < 1 &];
+    If[Length[small] =!= q,
+      Message[BeattyBarrierConstant::smallroots, q, alpha, Length[small]];
+      Return[$Failed]];
+    prod = Times @@ (1 - small);
+    nConj = Binomial[p + q - 1, q];
+    Which[
+      reduce === True, RootReduce[prod],
+      reduce === False, prod,
+      nConj <= $kernelReduceLimit, RootReduce[prod],
+      True, Message[BeattyBarrierConstant::unreduced, alpha, nConj, $kernelReduceLimit]; prod]
+  ];
+
 BeattyBarrierConstant[alpha_?NumericQ, OptionsPattern[]] /; TrueQ[alpha <= 1] := 0;
 
 BeattyBarrierConstant[alpha_?NumericQ, OptionsPattern[]] /; TrueQ[alpha > 1] :=
-  Module[{wp = OptionValue[WorkingPrecision], strict, sigma},
+  Module[{wp = OptionValue[WorkingPrecision], method = OptionValue[Method], strict, exact, sigma},
     strict = barrierStrictQ[OptionValue["Barrier"], BeattyBarrierConstant];
     If[strict === $Failed, Return[$Failed]];
-    sigma = Switch[OptionValue[Method],
+    exact = (wp === Infinity);
+    If[exact && method =!= "KernelRoots",
+      Message[BeattyBarrierConstant::exactmethod, method]; Return[$Failed]];
+    sigma = Switch[method,
       "Series", survivalSeries[alpha, strict, wp],
       "DynamicProgramming", survivalDP[alpha, strict, wp],
-      _, Message[BeattyBarrierConstant::method, OptionValue[Method]]; Return[$Failed]];
-    N[sigma/2, wp]
+      "KernelRoots",
+        Which[
+          ! (Head[alpha] === Rational || IntegerQ[alpha]),
+            Message[BeattyBarrierConstant::ratonly, alpha]; Return[$Failed],
+          strict,
+            Message[BeattyBarrierConstant::weakonly]; Return[$Failed],
+          exact, With[{c = kernelRootsExact[alpha, OptionValue["Reduce"]]},
+            If[c === $Failed, Return[$Failed], 2 c]],
+          True, With[{c = kernelRootsC[alpha, wp]},
+            If[c === $Failed, Return[$Failed], 2 c]]],
+      _, Message[BeattyBarrierConstant::method, method]; Return[$Failed]];
+    If[exact, sigma/2, N[sigma/2, wp]]
   ];
 
 (* ================================================================== *)

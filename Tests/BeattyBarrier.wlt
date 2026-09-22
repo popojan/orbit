@@ -527,4 +527,137 @@ VerificationTest[
   TestID -> "BeattyBallotQ-sqrt7-nonconv6-False"
 ]
 
+(* ============================================================ *)
+(* BeattyBarrierConstant, Method -> "KernelRoots"                *)
+(*   C(p/q) = Product (1 - y_i) over the q small roots of        *)
+(*   (y^(p+q) - 2 y^q + 1)/(y - 1)                               *)
+(* ============================================================ *)
+
+(* anchored on the exact algebraic values, as the Series tests above *)
+VerificationTest[
+  Abs[BeattyBarrierConstant[2, Method -> "KernelRoots"] - 1/GoldenRatio^2] < 10^-15,
+  True,
+  TestID -> "BeattyBarrierConstant-kernelroots-slope2-golden"
+]
+
+VerificationTest[
+  Abs[BeattyBarrierConstant[3, Method -> "KernelRoots"] -
+      Root[#^3 - 4 #^2 + 6 # - 2 &, 1]] < 10^-15,
+  True,
+  TestID -> "BeattyBarrierConstant-kernelroots-slope3-cubic-root"
+]
+
+VerificationTest[
+  Abs[BeattyBarrierConstant[3/2, Method -> "KernelRoots"] -
+      Root[#^6 - 10 #^5 + 39 #^4 - 69 #^3 + 39 #^2 - 10 # + 1 &, 1]] < 10^-15,
+  True,
+  TestID -> "BeattyBarrierConstant-kernelroots-slope32-degree6-root"
+]
+
+(* cross-method agreement at higher precision, on a slope with q > 2 *)
+VerificationTest[
+  Abs[BeattyBarrierConstant[7/4, Method -> "KernelRoots", WorkingPrecision -> 40] -
+      BeattyBarrierConstant[7/4, Method -> "Series", WorkingPrecision -> 40]] < 10^-35,
+  True,
+  TestID -> "BeattyBarrierConstant-kernelroots-vs-series-74"
+]
+
+VerificationTest[
+  Abs[BeattyBarrierConstant[22/7, Method -> "KernelRoots", WorkingPrecision -> 40] -
+      BeattyBarrierConstant[22/7, Method -> "Series", WorkingPrecision -> 40]] < 10^-35,
+  True,
+  TestID -> "BeattyBarrierConstant-kernelroots-vs-series-227"
+]
+
+(* identity, not a value: Product over ALL roots of (1 - y_i) = N(1) = p - q,
+   so C(p/q) times the large-root product is p - q *)
+VerificationTest[
+  Module[{p = 7, q = 3, poly, roots, small, large},
+    poly = Cancel[(y^(p + q) - 2 y^q + 1)/(y - 1)];
+    roots = y /. NSolve[poly == 0, y, WorkingPrecision -> 60];
+    small = Select[roots, Abs[#] < 1 &]; large = Select[roots, Abs[#] >= 1 &];
+    Length[small] == q &&
+      Abs[Re[Times @@ (1 - small)] - BeattyBarrierConstant[p/q, Method -> "KernelRoots",
+           WorkingPrecision -> 40]] < 10^-30 &&
+      Abs[(Times @@ (1 - roots)) - (p - q)] < 10^-30],
+  True,
+  TestID -> "BeattyBarrierConstant-kernelroots-N1-identity-73"
+]
+
+(* ---- exact results: WorkingPrecision -> Infinity ---- *)
+
+(* the exact value IS the algebraic number, not an approximation of it *)
+VerificationTest[
+  BeattyBarrierConstant[3/2, Method -> "KernelRoots", WorkingPrecision -> Infinity],
+  Root[#^6 - 10 #^5 + 39 #^4 - 69 #^3 + 39 #^2 - 10 # + 1 &, 1],
+  TestID -> "BeattyBarrierConstant-exact-32-root"
+]
+
+VerificationTest[
+  BeattyBarrierConstant[2, Method -> "KernelRoots", WorkingPrecision -> Infinity],
+  (3 - Sqrt[5])/2,
+  SameTest -> (RootReduce[#1 - #2] === 0 &),
+  TestID -> "BeattyBarrierConstant-exact-2-radical"
+]
+
+(* degree of the exact value is Binomial[n, q] where the conjugate polynomial is irreducible,
+   and drops to 9 at 5/2, the one slope where the kernel polynomial factors *)
+VerificationTest[
+  {Exponent[MinimalPolynomial[
+     BeattyBarrierConstant[4/3, Method -> "KernelRoots", WorkingPrecision -> Infinity], x], x],
+   Exponent[MinimalPolynomial[
+     BeattyBarrierConstant[5/2, Method -> "KernelRoots", WorkingPrecision -> Infinity], x], x]},
+  {20, 9},
+  TestID -> "BeattyBarrierConstant-exact-degrees-43-52"
+]
+
+(* exact and numeric paths agree *)
+VerificationTest[
+  Abs[N[BeattyBarrierConstant[7/3, Method -> "KernelRoots", WorkingPrecision -> Infinity], 40] -
+      BeattyBarrierConstant[7/3, Method -> "KernelRoots", WorkingPrecision -> 40]] < 10^-35,
+  True,
+  TestID -> "BeattyBarrierConstant-exact-vs-numeric-73"
+]
+
+(* above the reduction limit the exact product is returned unreduced, with a message;
+   it is still the right number *)
+VerificationTest[
+  Abs[N[BeattyBarrierConstant[6/5, Method -> "KernelRoots", WorkingPrecision -> Infinity], 25] -
+      BeattyBarrierConstant[6/5, Method -> "KernelRoots", WorkingPrecision -> 25]] < 10^-20,
+  True,
+  {BeattyBarrierConstant::unreduced},
+  TestID -> "BeattyBarrierConstant-exact-unreduced-65"
+]
+
+(* "Reduce" -> False keeps the product even below the limit *)
+VerificationTest[
+  Head[BeattyBarrierConstant[3/2, Method -> "KernelRoots", WorkingPrecision -> Infinity,
+    "Reduce" -> False]],
+  Times,
+  TestID -> "BeattyBarrierConstant-exact-reduce-false-32"
+]
+
+(* exact output needs the algebraic method *)
+VerificationTest[
+  BeattyBarrierConstant[3/2, WorkingPrecision -> Infinity],
+  $Failed,
+  {BeattyBarrierConstant::exactmethod},
+  TestID -> "BeattyBarrierConstant-exact-series-fails"
+]
+
+(* the method is rational-slope, weak-barrier only *)
+VerificationTest[
+  BeattyBarrierConstant[GoldenRatio, Method -> "KernelRoots"],
+  $Failed,
+  {BeattyBarrierConstant::ratonly},
+  TestID -> "BeattyBarrierConstant-kernelroots-irrational-fails"
+]
+
+VerificationTest[
+  BeattyBarrierConstant[3/2, Method -> "KernelRoots", "Barrier" -> "Strict"],
+  $Failed,
+  {BeattyBarrierConstant::weakonly},
+  TestID -> "BeattyBarrierConstant-kernelroots-strict-fails"
+]
+
 EndTestSection[]
