@@ -259,3 +259,33 @@ bounded-type hypothesis in Corollary [Sharp local law], now seen with its predic
 the predicted bounded factor where they are $9$; exponent $\to 1/4$ ✅ on the near side; the
 rising exponent on the far side was not predicted. Script note: the grid was cut at
 $10^{-10}$ after the first run stalled at $10^{-10.5}$ ($q_- \approx 4\cdot10^{7}$).
+
+## 5. Audit of the paper's open questions (Jan: "jsou všechny aktuální? i 6. Spectral geometry?")
+
+Checked all seven. 1–4, 7 current. **5 (OEIS):** re-queried today, `1,3,10,34,121,441,1628`
+and `1,3,10,35,125,456,1688` still return "No results" — current. **6 (Spectral geometry):
+stale on two counts**, checked in `scripts/04_spectral_geometry_check.wl` / `04_output.txt`:
+- "For $q = 1$ all roots are real" is false as written: the master polynomial has
+  $2, 2, 4, 4$ non-real roots (outside the unit disk) for $k = 3, 4, 5, 6$; only the interior
+  root is real.
+- The "patterns" are exact and fully described: every root satisfies $|2t-1| = |t|^{1+p/q}$
+  (checked to 38 digits at 8 slopes); the sub-unit ones sit on the single inner loop of that
+  curve inside $|t - \tfrac12| < \tfrac12$, crossing the real axis at $\rho_0$ and at
+  $r_1 < \tfrac12$ (a root iff $q$ even); they are the $q$ points where
+  $\psi = q\arg(2t-1) - (p+q)\arg t \in 2\pi\mathbb Z$, equally spaced in $\psi$ because the loop
+  winds once around $\tfrac12$ and not around $0$; along convergents they fill the loop of
+  $\Gamma_\alpha$ with density $\tfrac{1}{2\pi}|d(\arg(2t-1) - (1+\alpha)\arg t)|$ (the
+  discrepancy in $\arg(2t-1)$ alone decreases $0.21 \to 0.08$ but $q\cdot$disc grows, so the
+  uniform variable is $\psi$, not the angle). Real parts of the sub-unit roots along
+  $\varphi$-convergents span $[0.441, 0.688]$, not "near $1/2$".
+- The narrowed successor ("strong Szegő asymptotics whose constant is $\log C(\alpha)$") was
+  gate-checked before writing, per Jan's condition: its constant term *is* $\log C(\alpha)$
+  with only $O(\mu^{cq})$ corrections, so it restates open question 1; and Szegő-type formulas
+  are analytic in the symbol, which $C|_{\text{irrationals}}$ cannot be. Not solvable, not a
+  good question — dropped.
+
+**Applied:** item 6 removed from the open questions; its exact content is now Remark [Geometry
+of the roots] `rem:rootgeometry` after Proposition [$q$ roots] in §6 (with the sentence that
+the limit carries no information about $C(\alpha)$); open question 1 gained the reason
+(no functional of a continuously varying limit can represent $C$ on the irrationals). Paper
+43 pp, compiles clean; open questions now 1–6.

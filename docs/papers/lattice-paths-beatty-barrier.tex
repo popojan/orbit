@@ -880,6 +880,36 @@ the reduced polynomial $P_1(t)/(t-1)$ of degree $p + q - 1$
 inherits all $q$ sub-unit roots.
 \end{proof}
 
+\begin{remark}[Geometry of the roots]\label{rem:rootgeometry}
+Taking absolute values in~\eqref{eq:master}, every root satisfies
+$|2t - 1| = |t|^{1 + p/q}$ exactly, so the roots lie on the curve
+$\Gamma_{p/q} := \{t : |2t - 1| = |t|^{1+p/q}\}$, which depends on the
+slope only.
+Inside the unit disk this forces $|2t - 1| < 1$, i.e.\
+$|t - \tfrac12| < \tfrac12$, and there $\Gamma_{p/q}$ is a single closed
+loop, symmetric about the real axis, meeting it at the real root
+$\rho_0 \in (\tfrac12, 1)$ of $\rho^{1+p/q} = 2\rho - 1$ (the smooth root
+of Section~\ref{sec:fractal}) and at the point $r_1 \in (0, \tfrac12)$
+with $1 - 2r_1 = r_1^{1+p/q}$; the point $t = 1$ lies on the outer
+branch.
+A point of the loop is a root exactly when the phase
+$\psi(t) = q\arg(2t - 1) - (p+q)\arg t$ is a multiple of $2\pi$.
+The loop winds once around $\tfrac12$ and not around $0$, so $\psi$
+increases by $2\pi q$ along it and every level $2\pi m$ is attained; by
+Proposition~\ref{prop:q-roots} each is attained exactly once, so the $q$
+sub-unit roots are equally spaced in the phase $\psi$ ($r_1$ among them
+exactly when $q$ is even, since $2t - 1 < 0$ there), and along the
+convergents of an irrational $\alpha$ they fill the loop of
+$\Gamma_\alpha$ with limiting density
+$\frac{1}{2\pi}\bigl|d\bigl(\arg(2t-1) - (1+\alpha)\arg t\bigr)\bigr|$.
+This limit carries no information about $C(\alpha)$: in the variable
+$y = t^{1/q}$ of Section~\ref{subsec:closedform} the roots approach the
+unit circle with equidistributed arguments, and
+$\ln C = \sum_{i \in S_0}\ln(1 - y_i)$ is a subleading, Szeg\H{o}-type
+quantity that the limiting root distribution does not determine
+(Section~\ref{sec:outlook}).
+\end{remark}
+
 Let $t_1, \ldots, t_q$ denote the sub-unit roots.
 The general solution of the ruin recursion is
 \[
@@ -3486,6 +3516,13 @@ connections between areas that have been studied largely independently:
   $q_\mp(\varepsilon)$ of Corollary~\ref{cor:locallaw}, which describes
   $C$ near $\alpha$ completely but says nothing about the value
   $C(\alpha)$ itself.
+  Nor can it come from the geometry of the master roots: their limit
+  along convergents is the explicit loop of Remark~\ref{rem:rootgeometry},
+  a set depending continuously on $\alpha$, whereas $C$ restricted to the
+  irrationals has no continuous extension to the rationals (its
+  one-sided limits there differ), so no functional of that limit --- and
+  no formula analytic in $\alpha$ --- can represent $C(\alpha)$ without
+  an arithmetic term.
 
 \item \textbf{Algebraicity.}
   Is $C(\varphi) = 0.268433656\ldots$ algebraic or transcendental?
@@ -3528,19 +3565,6 @@ connections between areas that have been studied largely independently:
   satisfies a known algebraic equation, and the sequence fits into
   a parametric family interpolating between the Catalan numbers
   and the unconstrained binomial coefficients.
-
-\item \textbf{Spectral geometry.}
-  The interior roots of the master equation (those with $|t| < 1$) form
-  patterns in the complex plane that depend on the slope $p/q$.
-  For $q = 1$ (integer slopes), all roots are real.
-  For $q \geq 2$, complex roots appear, clustered near $\operatorname{Re}(t)
-  = 1/2$.
-  Understanding this spectral geometry --- particularly its behavior as
-  $q \to \infty$ along convergents of an irrational slope --- may
-  illuminate the irrational-slope question.
-  In the variable $y$ the sub-unit roots are the small branches of the
-  kernel at $z = \tfrac12$, and Corollary~\ref{cor:ends} reads the two
-  constants $C$ and $C/(2C^-)$ off the two ends of their factor $N_-$.
 
 \item \textbf{The finite-size constant.}
   A closed form for the constant $c_1(\alpha)$ of

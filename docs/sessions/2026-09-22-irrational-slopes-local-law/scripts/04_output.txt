@@ -1,0 +1,19 @@
+F3: q = 1, number of non-real roots of the master polynomial for k = 2..6: {0, 2, 2, 4, 4}
+
+3/2: q = 2, #small = 2, F1 max |curve violation| = ScientificForm[0``38.851398167678475, 2], all small in |t-1/2|<1/2: True, real small roots: {0.4369111272145112769`6., 0.719739963708202493`6.}, Re range of small roots: {0.4369111272145112769`4., 0.719739963708202493`4.}
+5/2: q = 2, #small = 2, F1 max |curve violation| = ScientificForm[0``38.80187567877338, 2], all small in |t-1/2|<1/2: True, real small roots: {0.4655712318767680267`6., 0.5698402909980532659`6.}, Re range of small roots: {0.4655712318767680267`4., 0.5698402909980532659`4.}
+7/3: q = 3, #small = 3, F1 max |curve violation| = ScientificForm[0``38.8254659906137, 2], all small in |t-1/2|<1/2: True, real small roots: {0.5825609099235753467`6.}, Re range of small roots: {0.4722031061740532341`4., 0.5825609099235753467`4.}
+7/4: q = 4, #small = 4, F1 max |curve violation| = ScientificForm[0``38.850188665833485, 2], all small in |t-1/2|<1/2: True, real small roots: {0.4457900951420478095`6., 0.6584666851426037897`6.}, Re range of small roots: {0.4457900951420478095`4., 0.6584666851426037897`4.}
+8/5: q = 5, #small = 5, F1 max |curve violation| = ScientificForm[0``38.80842603339618, 2], all small in |t-1/2|<1/2: True, real small roots: {0.6919121838822702865`6.}, Re range of small roots: {0.4452614099304216974`4., 0.6919121838822702865`4.}
+13/8: q = 8, #small = 8, F1 max |curve violation| = ScientificForm[0``38.83448536283314, 2], all small in |t-1/2|<1/2: True, real small roots: {0.441524257240396742`6., 0.6857151513092852863`6.}, Re range of small roots: {0.441524257240396742`4., 0.6857151513092852863`4.}
+21/13: q = 13, #small = 13, F1 max |curve violation| = ScientificForm[0``38.83446469767021, 2], all small in |t-1/2|<1/2: True, real small roots: {0.6880659599019992424`6.}, Re range of small roots: {0.4418517432779475721`4., 0.6880659599019992424`4.}
+55/34: q = 34, #small = 34, F1 max |curve violation| = ScientificForm[0``38.83445230369879, 2], all small in |t-1/2|<1/2: True, real small roots: {0.4412628260924221733`6., 0.6875092067517223301`6.}, Re range of small roots: {0.4412628260924221733`4., 0.6875092067517223301`4.}
+
+F4: discrepancy of {(arg(2t_i-1)+pi)/(2pi)} for the sub-unit roots along convergents of phi
+  5/3: q = 3  discrepancy = 0.2077442360534226996`4.  q*disc = 0.6232327081602680989`4.
+  8/5: q = 5  discrepancy = 0.1676208561683443233`4.  q*disc = 0.8381042808417216163`4.
+  13/8: q = 8  discrepancy = 0.1980790033048844217`4.  q*disc = 1.5846320264390753733`4.
+  21/13: q = 13  discrepancy = 0.1107050917253244797`4.  q*disc = 1.4391661924292182355`4.
+  34/21: q = 21  discrepancy = 0.0966010654077195146`4.  q*disc = 2.028622373562109806`4.
+  55/34: q = 34  discrepancy = 0.1026187471746272593`4.  q*disc = 3.4890374039373268165`4.
+  89/55: q = 55  discrepancy = 0.0823363961070358802`4.  q*disc = 4.5285017858869734121`4.
