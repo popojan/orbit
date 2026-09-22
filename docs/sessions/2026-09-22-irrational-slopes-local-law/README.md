@@ -171,3 +171,46 @@ type (bounded partial quotients $1$; bounded $2$; unbounded).
 
 *(Script lesson: `O(1/q*)` inside a Wolfram comment ends the comment at `*)`; the first run
 died on that.)*
+
+## 3. Round 2 — pre-registered (Jan: "souhlasím s postupem, pokračuj")
+
+**Paper (done first, editorial):** Corollary [Sharp local law at irrationals] `cor:locallaw`
+with proof (upper bound via Farey gaps $\le 1/Q$ so $q\varepsilon \le 1+\varepsilon$; lower
+bound via the jump at $r^*$; bounded type via Farey neighbours) and Remark [What the
+arithmetic of the slope controls], after Theorem [Continuity at irrationals]; one sentence in
+open question 1 recording why the substitution symmetry gives no defining equation.
+
+**H4 (Liouville-type slope) 🤔** — `scripts/03_liouville.wl`. Take
+$\alpha_L = [1; 2, 4, 81, 534361, 534361^2\!\cdot\!\ldots]$ with $a_{k+1} = q_k^2$
+($q_1 = 2$, $q_2 = 9$, $q_3 = 731$, $q_4 = 390617900$), irrationality exponent
+$\omega = 2 + \limsup\log a_{k+1}/\log q_k = 4$. Convergents alternate: $p_2/q_2 = 13/9 < \alpha_L
+< p_3/q_3$. Predictions, written before running:
+- (a) $q_+(\varepsilon) = 731$ for all $\varepsilon \in (\delta_3, 1/q_3^2) \approx (3.5\cdot
+  10^{-12}, 1.9\cdot10^{-6})$, and the semiconvergent staircase $2 + 9j$ above that;
+  $q_-(\varepsilon) = 9$ for $\varepsilon > |\alpha_L - 13/9| \approx 1.5\cdot10^{-4}$ and
+  $q_-(\varepsilon) = 740$ (the mediant $13/9 \oplus p_3/q_3$) on the whole range
+  $(3.5\cdot10^{-12}, 1.5\cdot10^{-4})$: **eight decades of $\varepsilon$ on one plateau.**
+- (b) Consequently $C(\alpha_L) - C(\alpha_L - \varepsilon)$ is *constant* on that range, equal
+  to the jump at the mediant, of size $\approx \mu(\alpha_L)^{740}$ with $\mu(1.444) \approx
+  0.96$, i.e. $\sim 10^{-13}$; the local exponent $\log q_-/\log(1/\varepsilon)$ falls from
+  $\approx 0.7$ at $\varepsilon = 10^{-4}$ to $\approx 0.25$ at $10^{-11.5}$ — the predicted
+  $1/\omega = 1/4$ — on both sides.
+- (c) The strong form of the law still holds here (the next denominators differ by $\ge 731$),
+  residual constant within $10^{-2}$ of $\log(\sqrt{2\pi\alpha(\alpha+1)}/C(\alpha_L))$.
+- *Falsified by:* a plateau shorter than predicted, an exponent that stays above $0.4$, or a
+  residual off by more than $0.1$.
+
+**Gate-check of the speculative successor (factorisation $C = $ analytic $\times$ arithmetic)
+— KILLED before compute.** The candidate is $C = U\cdot(C/U)$ with $U = 1 - \rho_0$ the
+floor-free series (Proposition [floor-free]). Then, exactly,
+$$\log\frac{C(\alpha)}{U(\alpha)} = -\sum_{n\ge1}\frac{I_{1/2}(n, \alpha n + 1) - I_{1/2}(n,
+\lfloor\alpha n\rfloor + 1)}{n},$$
+a sum over $n$ of the *fractional part* $\{\alpha n\}$ smoothed by the local column density
+$P(S_n \approx \alpha n) \asymp \mu^n/\sqrt n$. So the "arithmetic part" is a Sturmian sum
+$\sum_n f(\{n\alpha\})\,g(n)$ with exponentially decaying weights — dominated by the first
+$O(1/\log(1/\mu))$ columns, where no self-similarity acts; Ostrowski/Dedekind-sum machinery
+needs polynomial or $1/n$ weights over long ranges. Channel mismatch of the same kind as
+direction 1, and the identity itself is just Proposition [floor-free] minus Theorem [Sparre
+Andersen]. Not pursued; the identity is worth one sentence at most. (The only regime where
+long Sturmian ranges matter is $\alpha \to 1^+$, $\mu \to 1$ — the phase transition, already
+a separate open item.)
