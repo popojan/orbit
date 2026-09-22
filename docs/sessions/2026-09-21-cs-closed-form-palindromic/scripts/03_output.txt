@@ -1,0 +1,24 @@
+alpha = 3/2   p-q = 1   n = 4   q = 2   complement size = 2   involution? True
+   #pairs checked = 6
+   max |C_S * C_S^c - 1| = 0``297.8289243538025
+   max |u_S * u_S^c - 1| = 0``297.6744801585456
+   => root set closed under x -> 1/x : True
+
+alpha = 4/3   p-q = 1   n = 6   q = 3   complement size = 3   involution? True
+   #pairs checked = 20
+   max |C_S * C_S^c - 1| = 0``297.3611234291845
+   max |u_S * u_S^c - 1| = 0``297.1204257801559
+   => root set closed under x -> 1/x : True
+
+alpha = 5/4   p-q = 1   n = 8   q = 4   complement size = 4   involution? True
+   #pairs checked = 70
+   max |C_S * C_S^c - 1| = 0``296.8645169956938
+   max |u_S * u_S^c - 1| = 0``296.8087142588607
+   => root set closed under x -> 1/x : True
+
+alpha = 5/2   p-q = 3   n = 6   q = 2   complement size = 4   involution? False
+   (complementation changes subset size -- mechanism does not apply)
+
+alpha = 7/3   p-q = 4   n = 9   q = 3   complement size = 6   involution? False
+   (complementation changes subset size -- mechanism does not apply)
+

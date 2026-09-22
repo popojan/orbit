@@ -1,0 +1,68 @@
+=== M1: closed form of the integer-slope minimal polynomial ===
+k	mp_k(x)					matches (-1)^(k+1)((1-x)^(k+1)+2x-1)/x
+2	1 - 3*x + x^2	True
+3	-2 + 6*x - 4*x^2 + x^3	True
+4	3 - 10*x + 10*x^2 - 5*x^3 + x^4	True
+5	-4 + 15*x - 20*x^2 + 15*x^3 - 6*x^4 + x^5	True
+6	5 - 21*x + 35*x^2 - 35*x^3 + 21*x^4 - 7*x^5 + x^6	True
+7	-6 + 28*x - 56*x^2 + 70*x^3 - 56*x^4 + 28*x^5 - 8*x^6 + x^7	True
+8	7 - 36*x + 84*x^2 - 126*x^3 + 126*x^4 - 84*x^5 + 36*x^6 - 9*x^7 + x^8	True
+9	-8 + 45*x - 120*x^2 + 210*x^3 - 252*x^4 + 210*x^5 - 120*x^6 + 45*x^7 - 10*x^8 + x^9	True
+10	9 - 55*x + 165*x^2 - 330*x^3 + 462*x^4 - 462*x^5 + 330*x^6 - 165*x^7 + 55*x^8 - 11*x^9 + x^10	True
+
+=== M2: reduction mod p, p = k an odd prime ===
+p	mp_p mod p		equals x^p-x^(p-1)+1	equals x+(x-1)(x^(p-1)-1)
+3	1 + 2*x^2 + x^3	True		True
+5	1 + 4*x^4 + x^5	True		True
+7	1 + 6*x^6 + x^7	True		True
+11	1 + 10*x^10 + x^11	True		True
+13	1 + 12*x^12 + x^13	True		True
+
+=== M2: the value table -- Jan's tab[p, {0, 2p}] ===
+p = 3  values x=0..2p : {1, 1, 2, 1, 1, 2, 1}
+          predicted      : {1, 1, 2, 1, 1, 2, 1}   match: True
+p = 5  values x=0..2p : {1, 1, 2, 3, 4, 1, 1, 2, 3, 4, 1}
+          predicted      : {1, 1, 2, 3, 4, 1, 1, 2, 3, 4, 1}   match: True
+p = 7  values x=0..2p : {1, 1, 2, 3, 4, 5, 6, 1, 1, 2, 3, 4, 5, 6, 1}
+          predicted      : {1, 1, 2, 3, 4, 5, 6, 1, 1, 2, 3, 4, 5, 6, 1}   match: True
+p = 11  values x=0..2p : {1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1}
+          predicted      : {1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1}   match: True
+
+=== M3: factorisation of mp_p mod p ===
+p = 3	factor degrees {3}	multiplicities {1}	roots in F_p: 0
+p = 5	factor degrees {5}	multiplicities {1}	roots in F_p: 0
+p = 7	factor degrees {7}	multiplicities {1}	roots in F_p: 0
+p = 11	factor degrees {11}	multiplicities {1}	roots in F_p: 0
+p = 13	factor degrees {13}	multiplicities {1}	roots in F_p: 0
+p = 17	factor degrees {17}	multiplicities {1}	roots in F_p: 0
+p = 19	factor degrees {19}	multiplicities {1}	roots in F_p: 0
+p = 23	factor degrees {23}	multiplicities {1}	roots in F_p: 0
+
+=== M4: rational slopes, Frobenius mod a prime numerator a ===
+a/b	kernel F(x) = (1-x)^(a+b)-2(1-x)^b+1 mod a  ==  1-(1-x)^b(1+x^a) mod a ?
+3/2	True		F(t) on F_a: {0, 1, 1}	1-(1-t)^b(1+t): {0, 1, 1}
+5/2	True		F(t) on F_a: {0, 1, 3, 0, 1}	1-(1-t)^b(1+t): {0, 1, 3, 0, 1}
+5/3	True		F(t) on F_a: {0, 1, 4, 3, 1}	1-(1-t)^b(1+t): {0, 1, 4, 3, 1}
+5/4	True		F(t) on F_a: {0, 1, 3, 2, 1}	1-(1-t)^b(1+t): {0, 1, 3, 2, 1}
+7/2	True		F(t) on F_a: {0, 1, 5, 6, 5, 3, 1}	1-(1-t)^b(1+t): {0, 1, 5, 6, 5, 3, 1}
+7/3	True		F(t) on F_a: {0, 1, 4, 5, 3, 0, 1}	1-(1-t)^b(1+t): {0, 1, 4, 5, 3, 0, 1}
+7/4	True		F(t) on F_a: {0, 1, 5, 0, 2, 5, 1}	1-(1-t)^b(1+t): {0, 1, 5, 0, 2, 5, 1}
+7/5	True		F(t) on F_a: {0, 1, 4, 3, 5, 6, 1}	1-(1-t)^b(1+t): {0, 1, 4, 3, 5, 6, 1}
+7/6	True		F(t) on F_a: {0, 1, 5, 4, 3, 2, 1}	1-(1-t)^b(1+t): {0, 1, 5, 4, 3, 2, 1}
+11/2	True		F(t) on F_a: {0, 1, 9, 7, 0, 4, 2, 10, 0, 10, 1}	1-(1-t)^b(1+t): {0, 1, 9, 7, 0, 4, 2, 10, 0, 10, 1}
+11/3	True		F(t) on F_a: {0, 1, 4, 0, 4, 0, 7, 2, 8, 6, 1}	1-(1-t)^b(1+t): {0, 1, 4, 0, 4, 0, 7, 2, 8, 6, 1}
+13/2	True		F(t) on F_a: {0, 1, 11, 11, 8, 9, 8, 12, 2, 11, 7, 10, 1}	1-(1-t)^b(1+t): {0, 1, 11, 11, 8, 9, 8, 12, 2, 11, 7, 10, 1}
+
+=== M5: values of the subset-product polynomial P mod a (a prime) ===
+a/b	deg P	values P(t) mod a, t = 0..a-1		(degrees: see scripts 15/16)
+3/2	6	{1, 0, 1}
+5/2	15	{2, 4, 0, 1, 1}
+5/3	35	{2, 4, 2, 2, 4}
+5/4	70	{1, 0, 3, 2, 1}
+7/2	28	{5, 6, 3, 6, 4, 5, 0}
+7/3	84	{4, 1, 4, 1, 2, 3, 5}
+7/4	210	{1, 6, 0, 1, 1, 2, 1}
+7/5	462	{1, 5, 4, 4, 2, 6, 4}
+7/6	924	{1, 0, 1, 1, 1, 1, 1}
+11/2	66	{9, 7, 7, 3, 8, 3, 8, 6, 1, 5, 0}
+13/2	91	{2, 6, 1, 4, 0, 4, 8, 12, 2, 11, 10, 10, 7}

@@ -1,0 +1,39 @@
+================  alpha = 3/2   (#roots=4, #subsets=6)
+  sanity: Product_all (1-t_i) = 1.`12.   expected p-q = 1
+  C-side  : deg 6  intdev 0``395.59803608163264  |const| 1  factors {0, 6}
+  ratio r_S = C_S / Prod_{i in S}(1-t_i):
+    all equal?  max|r_S - r_1| = 2.2144458787466572352`4.
+    |r_S| range = {0.4282620603821439409`8., 2.3350188879857503141`8.}
+    Product_S r_S = 1.`12.
+    minpoly-candidate of r_S: integrality dev = 0``395.98335738821766
+    deg 6  monic=True  |const|=1  UNIT=True  palindromic=True
+    factor degrees {0, 6}
+    factor |const| {1, 1}
+    1 - 4*x + 11*x^2 - 17*x^3 + 11*x^4 - 4*x^5 + x^6
+
+================  alpha = 5/2   (#roots=6, #subsets=15)
+  sanity: Product_all (1-t_i) = 3.`12.   expected p-q = 3
+  C-side  : deg 15  intdev 0``390.7399585487057  |const| 243  factors {0, 3, 3, 9}
+  ratio r_S = C_S / Prod_{i in S}(1-t_i):
+    all equal?  max|r_S - r_1| = 4.1304127653492185283`4.
+    |r_S| range = {0.3176721961719806726`8., 4.1700783801915517379`8.}
+    Product_S r_S = 1.`12.
+    minpoly-candidate of r_S: integrality dev = 0``392.34536347162407
+    deg 15  monic=True  |const|=1  UNIT=True  palindromic=False
+    factor degrees {0, 3, 3, 9}
+    factor |const| {1, 1, 1, 1}
+    -1 + 11*x - 56*x^2 + 172*x^3 - 366*x^4 + 630*x^5 - 934*x^6 + 1238*x^7 - 1444*x^8 + 1436*x^9 - 1104*x^10 + 602*x^11 - 222*x^12 + 54*x^13 - 9*x^14 + x^15
+
+================  alpha = 4/3   (#roots=6, #subsets=20)
+  sanity: Product_all (1-t_i) = 1.`12.   expected p-q = 1
+  C-side  : deg 20  intdev 0``388.578299417318  |const| 1  factors {0, 20}
+  ratio r_S = C_S / Prod_{i in S}(1-t_i):
+    all equal?  max|r_S - r_1| = 5.4742869332824360209`4.
+    |r_S| range = {0.1714480596841653931`8., 5.832670266681111008`8.}
+    Product_S r_S = 1.`12.
+    minpoly-candidate of r_S: integrality dev = 0``390.01432009093094
+    deg 20  monic=True  |const|=1  UNIT=True  palindromic=True
+    factor degrees {0, 20}
+    factor |const| {1, 1}
+    1 - 8*x + 37*x^2 - 274*x^3 + 1037*x^4 - 2058*x^5 + 3789*x^6 - 6398*x^7 + 8830*x^8 - 11934*x^9 + 14212*x^10 - 11934*x^11 + 8830*x^12 - 6398*x^13 + 3789*x^14 - 2058*x^15 + 1037*x^16 - 274*x^17 + 37*x^18 - 8*x^19 + x^20
+

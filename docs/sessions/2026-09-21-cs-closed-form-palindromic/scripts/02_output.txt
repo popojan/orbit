@@ -1,0 +1,17 @@
+alpha = 3/2   p-q = 1   #master roots n = 4
+   deg 6  |const| 1   predicted (p-q)^(d*q/n) = 1   match True   <== minimal polynomial of C
+
+alpha = 5/2   p-q = 3   #master roots n = 6
+   deg 3  |const| 1   predicted (p-q)^(d*q/n) = 3   match False
+   deg 3  |const| 9   predicted (p-q)^(d*q/n) = 3   match False
+   deg 9  |const| 27   predicted (p-q)^(d*q/n) = 27   match True   <== minimal polynomial of C
+
+alpha = 4/3   p-q = 1   #master roots n = 6
+   deg 20  |const| 1   predicted (p-q)^(d*q/n) = 1   match True   <== minimal polynomial of C
+
+alpha = 5/3   p-q = 2   #master roots n = 7
+   deg 35  |const| 32768   predicted (p-q)^(d*q/n) = 32768   match True   <== minimal polynomial of C
+
+alpha = 7/2   p-q = 5   #master roots n = 8
+   deg 28  |const| 78125   predicted (p-q)^(d*q/n) = 78125   match True   <== minimal polynomial of C
+

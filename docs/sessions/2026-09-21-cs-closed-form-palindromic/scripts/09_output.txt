@@ -1,0 +1,23 @@
+=== D1: irreducibility census, p + q <= 100 ===
+slopes to test: 1521
+reducible: 1 of 1521
+   p/q = 5/2   factor degrees {3, 3}   multiplicities {1, 1}
+D1 CONFIRMED: 5/2 is the unique reducible slope in this range.
+
+=== D2: the 5/2 factorisation ===
+  N(y) = -1 - y + y^2 + y^3 + y^4 + y^5 + y^6
+  y^7 - 2 y^2 + 1 = (-1 + y)*(1 + y + y^3)*(-1 + y^2 + y^3)
+  factor 1 + y + y^3   value at 1 = 3   roots |y|: {0.6823278038280193274`8., 1.2106077944060859328`8., 1.2106077944060859328`8.}   #small = 1
+  factor -1 + y^2 + y^3   value at 1 = 1   roots |y|: {0.75487766624669276`8., 1.1509639252577580357`8., 1.1509639252577580357`8.}   #small = 1
+
+=== D3: are the conjugate values Prod_{i in S}(1 - y_i) pairwise distinct? ===
+  2	#conj = 2	min |C_S - C_T| = 2.2360679774997896964`4.	distinct: True
+  3	#conj = 3	min |C_S - C_T| = 1.7245785725650214735`4.	distinct: True
+  3/2	#conj = 6	min |C_S - C_T| = 0.1816544836419376941`4.	distinct: True
+  5/2	#conj = 15	min |C_S - C_T| = 0.1887421858818305654`4.	distinct: True
+  4/3	#conj = 20	min |C_S - C_T| = 0.0065238185142638704`4.	distinct: True
+  5/3	#conj = 35	min |C_S - C_T| = 0.0611773375985539241`4.	distinct: True
+  7/2	#conj = 28	min |C_S - C_T| = 0.1595958078157216184`4.	distinct: True
+  5/4	#conj = 70	min |C_S - C_T| = 0.0108117937483973765`4.	distinct: True
+  7/3	#conj = 84	min |C_S - C_T| = 0.019985750361973109`4.	distinct: True
+  6/5	#conj = 252	min |C_S - C_T| = 0.0053608138823390643`4.	distinct: True

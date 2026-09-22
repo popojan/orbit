@@ -1,0 +1,24 @@
+=== PART A: factorisation census of N over 244 slopes (p+q <= 40) ===
+reducible N: 1 of 244 slopes
+
+p/q	p-q	n	factor degrees	N_j(1)		#small per factor	C3 risk?
+----------------------------------------------------------------------------------------------------
+5/2	3	6	{3, 3}	{3, 1}	{1, 1}	no	multiplicities {1, 1}
+
+=== PART C: C3 verdict ===
+  no slope in the census has a factor with |N_j(1)| >= 2 and zero small roots.
+  ==> B2 (palindromic <=> p = q+1) survives; C stays non-unit whenever p - q >= 2.
+
+=== PART B: type decomposition (C1/C2) on reducible slopes ===
+  5/2  n_j = {3, 3}  N_j(1) = {3, 1}
+    types {{0, 2}, {1, 1}, {2, 0}}
+    C1 predicted block degrees {3, 9, 3}   (sum 15 = Binomial[n,q] = 15: True)
+    C2 predicted block |const| {1, 27, 9}   (product 243 = (p-q)^Binomial[n-1,q-1] = 243: True)
+
+=== PART D: repair of 10/3 and 11/3 from script 07 (higher precision) ===
+  10/3  integer coeffs: True  deg P = 220  factor degrees {220}
+     relative residuals ScientificForm[{0``615.2842000011746}]
+     deg(C) = 220  |N(C)| = 30226801971775055948247051683954096612865741943  unit: False  palindromic: False  predicted (p-q)^(dq/n) = 30226801971775055948247051683954096612865741943  match: True
+  11/3  integer coeffs: True  deg P = 286  factor degrees {286}
+     relative residuals ScientificForm[{0``618.9190307970647}]
+     deg(C) = 286  |N(C)| = 401734511064747568885490523085290650630550748445698208825344  unit: False  palindromic: False  predicted (p-q)^(dq/n) = 401734511064747568885490523085290650630550748445698208825344  match: True

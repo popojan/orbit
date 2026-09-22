@@ -1,0 +1,56 @@
+---- Step 1: (y-1) nPoly == y^(p+q) - 2 y^q + 1 ----
+  2   deg nPoly = 2 (expect 2)   identity holds: True
+  3   deg nPoly = 3 (expect 3)   identity holds: True
+  3/2   deg nPoly = 4 (expect 4)   identity holds: True
+  5/2   deg nPoly = 6 (expect 6)   identity holds: True
+  4/3   deg nPoly = 6 (expect 6)   identity holds: True
+  5/3   deg nPoly = 7 (expect 7)   identity holds: True
+  7/2   deg nPoly = 8 (expect 8)   identity holds: True
+  5/4   deg nPoly = 8 (expect 8)   identity holds: True
+  7/3   deg nPoly = 9 (expect 9)   identity holds: True
+  6/5   deg nPoly = 10 (expect 10)   identity holds: True
+
+---- Step 2: generic division identity (coefficients indeterminate) ----
+  2   deg rem = 0 (need <= 0): True   Q*PiS+R == (y-1)N+2y^q-1: True   Q(1) = 2
+  3   deg rem = 0 (need <= 0): True   Q*PiS+R == (y-1)N+2y^q-1: True   Q(1) = 2
+  3/2   deg rem = 1 (need <= 1): True   Q*PiS+R == (y-1)N+2y^q-1: True   Q(1) = 2
+  5/2   deg rem = 1 (need <= 1): True   Q*PiS+R == (y-1)N+2y^q-1: True   Q(1) = 2
+  4/3   deg rem = 2 (need <= 2): True   Q*PiS+R == (y-1)N+2y^q-1: True   Q(1) = 2
+  5/3   deg rem = 2 (need <= 2): True   Q*PiS+R == (y-1)N+2y^q-1: True   Q(1) = 2
+  7/2   deg rem = 1 (need <= 1): True   Q*PiS+R == (y-1)N+2y^q-1: True   Q(1) = 2
+  5/4   deg rem = 3 (need <= 3): True   Q*PiS+R == (y-1)N+2y^q-1: True   Q(1) = 2
+  7/3   deg rem = 2 (need <= 2): True   Q*PiS+R == (y-1)N+2y^q-1: True   Q(1) = 2
+  6/5   deg rem = 4 (need <= 4): True   Q*PiS+R == (y-1)N+2y^q-1: True   Q(1) = 2
+
+---- Step 3: exact minimal polynomials from C_S = Prod (1 - y_i), via Root objects ----
+  alpha = 2   p-q = 1
+    C = 0.38196601125010515179541316563436188228`22.
+    minimal polynomial (deg 2): 1 - 3*x + x^2
+    palindromic: True    |const| = 1    1/C is a conjugate: True
+    EXACT: C_S * C_S^c == 1 for all 2 subsets: True
+
+  alpha = 3   p-q = 2
+    C = 0.45631098730792363842914402819824985862`22.
+    minimal polynomial (deg 3): -2 + 6*x - 4*x^2 + x^3
+    palindromic: False    |const| = 2    1/C is a conjugate: False
+    |S^c| = 2 != q, no complementation pairing
+
+  alpha = 3/2   p-q = 1
+    C = 0.25184816583628646291455836446819765325`22.
+    minimal polynomial (deg 6): 1 - 10*x + 39*x^2 - 69*x^3 + 39*x^4 - 10*x^5 + x^6
+    palindromic: True    |const| = 1    1/C is a conjugate: True
+    EXACT: C_S * C_S^c == 1 for all 6 subsets: True
+
+  alpha = 5/2   p-q = 3
+    C = 0.41237611741240014288755508857011740858`22.
+    minimal polynomial (deg 9): -27 + 180*x - 651*x^2 + 1288*x^3 - 1158*x^4 + 650*x^5 - 252*x^6 + 69*x^7 - 12*x^8 + x^9
+    palindromic: False    |const| = 27    1/C is a conjugate: False
+    |S^c| = 4 != q, no complementation pairing
+
+  alpha = 4/3   p-q = 1
+    C = 0.19085892927328968752820885600967583326`22.
+    minimal polynomial (deg 20): 1 - 35*x + 589*x^2 - 6351*x^3 + 48957*x^4 - 282803*x^5 + 1242833*x^6 - 4139666*x^7 + 10266390*x^8 - 18355530*x^9 + 22592606*x^10 - 18355530*x^11 + 10266390*x^12 - 4139666*x^13 + 1242833*x^14 - 282803*x^15 + 48957*x^16 - 6351*x^17 + 589*x^18 - 35*x^19 + x^20
+    palindromic: True    |const| = 1    1/C is a conjugate: True
+    EXACT: C_S * C_S^c == 1 for all 20 subsets: True
+
+  cross-check: C(3/2) from 2026-04-11 RUIN-THEORY-RATIONAL.md = 0.251848165836286

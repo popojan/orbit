@@ -1,0 +1,21 @@
+=== E1: N-irreducibility census, p + q <= 200 ===
+slopes to test: 6115
+reducible: 1 of 6115   -> {{5, 2, {3, 3}}}
+E1 CONFIRMED: (5,2) still the unique exception at p+q <= 200.
+
+=== E2: B2/B3 on the next band of slopes, 300 < Binomial[n,q] <= 1000 ===
+band: {25/2, 27/2, 29/2, 13/3, 7/5, 9/4, 31/2, 14/3, 8/5, 16/3, 7/6, 17/3}
+
+alpha	p-q	n	deg P	factors	deg C	|N(C)|=pred?	unit?	palin?	time
+25/2	23	26	325	{325}	325	ok	-	-	26.900000000000002 s   intcoef: True
+27/2	25	28	378	{378}	378	ok	-	-	50.2 s   intcoef: True
+29/2	27	30	435	{435}	435	ok	-	-	89.5 s   intcoef: True
+13/3	10	15	455	{455}	455	ok	-	-	114.7 s   intcoef: True
+7/5	2	11	462	{462}	462	ok	-	-	144.3 s   intcoef: True
+9/4	5	12	495	{495}	495	ok	-	-	167.20000000000002 s   intcoef: True
+31/2	29	32	496	{496}	496	ok	-	-	152.9 s   intcoef: True
+14/3	11	16	560	{560}	560	ok	-	-	258.3 s   intcoef: True
+8/5	3	12	792	{792}	792	ok	-	-	1216.5 s   intcoef: True
+16/3	13	18	816	{816}	816	ok	-	-	1108.4 s   intcoef: True
+7/6	1	12	924	{924}	924	ok	UNIT	PALIN	2403.6 s   intcoef: True
+17/3	14	19	969	{969}	969	ok	-	-	2459.8 s   intcoef: True

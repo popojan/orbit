@@ -1,6 +1,6 @@
 # Documentation Index
 
-**Generated:** 2026-09-09 20:21:50
+**Generated:** 2026-09-21 19:10:58
 
 ## Theorems (Master References)
 
@@ -70,6 +70,7 @@
 
 ## Recent Sessions (Last 10)
 
+- [Closed form for the conjugates $C_S$, and a proof of "palindromic $\iff p = q+1$" (one direction)](sessions/2026-09-21-cs-closed-form-palindromic/README.md) *()*
 - [The map α ↦ C(α) seen from outside lattice-path counting](sessions/2026-09-09-c-alpha-map-outside-view/README.md) *(2026-09-09)*
 - [Column representation and the Sparre Andersen formula for C(α)](sessions/2026-09-09-spitzer-column-formula/README.md) *(2026-09-09)*
 - [C(α) at irrational slopes: countability argument and an LLL test (2026-09-09)](sessions/2026-09-09-c-alpha-transcendence/README.md) *(2026-09-09)*
@@ -79,7 +80,6 @@
 - [Geometric Eratosthenes: what a bouncing-token sieve does and does not tell us](sessions/2026-08-26-geometric-eratosthenes-ca/README.md) *()*
 - [Egyptian Telescoping: Seed-Expansion Asymmetry, Quadratic Self-Similarity = Pell Unit, Mixed-Pool Unmixing, and the Information-Theoretic Verdict on Header-Free Multiplexing](sessions/2026-08-14-egypt-selfsimilarity-multiplexing/README.md) *()*
 - [Proposal: Upgrade of `egyptian-fractions-telescoping.tex`](sessions/2026-08-14-egypt-selfsimilarity-multiplexing/paper-upgrade-proposal.md) *()*
-- [Sine-Product Roughness Detector: Closed Forms, Egyptian-Relation Moments, and the Derivative Dichotomy](sessions/2026-07-24-sine-product-derivative-dichotomy/README.md) *()*
 
 ## Navigation
 
