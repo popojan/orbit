@@ -2292,6 +2292,105 @@ $|\sigma(x) - \sigma(\alpha)| \leq |\log\sigma(x) - \log\sigma(\alpha)|$
 since both values lie in $(0, 1]$.
 \end{proof}
 
+The bound is sharp, and the pure-jump structure of the next subsection
+identifies what it measures: the increment of $C$ over
+$(\alpha - \varepsilon, \alpha)$ is, to exponential precision, the single
+jump at the rational of smallest denominator in that interval.
+
+\begin{corollary}[Sharp local law at irrationals]\label{cor:locallaw}
+Let $\alpha > 1$ be irrational.
+For $\varepsilon > 0$ let $q_-(\varepsilon)$ and $q_+(\varepsilon)$ be the
+smallest denominators of a rational in $(\alpha - \varepsilon, \alpha)$
+and in $(\alpha, \alpha + \varepsilon)$ respectively --- these are the
+indices $m_*$ of Lemma~\ref{lem:columns}(c) for $x = \alpha \mp
+\varepsilon$ --- and let $r^*_\mp$ be the rationals realising them.
+Then, as $\varepsilon \to 0$,
+\[
+\log\frac{1}{C(\alpha) - C(\alpha - \varepsilon)}
+\;=\; q_-(\varepsilon)\,\log\frac{1}{\mu(\alpha)} \;+\; O\bigl(\log q_-(\varepsilon)\bigr),
+\]
+and likewise for $C(\alpha + \varepsilon) - C(\alpha)$ with $q_+$.
+If $\alpha$ has bounded partial quotients, the increments are the single
+jumps at $r^*_\mp$ up to an exponentially small relative error: with
+$q = q_-(\varepsilon)$ and some $c = c(\alpha) > 0$,
+\[
+C(\alpha) - C(\alpha - \varepsilon)
+\;=\; J(r^*_-)\bigl(1 + O(\mu(\alpha)^{cq})\bigr)
+\;=\; \frac{C(\alpha)\,\mu(\alpha)^{q}}{\sqrt{2\pi\alpha(\alpha+1)}\;q^{3/2}}
+\bigl(1 + O(1/q)\bigr),
+\]
+and the same on the right.
+\end{corollary}
+
+\begin{proof}
+Write $D = C(\alpha) - C(\alpha - \varepsilon)$ and $q = q_-(\varepsilon)$;
+the right side is identical.
+\emph{Upper bound.}
+The Farey sequence of order $Q$ has gaps at most $1/Q$, so an interval
+of length $\varepsilon$ contains a fraction of denominator at most
+$1/\varepsilon + 1$: $q\varepsilon \le 1 + \varepsilon$.
+As in the proof of Theorem~\ref{thm:irrational}, with $\lambda =
+\mu(\alpha - \varepsilon) = \mu(\alpha)(1 + O(\varepsilon))$,
+$D \le C(\alpha)\,\lambda^{q}/(q(1-\lambda))$, and
+$\lambda^q = \mu(\alpha)^q e^{O(q\varepsilon)} = O(\mu(\alpha)^q)$; hence
+$\log(1/D) \ge q\log(1/\mu(\alpha)) + \log q - O(1)$.
+\emph{Lower bound.}
+By Theorem~\ref{thm:purejump}, $D = \sum_{r \in (\alpha-\varepsilon,\alpha)}
+J(r) \ge J(r^*_-)$, and by Theorem~\ref{thm:ballotjump}
+$J(r^*_-) \asymp q^{-3/2}\mu(r^*_-)^{q}$ uniformly, with
+$\mu(r^*_-)^q = \mu(\alpha)^q e^{O(q\varepsilon)}$ again; hence
+$\log(1/D) \le q\log(1/\mu(\alpha)) + \tfrac32\log q + O(1)$.
+\emph{Bounded type.}
+The fraction $r^*_-$ is a best one-sided approximation of $\alpha$, and
+the smallest denominator of any other fraction in the interval is that
+of a Farey neighbour of $r^*_-$ or of the next best approximation on
+that side; when the partial quotients are bounded by $A$, both exceed
+$(1 + c)q$ with $c = 1/(A+2)$, and the denominators of the remaining
+fractions in the interval grow at least in the same ratio.
+So $\sum_{r \ne r^*_-} J(r) \le \sum_{q' \ge (1+c)q}(\varepsilon q' + 1)
+B\,q'^{-3/2}\mu(\alpha-\varepsilon)^{q'} = J(r^*_-)\,O(\mu(\alpha)^{cq/2})$.
+Finally $|\alpha - r^*_-| \le 1/q^2$ for a best approximation, so
+$\mu(r^*_-)^{q} = \mu(\alpha)^{q}(1 + O(1/q))$ and
+$C^-(r^*_-) = C(\alpha) + O(D)$; insert the asymptotic form of
+Theorem~\ref{thm:ballotjump}.
+\end{proof}
+
+\begin{remark}[What the arithmetic of the slope controls]
+The whole dependence on $\alpha$ is in the function
+$q_\mp(\varepsilon)$, i.e.\ in the best one-sided rational approximations
+of $\alpha$.
+For $\alpha = \varphi$, $q_-(\varepsilon)$ runs through the Fibonacci
+numbers, constant on the range between two consecutive same-side
+convergents, so that $\sqrt{\varepsilon}\,\log(1/D)$ is a log-periodic
+function of $\log\varepsilon$ with period $4\log\varphi$; for a
+quadratic irrational the same holds with the fundamental unit in place of
+$\varphi^2$.
+If $|\alpha - p/q| \ge c\,q^{-\kappa}$ for all $p/q$ (Diophantine type
+$\kappa$), then $q_\mp(\varepsilon) \ge (c/\varepsilon)^{1/\kappa}$, which
+recovers Theorem~\ref{thm:irrational}; conversely, if $\alpha$ is
+approximable to order $\omega$ from one side, then $q_\mp(\varepsilon_j)
+\le \varepsilon_j^{-1/\omega}$ along a sequence $\varepsilon_j \to 0$, and
+$C$ is on that side only as regular as the Diophantine properties of
+$\alpha$ allow: at a Liouville number it is continuous but has no
+stretched-exponential modulus of continuity at all.
+Numerically, the constant in the bounded-type statement is reproduced to
+$10^{-3}$ or better at $\varphi$, $\sqrt2$ and $e$ on both sides, with
+$q$ up to $9545$, and $\log(1/D)$ agrees to ten digits across each
+plateau of $q_\mp$: the other rationals in the interval are invisible.
+The bounded-type hypothesis cannot be dropped from the strong form: at
+a slope with continued fraction $[1; 2, 4, 81, 534361, \ldots]$ the
+semiconvergents between $3/2$ and $1056/731$ have denominators spaced by
+$q_2 = 9$, the interval contains a whole family of them at once, and the
+increment is $J(r^*)\sum_m \mu^{9m} \approx 3\,J(r^*)$, as observed; on
+the side of $1056/731$ the same slope shows $q_+(\varepsilon) = 731$ over
+almost six decades of $\varepsilon$, with $\log(1/D)$ constant to
+sixteen digits and a local exponent $\log q_+/\log(1/\varepsilon)$
+descending towards $1/4$, the reciprocal of its irrationality exponent,
+while on the other side the semiconvergent staircase makes
+$q_-(\varepsilon) \asymp 1/\varepsilon$ and $C$ smoother than at a
+generic slope.
+\end{remark}
+
 \subsection{The pure-jump structure}
 
 The jumps are \emph{all} there is: the Lebesgue--Stieltjes measure of
@@ -3381,6 +3480,12 @@ connections between areas that have been studied largely independently:
   so $\ln C$ is a limit of increasingly cancelling sums and no product
   over kernel roots survives; what survives is the Euler product over the
   rationals of Corollary~\ref{cor:euler}.
+  Nor can a defining equation come from the self-similarity of the
+  Sturmian word alone: that symmetry acts on the barrier, not on the
+  walk, and what it fixes exactly is the sequence of scales
+  $q_\mp(\varepsilon)$ of Corollary~\ref{cor:locallaw}, which describes
+  $C$ near $\alpha$ completely but says nothing about the value
+  $C(\alpha)$ itself.
 
 \item \textbf{Algebraicity.}
   Is $C(\varphi) = 0.268433656\ldots$ algebraic or transcendental?
