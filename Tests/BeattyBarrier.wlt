@@ -619,14 +619,31 @@ VerificationTest[
   TestID -> "BeattyBarrierConstant-exact-vs-numeric-73"
 ]
 
-(* above the reduction limit the exact product is returned unreduced, with a message;
-   it is still the right number *)
+(* high degree is no longer a limit: 6/5 (degree 252) and 7/5 (degree 462) come back as
+   canonical Root objects of the conjugate polynomial, verified against the numeric value *)
 VerificationTest[
-  Abs[N[BeattyBarrierConstant[6/5, Method -> "KernelRoots", WorkingPrecision -> Infinity], 25] -
-      BeattyBarrierConstant[6/5, Method -> "KernelRoots", WorkingPrecision -> 25]] < 10^-20,
+  With[{r = BeattyBarrierConstant[6/5, Method -> "KernelRoots", WorkingPrecision -> Infinity]},
+    {Head[r], Exponent[MinimalPolynomial[r, x], x],
+     Abs[N[r, 40] - BeattyBarrierConstant[6/5, Method -> "KernelRoots", WorkingPrecision -> 40]] < 10^-35}],
+  {Root, 252, True},
+  TestID -> "BeattyBarrierConstant-exact-canonical-65"
+]
+
+VerificationTest[
+  With[{r = BeattyBarrierConstant[7/5, Method -> "KernelRoots", WorkingPrecision -> Infinity]},
+    {Head[r], Exponent[MinimalPolynomial[r, x], x],
+     Abs[N[r, 40] - BeattyBarrierConstant[7/5, Method -> "KernelRoots", WorkingPrecision -> 40]] < 10^-35}],
+  {Root, 462, True},
+  TestID -> "BeattyBarrierConstant-exact-canonical-75"
+]
+
+(* the canonical route and RootReduce of the product agree where both are feasible *)
+VerificationTest[
+  BeattyBarrierConstant[5/3, Method -> "KernelRoots", WorkingPrecision -> Infinity] ===
+    RootReduce[BeattyBarrierConstant[5/3, Method -> "KernelRoots", WorkingPrecision -> Infinity,
+      "Reduce" -> False]],
   True,
-  {BeattyBarrierConstant::unreduced},
-  TestID -> "BeattyBarrierConstant-exact-unreduced-65"
+  TestID -> "BeattyBarrierConstant-exact-canonical-vs-rootreduce-53"
 ]
 
 (* "Reduce" -> False keeps the product even below the limit *)
@@ -658,6 +675,66 @@ VerificationTest[
   $Failed,
   {BeattyBarrierConstant::weakonly},
   TestID -> "BeattyBarrierConstant-kernelroots-strict-fails"
+]
+
+(* ---- BeattyBarrierPolynomial: the conjugate polynomial without root-finding ---- *)
+
+(* the sextic of the paper, and the golden-ratio quadratic *)
+VerificationTest[
+  {BeattyBarrierPolynomial[3/2, x], BeattyBarrierPolynomial[2, x]},
+  {x^6 - 10 x^5 + 39 x^4 - 69 x^3 + 39 x^2 - 10 x + 1, x^2 - 3 x + 1},
+  SameTest -> (Expand[#1 - #2] === {0, 0} &),
+  TestID -> "BeattyBarrierPolynomial-32-and-2"
+]
+
+(* the exact constant is a root of its conjugate polynomial *)
+VerificationTest[
+  RootReduce[BeattyBarrierPolynomial[4/3, x] /. x ->
+    BeattyBarrierConstant[4/3, Method -> "KernelRoots", WorkingPrecision -> Infinity]],
+  0,
+  TestID -> "BeattyBarrierPolynomial-43-annihilates-C"
+]
+
+(* trace = Binomial[p+q, q], norm = (p-q)^Binomial[p+q-2, q-1], degree = Binomial[p+q-1, q] *)
+VerificationTest[
+  With[{P = BeattyBarrierPolynomial[7/3, x]},
+    {Exponent[P, x], -Coefficient[P, x, Exponent[P, x] - 1], Abs[P /. x -> 0]}],
+  {84, Binomial[10, 3], 4^Binomial[8, 2]},
+  TestID -> "BeattyBarrierPolynomial-73-invariants"
+]
+
+(* 5/2: the one reducible slope, minimal polynomial (degree 9) times two cubics *)
+VerificationTest[
+  Sort[Exponent[#, x] & /@ Select[First /@ FactorList[BeattyBarrierPolynomial[5/2, x]], Exponent[#, x] > 0 &]],
+  {3, 3, 9},
+  TestID -> "BeattyBarrierPolynomial-52-factors"
+]
+
+(* symbolic integer slope: alternating Pascal row, checked at k = 3 and against the exact value *)
+VerificationTest[
+  {Expand[BeattyBarrierPolynomial[k, x] /. k -> 3],
+   RootReduce[(BeattyBarrierPolynomial[k, x] /. k -> 4) /. x ->
+     BeattyBarrierConstant[4, Method -> "KernelRoots", WorkingPrecision -> Infinity]]},
+  {x^3 - 4 x^2 + 6 x - 2, 0},
+  TestID -> "BeattyBarrierPolynomial-symbolic-k"
+]
+
+(* symbolic p, fixed q: the leading coefficients are polynomials in p, valid for p > q j *)
+VerificationTest[
+  Module[{lead = BeattyBarrierPolynomial[{p, 2}, x, 2], P = BeattyBarrierPolynomial[9/2, x], d},
+    d = Exponent[P, x];
+    {Expand[(lead /. p -> 9) - (x^d + Coefficient[P, x, d - 1] x^(d - 1) + Coefficient[P, x, d - 2] x^(d - 2))],
+     Coefficient[lead, x, Binomial[p + 1, 2] - 2]}],
+  {0, p (p + 1) (p + 2) (p + 3)/8},
+  SameTest -> (#1[[1]] === 0 && Expand[#1[[2]] - #2[[2]]] === 0 &),
+  TestID -> "BeattyBarrierPolynomial-symbolic-p-q2"
+]
+
+(* high degree is cheap: 7/6 has degree 924 *)
+VerificationTest[
+  Exponent[BeattyBarrierPolynomial[7/6, x], x],
+  924,
+  TestID -> "BeattyBarrierPolynomial-76-degree-924"
 ]
 
 EndTestSection[]

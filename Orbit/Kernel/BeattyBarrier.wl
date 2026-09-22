@@ -50,11 +50,16 @@ Options:
                               Banderier-Flajolet kernel. One root-find, no truncation error
   WorkingPrecision -> Infinity  exact algebraic result (\"KernelRoots\" only): C(p/q) is an
                               algebraic integer of degree at most Binomial[p+q-1, q]
-  \"Reduce\" -> Automatic        collapse the exact product to a single Root when the degree is
-                              at most 120 (Automatic), always (True), or never (False).
-                              The unreduced form is a product over complex-conjugate small
-                              roots, so it is exactly real but numericizes with a 0.*I tail;
-                              RootReduce (or Re) removes it
+  \"Reduce\" -> Automatic        return the canonical Root[m, k] (Automatic or True) or the
+                              unreduced product of (1 - y_i) over the exact kernel roots
+                              (False). The canonical form is built from
+                              BeattyBarrierPolynomial (exact power sums, no root-finding),
+                              factored, with the index of C among the real roots located by
+                              RootIntervals and verified numerically: degree 210 in 0.5 s,
+                              degree 924 in about ten seconds, where RootReduce of the product
+                              needs a minute at 210 and does not finish at 252. The unreduced
+                              form is a product over complex-conjugate small roots, exactly
+                              real but numericizing with a 0.*I tail
 
 Convention: alpha is the slope y/x of the barrier line, as in lattice-paths-beatty-barrier.tex;
 the ballot functions use the reciprocal convention, a_alpha(n) = BeattyBallotCount[1/alpha, {n, n}].
@@ -63,6 +68,32 @@ Examples:
   BeattyBarrierConstant[2]                        (* -> 0.381966..., = 1/GoldenRatio^2 *)
   BeattyBarrierConstant[GoldenRatio, WorkingPrecision -> 40]
   BeattyBarrierConstant[3/2, \"Barrier\" -> \"Strict\"]   (* -> C^-(3/2) = 0.224555... *)";
+
+BeattyBarrierPolynomial::usage = "BeattyBarrierPolynomial[p/q, x] gives the polynomial
+Product_S (x - Product_{i in S} (1 - y_i)) over the q-element subsets S of the roots y_i of the
+kernel polynomial (y^(p+q) - 2 y^q + 1)/(y - 1), whose roots are the conjugates of
+C(p/q) = BeattyBarrierConstant[p/q]. It is the characteristic polynomial of the q-th compound
+(exterior power) of the companion matrix of Product_i (z - (1 - y_i)), and the minimal
+polynomial of C(p/q) whenever it is irreducible (every slope tested except 5/2, where it is the
+minimal polynomial times two cubics). Degree Binomial[p+q-1, q]; computed in exact integer
+arithmetic from power sums, with no root-finding.
+
+BeattyBarrierPolynomial[k, x] with a symbolic k gives the closed form for integer slopes,
+(-1)^(k+1) ((1 - x)^(k+1) + 2 x - 1)/x, the alternating Pascal row k+1.
+
+BeattyBarrierPolynomial[{p, q}, x, j] with a symbolic p and an integer q gives the j leading
+terms x^D - c_1 x^(D-1) + ... + (-1)^j c_j x^(D-j), D = Binomial[p+q-1, q], with each c_i a
+polynomial in p of degree q i; valid for p > q j (below that the last coefficients of the shifted
+kernel polynomial acquire the correction -2 Binomial[q, p+q-m]).
+
+The elementary symmetric functions of the shifted roots 1 - y_i are
+e_m = Binomial[p+q, m] - 2 Binomial[q, p+q-m]; the trace of C(p/q) is e_q = Binomial[p+q, q].
+See docs/sessions/2026-09-22-irrational-slopes-local-law/ (scripts 05, 06).
+
+Examples:
+  BeattyBarrierPolynomial[3/2, x]        (* -> x^6 - 10 x^5 + 39 x^4 - 69 x^3 + 39 x^2 - 10 x + 1 *)
+  BeattyBarrierPolynomial[k, x]          (* -> (-1)^(1+k) (-1 + 2 x + (1 - x)^(1+k))/x *)
+  BeattyBarrierPolynomial[{p, 2}, x, 2]  (* -> x^D - Binomial[p+2, 2] x^(D-1) + p(p+1)(p+2)(p+3)/8 x^(D-2) *)";
 
 BeattyBarrierSurvival::usage = "BeattyBarrierSurvival[alpha, n] gives the exact probability sigma_n that
 the fair-coin gap walk of slope alpha survives its first n columns, P(S_j <= Floor[alpha j] for
@@ -273,9 +304,9 @@ BeattyBarrierConstant::smallroots =
   "Expected `1` roots of modulus < 1 for slope `2`, found `3`; raise WorkingPrecision.";
 BeattyBarrierConstant::exactmethod =
   "WorkingPrecision -> Infinity needs Method -> \"KernelRoots\"; `1` is approximate by nature.";
-BeattyBarrierConstant::unreduced =
-  "C[`1`] has degree `2` over the rationals, above the reduction limit `3`; returning the \
-unreduced product of Root objects. Apply RootReduce, or set \"Reduce\" -> True, to collapse it.";
+BeattyBarrierConstant::rootindex =
+  "Could not certify the index of C[`1`] among the real roots of its conjugate polynomial; \
+use \"Reduce\" -> False for the unreduced product.";
 
 Options[BeattyBarrierConstant] =
   {WorkingPrecision -> 20, Method -> "Series", "Barrier" -> "Weak", "Reduce" -> Automatic};
@@ -315,27 +346,81 @@ kernelRootsC[alpha_Rational | alpha_Integer, wp_] :=
     Re[Times @@ (1 - small)]
   ];
 
-(* Exact value: the same product taken over exact Root objects.  Selecting the small roots is
-   cheap at any slope; collapsing the product to a single Root is not, so it is done only when
-   the conjugate count Binomial[n, q] -- the degree of the result -- is at most
-   $kernelReduceLimit.  Measured RootReduce cost: 1 s at degree 91, 7 s at 120, 119 s at 210,
-   > 300 s at 252. *)
-$kernelReduceLimit = 120;
-
+(* Exact value.  "Reduce" -> False keeps the product of (1 - y_i) over the exact Root objects of
+   the kernel polynomial.  Otherwise the canonical Root[m, k] is built from the conjugate
+   polynomial BeattyBarrierPolynomial (exact power sums, no root-finding): factor it, take the
+   factor vanishing at a 60-digit approximation of C, locate the index of C among its real roots
+   with RootIntervals, and verify N[Root[m, k], 60] against the approximation.  Measured
+   (2026-09-22, session scripts 06-08): degree 210 in 0.5 s and 924 in about 9 s in total, where
+   RootReduce of the product needs 59 s at 210 and does not finish at 252. *)
 kernelRootsExact[alpha_Rational | alpha_Integer, reduce_] :=
-  Module[{p = Numerator[alpha], q = Denominator[alpha], small, prod, nConj},
+  If[reduce === False, kernelRootsProduct[alpha], kernelRootsCanonical[alpha]];
+
+kernelRootsProduct[alpha_] :=
+  Module[{q = Denominator[alpha], small},
     small = Select[SolveValues[kernelPolyY[alpha] == 0, \[FormalY]], Abs[#] < 1 &];
     If[Length[small] =!= q,
       Message[BeattyBarrierConstant::smallroots, q, alpha, Length[small]];
       Return[$Failed]];
-    prod = Times @@ (1 - small);
-    nConj = Binomial[p + q - 1, q];
-    Which[
-      reduce === True, RootReduce[prod],
-      reduce === False, prod,
-      nConj <= $kernelReduceLimit, RootReduce[prod],
-      True, Message[BeattyBarrierConstant::unreduced, alpha, nConj, $kernelReduceLimit]; prod]
-  ];
+    Times @@ (1 - small)];
+
+kernelRootsCanonical[alpha_] :=
+  Module[{poly, x0, factors, m, iv, k, r},
+    x0 = kernelRootsC[alpha, 60];
+    If[x0 === $Failed, Return[$Failed]];
+    poly = BeattyBarrierPolynomial[alpha, \[FormalX]];
+    factors = Select[First /@ FactorList[poly], Exponent[#, \[FormalX]] > 0 &];
+    m = First[MinimalBy[factors, Abs[N[# /. \[FormalX] -> x0, 60]] &]];
+    iv = First[RootIntervals[m]];
+    k = FirstPosition[iv, {a_, b_} /; a <= x0 <= b, {None}, {1}, Heads -> False][[1]];
+    If[k === None, k = First[Ordering[Abs[(Total /@ iv)/2 - x0], 1]]];
+    r = Root[Evaluate[m /. \[FormalX] -> #] &, k];
+    If[Abs[N[r, 60] - x0] < 10^-45, r,
+      Message[BeattyBarrierConstant::rootindex, alpha]; $Failed]];
+
+(* Conjugate polynomial Prod_S (x - Pi_S(1)) by power sums.  With u_i = 1 - y_i the elementary
+   symmetric functions are e_m(u) = Binomial[p+q, m] - 2 Binomial[q, p+q-m] (hockey-stick sums on
+   N(1 - z)); Newton gives the power sums p_j(u), then E_m = e_q(u_1^m, ..., u_n^m) from
+   p_m, p_2m, ..., p_qm, and E_m is the m-th power sum of the subset products, from which Newton
+   again gives their elementary symmetric functions c_j.  Everything is exact integer arithmetic,
+   O(D^2) big-integer operations for D = Binomial[p+q-1, q].  With nn = Infinity the same code
+   runs on a symbolic p (only e_m = Binomial[p+q, m] is used, valid while m < p). *)
+kernelShiftedE[p_, q_, m_] := Binomial[p + q, m] - 2 Binomial[q, p + q - m];
+
+newtonPowerSums[e_List, nn_, len_] :=
+  Module[{ps = ConstantArray[0, len]},
+    Do[ps[[j]] = Sum[(-1)^(m - 1) e[[m]] ps[[j - m]], {m, 1, Min[j - 1, nn]}] +
+       If[j <= nn, (-1)^(j - 1) j e[[j]], 0], {j, 1, len}];
+    ps];
+
+newtonElementary[ps_List, k_] :=
+  Module[{ee = ConstantArray[0, k + 1]},
+    ee[[1]] = 1;
+    Do[ee[[i + 1]] = Sum[(-1)^(r - 1) ee[[i - r + 1]] ps[[r]], {r, 1, i}]/i, {i, 1, k}];
+    Rest[ee]];
+
+(* c_1 .. c_jmax; the coefficient of x^(D - j) is (-1)^j c_j *)
+compoundCoefficients[e_List, nn_, q_, jmax_] :=
+  Module[{ps, big},
+    ps = newtonPowerSums[e, nn, q jmax];
+    big = Table[Last[newtonElementary[Table[ps[[r m]], {r, 1, q}], q]], {m, 1, jmax}];
+    newtonElementary[big, jmax]];
+
+BeattyBarrierPolynomial[alpha_Rational | alpha_Integer, x_] /; alpha > 1 :=
+  Module[{p = Numerator[alpha], q = Denominator[alpha], nn, dd, e, c},
+    nn = p + q - 1; dd = Binomial[nn, q];
+    e = Table[kernelShiftedE[p, q, m], {m, 1, nn}];
+    c = compoundCoefficients[e, nn, q, dd];
+    x^dd + Sum[(-1)^j c[[j]] x^(dd - j), {j, 1, dd}]];
+
+BeattyBarrierPolynomial[k_, x_] /; ! NumericQ[k] :=
+  (-1)^(k + 1) ((1 - x)^(k + 1) + 2 x - 1)/x;
+
+BeattyBarrierPolynomial[{p_, q_Integer?Positive}, x_, j_Integer?NonNegative] /; ! NumericQ[p] :=
+  Module[{dd = Binomial[p + q - 1, q], e, c},
+    e = Table[Binomial[p + q, m], {m, 1, q j}];
+    c = Factor[FunctionExpand[#]] & /@ compoundCoefficients[e, Infinity, q, j];
+    x^dd + Sum[(-1)^i c[[i]] x^(dd - i), {i, 1, j}]];
 
 BeattyBarrierConstant[alpha_?NumericQ, OptionsPattern[]] /; TrueQ[alpha <= 1] := 0;
 
