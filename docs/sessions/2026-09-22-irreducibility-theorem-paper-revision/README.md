@@ -315,3 +315,17 @@ separate algebraic-number-theory project. Gate: do the cheap half, park the rest
   "integer slopes"; intro and open question 3 updated; paper compiles clean.
 
 **Not done, by decision:** the even case. Next direction after this edit: irrational slopes.
+
+**Result (T1–T3) ✅.** Written into `docs/papers/lattice-paths-beatty-barrier.tex`, §6.6:
+Theorem [The Galois group for odd $p+q$] (`thm:galois-odd`) with the four-step proof (unique
+double root in $\mathbb F_r$; Hensel and the order-$\le 2$ inertia; Minkowski; transitive +
+transpositions), Remark [Even $p+q$] naming the obstacle, Conjecture restated for even $p+q$ in
+the reduced form, Corollary [palindromic criterion] extended to "$p+q$ odd or $p+q \le 200$ or
+integer", intro and open question 3 updated; `\F` macro added. No gap surfaced while writing;
+the one point that needed care is that the argument never uses tameness, only
+$[L_2:\mathbb Q_r] \le 2$. Compile status in §7 below.
+
+## 7. Compile status after T1–T3
+
+`pdflatex` ×2 + `bibtex`: 42 pages, no errors, no undefined references; the same two
+pre-existing overfull boxes only. Committed together with STATUS.md and the docs index.

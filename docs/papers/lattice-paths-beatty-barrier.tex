@@ -28,6 +28,7 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\dnorm}[1]{\left\| #1 \right\|}
 
@@ -159,9 +160,11 @@ inside the unit disk (Theorem~\ref{thm:closedform}); the conjugates of
 $C(p/q)$ are the analogous products over arbitrary $q$-subsets of all
 $p+q-1$ roots, its norm is a power of $p - q$, and its minimal
 polynomial is palindromic exactly when $p = q + 1$
-(Theorem~\ref{thm:palindromic}: unconditional for $p + q \le 200$ and
-for integer slopes, in general modulo the Galois group of a trinomial
-whose irreducibility is a theorem of Schinzel).
+(Theorem~\ref{thm:palindromic}: unconditional for $p + q$ odd, where the
+Galois group of the kernel polynomial is the full symmetric group by a
+ramification argument, for $p + q \le 200$ and for integer slopes; for
+even $p + q$ modulo the Galois group of a trinomial whose irreducibility
+is a theorem of Schinzel).
 
 \medskip\noindent\textbf{Real slopes.}
 The second half of the paper treats $C$ as a function on $(1, \infty)$.
@@ -1225,8 +1228,10 @@ For an integer slope this is the ruin equation $\rho^{k+1} = 2\rho - 1$:
 the ruin probability of the $\{+k, -1\}$ walk is the number whose
 powers $1, \rho, \rho^{k+1}$ are in arithmetic progression.
 
-For the second part of the hypothesis we have no general theorem, but
-the Galois group can be certified slope by slope.
+For the second part of the hypothesis the ramification of the splitting
+field can be controlled completely when $p + q$ is odd
+(Theorem~\ref{thm:galois-odd} below); for even $p + q$ we fall back on
+certificates, slope by slope, which cover both parities.
 
 \begin{proposition}[Certified Galois groups]\label{prop:certified}
 For every coprime $p > q \geq 1$ with $p + q \leq 200$ other than
@@ -1263,19 +1268,114 @@ stopped and can be pushed further at will, but no bound of this kind
 replaces Conjecture~\ref{conj:galois} below.
 \end{proof}
 
+\begin{theorem}[The Galois group for odd $p+q$]\label{thm:galois-odd}
+Let $p > q \geq 1$ be coprime with $p + q$ odd and $(p,q) \neq (5,2)$.
+Then the Galois group of $N$ is $S_{p+q-1}$.
+\end{theorem}
+
+\begin{proof}
+Let $K$ be the splitting field of $N$ and $G = \mathrm{Gal}(K/\Q)$.
+
+\emph{Step 1: a ramified prime is odd and carries exactly one double
+root.}
+Let $r$ be a prime and suppose $\bar N := N \bmod r$ has a repeated root
+$\bar y_0$ in $\overline{\F}_r$.
+Then $\bar T := T \bmod r$, $T(y) = y^{p+q} - 2y^q + 1 = (y-1)N(y)$, has
+$\bar y_0$ as a root of multiplicity at least $2$, so
+$\bar T(\bar y_0) = \bar T'(\bar y_0) = 0$; since $\bar T(0) = 1$,
+$\bar y_0 \neq 0$, and multiplying $\bar T'(\bar y_0) = 0$ by $\bar y_0$,
+\begin{equation}\label{eq:doubleroot}
+(p+q)\,\bar y_0^{\,p+q} = 2q\,\bar y_0^{\,q}.
+\end{equation}
+If $r = 2$, then $p + q$ odd makes~\eqref{eq:doubleroot} read
+$\bar y_0^{\,p+q} = 0$, a contradiction; so $\bar N$ is squarefree
+modulo $2$, $2 \nmid \operatorname{disc} N$, and $2$ is unramified in $K$.
+Let $r$ be odd.
+If $r \mid p+q$, then~\eqref{eq:doubleroot} gives $r \mid 2q$, hence
+$r \mid q$ and $r \mid p$, impossible; so $\bar y_0^{\,p+q} =
+2q\,\bar y_0^{\,q}/(p+q)$, and inserting this into $\bar T(\bar y_0) = 0$
+gives $2p\,\bar y_0^{\,q} = p + q$.
+Hence $r \nmid p$, $\bar y_0^{\,q} = (p+q)/(2p)$, and
+$\bar y_0^{\,p} = \bar y_0^{\,p+q}/\bar y_0^{\,q} = 2q/(p+q)$, so also
+$r \nmid q$.
+Writing $1 = ap + bq$ with integers $a, b$,
+$\bar y_0 = (\bar y_0^{\,p})^a(\bar y_0^{\,q})^b$ is determined by $p, q$
+and $r$ and lies in $\F_r$: \emph{$\bar T$ has at most one repeated root}.
+Its multiplicity is exactly $2$, since
+$\bar y_0^{\,2}\bar T''(\bar y_0) = (p+q)(p+q-1)\bar y_0^{\,p+q}
+- 2q(q-1)\bar y_0^{\,q} = 2pq\,\bar y_0^{\,q} \neq 0$.
+Finally $\bar y_0 = 1$ exactly when $\bar T'(1) = p - q \equiv 0$, i.e.\
+$r \mid p - q$; in that case $1$ is a double root of $\bar T$, hence a
+simple root of $\bar N = \bar T/(y-1)$, and $\bar N$ is squarefree.
+Altogether: if $r \mid \operatorname{disc} N$, then $r$ is odd,
+$r \nmid pq(p+q)(p-q)$, and
+$\bar N = (y - \bar y_0)^2\,\bar g$ with $\bar y_0 \in \F_r$, $\bar g$
+squarefree and $\bar g(\bar y_0) \neq 0$.
+
+\emph{Step 2: the inertia group at such an $r$ is trivial or a
+transposition.}
+By Hensel's lemma the coprime factorisation of $\bar N$ lifts to
+$N = f_2\,g$ in $\Z_r[y]$ with $f_2$ monic of degree $2$,
+$f_2 \equiv (y - \bar y_0)^2$ and $g \equiv \bar g \pmod r$.
+The splitting field of $N$ over $\Q_r$ is $L = L_g L_2$, where $L_g$,
+the splitting field of $g$, is unramified because $\bar g$ is
+squarefree, and $L_2$, the splitting field of $f_2$, has degree at most
+$2$.
+So the inertia group $I$ of $L/\Q_r$ has order at most $2$.
+Its elements act trivially on the residue field and therefore fix every
+root of $g$, whose residues are distinct; a nontrivial $\tau \in I$ must
+move some root of $N$, hence it interchanges the two roots of $f_2$.
+Since the decomposition group of a prime $\mathfrak P \mid r$ of $K$ is
+$\mathrm{Gal}(L/\Q_r)$ with inertia group $I$, the inertia group
+$I_{\mathfrak P} \subseteq G$ is trivial or generated by a transposition.
+
+\emph{Step 3: $G$ is generated by its inertia groups.}
+Let $H \subseteq G$ be the subgroup generated by the $I_{\mathfrak P}$
+over all primes $\mathfrak P$ of $K$; it is normal, as
+$\sigma I_{\mathfrak P}\sigma^{-1} = I_{\sigma\mathfrak P}$.
+For a prime $\mathfrak p$ of $K^H$ below $\mathfrak P$, the ramification
+index of $\mathfrak P$ over $\mathfrak p$ is
+$|I_{\mathfrak P} \cap \mathrm{Gal}(K/K^H)| = |I_{\mathfrak P}|$, which is
+the full ramification index of $\mathfrak P$ over $\Q$; so $K^H/\Q$ is
+unramified at every finite prime, and by Minkowski's theorem $K^H = \Q$,
+i.e.\ $H = G$.
+By Steps 1 and 2, $G$ is generated by transpositions.
+
+\emph{Step 4.}
+$G$ is transitive on the roots by Proposition~\ref{prop:schinzel}.
+The graph on the roots whose edges are the generating transpositions
+has the orbits of $G$ as connected components, hence is connected, and
+the transpositions along a spanning tree generate $S_{p+q-1}$.
+\end{proof}
+
+\begin{remark}[Even $p+q$]
+For $p, q$ both odd the argument breaks at exactly one point: modulo $2$,
+$\bar T' \equiv 0$ and $\bar N = (y^{m} + 1)^2/(y+1)$ with $m = (p+q)/2$,
+so $2$ is wildly ramified --- $v_2(\operatorname{disc} N) = p + q - 2$
+for all $44$ such slopes with $p + q \le 24$ --- and its inertia group is a
+$2$-group whose elements may be products of several disjoint
+transpositions.
+Steps 1--3 still show that the subgroup $H_{\mathrm{odd}}$ generated by
+the inertia groups at odd primes is a normal subgroup generated by
+transpositions, hence a product of symmetric groups on blocks of equal
+size, and that $K^{H_{\mathrm{odd}}}$ is unramified outside $2$.
+The number of blocks divides $p+q-1$, which is odd.
+\end{remark}
+
 \begin{corollary}\label{cor:palindromic-certified}
-For every coprime slope $p/q$ with $p + q \leq 200$, and for every
-integer slope, $C(p/q)$ is a unit $\iff$ its minimal polynomial is
-palindromic $\iff p = q + 1$.
+For every coprime slope $p/q$ with $p + q$ odd or $p + q \leq 200$, and
+for every integer slope, $C(p/q)$ is a unit $\iff$ its minimal polynomial
+is palindromic $\iff p = q + 1$.
 In particular, among the integer slopes only $C(2) = 1/\varphi^2$ has a
 palindromic minimal polynomial.
 \end{corollary}
 
 \begin{proof}
-For $p + q \leq 200$ combine Theorem~\ref{thm:palindromic}(c) with
-Proposition~\ref{prop:certified}, except at $5/2$, where the statement
-holds by direct computation: $C(5/2)$ has degree $9$, and its norm is
-$27$.
+For $p + q$ odd combine Theorem~\ref{thm:palindromic}(c) with
+Theorem~\ref{thm:galois-odd}, and for $p + q \leq 200$ with
+Proposition~\ref{prop:certified}; at $5/2$, excluded from both, the
+statement holds by direct computation: $C(5/2)$ has degree $9$, and its
+norm is $27$.
 For $q = 1$ the $q$-subsets are the singletons, transitivity on them
 is the irreducibility of $N$, and $N(y) = y^k + \cdots + y - 1$ is the
 reciprocal of the multinacci polynomial, irreducible by
@@ -1283,9 +1383,14 @@ Proposition~\ref{prop:schinzel} (or classically).
 \end{proof}
 
 \begin{conjecture}\label{conj:galois}
-For every coprime $p > q \geq 1$ with $(p,q) \neq (5,2)$ the Galois group
-of $N$ is $S_{p+q-1}$; then Theorem~\ref{thm:palindromic}(c) holds
-unconditionally.
+For every coprime $p > q \geq 1$ with $p + q$ even the Galois group of
+$N$ is $S_{p+q-1}$; equivalently, by the proof of
+Theorem~\ref{thm:galois-odd}, the inertia group at $2$ is contained in
+the subgroup generated by the transpositions at the odd primes, i.e.\
+the splitting field of $N$ has no subfield other than $\Q$ that is
+unramified outside $2$.
+Together with Theorem~\ref{thm:galois-odd} this would make
+Theorem~\ref{thm:palindromic}(c) unconditional.
 \end{conjecture}
 
 \begin{remark}[The exceptional slope $5/2$]
@@ -3290,13 +3395,17 @@ connections between areas that have been studied largely independently:
 
 \item \textbf{The Galois group of the kernel polynomial.}
   Is the Galois group of $N = (y^{p+q} - 2y^q + 1)/(y-1)$ the full
-  symmetric group $S_{p+q-1}$ for every coprime $p > q$ other than
-  $(5,2)$ (Conjecture~\ref{conj:galois})?
-  It is for $p + q \le 200$ (Proposition~\ref{prop:certified}), and it
-  would make the palindromic criterion of Theorem~\ref{thm:palindromic}
-  unconditional.
-  The Galois theory of trinomials $x^n + ax^m + b$ assumes the trinomial
-  itself to be irreducible, whereas ours has the rational root $1$.
+  symmetric group $S_{p+q-1}$ for every coprime $p > q$ with $p + q$
+  even (Conjecture~\ref{conj:galois})?
+  For odd $p + q$ it is (Theorem~\ref{thm:galois-odd}): every ramified
+  prime is odd and carries a single double root, so the inertia groups
+  are transpositions and generate the group by Minkowski's theorem.
+  For even $p + q$ the prime $2$ is wildly ramified, and the question is
+  exactly whether its inertia group lies in the subgroup generated by
+  the transpositions at the odd primes.
+  It does for $p + q \le 200$ (Proposition~\ref{prop:certified}), and in
+  general this would make the palindromic criterion of
+  Theorem~\ref{thm:palindromic} unconditional.
 
 \item \textbf{Distinctness of the conjugates.}
   Are the $\binom{n}{q}$ subset products $\Pi_S(1)$ always pairwise
