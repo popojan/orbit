@@ -34,7 +34,7 @@ Print["C(alpha_L) = ", N[cA, 15], "   mu = ", N[mu[N[aL, 20]], 8], "   log(1/mu)
   "   predicted residual constant = ", N[pred, 6]];
 Print[""];
 Print["eps        | q-    log(1/D-)   exponent-   resid- - 1.5 log q-   | q+    log(1/D+)   exponent+   resid+ - 1.5 log q+"];
-grid = Table[10^(-j/2), {j, 2, 23}];
+grid = Table[10^(-j/2), {j, 2, 20}];  (* below 1e-10 the left-side q_- exceeds 10^7 and the loops become infeasible *)
 Do[Module[{L = increment[aL, eps, -1, cA], R = increment[aL, eps, +1, cA]},
    Print[N[eps, 3], "   ", L[[1]], "   ", N[L[[2]], 8], "   ", N[Log[L[[1]]]/Log[1/eps], 3], "   ",
     N[L[[2]] - L[[1]] lm - 3/2 Log[L[[1]]], 5], "   |   ",

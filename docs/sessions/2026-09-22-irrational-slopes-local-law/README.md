@@ -214,3 +214,48 @@ direction 1, and the identity itself is just Proposition [floor-free] minus Theo
 Andersen]. Not pursued; the identity is worth one sentence at most. (The only regime where
 long Sturmian ranges matter is $\alpha \to 1^+$, $\mu \to 1$ — the phase transition, already
 a separate open item.)
+
+## 4. Round 2 results — `03_liouville.wl` / `03_output.txt`
+
+$\alpha_L = 1.44459644\ldots$, $C(\alpha_L) = 0.218865971685$, $\mu = 0.96016$,
+$\log(1/\mu) = 0.040655$, predicted residual constant $3.06909$. Convergents: $13/9$ below at
+distance $1.52\cdot10^{-4}$, $1056/731$ above at $3.50\cdot10^{-12}$.
+
+**H4(a) ❌ in the details — I had the two sides and the semiconvergent distances wrong.**
+Between two same-side convergents the semiconvergents $s_j = (p_{k-1}+jp_k)/(q_{k-1}+jq_k)$ are
+consecutive Farey neighbours, so $|\alpha - s_j| \approx q_k^{-2}(1/j - 1/a_{k+1})$, not
+"$\approx 1/(q'_j q_{k+1})$". Hence:
+- **right side** ($p_3/q_3$ side): staircase $q_+ = 2 + 9j$ for $\varepsilon$ from $10^{-1}$
+  down to $1.9\cdot10^{-6}$ (distance of $s_{80}$, denominator 722), then the plateau
+  $q_+ = 731$ from $1.9\cdot10^{-6}$ down to $\delta_3 = 3.5\cdot10^{-12}$ — **5.7 decades**, on
+  which $\log(1/D_+) = 42.6796931838034$ is constant to all 16 digits shown;
+- **left side**: $q_- = 9$ down to $1.5\cdot10^{-4}$, then $740$ (the mediant $1069/740$, at
+  distance $1.85\cdot10^{-6}$) for two decades, then the semiconvergent staircase
+  $q_- = 9 + 731j \approx 1/(731\,\varepsilon)$: $1471, 4395, 13898, \ldots, 1.32\cdot10^{7}$ at
+  $\varepsilon = 10^{-10}$.
+
+**H4(b) ✅ on the right, and a surprise on the left.** Local exponent $\log q_+/\log(1/\varepsilon)$
+falls monotonically along the plateau: $0.477$ ($10^{-6}$), $0.409$ ($10^{-7}$), $0.358$
+($10^{-8}$), $0.318$ ($10^{-9}$), $0.286$ ($10^{-10}$), heading to $\log 731/\log(1/\delta_3)
+= 0.250 = 1/\omega$ at the end of the plateau. On the left the exponent **rises** —
+$0.52, 0.56, 0.59, 0.62, 0.64, 0.66, 0.68, 0.71$ — towards $1$: with a huge partial
+quotient the far side is *smoother than generic* ($q_- \asymp 1/\varepsilon$ instead of
+$\varepsilon^{-1/2}$) at exactly the scales where the near side is as rough as the
+irrationality exponent allows. One-sided Diophantine structure, one-sided regularity: the
+corollary's $q_\mp$ is the right object, and "the" local exponent of $C$ at $\alpha$ is not
+one number.
+
+**H4(c) ✅ where the Farey gap is large, and the bounded-factor caveat is real and
+quantitative.** Residual minus $\tfrac32\log q$: on the right plateau $3.06924$, on the left
+staircase $3.06900, 3.06893, 3.06887, 3.06886, \ldots$ against predicted $3.06909$ (agreement
+$10^{-4}$, improving with $q$). But on the ranges where the interval contains a *family with
+denominator gap $q_2 = 9$* — left $\varepsilon \in [10^{-5}, 10^{-4}]$ with $q_- = 740$, right
+staircase $2 + 9j$ — the residual sits at $1.92$–$2.31$: the increment is $J(r^*)\sum_m
+\mu^{9m} \approx J(r^*)/(1-\mu^9) = 3.27\,J(r^*)$, observed $e^{3.069 - 1.925} = 3.14$ (the
+family is only partly inside the interval). This is precisely the mechanism excluded by the
+bounded-type hypothesis in Corollary [Sharp local law], now seen with its predicted size.
+
+**Status of H4:** weak law ✅ everywhere; strong law ✅ where Farey gaps are $\ge 731$, ❌ by
+the predicted bounded factor where they are $9$; exponent $\to 1/4$ ✅ on the near side; the
+rising exponent on the far side was not predicted. Script note: the grid was cut at
+$10^{-10}$ after the first run stalled at $10^{-10.5}$ ($q_- \approx 4\cdot10^{7}$).
