@@ -311,3 +311,37 @@ Use: exact minimal polynomials without root-finding, invariants (trace $= e_q(u)
 [x^{p-1}]N(1+x)$, second coefficient, norm), and one sentence that explains every coefficient
 pattern. Not new mathematics (compound matrices are classical); proposed as a remark in the
 paper's Example [Degrees and norms] — Jan's call.
+
+## 7. Paclet: `BeattyBarrierPolynomial` and the fast exact route (Jan's request)
+
+Jan asked for the remark in the paper (done, Remark [The polynomial in closed form]), for a
+symbolic variant to study in Wolfram, and for `WorkingPrecision -> Infinity` at high degree
+"if the speed gain is real". Benchmarks first, `scripts/06`–`08`:
+
+| degree (slope) | compound polynomial | `FactorList` | `RootIntervals` + verify | **canonical total** | `RootReduce` of the product (old) |
+|---|---|---|---|---|---|
+| 66 (11/2) | 0.01 s | 0.01 s | 0.3 s | 0.3 s | 0.3 s |
+| 153 (17/2) | 0.05 s | 0.03 s | ~0.2 s | 0.3 s | 2.3 s |
+| 210 (7/4) | 0.09 s | 0.08 s | 0.27 s | **0.48 s** | 59 s |
+| 252 (6/5) | 0.1 s | 0.09 s | 0.36 s | ~0.6 s | > 300 s (old limit) |
+| 462 (7/5) | ~0.6 s | 0.52 s | 1.5 s | ~2.6 s | — |
+| 924 (7/6) | 3.5 s | 0.77 s | 4.9 s | **9.0 s** | — (compound via `Minors`, 2026-09-21: ~40 min) |
+
+Dead ends recorded: `CountRoots` for the index (38 s at 210, 282 s at 924 even on a
+$10^{-30}$ window); `Root[{f, x0}]` does not numericize for these polynomials.
+
+**Implemented** (`Orbit/Kernel/BeattyBarrier.wl`):
+- `BeattyBarrierPolynomial[p/q, x]`: the conjugate polynomial by exact power sums
+  ($e_m(1-y) = \binom{p+q}{m} - 2\binom{q}{p+q-m}$, Newton twice); degree 924 in 3.5 s.
+- `BeattyBarrierPolynomial[k, x]` (symbolic $k$): $(-1)^{k+1}[(1-x)^{k+1} + 2x - 1]/x$.
+- `BeattyBarrierPolynomial[{p, q}, x, j]` (symbolic $p$, integer $q$): the $j$ leading terms
+  with coefficients as factored polynomials in $p$, valid for $p > qj$; e.g. $q = 2$, $j = 2$
+  gives $x^D - \binom{p+2}{2}x^{D-1} + \tfrac{p(p+1)(p+2)(p+3)}{8}x^{D-2}$, $D = \binom{p+1}{2}$.
+- `BeattyBarrierConstant[..., WorkingPrecision -> Infinity]` now returns the canonical
+  `Root[m, k]` at every degree: conjugate polynomial → `FactorList` → factor vanishing at a
+  60-digit approximation → `RootIntervals` for the index → verified by `N[Root[m,k], 60]`
+  (message `::rootindex` and `$Failed` if the check fails). `"Reduce" -> False` still gives the
+  product over exact kernel roots; the old degree limit 120 and message `::unreduced` are gone.
+- Tests: 7 for the polynomial (sextic at 3/2, quadratic at 2, annihilation of the exact $C(4/3)$,
+  invariants at 7/3, factor degrees $\{3,3,9\}$ at 5/2, symbolic $k$, symbolic $p$ against 9/2,
+  degree 924), 3 for the exact route (canonical at 6/5 and 7/5, equality with `RootReduce` at 5/3).

@@ -1,0 +1,22 @@
+(output trimmed to the summary lines: the full run printed the degree-924 polynomial inside a Root[{f, x0}] object, 1.4 MB)
+=== 7/4 degree 210
+  (a) Root[{f, x0}]: 0.04 s, head Root, |N[r,70] - C| = ScientificForm[Abs[-0.2954245447077015533908647907250150229966387964387504062873029526897547779221503788
+      RootReduce of it: 0. s, form Root, index                                                                                                                  
+  (b) N[Root[P, k], 30], k = 1..4: 0.51 s, matches {False, True, False, False}
+  (c) CountRoots on the 1e-30 window: 1.69 s, count 1
+=== 6/5 degree 252
+  (a) Root[{f, x0}]: 0.01 s, head Root, |N[r,70] - C| = ScientificForm[Abs[-0.1305094961646917523796885525760175913480860846023272020531447662208144640924274416
+      RootReduce of it: 0. s, form Root, index                                        2             3               4                 5                   6     
+  (b) N[Root[P, k], 30], k = 1..4: 0.71 s, matches {False, False, False, True}
+  (c) CountRoots on the 1e-30 window: 3.09 s, count 1
+=== 7/5 degree 462
+  (a) Root[{f, x0}]: 0. s, head Root, |N[r,70] - C| = ScientificForm[Abs[-0.209326858895564919934602193354332616197295189476344331603410649323573044354642267721
+      RootReduce of it: 0. s, form Root, index                                                                                                                  
+  (b) N[Root[P, k], 30], k = 1..4: 2.56 s, matches {False, False, False, False}
+  (c) CountRoots on the 1e-30 window: 23.33 s, count 1
+=== 7/6 degree 924
+  (a) Root[{f, x0}]: 0. s, head Root, |N[r,70] - C| = ScientificForm[Abs[-0.113117291732621051203519192124926769775546261059977519996535718974279618210934081658
+      RootReduce of it: 0. s, form Root, index                                          2              3                 4                    5                 
+  (b) N[Root[P, k], 30], k = 1..4: 9.26 s, matches {False, False, False, True}
+  (c) CountRoots on the 1e-30 window: 282.12 s, count 1
+exit 0

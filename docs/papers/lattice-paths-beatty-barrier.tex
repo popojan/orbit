@@ -1480,6 +1480,37 @@ For $5/2$ the norm $3^3$ is the norm of the orbit of $C$, not the full
 product $3^5$.
 \end{example}
 
+\begin{remark}[The polynomial in closed form]\label{rem:compound}
+The polynomial $\prod_{|S| = q}\bigl(x - \Pi_S(1)\bigr)$ is the
+characteristic polynomial of the $q$-th compound (exterior power) of the
+companion matrix of
+$\widetilde N(z) := (-1)^n N(1 - z) = \prod_{i=1}^{n}\bigl(z - (1 - y_i)\bigr)$,
+whose coefficients are the binomial sums
+\[
+e_m(1 - y_1, \ldots, 1 - y_n) \;=\; \binom{p+q}{m} - 2\binom{q}{p+q-m}
+\qquad (0 \le m \le n),
+\]
+the correction vanishing for $m < p$.
+Its coefficients are therefore universal integer polynomials in these
+$e_m$, the plethysms $e_j \circ e_q$.
+For $q = 1$ this is the alternating Pascal row: the minimal polynomial of
+$C(k) = 1 - \rho_k$ is $(-1)^{k+1}\bigl[(1-x)^{k+1} + 2x - 1\bigr]/x$,
+with constant term $(-1)^k(k-1)$.
+For $q = 2$ the second-compound formulas $e_1(\Lambda^2) = e_2$,
+$e_2(\Lambda^2) = e_1e_3 - e_4$,
+$e_3(\Lambda^2) = e_3^2 + e_1^2e_4 - 2e_2e_4$ applied to
+$(e_1, e_2, e_3, e_4) = (5, 10, 8, 1)$ give the coefficients $10, 39, 69$
+of~\eqref{eq:C32-poly}.
+In general, for fixed $q$ and $j$ the coefficient of $x^{\deg - j}$ is a
+polynomial in $p$ of degree $qj$ as soon as $p > qj$ (for $q = 2$,
+$j = 2$ it is $(p+2)\binom{p+2}{3} - \binom{p+2}{4}$), and the trace of
+$C(p/q)$ is $e_q(1-y) = \binom{p+q}{q}$.
+The compound polynomial is computable in exact integer arithmetic from
+the power sums of the $1 - y_i$ alone, without any root-finding; it is the
+minimal polynomial of $C(p/q)$ whenever it is irreducible, and at $5/2$
+it is the product of the minimal polynomial with two cubics.
+\end{remark}
+
 \subsection{Verification}
 
 \begin{center}

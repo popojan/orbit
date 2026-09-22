@@ -1,0 +1,16 @@
+=== 7/4 degree 210  FactorList: 0.08 s, factor degrees {210}
+  (i)  RootIntervals: 0.09 s, 10 real roots, x0 in interval {{2}}
+  (ii) NSolve Reals: 0.19 s, 10 real roots, match at {{2}}
+  (iii) verify N[Root[m, k], 60] at k from (i): 0.18 s, {2, True}
+=== 6/5 degree 252  FactorList: 0.09 s, factor degrees {252}
+  (i)  RootIntervals: 0.12 s, 12 real roots, x0 in interval {{4}}
+  (ii) NSolve Reals: 0.21 s, 12 real roots, match at {{4}}
+  (iii) verify N[Root[m, k], 60] at k from (i): 0.24 s, {4, True}
+=== 7/5 degree 462  FactorList: 0.52 s, factor degrees {462}
+  (i)  RootIntervals: 0.42 s, 10 real roots, x0 in interval {{6}}
+  (ii) NSolve Reals: 0.66 s, 10 real roots, match at {{6}}
+  (iii) verify N[Root[m, k], 60] at k from (i): 1.04 s, {6, True}
+=== 7/6 degree 924  FactorList: 0.77 s, factor degrees {924}
+  (i)  RootIntervals: 1.84 s, 20 real roots, x0 in interval {{4}}
+  (ii) NSolve Reals: 2.9 s, 20 real roots, match at {{4}}
+  (iii) verify N[Root[m, k], 60] at k from (i): 3.0300000000000002 s, {4, True}
