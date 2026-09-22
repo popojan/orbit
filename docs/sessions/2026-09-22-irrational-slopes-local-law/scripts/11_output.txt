@@ -1,0 +1,13 @@
+Psi(2, phi) = 0.080355693080486144777125757695829453`25.
+Psi(3, phi) = 0.09557494054690412123661364831489526087`25.
+  (tail beyond n = 20000 is bounded by the Koksma bound, ~ log(n)/n^s, i.e. < 1e-7 at s=2;
+   so only the leading ~7 digits are trustworthy -- relations are searched at that level)
+
+P1 integer-relation probes (height cap 10^6, 12 trustworthy digits):
+  Psi(2,phi): {-46, -362, 152, -452, 149}  over {{Psi(2,phi), 1, Zeta[2], Log[phi], Sqrt[5]}}
+  Psi(3,phi): {-838, -3232, -1128, -9300, 4089}  over {{Psi(3,phi), 1, Zeta[3], Log[phi], Sqrt[5]}}
+
+P2 the arithmetic factor itself, Log[C/U] at phi = -0.15227515483093541221780013855777447774`25.
+  Log[C/U]: {-59, 71, -75, 88, -26, 23}  over {{Log[C/U], 1, Log[phi], Sqrt[5], Pi^2, Log[2]}}
+  control: a genuinely algebraic number of the same size, Log[(3-Sqrt[5])/2]/4 = -0.24060591252980172374887945671218421157`12.
+  control: {2, 0, 1, 0, 0, 0}  over {{control, 1, Log[phi], Sqrt[5], Pi^2, Log[2]}}

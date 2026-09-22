@@ -383,3 +383,56 @@ wheel of $210$, i.e. trial division by $2, 3, 5, 7$, in disguise. Consequences:
 test is trial division by primes up to $\deg f + 1$ and first fails at $(\text{largest such
 prime})^2$. Detecting primes up to $N$ needs $\deg f \approx \sqrt N$ — the cost of trial division,
 re-encoded. Recorded as a closed negative.
+
+## 9. Correction: the exponential weights were the wrong reason — `10_mellin_arithmetic_factor.wl`, `11_sawtooth_closed_form_probe.wl`
+
+Jan objected to the morning gate-check of the factorisation $C = U\cdot(C/U)$: *"Proč je
+exponenciální pokles vah problém? Nelze například pracovat v logaritmických souřadnicích?"*
+**He is right, and the morning sentence was wrong as stated.** Exponential decay is not an
+obstruction; in Mellin coordinates it is a harmless kernel.
+
+**What the argument should have said (M2).** The obstruction is *scale non-invariance*, not
+decay. The Ostrowski renormalisation rescales the column index, $n \to \alpha n$, and under it
+$\mu^n \mapsto (\mu^{\alpha})^n$: the weight family is covariant but has no fixed point, since
+$\mu \mapsto \mu^{\varphi}$ fixes nothing in $(0,1)$ ($0.9290 \mapsto 0.8877$). The weights
+invariant under $n \mapsto cn$ are exactly the pure powers $n^{-s}$.
+
+**Jan's fix is the right one and it works (M3).** Pure powers are the eigenfunctions of scaling,
+so decomposing the exponential into them is precisely the Mellin transform:
+$$\sum_n \{n\alpha\}\,n^{-\beta}\mu^n \;=\; \frac{1}{2\pi i}\int_{(c)}\Gamma(s)\,\lambda^{-s}\,
+D(\beta+s,\alpha)\,ds, \qquad \lambda = \log\tfrac1\mu, \quad D(s,\alpha) = \sum_n \{n\alpha\}n^{-s}.$$
+Checked at $\alpha = \varphi$: direct sum $0.945735848591814714$, contour integral
+$0.945735848591814725$, relative difference $1.2\cdot10^{-17}$. The exponential rate enters only
+through the analytic kernel $\Gamma(s)\lambda(\alpha)^{-s}$, and all arithmetic sits in
+$D(s,\alpha) = \tfrac12\zeta(s) + \Psi(s,\alpha)$, whose first half is analytic in $\alpha$ (a
+polylogarithm in $\mu$) and whose sawtooth half $\Psi(s,\alpha) = \sum_n ((n\alpha))n^{-s}$ is a
+classical object with a Gauss-map renormalisation.
+
+Supporting checks: the exact identity $\log(C/U) = -\sum_n T_n$ reproduces $\log(C/U) =
+-0.152275154830935412$ to 39 digits at $\varphi$ (M1), and the first-order sawtooth model
+$-\sum_n \frac{\{n\alpha\}}{n}P(S_n = \lfloor\alpha n\rfloor+1)$ captures $90.8\%$ of it, so the
+arithmetic content really is the sawtooth with smooth positive weights $\asymp \mu^n n^{-3/2}$.
+
+**Where the obstruction actually lives (M4), by contrast with Brjuno.** The Brjuno function
+satisfies the cocycle $B(x) = -\log x + x\,B(\{1/x\})$ with a **scalar** multiplier, so at a
+Gauss-periodic point it collapses to a geometric series and has a closed form: at the fixed point
+$x = 1/\varphi$, $B = \varphi^2\log\varphi = 1.2598289137940\ldots$ (verified to 12 digits
+against 60 levels of the direct sum). Our $\Psi(s,\alpha)$ renormalises with an **operator**
+multiplier, the transfer operator of the Gauss map (Wilton's function; Lewis–Zagier period
+functions; Bettin–Conrey for $E_2$): at a fixed point the relation determines a *function* up to
+growth conditions, not a number, and evaluating it at one point is an operator problem of the
+Gauss–Kuzmin–Wirsing type. **That is the real reason a defining equation does not drop out, and
+it is a much better reason than the one recorded this morning.**
+
+**Adversarial probe for a hidden closed form (script 11), negative.** Integer-relation search at
+$\varphi$ over $\{1, \zeta(s), \log\varphi, \sqrt5, \pi^2, \log 2\}$, height cap $10^6$, on the
+$\sim12$ trustworthy digits: the vectors returned for $\Psi(2,\varphi)$, $\Psi(3,\varphi)$ and
+$\log(C/U)$ have heights $452$, $9300$, $88$, i.e. exactly the pigeonhole scale $10^{12/5}$ for
+that many digits and basis elements, whereas a planted algebraic control
+$\log((3-\sqrt5)/2)/4 = -\tfrac12\log\varphi$ is recovered at height $2$. No closed form.
+
+**Status change.** The factorisation direction is no longer "killed because the weights decay";
+it is **reformulated**: the arithmetic factor of $C(\alpha)$ is a Wilton-class cocycle over the
+Gauss map, exactly computable, with no closed form at a point for a structural reason that is
+known in the literature. Proposed one-sentence addition to the paper's open question 1 — Jan's
+call, not applied.

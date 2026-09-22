@@ -1,0 +1,20 @@
+alpha = phi:  C = 0.26843365629724983562908012666511711127`20.   U = 1 - rho0 = 0.31258578643868508983220024212074182533`20.   mu = 0.9290040886403870170076678761366493892`12.   lam = Log[1/mu] = 0.07364213905808352386873887222764737488`12.
+M1 target: Log[C/U] = -0.15227515483093541221780013855777447774`20.
+   exact sum of -T_n (2500 terms): -0.15227515483093541221780013855777447774`20.   difference: ScientificForm[0``39.447333537404106, 3]
+M1 sawtooth model -Sum {n a}/n P(S_n = Floor[a n]+1): -0.13832547552430608634481931490768696927`12.   ratio model/exact = 0.9083916261840806675`8.
+
+M2 scaling: the weight mu^n under n -> phi n becomes (mu^phi)^n, a different rate;
+   mu = 0.929004088640387017`8., mu^phi = 0.8876697715845987608`8., fixed points of mu -> mu^phi in (0,1): none
+   by contrast n^-s -> phi^-s n^-s: pure powers are the scaling eigenfunctions
+
+M3 direct sawtooth sum      = 0.94573584859181471410867644765763029685`15.
+   Mellin contour integral  = 0.94573584859181472513260562926518956189`15.
+   relative difference      = ScientificForm[1.165645692507269381039`8.06656656313979*^-17, 3]   (tail of D truncated at 600, contour |t| <= 60)
+   -> Jan is right: the exponential weight is a harmless kernel Gamma[s] lam^-s in Mellin space
+
+M4 Brjuno function at 1/phi (60 levels): 1.25982891379404626027738867755145065232`15.
+   cocycle check B(x) = -Log[x] + x B({1/x}) at x = 1/phi, a Gauss-FIXED point:
+     -Log[x] + x B(x) = 1.25982891379418528046681525700864269029`15.   vs B(x) = 1.25982891379404626027738867755145065232`15.
+   so B(1/phi) = -Log[1/phi]/(1 - 1/phi) = 1.25982891379441021985842991132480941646`15.  <- closed form ONLY because the Brjuno cocycle is scalar (multiplier x, inhomogeneity -Log x)
+   D(s, a) renormalises with an OPERATOR multiplier (transfer operator of the Gauss map),
+   so the same trick gives a period-function equation, not a number.
