@@ -85,6 +85,89 @@ law, 60 digits), $\mu(\alpha) = (\alpha+1)^{\alpha+1}/(2^{\alpha+1}\alpha^\alpha
   constant on the sector (varies by orders of magnitude on $n \le 30$). Trivial; recorded so the
   negative verdict has a number behind it.
 
-## 2. Results
+## 2. Results — `scripts/01_local_law.wl` / `01_output.txt` (61 s), `02_refined_constant.wl` / `02_output.txt`
 
-*(empty at pre-registration)*
+**H0 ✅.** $w(M^2(n,k))/w(n,k)^{\varphi^2}$ ranges from $6.3$ to $1.7\cdot10^{40}$ over the 1063
+sector points with $n \le 30$: no scaling symmetry of the weight, as expected. Direction 1
+stays dead.
+
+**H1 ✅ CONFIRMED, and sharper than pre-registered.** On all $3 \times 21 \times 2$ grid points
+the residual $\log(1/D_\mp) - q_\mp\log(1/\mu)$ stays below $0.72\,(2\log q_\mp + 5)$, and the
+ratio $\log(1/D_\mp)/(q_\mp\log(1/\mu))$ decreases towards $1$ ($1.12$ at $q = 1597$ for
+$\varphi$, $1.03$ at $q = 1001$ for $e$; slow because $\log(1/\mu(\varphi)) = 0.074$). Two
+facts were not anticipated in this form:
+
+1. **The increment is the single jump at the best one-sided rational**, to all digits shown:
+   for a fixed $q_\mp$ the value $\log(1/D_\mp)$ is the same at every $\varepsilon$ on the
+   plateau (e.g. $\varphi$, $q_- = 610$: $57.49781388$ at $\varepsilon = 10^{-5.5}$ and
+   $10^{-6.0}$; $q_- = 233$: $28.29023684$ at three grid points) — the other rationals in
+   $(\alpha-\varepsilon, \alpha)$ contribute below $10^{-10}$ relatively. Reason: between
+   $r^*$ and the next rational on that side the denominators jump by at least the previous
+   convergent denominator (Farey neighbours), so the next jump is smaller by
+   $\mu^{\Theta(q^*)}$ for bounded type.
+2. **The residual is $\tfrac32\log q^* + \log\bigl(\sqrt{2\pi\alpha(\alpha+1)}/C(\alpha)\bigr)$**,
+   exactly the constant of Theorem [Exact jump] with $C^-(r^*) \to C(\alpha)$ (post-hoc
+   identification, then checked in `02`; see the table there). By hand from `01`:
+   $\varphi$, $q^* = 1597$: $14.020 - 1.5\cdot7.376 = 2.956$ vs predicted
+   $\log(\sqrt{2\pi\varphi^3}/0.26843) = 2.956$; $\sqrt2$, $q^* = 985$: $3.089$ vs $3.089$;
+   $e$, $q^* = 1001$: $2.950$ vs $2.949$.
+
+So the **sharp local law** holds in the strong form: for irrational $\alpha$ of bounded type
+$$C(\alpha) - C(\alpha - \varepsilon) \;=\; J(r_-^*)\,(1 + O(\mu^{cq}))
+\;=\; \frac{C(\alpha)\,\mu(\alpha)^{q}}{\sqrt{2\pi\alpha(\alpha+1)}\;q^{3/2}}\,\bigl(1 + O(1/q)\bigr),
+\qquad q = q_-(\alpha,\varepsilon),$$
+and the same on the right with $q_+$; for general irrational $\alpha$ the weak form
+$\log(1/D_\mp) = q_\mp\log(1/\mu(\alpha)) + O(\log q_\mp)$ (the tail of same-side
+semiconvergents under a huge partial quotient can contribute a bounded factor).
+
+**H2 ✅.** $q_-(\varphi,\varepsilon) \in \{5, 13, 34, 89, 233, 610, 1597\}$ on the grid — all
+Fibonacci; $q_-\sqrt\varepsilon \in [0.731, 1.747]$, ratio $2.39$ against the exact sawtooth
+ratio $\varphi^2 = 2.618$ (the grid step $10^{1/4}$ misses the corners; the staircase
+$q_- = F_k$ on $[\delta_k, \delta_{k-2})$ is exact number theory). Hence
+$\log(1/D_\mp)\sqrt\varepsilon$ is log-periodic in $\log\varepsilon$ with period
+$4\log\varphi$, as predicted.
+
+**H3 🔬 consistent, weak in range.** Local exponent $\log q_-/\log(1/\varepsilon)$: $e$ spans
+$0.38$–$0.64$ against $0.45$–$0.57$ for $\varphi$ and $\sqrt2$; the dips ($0.376$, $0.382$)
+sit at the coarse scales of $a_k = 4, 6$; below $10^{-4}$ the partial quotients of $e$ grow
+too slowly (linearly) to pull the exponent far from $1/2$. Not falsified; the effect is real
+but needs a number with a genuinely large partial quotient to be dramatic.
+
+### What this is, and is not
+
+- **Is:** a two-sided, constant-sharp description of $C$ near every irrational, with the whole
+  $\alpha$-dependence in the arithmetic function $q_\mp(\alpha,\cdot)$ (best one-sided
+  approximations). It upgrades the paper's Theorem [Continuity at irrationals] from a bound to
+  an asymptotic equality, and it makes the Diophantine dependence explicit: the local
+  stretched exponent $\liminf_{\varepsilon\to0}\log\log(1/D_\mp)/\log(1/\varepsilon)$ equals
+  $1/\omega_\mp(\alpha)$, the reciprocal of the one-sided irrationality exponent ($=1/2$ for
+  bounded type and for almost every $\alpha$; $0$ at Liouville numbers, where $C$ is
+  continuous with no stretched-exponential modulus at all).
+- **Is not:** a defining equation. It is a corollary of the jump theorem plus Farey
+  structure; its proof is a page. Value: modest, honest, and it answers the part of open
+  question 1 that the channel check left alive.
+
+### Proposed paper addition (not applied — Jan's call)
+
+After Theorem [Continuity at irrationals], a Corollary [Sharp local law at irrationals] with
+the strong form for bounded type, the weak form in general, the $\varphi$ log-periodicity as a
+remark, and the irrationality-exponent statement; cite this session's numerics
+(residual matched to $10^{-3}$ at $\varphi, \sqrt2, e$).
+
+### `02_refined_constant.wl` — the constant, at $\varepsilon = 10^{-6}$ and $10^{-7}$
+
+| $\alpha$ | side | $q^*$ | $\log(1/D) - q^*\log(1/\mu) - \tfrac32\log q^*$ | predicted $\log(\sqrt{2\pi\alpha(\alpha+1)}/C(\alpha))$ | difference |
+|---|---|---|---|---|---|
+| $\varphi$ | $-$ | 1597 / 4181 | 2.955913 / 2.955910 | 2.955908 | $5\cdot10^{-6}$ / $2\cdot10^{-6}$ |
+| $\varphi$ | $+$ | 987 / 2584 | 2.956108 / 2.955984 | 2.955908 | $2\cdot10^{-4}$ / $8\cdot10^{-5}$ |
+| $\sqrt2$ | $-$ | 985 / 3363 | 3.089487 / 3.089433 | 3.089434 | $5\cdot10^{-5}$ / $-1\cdot10^{-6}$ |
+| $\sqrt2$ | $+$ | 1393 / 2378 | 3.089592 / 3.089503 | 3.089434 | $2\cdot10^{-4}$ / $7\cdot10^{-5}$ |
+| $e$ | $-$ | 1001 / 9545 | 2.949371 / 2.949311 | 2.949321 | $5\cdot10^{-5}$ / $-1\cdot10^{-5}$ |
+| $e$ | $+$ | 1537 / 5541 | 2.949696 / 2.949485 | 2.949321 | $4\cdot10^{-4}$ / $2\cdot10^{-4}$ |
+
+The differences shrink with $q^*$ like the $O(1/q)$ of Theorem [Exact jump]. The strong form of
+the local law holds with its constant, on both sides, at three slopes of different arithmetic
+type (bounded partial quotients $1$; bounded $2$; unbounded).
+
+*(Script lesson: `O(1/q*)` inside a Wolfram comment ends the comment at `*)`; the first run
+died on that.)*

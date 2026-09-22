@@ -5,6 +5,22 @@
 
 ---
 
+## September 22, 2026 (afternoon): irrational slopes — exact renormalisation gate-killed; the sharp local law of C at an irrational is the single jump at the best one-sided rational
+
+### Status
+✅ Gate-check verdict (reasoning) + 🔬 NUMERICALLY VERIFIED to 3 digits in the constant (3 slopes × 21 scales × 2 sides). Session `sessions/2026-09-22-irrational-slopes-local-law/`. Jan: main direction = defining equation for $C$ at irrational slopes via substitution self-similarity, hint = log-periodic local structure.
+
+### Summary
+1. **Direction 1 (exact renormalisation equation) killed at the gate, with a structural reason:** the substitution symmetry lives on the *barrier* (Wythoff: $\lfloor\varphi\lfloor\varphi n\rfloor\rfloor = \lfloor\varphi n\rfloor + n - 1$), not on the *walk*; the Sparre Andersen weight $w(n,k)$ has no scaling symmetry under the sector-preserving matrix $M^2$ (ratio $w(M^2(n,k))/w(n,k)^{\varphi^2}$ spans $6$ to $10^{40}$ on $n \le 30$). Block transfer operators satisfy $T_{k+1} = T_kT_{k-1}$ but on the infinite gap space (no trace map). Any formula analytic in $\alpha$ cannot represent $C|_{\text{irrationals}}$, which has no continuous extension to the rationals. What the symmetry fixes exactly is the sequence of scales $q_k$ — i.e. the hint.
+2. **Sharp local law (new, provable from the paper's jump theorem + Farey structure):** for irrational $\alpha$ and $q_\mp(\alpha,\varepsilon)$ = smallest denominator of a rational in $(\alpha-\varepsilon,\alpha)$ resp. $(\alpha,\alpha+\varepsilon]$ (= the paper's $m_*$), $\log(1/|C(\alpha\mp\varepsilon)-C(\alpha)|) = q_\mp\log(1/\mu(\alpha)) + O(\log q_\mp)$; for bounded type the increment **is** the single jump at the best one-sided rational, $D_\mp = C(\alpha)\mu(\alpha)^{q}q^{-3/2}(2\pi\alpha(\alpha+1))^{-1/2}(1+O(1/q))$ — residual constant matched to $10^{-3}$ at $\varphi$ ($q=1597$), $\sqrt2$ ($985$), $e$ ($1001$); on each $q$-plateau $\log(1/D)$ agrees to 10 digits across $\varepsilon$ (other rationals contribute $<10^{-10}$). Upgrades Theorem [Continuity at irrationals] from a bound to an asymptotic equality.
+3. **Arithmetic consequences:** $q_-(\varphi,\varepsilon)$ takes only Fibonacci values (staircase $F_k$ on $[\delta_k,\delta_{k-2})$), so $\log(1/D)\sqrt\varepsilon$ is log-periodic with period $4\log\varphi$; local stretched exponent $\liminf\log\log(1/D)/\log(1/\varepsilon) = 1/\omega_\mp(\alpha)$ (one-sided irrationality exponent): $1/2$ for bounded type and a.e., $0$ at Liouville numbers. For $e$ the exponent spans $0.38$–$0.64$ (vs $0.45$–$0.57$ at $\varphi,\sqrt2$) — consistent, weak in range.
+4. **Value, honestly:** a corollary (one page) that answers the surviving part of open question 1 — how the arithmetic of $\alpha$ controls $C$ near $\alpha$ — not a defining equation. Proposed paper addition (Corollary after Theorem [Continuity at irrationals]) **not applied**, Jan's call.
+
+### Open
+Speculative successor of direction 1: a factorisation $C(\alpha) = (\text{analytic})\times(\text{arithmetic in the CF})$ with the smooth envelope $U$ as the analytic candidate — gate-check before any compute. A Liouville-type slope to see the exponent drop dramatically (cheap). Even-$p+q$ Galois case still postponed.
+
+---
+
 ## September 22, 2026: irreducibility of the kernel polynomial is Schinzel's theorem (1962); Gal(N) = S_n PROVEN for odd p+q and certified to p+q ≤ 200; "palindromic ⟺ p = q+1" PROVEN for odd p+q and up to p+q ≤ 200; paper revision applied
 
 ### Status
