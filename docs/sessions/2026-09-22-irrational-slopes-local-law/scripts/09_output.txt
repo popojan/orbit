@@ -1,0 +1,22 @@
+W1 f = 9 - 45*xx + 85*xx^2 - 71*xx^3 + 33*xx^4 - 9*xx^5 + xx^6   coefficients a0..a6 = {9, -45, 85, -71, 33, -9, 1}
+    antiderivative = (3780*yy - 9450*yy^2 + 11900*yy^3 - 7455*yy^4 + 2772*yy^5 - 630*yy^6 + 60*yy^7)/420;  lcm(1..7) = 420
+
+W2/W3 denominator-420 set == coprime-to-210 set on 1..250: True
+    denominators at y = 1..12: {420, 105, 140, 105, 84, 35, 60, 105, 140, 21, 420, 35}
+    y = 3, 5, 7 (prime, but dividing 210): denominators {140, 84, 60}  -- NOT 420
+W4 composite y coprime to 210 (denominator 420 although y is composite): {121, 143, 169, 187, 209, 221, 247}
+    the smallest is 121 = {{11, 2}}, just above the plotted range 3..100 -- hence the clean picture
+
+    residues of Nn(y) = 420 FF(y) modulo each prime factor of 420, as polynomials in y:
+      mod 2: yy^4   -> divisible iff 2 | y: True
+      mod 3: 2*yy^3   -> divisible iff 3 | y: True
+      mod 5: 2*yy^5   -> divisible iff 5 | y: True
+      mod 7: 4*yy^7   -> divisible iff 7 | y: True
+
+W5 control: 502 of 3000 random monic degree-6 integer polynomials show the same wheel (0.1673333333333333333`3. vs predicted 16/90 = 0.1777777777777777778`3.)
+    -> the pattern is a property of the DEGREE and of three coefficient residues, not of the 5/2 cubics
+
+degree-9 factor (the minimal polynomial of C(5/2)): lcm(1..10) = 2520 = {{2, 3}, {3, 2}, {5, 1}, {7, 1}}
+    y <= 210 with the full denominator 2520: {}
+    is that set the coprime-to-210 set? False;  is it periodic mod 2520? True
+    distinct denominators seen: {1, 3, 5, 8, 15, 24, 40, 120}

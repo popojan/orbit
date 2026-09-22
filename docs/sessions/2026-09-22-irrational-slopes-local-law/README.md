@@ -345,3 +345,41 @@ $10^{-30}$ window); `Root[{f, x0}]` does not numericize for these polynomials.
 - Tests: 7 for the polynomial (sextic at 3/2, quadratic at 2, annihilation of the exact $C(4/3)$,
   invariants at 7/3, factor degrees $\{3,3,9\}$ at 5/2, symbolic $k$, symbolic $p$ against 9/2,
   degree 924), 3 for the exact route (canonical at 6/5 and 7/5, equality with `RootReduce` at 5/3).
+
+## 8. Jan's toy experiment: "the integral has denominator 420 iff y is prime" — `09_integral_denominator_wheel.wl`
+
+Jan integrated the product of the two cubics of the $5/2$ slope,
+$f = (x^3-5x^2+4x-1)(x^3-4x^2+9x-9) = x^6 - 9x^5 + 33x^4 - 71x^3 + 85x^2 - 45x + 9$,
+and observed $\mathrm{Denominator}\bigl[\int_0^y f\bigr] = 420$ apparently exactly at primes
+$y \in [3, 100]$. **It is an artefact, and the mechanism is complete.**
+
+$420 = \mathrm{lcm}(1, \ldots, 7)$, so $\mathcal N(y) := 420\int_0^y f \in \mathbb Z[y]$ and the
+denominator is $420/\gcd(420, \mathcal N(y))$: it equals $420$ iff $\gcd(\mathcal N(y), 420) = 1$.
+For each prime $r \mid 420$ only the term with $r \mid j+1$ survives the reduction (all other
+$420/(j+1)$ are divisible by $r$), and Fermat collapses it to a linear function of $y$:
+
+| $r$ | surviving term | $\mathcal N(y) \bmod r$ | condition |
+|---|---|---|---|
+| 7 | $60\,a_6y^7$, $a_6 = 1$ (monic) | $4y$ | $7 \nmid y$ |
+| 5 | $84\,a_4y^5$, $a_4 = 33$ | $2y$ | $5 \nmid y$ |
+| 3 | $140\,a_2y^3 + 70\,a_5y^6$, $a_5 = -9 \equiv 0$, $a_2 = 85 \equiv 1$ | $2y$ | $3 \nmid y$ |
+| 2 | $105\,a_3y^4$, $a_3 = -71$ odd | $y$ | $2 \nmid y$ |
+
+So **denominator $= 420 \iff \gcd(y, 210) = 1$** — verified identically on $1..250$. It is Euler's
+wheel of $210$, i.e. trial division by $2, 3, 5, 7$, in disguise. Consequences:
+- it **fails at the primes $3, 5, 7$** themselves (denominators $140, 84, 60$);
+- it **fails at every composite coprime to $210$**: $121, 143, 169, 187, 209, 221, 247, \ldots$
+  The smallest is $11^2 = 121$, just above the plotted range $3..100$ — that is why the picture
+  looked clean.
+- **Nothing depends on the $5/2$ cubics.** Control: $502$ of $3000$ random monic degree-6 integer
+  polynomials give exactly the same wheel ($16.7\%$ against the predicted
+  $\tfrac12\cdot\tfrac45\cdot\tfrac49 = 17.8\%$: $a_3$ odd, $5 \nmid a_4$, and $(a_2, a_5)$ mod 3
+  avoiding both nonzero classes of $y$).
+- The degree-9 factor Jan had commented out behaves differently and not at all prime-like: since
+  $7 \mid a_6 = -252$ the top term dies mod 7, the full denominator $\mathrm{lcm}(1..10) = 2520$
+  **never occurs**, and only $\{1, 3, 5, 8, 15, 24, 40, 120\}$ appear.
+
+**Why no wheel of this kind can do better:** the primes involved are those $\le \deg f + 1$, so the
+test is trial division by primes up to $\deg f + 1$ and first fails at $(\text{largest such
+prime})^2$. Detecting primes up to $N$ needs $\deg f \approx \sqrt N$ — the cost of trial division,
+re-encoded. Recorded as a closed negative.
