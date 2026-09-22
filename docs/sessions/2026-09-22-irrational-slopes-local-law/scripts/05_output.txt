@@ -1,0 +1,23 @@
+K1: integer slopes k = 2..16
+  closed form holds: {True, True, True, True, True, True, True, True, True, True, True, True, True, True, True}
+  Jan's quantity, coefficient of x^(k-2), k = 3..16: {6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136}
+  its Differences: {4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}   (= Binomial[k+1,2] differences)
+
+K2: minpoly vs characteristic polynomial of the q-th compound of the companion matrix of Ntilde
+  3/2: deg minpoly = 6, deg compound charpoly = 6, equal: True
+  5/2: deg minpoly = 9, deg compound charpoly = 15, equal: False  (charpoly / minpoly =                  2    3                 2    3
+-((-1 + 4 x - 5 x  + x ) (-9 + 9 x - 4 x  + x )))
+  4/3: deg minpoly = 20, deg compound charpoly = 20, equal: True
+  7/3: deg minpoly = 84, deg compound charpoly = 84, equal: True
+  5/3: deg minpoly = 35, deg compound charpoly = 35, equal: False  (charpoly / minpoly = -1)
+
+K3: slope 3/2 -- Ntilde(z) = 1 - 8*z + 10*z^2 - 5*z^3 + z^4;  e_j(u) = {-1, -8, -10, -5}
+  e2 = 10,  e1 e3 - e4 = 39,  e3^2 + e1^2 e4 - 2 e2 e4 = 69   vs minpoly coefficients (x^5, x^4, x^3): 10, 39, 69
+  N(1+x) for 3/2 = 1 + 8*x + 10*x^2 + 5*x^3 + x^4   trace of C(3/2) = [x^(p-1)] N(1+x) = 10
+
+K4 (post-hoc, derived from K2): e_m(u) = Binomial[p+q, m] - 2 Binomial[q, p+q-m], so for fixed q and j the
+    coefficient of x^(deg-j) is a polynomial in p of degree q j once p > q j.  q = 2, j = 2: (p+2) C(p+2,3) - C(p+2,4)
+    p = 5: deg 9,  coefficient of x^(deg-2) = 69,  formula = 210,  e_m check m=1..4: True
+    p = 7: deg 28,  coefficient of x^(deg-2) = 630,  formula = 630,  e_m check m=1..4: True
+    p = 9: deg 45,  coefficient of x^(deg-2) = 1485,  formula = 1485,  e_m check m=1..4: True
+    p = 11: deg 66,  coefficient of x^(deg-2) = 3003,  formula = 3003,  e_m check m=1..4: True

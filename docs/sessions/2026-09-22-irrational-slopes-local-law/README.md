@@ -289,3 +289,25 @@ of the roots] `rem:rootgeometry` after Proposition [$q$ roots] in §6 (with the 
 the limit carries no information about $C(\alpha)$); open question 1 gained the reason
 (no functional of a continuously varying limit can represent $C$ on the irrationals). Paper
 43 pp, compiles clean; open questions now 1–6.
+
+## 6. Jan's observation: the minimal-polynomial coefficients look predictable — `05_minpoly_closed_form.wl`
+
+Jan's quantity (coefficient of $x^{k-2}$ in the minimal polynomial of $C(k)$, $k = 3..16$) is
+$6, 10, 15, \ldots, 136 = \binom{k+1}{2}$, differences $4, \ldots, 16$. Closed forms, all checked:
+- **K1 ✅ integer slopes** ($k = 2..16$): $m_k(x) = (-1)^{k+1}[(1-x)^{k+1} + 2x - 1]/x$, the
+  alternating Pascal row $k+1$ with constant term $(-1)^k(k-1)$; trivial from $C(k) = 1 - \rho_k$.
+- **K2 ✅ every slope:** the minimal polynomial of $C(p/q)$ is the characteristic polynomial of
+  the $q$-th compound (exterior power) of the companion matrix of $\widetilde N(z) = \pm N(1-z)$,
+  exactly at $3/2, 4/3, 7/3, 5/3$ (sign only at odd degree); at $5/2$ the compound polynomial
+  is minpoly $\times$ two cubics (the reducible case, as it must be).
+- **K3 ✅** the $3/2$ coefficients are the classical second-compound formulas
+  $e_1(\Lambda^2) = e_2$, $e_2(\Lambda^2) = e_1e_3 - e_4$, $e_3(\Lambda^2) = e_3^2 + e_1^2e_4 - 2e_2e_4$
+  with $e = (5, 10, 8, 1)$: $10, 39, 69$.
+- **K4 ✅ (post hoc)** $e_m(u) = \binom{p+q}{m} - 2\binom{q}{p+q-m}$ (hockey stick on
+  $N(1-z)$), so for fixed $q$ and $j$ the coefficient of $x^{\deg - j}$ is a polynomial in $p$
+  of degree $qj$ once $p > qj$; $q = 2$, $j = 2$: $(p+2)\binom{p+2}{3} - \binom{p+2}{4}$ gives
+  $630, 1485, 3003$ at $p = 7, 9, 11$ (and not at $5/2$, where the minpoly is a proper factor).
+Use: exact minimal polynomials without root-finding, invariants (trace $= e_q(u) =
+[x^{p-1}]N(1+x)$, second coefficient, norm), and one sentence that explains every coefficient
+pattern. Not new mathematics (compound matrices are classical); proposed as a remark in the
+paper's Example [Degrees and norms] — Jan's call.
