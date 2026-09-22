@@ -1,7 +1,27 @@
 # Mathematical Explorations - Status Tracker
 
 **Repository:** popojan/orbit
-**Last Updated:** September 21, 2026
+**Last Updated:** September 22, 2026
+
+---
+
+## September 22, 2026: irreducibility of the kernel polynomial is Schinzel's theorem (1962); Gal(N) = S_n certified for every slope with p+q ≤ 200; "palindromic ⟺ p = q+1" PROVEN up to p+q ≤ 200; paper revision applied
+
+### Status
+✅ **PROVEN** (citation + exact certificates) · ✅ paper revision DONE (41 pp., compiles clean). Session `sessions/2026-09-22-irreducibility-theorem-paper-revision/`. Jan: "proceed with the open directions and consequences for the paper."
+
+### Summary
+1. **Irreducibility is a theorem, not a census.** Schinzel, *Colloq. Math.* 9 (1962) 291–296, Théorème 1 (primary source obtained, `papers/schinzel-1962-zarankiewicz.pdf`): $(x^n - 2x^m + 1)/(x^{(n,m)}-1)$ is irreducible for $n > m > 0$, $n \ne 2m$, except $(n,m) = (7k,2k), (7k,5k)$. With $(n,m) = (p+q, q)$: **$N_{p/q}$ is irreducible for every coprime $p > q$ except $(5,2)$**, with exactly the plastic/supergolden factorisation seen on 2026-09-21. Schinzel 1965 (also obtained) expresses the same as $A(1,\pm2,\pm1) = 7$. Context: the kernel roots are the numbers whose powers $1, y^q, y^{p+q}$ are in arithmetic progression (Zarankiewicz's problem); the master equation says $t = y^q$ is the midpoint.
+2. **Galois certificates for all 6115 coprime slopes with $p+q \le 200$** (`scripts/01`, 129 s; the bound is only where the scan stopped — Jan asked, it is not natural): a Frobenius type containing a prime part $c$ with $n/2 < c \le n-3$ already forces primitivity (transitive + prime cycle $> n/2$ ⟹ primitive — one-paragraph lemma), then Jordan gives $A_n$, an odd type gives $S_n$. **6114/6114 certified $\mathrm{Gal}(N) = S_{p+q-1}$** (primes $\le 379$, mean 8 primes per slope), including the eight slopes the 2026-09-21 type $(c,1^{n-c})$ could not reach. The only non-certified slope is $5/2$, where $N$ is reducible.
+3. **Palindromic criterion:** "$C(p/q)$ unit ⟺ minimal polynomial palindromic ⟺ $p = q+1$" is PROVEN for all coprime slopes with $p+q \le 200$ and all integer slopes; in general conditional on **one** statement, $\mathrm{Gal}(N) \supseteq A_{p+q-1}$ (conjectured for all slopes ≠ 5/2). Distinctness of the subset products is not needed for the criterion (only for $\deg C = \binom nq$).
+4. ⚠️ **Correction to 2026-09-21 item 4:** "$p = q+1$ ⟹ palindromic" is *not* unconditional — the complementation argument makes the multiset of all subset products inversion-closed, but $m_C$ is self-reciprocal only if $1/C = N_+(1)$ lies in the Galois orbit of $C$, i.e. under the same transitivity hypothesis. Unconditional at $p=q+1$: $C$ is a unit and $1/C = N_+(1)$ is a subset product. No certified statement changes.
+5. **Paper revision applied** (all ten pending items from 2026-09-09/21): new §6.6 "The kernel-root closed form and the conjugates of $C(p/q)$" — Lemma ($y \mapsto y^q$ bijection, simple roots via convexity of $x\log x$), Theorem [Kernel-root closed form] with the Vandermonde/Lagrange/$Q_S(1)=2$ proof, Corollary [two ends of $N_-$: $N_-(1) = C$, $N_-(0) = -C/(2C^-)$ via the Banderier–Flajolet product formula], Corollary [norm], Theorem [Conjugates, units and palindromes], Proposition [Schinzel], Proposition [Certified Galois groups, $p+q \le 200$], Corollary, Conjecture, Remark [5/2: $C(5/2) = (1 - 1/\rho_{\rm pl})(1 + 1/\psi)$], Example [degrees/norms table]; Corollary [Reflection] and Corollary [Euler product over ℚ] in §7; devil's-staircase inverse (Besicovitch–Taylor, dimension 0) in §10; Proposition [floor-free series = smooth envelope] with full proof; rewritten Remark [Approximation by algebraic numbers]; open questions 3–4 replaced by "Galois group" and "distinctness"; five new references.
+
+### Verification
+`scripts/01_output.txt` (certificates, counts, the eight holdouts with their primes and cycle lengths); `scripts/02_output.txt`: reflection identity, floor-free envelope, both ends of $N_-$ including the sign, Lundberg root — all **0 to 39–40 digits** at 6–7 slopes each. First run of 02 showed 1e−2 mismatches at rational slopes: `Ceiling[n/a]` on a 50-digit approximation of the slope at exact-integer columns; fixed by using the exact slope.
+
+### Open
+Conjecture $\mathrm{Gal}(N_{p/q}) = S_{p+q-1}$ for all coprime $p>q \ne (5,2)$ (certified to $p+q \le 200$; trinomial-Galois literature needs the trinomial irreducible, ours has the root 1). Distinctness of the $\binom nq$ subset products. Schinzel's 1964 correction (not obtained). Paper release/tag — Jan's call. Sessions committed: pre-registration `4977ca3`; results + paper not yet committed.
 
 ---
 
@@ -43,7 +63,7 @@ $\Phi_{p/q}(2^{-(p+q)})/2 = |\prod_{i\in S_0} y_i| = |N_-(0)|$ (✅ 20 digits, 1
 $\deg C(p_k/q_k) = \binom{n}{q}$ grows like $2^{2.51q}$ (for $\varphi$) while the error $\asymp q^{-3/2}\mu^q$ shrinks like $2^{-0.106q}$: **~21–22 orders of magnitude of degree per extra decimal digit** ($377/233$: degree $3\cdot10^{174}$ for 11 digits; $610/377$: $1.9\cdot10^{283}$ for 16). Unbounded degree + astronomical height ⟹ Roth/Schmidt give nothing, so this says **nothing** about the paper's open question 2 (is $C(\varphi)$ algebraic). The low-degree objects are the kernel roots themselves (degree $\le p+q-1$, linear in $q$); the $q$-fold product is what explodes.
 
 ### Open
-**One statement now carries everything:** is $P$ irreducible for every coprime $p>q$ except $(5,2)$? It splits into (i) is $N$ irreducible except at $(5,2)$ — a *classical trinomial question* at exactly the boundary the standard theorem excludes (Bremner 1981 classifies $x^n + Ax^m + 1$ with a cubic factor only for $|A| > 2$; Schinzel 1965 treats $x^n - 2x^m + 1$ and is the reference still to check), and (ii) when $N$ is irreducible, is $\mathrm{Gal}(N)$ transitive on $q$-subsets. Also: a second sporadic beyond $p+q \le 200$? Irrational-slope limit object (**channel-check #5 applied and it fails**: the closed form answers "which algebraic number", the irrational question asks for an analytic limit; the $\binom{n}{q}$ conjugate set has no limit — not pursued). Paper additions proposed in the session README §5, **not applied** — Jan's call.
+**One statement now carries everything:** is $P$ irreducible for every coprime $p>q$ except $(5,2)$? It splits into (i) is $N$ irreducible except at $(5,2)$ — a *classical trinomial question* at exactly the boundary the standard theorem excludes (Bremner 1981 classifies $x^n + Ax^m + 1$ with a cubic factor only for $|A| > 2$; Schinzel 1965 treats $x^n - 2x^m + 1$ and is the reference still to check), and (ii) when $N$ is irreducible, is $\mathrm{Gal}(N)$ transitive on $q$-subsets. Also: a second sporadic beyond $p+q \le 200$? Irrational-slope limit object (**channel-check #5 applied and it fails**: the closed form answers "which algebraic number", the irrational question asks for an analytic limit; the $\binom{n}{q}$ conjugate set has no limit — not pursued). Paper additions proposed in the session README §5, **not applied** — Jan's call. **→ 2026-09-22: (i) is Schinzel 1962, Théorème 1; (ii) certified $S_n$ for all $p+q \le 200$; all paper additions applied; item 4 above corrected (see the 2026-09-22 entry).**
 
 ---
 

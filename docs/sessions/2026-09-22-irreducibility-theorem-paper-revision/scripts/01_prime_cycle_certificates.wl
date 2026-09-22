@@ -21,7 +21,10 @@
 
    Everything is exact; the only inputs are FactorList mod r and IrreduciblePolynomialQ over Z. *)
 
-NMAX = 100; RMAX = 10^5;
+NMAX = 200; RMAX = 10^5;
+(* Transitivity of Gal(N) is Schinzel 1962, Theoreme 1 (N irreducible except 5/2).  The
+   independent IrreduciblePolynomialQ check is kept up to IRREDCHECKMAX; beyond it the theorem is used. *)
+IRREDCHECKMAX = 100;
 
 kerPoly[p_, q_] := Cancel[(y^(p + q) - 2 y^q + 1)/(y - 1)];
 
@@ -44,7 +47,7 @@ certify[p_, q_] := Module[{poly, nn, irr, ty, bigR = None, bigC = None, oddR = N
     cycR = None, smallR = None, smallC = None, tried = 0, t0},
   poly = kerPoly[p, q]; nn = Exponent[poly, y];
   t0 = AbsoluteTime[];
-  irr = IrreduciblePolynomialQ[poly];
+  irr = If[p + q <= IRREDCHECKMAX, IrreduciblePolynomialQ[poly], {p, q} =!= {5, 2}];
   If[! irr, Return[<|"slope" -> p/q, "n" -> nn, "status" -> "N reducible"|>]];
   Do[
    If[squareFreeModQ[poly, r],
@@ -92,6 +95,13 @@ Print["of the certified, Gal = S_n (odd Frobenius found): ", Count[ok, KeyValueP
 Print["max primes tried (squarefree ones) : ", Max[ok[[All, "tried"]]],
   ";  mean: ", N[Mean[ok[[All, "tried"]]], 3]];
 Print["max seconds per slope: ", Max[res[[All, "sec"]] /. _Missing -> 0]];
+big = Select[ok, #n >= 8 &]; small = Select[ok, #n <= 7 &];
+Print["certified with n >= 8 (long-prime-cycle certificate): ", Length[big],
+  ";  largest certifying prime r: ", Max[big[[All, "r"]]],
+  ";  largest prime giving an odd type: ", Max[big[[All, "rOdd"]]]];
+Print["certified with p + q <= 100 / 101..200: ", Count[ok, KeyValuePattern["n" -> nn_ /; nn <= 99]], " / ", Count[ok, KeyValuePattern["n" -> nn_ /; nn >= 100]]];
+Print["certified with n <= 7 (2026-09-21 certificate): ", Length[small], " -> ", small[[All, "slope"]],
+  ";  largest prime used: ", Max[Flatten[small[[All, "r"]]]], ", odd: ", Max[small[[All, "rOdd"]]]];
 Print[""];
 
 prev = {23/3, 21/4, 21/5, 13/7, 19/7, 11/9, 15/11, 19/11};

@@ -1,0 +1,32 @@
+coprime slopes p > q >= 1 with p + q <= 200: 6115
+n in [3, 199] with no prime in (n/2, n-3] (these use the small-n certificate): {3, 4, 5, 6, 7}
+
+total time: 129 s
+
+contains A_n certified : 6114
+N reducible            : {5/2}
+not certified          : {}
+of the certified, Gal = S_n (odd Frobenius found): 6114 of 6114
+max primes tried (squarefree ones) : 75;  mean: 8.1362446843310435067`3.
+max seconds per slope: 0.29
+certified with n >= 8 (long-prime-cycle certificate): 6105;  largest certifying prime r: 379;  largest prime giving an odd type: 47
+certified with p + q <= 100 / 101..200: 1520 / 4594
+certified with n <= 7 (2026-09-21 certificate): 9 -> {2, 3, 4, 5, 6, 7, 3/2, 4/3, 5/3};  largest prime used: 263, odd: 7
+
+the eight slopes left uncertified on 2026-09-21:
+  <|slope -> 23/3, n -> 25, status -> contains A_n, Sn -> True, r -> 53, c -> 17, rOdd -> 3, tried -> 15, sec -> 0.01|>
+  <|slope -> 21/4, n -> 24, status -> contains A_n, Sn -> True, r -> 5, c -> 17, rOdd -> 5, tried -> 3, sec -> 0.|>
+  <|slope -> 21/5, n -> 25, status -> contains A_n, Sn -> True, r -> 61, c -> 19, rOdd -> 3, tried -> 17, sec -> 0.01|>
+  <|slope -> 13/7, n -> 19, status -> contains A_n, Sn -> True, r -> 13, c -> 13, rOdd -> 3, tried -> 5, sec -> 0.|>
+  <|slope -> 19/7, n -> 25, status -> contains A_n, Sn -> True, r -> 37, c -> 19, rOdd -> 5, tried -> 10, sec -> 0.01|>
+  <|slope -> 11/9, n -> 19, status -> contains A_n, Sn -> True, r -> 37, c -> 11, rOdd -> 23, tried -> 10, sec -> 0.01|>
+  <|slope -> 15/11, n -> 25, status -> contains A_n, Sn -> True, r -> 11, c -> 17, rOdd -> 3, tried -> 4, sec -> 0.|>
+  <|slope -> 19/11, n -> 29, status -> contains A_n, Sn -> True, r -> 7, c -> 17, rOdd -> 3, tried -> 3, sec -> 0.|>
+
+largest n certified: <|slope -> 199, n -> 199, status -> contains A_n, Sn -> True, r -> 13, c -> 191, rOdd -> 3, tried -> 5, sec -> 0.02|>
+
+S2 CONFIRMED: Gal(N) contains A_n for every coprime slope with p + q <= 200 except 5/2 (N reducible).
+S3 CONFIRMED: Gal(N) = S_n at every certified slope.
+
+sample {slope, n, r, c, rOdd}:
+Column[{{2, 2, {11, 2}, 2, 2}, {3, 3, {7, 7}, 2, 7}, {4, 4, {3, 29}, 2, 2}, {5, 5, {19, 47}, 2, 3}, {6, 6, {17, 59}, 3, 3}, {7, 7, {3, 263}, 3, 3}, {8, 8, 11, 5, 5}, {9, 9, 37, 5, 3}, {10, 10, 3, 7, 2}, {11, 11, 17, 7, 7}, {12, 12, 43, 7, 2}, {13, 13, 31, 7, 7}}]

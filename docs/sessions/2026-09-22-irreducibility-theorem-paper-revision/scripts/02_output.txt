@@ -1,0 +1,31 @@
+(a) reflection identity: C = exp(-Sum P(S_n < n/alpha)/n), C^- with <=
+    sanity of the incomplete-beta form of the column law (n = 7, x = 4.3): 0``40.26056364107075
+    alpha = 3/2:  |C - reflected| = ScientificForm[0``40.490821271734816, 3]   |C^- - reflected| = ScientificForm[0``40.50342988035707, 3]
+    alpha = 2:  |C - reflected| = ScientificForm[0``40.417975280458165, 3]   |C^- - reflected| = ScientificForm[0``40.4774853274112, 3]
+    alpha = 5/2:  |C - reflected| = ScientificForm[0``40.38470649460211, 3]   |C^- - reflected| = ScientificForm[0``40.39760613530784, 3]
+    alpha = 5/3:  |C - reflected| = ScientificForm[0``40.481370201483806, 3]   |C^- - reflected| = ScientificForm[0``40.48420965672057, 3]
+    alpha = GoldenRatio:  |C - reflected| = ScientificForm[0``40.485305906812386, 3]   |C^- - reflected| = ScientificForm[0``40.485305906812386, 3]
+    alpha = Sqrt[2]:  |C - reflected| = ScientificForm[1.189932277801600141449`3.587023625925216*^-37, 3]   |C^- - reflected| = ScientificForm[1.189932277801600141449`3.587023625925216*^-37, 3]
+    alpha = Pi:  |C - reflected| = ScientificForm[0``40.340695580474915, 3]   |C^- - reflected| = ScientificForm[0``40.340695580474915, 3]
+
+(b) floor-free series = smooth envelope
+    alpha = 3/2:  |series_U - U| = ScientificForm[0``40.1428243823399, 3]   |series_L - L| = ScientificForm[0``40.33917531009661, 3]
+    alpha = 5/2:  |series_U - U| = ScientificForm[0``40.244246846869984, 3]   |series_L - L| = ScientificForm[0``40.51370710413194, 3]
+    alpha = 8/5:  |series_U - U| = ScientificForm[0``40.159949021823294, 3]   |series_L - L| = ScientificForm[0``40.35282844790176, 3]
+    alpha = GoldenRatio:  |series_U - U| = ScientificForm[0``40.16278149224961, 3]   |series_L - L| = ScientificForm[0``40.35542834258939, 3]
+    alpha = 2:  |series_U - U| = ScientificForm[0``40.20898764023528, 3]   |series_L - L| = ScientificForm[0``40.41797528044119, 3]
+    alpha = 3:  |series_U - U| = ScientificForm[0``40.264649443471754, 3]   |series_L - L| = ScientificForm[0``40.61785707131881, 3]
+
+(d) small-root factor ends: N_-(1) = C, N_-(0) = -C/(2 C^-), N_+(1) = (p-q)/C
+    3/2: q = 2, #small = 2  |N_-(1) - C| = ScientificForm[0``40.49082127157856, 3]  |N_-(0) + C/(2C^-)| = ScientificForm[0``39.82314453007967, 3]  |N_+(1) - (p-q)/C| = ScientificForm[0``39.293098856373945, 3]
+    5/2: q = 2, #small = 2  |N_-(1) - C| = ScientificForm[0``40.38470649448922, 3]  |N_-(0) + C/(2C^-)| = ScientificForm[0``39.98710035924956, 3]  |N_+(1) - (p-q)/C| = ScientificForm[0``39.13817225051842, 3]
+    4/3: q = 3, #small = 3  |N_-(1) - C| = ScientificForm[0``40.52557707350907, 3]  |N_-(0) + C/(2C^-)| = ScientificForm[0``39.76336560880099, 3]  |N_+(1) - (p-q)/C| = ScientificForm[0``39.08700203997224, 3]
+    7/3: q = 3, #small = 3  |N_-(1) - C| = ScientificForm[0``40.400013384432235, 3]  |N_-(0) + C/(2C^-)| = ScientificForm[0``39.99383352049707, 3]  |N_+(1) - (p-q)/C| = ScientificForm[0``38.99792662365912, 3]
+    7/4: q = 4, #small = 4  |N_-(1) - C| = ScientificForm[0``40.479262938957824, 3]  |N_-(0) + C/(2C^-)| = ScientificForm[0``39.9368984805883, 3]  |N_+(1) - (p-q)/C| = ScientificForm[0``38.943034834151526, 3]
+    8/5: q = 5, #small = 5  |N_-(1) - C| = ScientificForm[0``40.485603057051414, 3]  |N_-(0) + C/(2C^-)| = ScientificForm[0``39.90211478070331, 3]  |N_+(1) - (p-q)/C| = ScientificForm[0``38.86285043953396, 3]
+    3: q = 1, #small = 1  |N_-(1) - C| = ScientificForm[0``40.340739073867354, 3]  |N_-(0) + C/(2C^-)| = ScientificForm[0``39.96361944779856, 3]  |N_+(1) - (p-q)/C| = ScientificForm[0``39.35823093036206, 3]
+
+(c) Lundberg root check: theta* solves (1-theta)(1+theta)^alpha = 1, rho0 = 1/(1+theta*)
+    alpha = 3/2:  |1/(1+theta*) - rho0| = ScientificForm[0``40.03552619328606, 3]   2L = theta*: ScientificForm[0``39.79411468071455, 3]   2U = 2theta*/(1+theta*): ScientificForm[0``39.666131457492774, 3]
+    alpha = GoldenRatio:  |1/(1+theta*) - rho0| = ScientificForm[0``40.044653795149884, 3]   2L = theta*: ScientificForm[0``39.777885129609395, 3]   2U = 2theta*/(1+theta*): ScientificForm[0``39.658482433639975, 3]
+    alpha = 3:  |1/(1+theta*) - rho0| = ScientificForm[0``40.10139531737394, 3]   2L = theta*: ScientificForm[0``39.79176515163296, 3]   2U = 2theta*/(1+theta*): ScientificForm[0``39.61682408556108, 3]
