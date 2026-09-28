@@ -797,6 +797,14 @@ VerificationTest[
   TestID -> "BeattyBarrierPlateau-slope-below-one"
 ]
 
+(* near slope 1 the series for C is slow; a supplied constant skips it *)
+VerificationTest[
+  With[{P = BeattyBarrierPlateau[Pi GoldenRatio EulerGamma/E, -1/20, "Constant" -> 0.0607988409959]},
+    {P["Rational"], P["RiseRational"], Abs[P["Rise"]/(0.0607988409959 185725/2^25) - 1] < 10^-3}],
+  {14/13, 185725/33554432, True},
+  TestID -> "BeattyBarrierPlateau-constant-option-near-one"
+]
+
 VerificationTest[
   With[{P = BeattyBarrierPlateau[Sqrt[2], 10^-30]},
     {P["Denominator"], P["Rise"], P["LogRise"] < -10^13}],

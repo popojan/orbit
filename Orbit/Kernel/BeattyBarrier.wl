@@ -243,7 +243,12 @@ of the exact jump ratio J/C^- = e^Lambda - 1. Members with p + q > 20000 are sum
 through Stirling's formula, and only the first MaxTerms members of a longer family are summed;
 either case gives \"Truncated\" -> True and \"RiseRational\" -> None.
 
-Options: WorkingPrecision -> 20, MaxTerms -> 10^5.
+\"Rise\" and \"LogRise\" carry only the digits the error scale justifies (at least 3, at most
+WorkingPrecision), and C(alpha) is computed to that precision once per slope and cached; near
+slope 1 this matters, since the series for C needs about digits/Log[1/mu(alpha)] terms.
+
+Options: WorkingPrecision -> 20, MaxTerms -> 10^5,
+  \"Constant\" -> Automatic      a known value of C(alpha), to skip its computation.
 
 Examples:
   BeattyBarrierPlateau[GoldenRatio, -10^-6]            (* Fibonacci plateau, q = 610 *)
@@ -589,7 +594,15 @@ BeattyBarrierJump[r_?NumericQ, OptionsPattern[]] := 0;
 BeattyBarrierPlateau::rat = "The slope `1` is rational; plateaus are defined for irrational slopes.";
 BeattyBarrierPlateau::inexact = "Give the slope `1` as an exact number.";
 
-Options[BeattyBarrierPlateau] = {WorkingPrecision -> 20, MaxTerms -> 10^5};
+Options[BeattyBarrierPlateau] = {WorkingPrecision -> 20, MaxTerms -> 10^5, "Constant" -> Automatic};
+
+(* C(alpha) is needed only to the digits the error scale justifies; near slope 1 the series
+   needs ~ digits/Log[1/mu] terms (30000 for 20 digits at alpha = 1.08), so cache per slope *)
+plateauCache = <||>;
+plateauConstant[alpha_, d_] := Module[{c = Lookup[plateauCache, Key[alpha], None]},
+  If[c === None || Precision[c] < d,
+    c = BeattyBarrierConstant[alpha, WorkingPrecision -> d]; plateauCache[alpha] = c];
+  N[c, d]];
 
 plateauB[r_] := With[{p = Numerator[r], q = Denominator[r]},
   If[p + q <= 20000, Binomial[p + q, p] 2^-(p + q)/(p + q), None]];
@@ -610,7 +623,7 @@ BeattyBarrierPlateau[alpha_?NumericQ, eps_?NumericQ, OptionsPattern[]] /; eps ==
 BeattyBarrierPlateau[alpha_?NumericQ, eps_?NumericQ, OptionsPattern[]] /; TrueQ[alpha > 0] && eps != 0 :=
   Module[{wp = OptionValue[WorkingPrecision], maxT = OptionValue[MaxTerms], side, e, prec, cf, k = 16,
           pp, qq, dist, found = None, prev = Infinity, n, a, lo, hi, mid, fam, bs, exact, total, cA, q, step,
-          lbs, logTotal, logRise, logErr},
+          lbs, logTotal, logRise, logErr, cD},
     If[InexactNumberQ[alpha], Message[BeattyBarrierPlateau::inexact, alpha]; Return[$Failed]];
     If[Element[alpha, Rationals] === True, Message[BeattyBarrierPlateau::rat, alpha]; Return[$Failed]];
     (* Rationalize[x, dx] is not a substitute for the search below: it returns convergents of x
@@ -659,9 +672,10 @@ BeattyBarrierPlateau[alpha_?NumericQ, eps_?NumericQ, OptionsPattern[]] /; TrueQ[
         "Rise" -> If[side < 0 || TrueQ[alpha + e <= 1], 0, Missing["IntervalCrossesOne"]],
         "LogRise" -> If[side < 0 || TrueQ[alpha + e <= 1], -Infinity, Missing["IntervalCrossesOne"]],
         "ErrorScale" -> 0, "Truncated" -> !exact|>]];
-    cA = BeattyBarrierConstant[alpha, WorkingPrecision -> wp];
-    logRise = N[Log[cA] + logTotal, wp];
     logErr = N[(q - step) Log[((alpha + 1)^(alpha + 1))/(2^(alpha + 1) alpha^alpha)], 10];
+    cD = Clip[Ceiling[-logErr/Log[10]] + 3, {3, wp}];
+    cA = If[NumericQ[OptionValue["Constant"]], N[OptionValue["Constant"], cD], plateauConstant[alpha, cD]];
+    logRise = N[Log[cA] + logTotal, cD];
     <|"Side" -> If[side < 0, "Left", "Right"], "Denominator" -> q, "Rational" -> First[fam],
       "Level" -> n, "Index" -> a, "Step" -> step,
       "Plateau" -> N[{lo, prev}, wp], "FamilySize" -> hi,
