@@ -737,4 +737,62 @@ VerificationTest[
   TestID -> "BeattyBarrierPolynomial-76-degree-924"
 ]
 
+(* ============================================================ *)
+(* BeattyBarrierPlateau: q_-+ staircase and the rise of a plateau *)
+(* ============================================================ *)
+
+VerificationTest[
+  KeyTake[BeattyBarrierPlateau[GoldenRatio, -10^-6],
+    {"Side", "Denominator", "Rational", "Step", "FamilySize", "Truncated"}],
+  <|"Side" -> "Left", "Denominator" -> 1597, "Rational" -> 2584/1597, "Step" -> 987,
+    "FamilySize" -> 1, "Truncated" -> False|>,
+  TestID -> "BeattyBarrierPlateau-phi-fibonacci"
+]
+
+(* the staircase is the smallest denominator in the one-sided interval *)
+VerificationTest[
+  Module[{qMin, qMinRight},
+    qMin[lo_, hi_] := Module[{q = 1}, While[Floor[hi q] <= lo q, q++]; q];
+    qMinRight[lo_, hi_] := Module[{q = 1}, While[Ceiling[lo q] >= hi q, q++]; q];
+    And @@ Flatten[Table[With[{e = 10^(-j/3)},
+        {BeattyBarrierPlateau[al, -e]["Denominator"] == qMin[al - e, al],
+         BeattyBarrierPlateau[al, e]["Denominator"] == qMinRight[al, al + e],
+         Between[e, BeattyBarrierPlateau[al, -e]["Plateau"]]}],
+      {al, {Sqrt[2], E, Pi}}, {j, 3, 12}]]],
+  True,
+  TestID -> "BeattyBarrierPlateau-staircase-brute-force"
+]
+
+(* the leading-order rise against the direct difference of C, family of 30 under a_2 = 30 *)
+VerificationTest[
+  With[{al = 1 + 1/(1 + 1/(30 + 1/GoldenRatio))},
+    And @@ Table[With[{P = BeattyBarrierPlateau[al, -e, WorkingPrecision -> 30]},
+        Abs[P["Rise"]/(BeattyBarrierConstant[al, WorkingPrecision -> 40] -
+                       BeattyBarrierConstant[al - e, WorkingPrecision -> 40]) - 1] < P["ErrorScale"]],
+      {e, {10^-2, 10^-3, 2 10^-4}}]],
+  True,
+  TestID -> "BeattyBarrierPlateau-rise-vs-increment"
+]
+
+(* the normalized rise is an exact dyadic-type rational *)
+VerificationTest[
+  BeattyBarrierPlateau[GoldenRatio, -10^-3]["RiseRational"],
+  Binomial[89, 55] 2^-89/89,
+  TestID -> "BeattyBarrierPlateau-rise-rational"
+]
+
+VerificationTest[
+  With[{P = BeattyBarrierPlateau[Sqrt[2], 10^-30]},
+    {P["Denominator"], P["Rise"], P["LogRise"] < -10^13}],
+  {723573111879672, Missing["Underflow"], True},
+  TestID -> "BeattyBarrierPlateau-deep-log-rise"
+]
+
+(* Corollary [Norm of the subset products]: norm of C(p/q) = (p-q)^Binomial[p+q-2, q-1] *)
+VerificationTest[
+  Coefficient[BeattyBarrierPolynomial[7/3, x], x, 0],
+  4^28,
+  TestID -> "BeattyBarrierPolynomial-norm-7-3"
+]
+
 EndTestSection[]

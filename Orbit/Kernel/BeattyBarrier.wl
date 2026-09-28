@@ -222,6 +222,32 @@ Examples:
   BeattyBallotQ[Pi, 9]      (* -> False *)
   BeattyBallotQ[Pi, 25]     (* -> True, semi-convergent *)";
 
+BeattyBarrierPlateau::usage = "BeattyBarrierPlateau[alpha, eps] describes the plateau of the sharp local law
+of C at an irrational slope alpha > 1 that contains the one-sided interval between alpha and alpha + eps
+(eps < 0: the left interval (alpha + eps, alpha); eps > 0: the right interval (alpha, alpha + eps)).
+It returns an Association with
+  \"Denominator\"   q, the smallest denominator of a rational in the interval (q_-(|eps|) or q_+(|eps|))
+  \"Rational\"      the rational realising it: the semiconvergent s_{n,m} = (p_{n-1} + m p_n)/(q_{n-1} + m q_n)
+  \"Level\", \"Index\"  n and m; \"Step\" -> q_n, the denominator step of the family
+  \"Plateau\"       {d_{n,m}, d_prev}: the plateau is |eps| in (d_{n,m}, d_prev], d = distance to alpha
+  \"FamilySize\"    number of family members still inside the interval, s_{n,m}, ..., s_{n,a_{n+1}}
+  \"RiseRational\"  Sum over those members of b(r) = Binomial[p+q, p] 2^-(p+q)/(p+q), an exact rational
+  \"Rise\"          C(alpha) RiseRational, the increment |C(alpha + eps) - C(alpha)| to leading order
+  \"LogRise\"       its logarithm, available when \"Rise\" underflows (q beyond about 10^7)
+  \"ErrorScale\"    mu(alpha)^(q - q_n), the order of the relative error of \"Rise\"
+The increment is the sum of the exact jumps at every rational of the interval (C is a pure jump
+function); the family members carry all of it up to that relative error, and b(r) is the first term
+of the exact jump ratio J/C^- = e^Lambda - 1. Members with p + q > 20000 are summed numerically
+through Stirling's formula, and only the first MaxTerms members of a longer family are summed;
+either case gives \"Truncated\" -> True and \"RiseRational\" -> None.
+
+Options: WorkingPrecision -> 20, MaxTerms -> 10^5.
+
+Examples:
+  BeattyBarrierPlateau[GoldenRatio, -10^-6]            (* Fibonacci plateau, q = 610 *)
+  BeattyBarrierPlateau[Sqrt[2], 10^-4][\"Denominator\"]
+  BeattyBarrierPlateau[FromContinuedFraction[{1, 1, 30, 1, 1, 1}], -0.02][\"FamilySize\"]";
+
 Begin["`Private`"];
 
 (* ================================================================== *)
@@ -552,6 +578,77 @@ BeattyBarrierJump[r_?positiveRationalQ, OptionsPattern[]] /; r > 1 :=
 
 (* rational slopes <= 1 and irrational slopes carry no jump *)
 BeattyBarrierJump[r_?NumericQ, OptionsPattern[]] := 0;
+
+(* ================================================================== *)
+(* BeattyBarrierPlateau: q_-+ staircase and the rise of a plateau      *)
+(* ================================================================== *)
+
+BeattyBarrierPlateau::rat = "The slope `1` is rational; plateaus are defined for irrational slopes.";
+BeattyBarrierPlateau::inexact = "Give the slope `1` as an exact number.";
+
+Options[BeattyBarrierPlateau] = {WorkingPrecision -> 20, MaxTerms -> 10^5};
+
+plateauB[r_] := With[{p = Numerator[r], q = Denominator[r]},
+  If[p + q <= 20000, Binomial[p + q, p] 2^-(p + q)/(p + q), None]];
+(* log b by Stirling with two correction terms; exact enough once p + q > 20000 *)
+plateauLogB[r_, wp_] := With[{p = Numerator[r], q = Denominator[r]},
+  Module[{n = p + q, st},
+    st[x_] := 1/(12 x) - 1/(360 x^3);
+    N[n Log[n] - p Log[p] - q Log[q] - n Log[2] - Log[2 Pi p q/n]/2 - Log[n] + st[n] - st[p] - st[q],
+      wp + Ceiling[Log10[n]]]]];
+
+BeattyBarrierPlateau[alpha_?NumericQ, eps_?NumericQ, OptionsPattern[]] /; TrueQ[alpha > 1] && eps != 0 :=
+  Module[{wp = OptionValue[WorkingPrecision], maxT = OptionValue[MaxTerms], side, e, prec, cf, k = 16,
+          pp, qq, dist, found = None, prev = Infinity, n, a, lo, hi, mid, fam, bs, exact, total, cA, q, step,
+          lbs, logTotal, logRise, logErr},
+    If[InexactNumberQ[alpha], Message[BeattyBarrierPlateau::inexact, alpha]; Return[$Failed]];
+    If[Element[alpha, Rationals] === True, Message[BeattyBarrierPlateau::rat, alpha]; Return[$Failed]];
+    side = Sign[eps]; e = Abs[Rationalize[eps, 0]];
+    prec = wp + 20 + Ceiling[2 Log10[1/e]];
+    Block[{$MaxExtraPrecision = 2 prec + 100},
+    dist[r_] := N[side (r - alpha), prec];     (* > 0 exactly when r lies on the requested side *)
+    While[found === None,
+      cf = ContinuedFraction[alpha, k];
+      (* convergents with p_{-1}/q_{-1} = 1/0 at index 1: pp[[j + 2]] = p_j *)
+      pp = Join[{1}, Numerator[FromContinuedFraction[Take[cf, #]] & /@ Range[Length[cf]]]];
+      qq = Join[{0}, Denominator[FromContinuedFraction[Take[cf, #]] & /@ Range[Length[cf]]]];
+      prev = Infinity;
+      (* level -1: the integer a_0 (left side only) *)
+      If[side < 0,
+        If[dist[cf[[1]]] < e, found = {-1, cf[[1]], 0, {cf[[1]]}, dist[cf[[1]]]}, prev = dist[cf[[1]]]]];
+      (* same-side levels n: below alpha for odd n, above for even n *)
+      Do[If[found === None && Mod[n, 2] == If[side < 0, 1, 0],
+          a = cf[[n + 2]];
+          With[{s = Function[m, (pp[[n + 1]] + m pp[[n + 2]])/(qq[[n + 1]] + m qq[[n + 2]])]},
+            If[dist[s[a]] < e,
+              (* smallest m with distance < e, by bisection: distances decrease in m *)
+              lo = 1; hi = a;
+              While[lo < hi, mid = Quotient[lo + hi, 2]; If[dist[s[mid]] < e, hi = mid, lo = mid + 1]];
+              If[lo > 1, prev = dist[s[lo - 1]]];
+              found = {n, lo, qq[[n + 2]], s /@ Range[lo, Min[a, lo + maxT - 1]], dist[s[lo]], a - lo + 1},
+              prev = dist[s[a]]]]],
+        {n, 0, Length[cf] - 2}];
+      k *= 2];
+    {n, a, step, fam, lo} = Take[found, 5];
+    hi = If[Length[found] == 6, found[[6]], 1];
+    q = Denominator[First[fam]];
+    bs = plateauB /@ fam;
+    exact = FreeQ[bs, None] && Length[fam] == hi;
+    (* sums in log space: deep plateaus underflow the exponent range *)
+    If[exact, total = Total[bs]; logTotal = Log[N[total, wp + 10]],
+      lbs = plateauLogB[#, wp + 10] & /@ fam;
+      logTotal = Max[lbs] + Log[Total[Exp[lbs - Max[lbs]]]]];
+    cA = BeattyBarrierConstant[alpha, WorkingPrecision -> wp];
+    logRise = N[Log[cA] + logTotal, wp];
+    logErr = N[(q - step) Log[((alpha + 1)^(alpha + 1))/(2^(alpha + 1) alpha^alpha)], 10];
+    <|"Side" -> If[side < 0, "Left", "Right"], "Denominator" -> q, "Rational" -> First[fam],
+      "Level" -> n, "Index" -> a, "Step" -> step,
+      "Plateau" -> N[{lo, prev}, wp], "FamilySize" -> hi,
+      "RiseRational" -> If[exact, total, None],
+      "Rise" -> If[logRise > -10^6, Exp[logRise], Missing["Underflow"]], "LogRise" -> logRise,
+      "ErrorScale" -> If[logErr > -10^6, N[Exp[logErr], 6], 0],
+      "Truncated" -> !exact|>]
+  ];
 
 (* ================================================================== *)
 (* BeattyBallotCount: lattice paths under Beatty staircase (DP)        *)
