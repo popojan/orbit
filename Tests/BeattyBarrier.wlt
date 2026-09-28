@@ -781,6 +781,22 @@ VerificationTest[
   TestID -> "BeattyBarrierPlateau-rise-rational"
 ]
 
+(* large partial quotients: the answer is a semiconvergent, which Rationalize would miss *)
+VerificationTest[
+  {BeattyBarrierPlateau[Pi, -1/10]["Rational"], BeattyBarrierPlateau[Pi, 1/10]["Rational"],
+   BeattyBarrierPlateau[1 + 1/(1 + 1/(30 + 1/GoldenRatio)), -0.02]["FamilySize"]},
+  {25/8, 16/5, 12},
+  TestID -> "BeattyBarrierPlateau-semiconvergent-not-convergent"
+]
+
+(* below slope 1: staircase only, C vanishes on (0, 1] *)
+VerificationTest[
+  With[{P = BeattyBarrierPlateau[Sqrt[7/11], 1/7], Q = BeattyBarrierPlateau[Sqrt[7/11], 1/2]},
+    {P["Rational"], P["Rise"], Q["Rise"]}],
+  {4/5, 0, Missing["IntervalCrossesOne"]},
+  TestID -> "BeattyBarrierPlateau-slope-below-one"
+]
+
 VerificationTest[
   With[{P = BeattyBarrierPlateau[Sqrt[2], 10^-30]},
     {P["Denominator"], P["Rise"], P["LogRise"] < -10^13}],
