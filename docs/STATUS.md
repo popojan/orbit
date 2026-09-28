@@ -1,7 +1,26 @@
 # Mathematical Explorations - Status Tracker
 
 **Repository:** popojan/orbit
-**Last Updated:** September 22, 2026
+**Last Updated:** September 28, 2026
+
+---
+
+## September 28, 2026: the unit-fraction walk is the lower semiconvergent path (Bleicher's Farey method); EF(q) ∪ EF(1−q) is the Stern–Brocot path; Beatty ballot hits are the leaning points of the digital line; literature review
+
+### Status
+✅ identifications (one-line algebra + classical citations) + 🔬 NUMERICALLY VERIFIED (27 396 fractions for the complement pair; 6 irrationals × 3000 points for the digital-line dictionary). Session `sessions/2026-09-28-one-sided-approximation-literature-dsl/`. Jan: "still looking for the application where monotonically decreasing a rational by unit fractions is needed"; then a literature review; then "does EF(q) with EF(1−q) give more than the union"; then "digital straight lines vs the Beatty lattice-path work — a synthesis?"
+
+### Summary
+1. **What the monotone walk is:** term-by-term partial sums of the expanded CF-Egypt list are exactly the best approximations of $q$ from below (lower semiconvergents), each unit fraction a Farey-neighbour gap $1/(qq')$. Classical (Khinchin Thm. 15; Richards 1981; Hančl–Turek 2019), and the construction is **Bleicher's Farey-series method (1968/1972)** with the progressions in closed form — the telescoping paper should cite Bleicher 1972 and Bleicher–Erdős 1976 (`references.bib` has neither). "Monotone" is not the distinguishing feature (every Egyptian expansion is); *which* monotone sequence is.
+2. **Complement pair:** EF($1-q$) has tuples $(1,1,1,a_1{-}1),(q_{2k-1},q_{2k},1,a_{2k+1})$ — the odd pairs the construction skips; its partial sums complement to the best *upper* approximations; interleaved, the two walks are the Stern–Brocot path with brackets of width $1/(q_Lq_U)$ (Richards' ping-pong). Always sum to 1; denominators collide in 9.3 % of reduced $a/b\le300$ (first $1/6$ vs $5/6$). EF($1-q$) is $O(1)$-recoverable from EF($q$): the pair adds pairing and brackets, no information.
+3. **Digital-line dictionary for the Beatty ballot theorem (pre-registered, confirmed 6/6):** direct hits = record minima of $\{x/\alpha\}$ = exactly the slope changes of the Debled-Rennesson–Reveillès recogniser on $(x,\lfloor x/\alpha\rfloor)$ (new slope = the hit's $q/p$); shadow hits = record maxima = its lower-leaning registrations; the direct/shadow asymmetry is the upper/lower leaning asymmetry of a one-sided digitisation. A dictionary, not a theorem: value = correct related work for `beatty-ballot.tex` (Debled-Rennesson–Reveillès 1995; de Vieilleville–Lachaud 2006) and a counting invariant at leaning points for the DSS side.
+4. **Retracted same day:** "the tuple stream is exact for irrationals" — egypt computes from a $p$-bit rational; at `-p 512` only 124 of 199 tuples of $\sqrt{13}$ are real. The exact object is the CF period from the integer $(P,Q)$ recurrence (not implemented; Jan: not now).
+5. **Literature:** nearest active thread is best Egyptian *underapproximation* (Nathanson 2023, Chu 2024, Kovač 2025, Kovač–Tang 2026; Erdős Problem 206) — different object (all $k$-term sums), same side. Applications native to the one-sided sequence: digital lines (strong), Bresenham/leap years/Euclid (Harris–Reingold 2004), calendars ($97/400$ a semiconvergent), pinwheel/windows scheduling (weak). Irrationality criteria for unit-fraction series all need doubly-exponential growth; the unrolled walk sits outside them.
+6. **Applied the same day (Jan's go-ahead):** telescoping paper — Remark [Best approximations from below] (walk = lower semiconvergents; complement pair = Stern–Brocot path; 9.3 % collisions) and Related Work subsection on Bleicher's Farey-series method; ballot paper — Remark [Digital straight lines]; seven bib entries (no DOIs/pages that could not be confirmed). Both papers compile clean (10 pp, 6 pp).
+7. **Egypt repo, same day:** rational tuples via a single Euclid pass (4–8×, identical output), `-x/--hex`, buffered stdout; `wl/Egypt.wl` `RawFractions` rebuilt from `ContinuedFraction` (110× at 10k bits), modinv kept as `RawFractionsModInv`.
+
+### Open
+Gated: $q_\mp(\alpha,\varepsilon)$ of the sharp local law is the DSL preimage / Farey-fan quantity (Sivignon et al. 2014) — check whether the fan gives $q_\mp$ in closed form per plateau before use. Ballot numbers at leaning points as a statement for the DSS side — literature check first.
 
 ---
 

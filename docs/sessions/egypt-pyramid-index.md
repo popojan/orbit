@@ -13,6 +13,7 @@
 | **Egyptian Fractions Exploration** | [2025-12-05](2025-12-05-egyptian-fractions-exploration/README.md) | Raw tuple format, CF↔Egypt equivalence |
 | **CF-Egypt Equivalence** | [2025-12-10](2025-12-10-cf-egypt-equivalence/README.md) | Main theorem: Egypt = paired CF differences |
 | **γ-Egypt Simplification** | [2025-12-10](2025-12-10-cf-egypt-equivalence/gamma-egypt-simplification.md) | Möbius compression, Seked-Pythagorean-γ connection |
+| **One-sided approximation, complement pair, digital-line dictionary** | [2026-09-28](2026-09-28-one-sided-approximation-literature-dsl/README.md) | Walk = lower semiconvergents (Bleicher), EF(q) ∪ EF(1−q) = Stern–Brocot path, Beatty ballot hits = leaning points; annotated bibliography |
 
 ### Pyramid Geometry
 
