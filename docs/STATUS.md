@@ -5,6 +5,25 @@
 
 ---
 
+## September 28, 2026 (evening): the gated item closed — $q_\mp(\alpha,\varepsilon)$ is the semiconvergent staircase in closed form, and the increment of $C$ on a plateau is the exact semiconvergent-family sum
+
+### Status
+✅ H1 PROVEN (one paragraph: minimality of the first lower semiconvergent inside the interval + the determinant identity) and 🔬 verified exactly on 906 grid points over 6 slopes; H2 🔬 NUMERICALLY VERIFIED on two slopes (bounded type $[1;1,30,1,\dots]$ at 30 digits, the 2026-09-22 Liouville-type $\alpha_L$ at 20 digits). Session `sessions/2026-09-28-local-law-plateaus-family-factor/`. Jan: "please dig into the first gated item" of the morning session.
+
+### Summary
+1. **Gate-check verdict:** the Farey fan / DSL preimage is the rational-slope picture of the same staircase; for irrational $\alpha$ no fan is needed. The premise of the gated item was true but a detour; closed.
+2. **H1 (closed form per plateau):** $q_-(\varepsilon)=q_{n-1}+m\,q_n$ on $\varepsilon\in(d_{n,m},d_{n,m-1}]$ with $d_{n,m}=(\zeta_{n+1}-m)/((q_n\zeta_{n+1}+q_{n-1})(q_{n-1}+mq_n))$, likewise $q_+$ with the other parity. Exact against brute-force Stern–Brocot search at every test point for $\varphi,\sqrt2,e,\alpha_L$, a random slope and $[1;1,30,\dots]$. Reads off both 2026-09-22 regimes of $\alpha_L$ in one line: plateaus $3,5,7,9$ then $740,1471,2202,\dots$, i.e. $q_-\asymp1/(q_3\varepsilon)$ (the "far side exponent $\to1$").
+3. **H2 (family sum):** on a plateau $D_\mp(\varepsilon)=\sum_{i=0}^{a_{n+1}-m}J(s_{n,m+i})\,(1+O(\mu^{q}))$ exactly by pure jump, and $=J(s_{n,m})\sum_i\mu^{iq_n}(q/(q+iq_n))^{3/2}(1+O(1/q))$. Bounded-type slope: family sum $=D$ to $2\cdot10^{-3}$ from $q=21$, "others" $\sim\mu^q$ bottoming at the next-level family; the **bare** $\sum\mu^{iq_n}$ is off by up to $27$ % (prefactor not constant across a family), the prefactor-corrected sum within $1$–$3$ %. $\alpha_L$, right side, $q=443\dots731$: family sum $=D_+$ to $10^{-9}$; ratio $3.066\to3.106\to1$ (sawtooth: head of family $\to$ convergent); $1/(1-\mu^9)=3.263$ overshoots by the prefactor, not by a "partial family" as guessed on 09-22; corrected geometric within $0.05$ %.
+4. **Pre-registration honesty:** H2 as literally written ("$\sum\mu^{iq_n}$ up to $1+O(1/q)$") is ❌ when $Kq_n$ is comparable to $q$; ✅ in the corrected form. Recorded.
+5. **Applied (Jan's go-ahead):** Proposition [Plateaus of the local law] `prop:plateau` + Remark [The family factor, and a rational normalization] after Corollary [Sharp local law], in the prefactor-free form $D_\mp/C(\alpha)=\sum_i b(s_{n,m+i})\,(1+O(\mu^{q-q_n}))$ with the paper's rational leading jump term $b$; error exponent $q-q_n$ proven (non-family rationals have denominator $\ge 2q-q_n$) and matched ($\approx\tfrac12\mu^{q-q_n}$: $4.5\cdot10^{-3}$ at $q=31$, $5\cdot10^{-9}$–$8\cdot10^{-14}$ at $q=443$–$722$). Paper 45 pp, compiles clean.
+6. **Paclet:** `BeattyBarrierPlateau[alpha, eps]` — plateau, $q$, rational, family, exact `RiseRational` $=\sum b$, `Rise`, `LogRise` (deep plateaus, $q\approx7\cdot10^{14}$ in 2 s), `ErrorScale`; 6 new tests, `BeattyBarrier.wlt` 98/98.
+7. **Rational normalizations (Jan's question):** none pointwise at irrational slopes (transcendence, Corollary [countable]); at rational slopes Galois trace $\binom{p+q}{q}$ and norm $(p-q)^{\binom{p+q-2}{q-1}}$ (already in the paper; unit iff $p=q+1$); the *plateau ranges* are rational to exponential accuracy (item 5); log coordinate and finite horizon give series / dyadic rationals only.
+
+### Open
+None new from this thread.
+
+---
+
 ## September 28, 2026: the unit-fraction walk is the lower semiconvergent path (Bleicher's Farey method); EF(q) ∪ EF(1−q) is the Stern–Brocot path; Beatty ballot hits are the leaning points of the digital line; literature review
 
 ### Status

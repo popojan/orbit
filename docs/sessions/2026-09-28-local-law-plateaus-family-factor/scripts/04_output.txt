@@ -1,0 +1,27 @@
+=== one-big, left  mu = 0.8513904313255712786
+m*  q    (D/C)/Sum b - 1     mu^q
+5   6   ScientificForm[0.3895746940406357028, 4]   ScientificForm[0.3808663371918404094, 3]
+10   11   ScientificForm[0.1219962845418202854, 4]   ScientificForm[0.1703791368433381501, 3]
+20   21   ScientificForm[0.0164476412278998623, 4]   ScientificForm[0.0340960494778924694, 3]
+25   26   ScientificForm[0.0078682031938605688, 4]   ScientificForm[0.0152527406928194298, 3]
+30   31   ScientificForm[0.0044550726960962516, 4]   ScientificForm[0.0068232567175630088, 3]
+=== alpha_L, right  mu = 0.9601602855525773847
+m*  q    (D/C)/Sum b - 1     mu^q
+49   443   ScientificForm[5.45322005719265517013243680012*^-9, 4]   ScientificForm[1.507565504918160696442524280683*^-8, 3]
+65   587   ScientificForm[1.561204127950469488565206992*^-11, 4]   ScientificForm[4.322893610990478087107810354*^-11, 3]
+78   704   ScientificForm[1.5828043510722630756478362*^-13, 4]   ScientificForm[3.7152835226495338333821267*^-13, 3]
+80   722   ScientificForm[8.117312924833967044415171*^-14, 4]   ScientificForm[1.7872251034560460064938384*^-13, 3]
+=== norms and traces of C(p/q) from the conjugate polynomial
+2: degree 2, trace 3 (Binomial[p+q,q] = 3), norm 1
+3: degree 3, trace 4 (Binomial[p+q,q] = 4), norm 2
+4: degree 4, trace 5 (Binomial[p+q,q] = 5), norm 3
+5: degree 5, trace 6 (Binomial[p+q,q] = 6), norm 4
+3/2: degree 6, trace 10 (Binomial[p+q,q] = 10), norm 1
+5/2: degree 15, trace 21 (Binomial[p+q,q] = 21), norm 243
+7/2: degree 28, trace 36 (Binomial[p+q,q] = 36), norm 78125
+4/3: degree 20, trace 35 (Binomial[p+q,q] = 35), norm 1
+5/3: degree 35, trace 56 (Binomial[p+q,q] = 56), norm 32768
+7/3: degree 84, trace 120 (Binomial[p+q,q] = 120), norm 72057594037927936
+5/4: degree 70, trace 126 (Binomial[p+q,q] = 126), norm 1
+7/4: degree 210, trace 330 (Binomial[p+q,q] = 330), norm 11972515182562019788602740026717047105681
+6/5: degree 252, trace 462 (Binomial[p+q,q] = 462), norm 1

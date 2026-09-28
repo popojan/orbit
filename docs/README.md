@@ -1,6 +1,6 @@
 # Documentation Index
 
-**Generated:** 2026-09-22 12:21:04
+**Generated:** 2026-09-28 18:30:06
 
 ## Theorems (Master References)
 
@@ -36,6 +36,7 @@
 - [The Factorial Barrier: Computing $n! \bmod m$](learning/factorial-mod-m-barrier.md)
 - [Finite Abelian Groups Quick Course](learning/finite-abelian-groups-course.md)
 - [Sir William Matthew Flinders Petrie (1853-1942)](learning/flinders-petrie.md)
+- [The Gauss map: where it came from, and what it was for](learning/gauss-map-metric-theory.md)
 - [Two Sequences from $z^z \pm z!$: a Stirling Ratio and a GCD that Collapses to A051696](learning/gcd-zz-factorial-a051696.md)
 - [Generating Functions Quick Course](learning/generating-functions-course.md)
 - [Hölder Conjugates](learning/hoelder-conjugates.md)
@@ -70,16 +71,16 @@
 
 ## Recent Sessions (Last 10)
 
+- [The unit-fraction walk is the lower semiconvergent path: literature, the complementary pair EF(q) ∪ EF(1−q), and a dictionary to digital straight lines for the Beatty ballot theorem](sessions/2026-09-28-one-sided-approximation-literature-dsl/README.md) *()*
+- [Annotated bibliography: one-sided approximation, Egyptian fraction algorithms, digital lines, and the neighbouring applications](sessions/2026-09-28-one-sided-approximation-literature-dsl/literature.md) *()*
+- [2026-09-28 (evening) — The gated item: $q_\mp(\alpha,\varepsilon)$ in closed form per plateau, and the increment of $C$ as an exact family sum](sessions/2026-09-28-local-law-plateaus-family-factor/README.md) *()*
+- [Closed forms for gcd, and exactly what they cost](sessions/2026-09-24-tri-normalization-farey/gcd-closed-forms.md) *()*
+- [The `tri` normalization: Farey neighbours, the CF mirror, and xgcd-free batch Egyptian enumeration](sessions/2026-09-24-tri-normalization-farey/README.md) *()*
 - [2026-09-22 — Irrational slopes: gate-check of the renormalisation idea, and the sharp local law of $C$ at an irrational](sessions/2026-09-22-irrational-slopes-local-law/README.md) *(2026-09-22)*
 - [2026-09-22 — Irreducibility of the kernel polynomial is a theorem (Schinzel); Galois certificates for every slope with $p+q \le 100$; paper revision](sessions/2026-09-22-irreducibility-theorem-paper-revision/README.md) *(2026-09-22)*
 - [Closed form for the conjugates $C_S$, and a proof of "palindromic $\iff p = q+1$" (one direction)](sessions/2026-09-21-cs-closed-form-palindromic/README.md) *(2026-09-22)*
 - [The map α ↦ C(α) seen from outside lattice-path counting](sessions/2026-09-09-c-alpha-map-outside-view/README.md) *(2026-09-09)*
 - [Column representation and the Sparre Andersen formula for C(α)](sessions/2026-09-09-spitzer-column-formula/README.md) *(2026-09-09)*
-- [C(α) at irrational slopes: countability argument and an LLL test (2026-09-09)](sessions/2026-09-09-c-alpha-transcendence/README.md) *(2026-09-09)*
-- [Jump prefactor: exact tilt identity and the q^{-3/2} law (2026-09-09)](sessions/2026-09-09-jump-prefactor-tilt-identity/README.md) *(2026-09-09)*
-- [Lerch ↔ von Mangoldt, and the weight ladder of a Leibniz kernel](sessions/2026-06-23-lerch-vonmangoldt-weight-ladder/README.md) *()*
-- [Convex form of the primorial recurrence: the $(-1)^n$ conjugate](sessions/2026-08-26-convex-recurrence-conjugate/README.md) *()*
-- [Geometric Eratosthenes: what a bouncing-token sieve does and does not tell us](sessions/2026-08-26-geometric-eratosthenes-ca/README.md) *()*
 
 ## Navigation
 
