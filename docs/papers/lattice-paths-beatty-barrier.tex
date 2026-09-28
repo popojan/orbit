@@ -2416,7 +2416,7 @@ $C^-(r^*_-) = C(\alpha) + O(D)$; insert the asymptotic form of
 Theorem~\ref{thm:ballotjump}.
 \end{proof}
 
-\begin{remark}[What the arithmetic of the slope controls]
+\begin{remark}[What the arithmetic of the slope controls]\label{rem:locallaw}
 The whole dependence on $\alpha$ is in the function
 $q_\mp(\varepsilon)$, i.e.\ in the best one-sided rational approximations
 of $\alpha$.
@@ -2442,7 +2442,8 @@ The bounded-type hypothesis cannot be dropped from the strong form: at
 a slope with continued fraction $[1; 2, 4, 81, 534361, \ldots]$ the
 semiconvergents between $3/2$ and $1056/731$ have denominators spaced by
 $q_2 = 9$, the interval contains a whole family of them at once, and the
-increment is $J(r^*)\sum_m \mu^{9m} \approx 3\,J(r^*)$, as observed; on
+increment is the sum of their jumps, about $3.1\,J(r^*)$
+(Proposition~\ref{prop:plateau}); on
 the side of $1056/731$ the same slope shows $q_+(\varepsilon) = 731$ over
 almost six decades of $\varepsilon$, with $\log(1/D)$ constant to
 sixteen digits and a local exponent $\log q_+/\log(1/\varepsilon)$
@@ -2450,6 +2451,104 @@ descending towards $1/4$, the reciprocal of its irrationality exponent,
 while on the other side the semiconvergent staircase makes
 $q_-(\varepsilon) \asymp 1/\varepsilon$ and $C$ smoother than at a
 generic slope.
+\end{remark}
+
+The plateaus of $q_\mp$ and the size of the increment on each of them are
+explicit.
+Let $\alpha = [a_0; a_1, a_2, \ldots] > 1$ be irrational, with convergents
+$p_n/q_n$, $p_{-1}/q_{-1} = 1/0$, and complete quotients
+$\zeta_{n+1} = [a_{n+1}; a_{n+2}, \ldots]$.
+For $n \geq 0$ and $1 \leq m \leq a_{n+1}$ put
+\[
+s_{n,m} = \frac{p_{n-1} + m\,p_n}{q_{n-1} + m\,q_n},
+\qquad
+d_{n,m} = \lvert \alpha - s_{n,m}\rvert
+= \frac{\zeta_{n+1} - m}{(q_n\zeta_{n+1} + q_{n-1})(q_{n-1} + m\,q_n)},
+\]
+so that $s_{n,a_{n+1}} = p_{n+1}/q_{n+1}$; the \emph{family} of level
+$n$ is $s_{n,1}, \ldots, s_{n,a_{n+1}}$, with denominators spaced by
+$q_n$.
+
+\begin{proposition}[Plateaus of the local law]\label{prop:plateau}
+\begin{enumerate}
+\item[(a)] The $s_{n,m}$ with $n$ odd lie below $\alpha$, those with $n$
+even above.
+Together with $a_0$ on the lower side, and ordered by denominator, the
+$s_{n,m}$ on each side are the best approximations of $\alpha$ from that
+side, and $d_{n,m}$ decreases strictly along that order.
+Hence $q_-(\varepsilon) = q_{n-1} + m\,q_n$ exactly for
+$d_{n,m} < \varepsilon \leq d'$, where $n$ is odd and $d'$ is the distance
+of the preceding lower best approximation; likewise $q_+$ with $n$ even.
+\item[(b)] On that plateau, with $q = q_-(\varepsilon)$,
+\[
+C(\alpha) - C(\alpha - \varepsilon)
+\;=\; C(\alpha)\sum_{i=0}^{a_{n+1} - m} b(s_{n,m+i})\,
+\Bigl(1 + O\bigl(\mu(\alpha)^{\,q - q_n}\bigr)\Bigr),
+\]
+with $b$ of Theorem~\ref{thm:ballotjump} and the implied constant
+depending only on $\alpha$; likewise on the right.
+Since $q - q_n = q_{n-1} + (m-1)q_n \to \infty$, the error vanishes as
+$\varepsilon \to 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) The determinant identity $p_nq_{n-1} - p_{n-1}q_n = (-1)^{n-1}$ and
+$\alpha = (p_n\zeta_{n+1} + p_{n-1})/(q_n\zeta_{n+1} + q_{n-1})$ give the
+formula for $d_{n,m}$ and the side of $s_{n,m}$, which is that of
+$p_{n+1}/q_{n+1}$.
+That the semiconvergents on one side are exactly the best one-sided
+approximations is classical \cite{Khinchin1964, Richards1981,
+HanclTurek2019}.
+Let $L$ be the first best lower approximation with $\alpha - L < \varepsilon$.
+If a fraction in $(\alpha - \varepsilon, \alpha)$ had a smaller
+denominator $q'$, the best lower approximation of denominator at most
+$q'$ would be at least as close to $\alpha$, hence inside the interval,
+and would precede $L$; so $q_-(\varepsilon)$ is the denominator of $L$.
+
+(b) By Theorem~\ref{thm:purejump} the increment $D$ is the sum of $J(r)$
+over the rationals $r$ of $I = (\alpha - \varepsilon, \alpha)$.
+Those of the family, $s_{n,m}, \ldots, s_{n,a_{n+1}}$, contribute
+$J(s) = C^-(s)\,b(s)\,(1 + O(\sqrt{q}\,\mu^{q}))$ by
+Theorem~\ref{thm:ballotjump}, and $\lvert C^-(s) - C(\alpha)\rvert \leq D =
+O(\mu^q)$ by Corollary~\ref{cor:locallaw}.
+Every other rational of $I$ has denominator at least $2q - q_n$:
+consecutive members of the family are Farey neighbours, so a fraction
+strictly between them has denominator at least the sum of theirs;
+between $p_{n+1}/q_{n+1}$ and $\alpha$ the smallest denominator is
+$q_{n+1} + q_{n+2} > 2q$; and $I$ meets $(s_{n,m-1}, s_{n,m})$, with
+$s_{n,0} = p_{n-1}/q_{n-1}$, only in fractions of denominator at least
+$(q - q_n) + q$.
+As in the proof of Corollary~\ref{cor:locallaw} these contribute at most
+$\sum_{q' \geq 2q - q_n}(\varepsilon q' + 1)\,B\,q'^{-3/2}
+\mu(\alpha - \varepsilon)^{q'}$, which is $J(s_{n,m})\,
+O(\mu(\alpha)^{q - q_n})$ because $q\varepsilon$ is bounded.
+\end{proof}
+
+\begin{remark}[The family factor, and a rational normalization]
+The factor $\sum_i b(s_{n,m+i})/b(s_{n,m}) =
+\sum_i \mu^{iq_n}\bigl(q/(q + iq_n)\bigr)^{3/2}(1 + O(1/q))$ is the bounded
+factor of Remark~\ref{rem:locallaw}: it lies between $1$ and
+$1/(1-\mu^{q_n})$, is largest at the head of a family and decays to $1$
+at the convergent that closes it, and is invisible once $\mu^{q_n}$ is
+small, which for bounded type happens at every level.
+At the slope $[1; 2, 4, 81, 534361, \ldots]$ it runs from $3.07$ through
+$3.11$ down to $1$ across the family of step $9$; the plain geometric
+value $1/(1 - \mu^9) = 3.26$ overshoots because the prefactor
+$q^{-3/2}$ changes by a factor two along the family.
+The prefactor-free statement~(b) is also a rationality statement:
+$b(r) = \binom{p+q-1}{p}\,2^{-(p+q)}/q$ is rational, so the normalized
+rise $\bigl(C(\alpha) - C(\alpha - \varepsilon)\bigr)/C(\alpha)$ of a
+plateau is a finite sum of rationals up to a relative error
+$O(\mu^{q - q_n})$, although $C(\alpha)$ itself is transcendental at all
+but countably many slopes (Corollary~\ref{cor:countable}).
+Numerically the relative error is about $\tfrac12\mu^{q - q_n}$:
+$4.5\cdot 10^{-3}$ at $q = 31$ on $[1; 1, 30, 1, 1, \ldots]$, and
+between $5\cdot 10^{-9}$ and $8\cdot 10^{-14}$ for $q$ from $443$ to
+$722$ at the slope above.
+The Orbit paclet function \texttt{BeattyBarrierPlateau} returns the
+plateau, the family and the rational sum for a given $\alpha$ and
+$\varepsilon$.
 \end{remark}
 
 \subsection{The pure-jump structure}

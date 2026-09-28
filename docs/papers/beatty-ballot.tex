@@ -311,6 +311,15 @@ Krattenthaler's survey~\cite{Krattenthaler2015} notes that clean formulas for no
 Our result shows that the Beatty staircase $\floor{x/\alpha}$ --- a non-linear, number-theoretically structured boundary --- produces the \emph{same} ballot numbers, but only at positions determined by the continued fraction of $\alpha$.
 \end{remark}
 
+\begin{remark}[Digital straight lines]
+The points $(x, S(x))$ are the floor digitisation of the line of slope $1/\alpha$, the object of the arithmetic theory of digital straight lines \cite{DebledReveilles1995}.
+A direct hit ($p/q > \alpha$, $S(p) = q$) is a record minimum of the fractional part $\{x/\alpha\}$, a point where the staircase comes closer to the line than ever before; a shadow hit ($p/q < \alpha$, $S(p) = q - 1$) is a record maximum.
+In digital-geometry terms the two cases are the upper and the lower leaning points of the digitised line.
+The incremental recognition algorithm of Debled-Rennesson and Reveill\`es~\cite{DebledReveilles1995}, run along $x = 0, 1, 2, \ldots$, changes its characteristic slope exactly at the direct hits, each time to $q/p$, and registers every shadow hit as a lower leaning point without changing the slope; we checked this for $\alpha \in \{\varphi, \sqrt2, e, \pi, \sqrt3 + 1, e^2\}$ and $x \leq 3000$.
+The successive slopes descend the Stern--Brocot tree, as de~Vieilleville and Lachaud showed for the recogniser in general~\cite{deVieillevilleLachaud2006}.
+The direct/shadow asymmetry of Theorem~\ref{thm:main} is therefore the upper/lower asymmetry of a one-sided digitisation, and the ballot number $\binom{p+q-1}{q}/p$ is a counting invariant attached to each leaning point.
+\end{remark}
+
 %----------------------------------------------------------------------
 \section*{Acknowledgments}
 %----------------------------------------------------------------------
