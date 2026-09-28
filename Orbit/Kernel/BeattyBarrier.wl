@@ -614,7 +614,8 @@ BeattyBarrierPlateau[alpha_?NumericQ, eps_?NumericQ, OptionsPattern[]] /; TrueQ[
     If[InexactNumberQ[alpha], Message[BeattyBarrierPlateau::inexact, alpha]; Return[$Failed]];
     If[Element[alpha, Rationals] === True, Message[BeattyBarrierPlateau::rat, alpha]; Return[$Failed]];
     (* Rationalize[x, dx] is not a substitute for the search below: it returns convergents of x
-       and misses semiconvergents, e.g. Rationalize[Pi, 1/10] = 22/7 although 16/5 is closer *)
+       and misses semiconvergents, e.g. Rationalize[Pi, 1/10] = 22/7 although 16/5 also lies within
+       1/10 and has a smaller denominator; the local law needs the smallest denominator, not the closest *)
     side = Sign[eps]; e = Abs[Rationalize[eps, 0]];
     prec = wp + 20 + Ceiling[2 Log10[1/e]];
     Block[{$MaxExtraPrecision = 2 prec + 100},
