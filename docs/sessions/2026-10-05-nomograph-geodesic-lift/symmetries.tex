@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\Cn}{C_n}
+\newcommand{\Sr}{S_r}
+
+\title{The square-root nomograph: real points, limit points\\ and the symmetries between them}
+\author{Notes for Jan Popelka}
+\date{5 October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The nomograph point \texttt{sol[m, n]} is the intersection of two circles: the $n$-circle $\Cn$ through $-1$ and $n$, and the circle $\Sr$ of radius $r=n^m$ about the origin. Everything below comes from three facts. The common chord of the two circles is the vertical line $x=X$, Pythagoras gives $Y^2=r^2-X^2$, and when the circles do not meet, the same chord still determines a pair of real \emph{limit points} on the $x$-axis. Four symmetries act on the pair $(n,m)$. In the logarithmic chart $(\xi,\eta)=(\log r,\log n)$ they are reflections and a scaling. The worked example $r^2=7$ explains the polynomials $-x$ and $2x^2+3x+2$, and why $2\cdot 7^2+3\cdot7+2=11^2$ is a coincidence.
+\end{abstract}
+
+\section{The construction}
+
+\begin{align}
+\Cn &:\quad x^2+y^2-(n-1)\,x-n=0 && \text{(centre $\tfrac{n-1}{2}$, radius $\tfrac{n+1}{2}$, through $-1$ and $n$)},\\
+\Sr &:\quad x^2+y^2-r^2=0, && r=n^m .
+\end{align}
+Subtracting the two equations eliminates $x^2+y^2$ and leaves the \textbf{common chord} (radical axis)
+\begin{equation}\label{eq:X}
+x=X,\qquad X=\frac{r^2-n}{n-1}.
+\end{equation}
+On this line $\Sr$ gives
+\begin{equation}\label{eq:Y}
+Y^2=r^2-X^2=\frac{(n^2-r^2)(r^2-1)}{(n-1)^2},
+\end{equation}
+and \texttt{sol[m, n]} $=\{(X,-Y),(X,Y)\}$. This is the original formula of the 2023 notebook.
+
+\paragraph{When are the points real?} For $n>1$, $Y^2>0$ exactly when $1<r<n$, i.e.\ $0<m<1$. The two boundary cases are tangencies:
+\begin{itemize}
+\item $m=0$ ($r=1$): $\Sr$ is the unit circle and touches $\Cn$ at the dipole point $-1$;
+\item $m=1$ ($r=n$): $\Sr$ touches $\Cn$ at the far point $n$.
+\end{itemize}
+
+\paragraph{When they are not real: limit points.} If $X^2>r^2$, the circles are disjoint, but the chord $x=X$ still exists. There is a unique pair of points $L_1,L_2$ on the $x$-axis that are \emph{inverse with respect to both circles} (the Poncelet limit points of the pencil the two circles span):
+\begin{equation}\label{eq:L}
+L_{1,2}=X\mp\sqrt{X^2-r^2},\qquad L_1L_2=r^2,\qquad \bigl(L_1-\tfrac{n-1}{2}\bigr)\bigl(L_2-\tfrac{n-1}{2}\bigr)=\bigl(\tfrac{n+1}{2}\bigr)^2 .
+\end{equation}
+\begin{remark}
+In both cases the two numbers are the roots of $\zeta^2-2X\zeta+r^2=0$. For real points the roots are $X\pm iY$ (the point and its mirror image). For limit points they are $L_1,L_2$. This is the only place where complex numbers simplify anything, and nothing below depends on it.
+\end{remark}
+
+\paragraph{The quantity in \texttt{los}.} Your \texttt{Times @@ (Total /@ sol[...])} is $(X+Y)(X-Y)$. By Pythagoras,
+\begin{equation}\label{eq:Q}
+\boxed{\;Q(n,m)=X^2-Y^2=2X^2-r^2\;}
+=\begin{cases} r^2\cos 2\theta, & \text{real point } (X,Y)=r(\cos\theta,\sin\theta),\\[2pt]
+\tfrac12\bigl(L_1^2+L_2^2\bigr), & \text{limit points.}\end{cases}
+\end{equation}
+$Q$ depends only on the chord position $X$ and on $r^2$.
+
+\section{The worked example $r^2=7$}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/symmetries-cartesian.png}\\[4pt]
+\includegraphics[width=0.44\textwidth]{figures/symmetries-zoom.png}\hfill
+\includegraphics[width=0.48\textwidth]{figures/symmetries-logchart.png}
+\caption{Top: $\Sr$ with $r=\sqrt7$ (dashed), $C_7$ and $C_{1/7}$ (solid), unit circle (grey). $C_7$ meets $\Sr$ on the chord $x=0$ at $(0,\pm\sqrt7)$. $C_{1/7}$ does not meet it; its chord is $x=-8$ and the limit points are $L_{1,2}=-8\mp\sqrt{57}$ (open circles). The two chords are mirror images about $x=-4$. Bottom left: zoom near the dipole point $-1$. Bottom right: the log chart. Real points fill the shaded sector $0<\xi/\eta<1$. The pairing $\eta\to-\eta$ moves \texttt{sol[1/2, 7]} out of the sector; inversion $(\xi,\eta)\to(-\xi,-\eta)$ keeps it inside.}
+\label{fig:seven}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+ & $(n,m)$ & chord $X$ & points & $Q=2X^2-r^2$\\
+\midrule
+\texttt{sol[1/2, 7]} & $(7,\tfrac12)$ & $0$ & $(0,\pm\sqrt7)$, real & $-7$\\
+\texttt{sol[-1/2, 1/7]} & $(\tfrac17,-\tfrac12)$ & $-8$ & $L_{1,2}=-8\mp\sqrt{57}$ & $121$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a general $x$ (with $r^2=x$ in both rows) the same two rows give your two polynomials:
+\begin{equation}
+Q_+(x)=Q\bigl(x,\tfrac12\bigr)=-x,\qquad
+Q_-(x)=Q\bigl(\tfrac1x,-\tfrac12\bigr)=2(1+x)^2-x=2x^2+3x+2 .
+\end{equation}
+The chord of the first sits at $X=0$ and the chord of the second at $X=-(1+x)$.
+
+\section{The symmetries}
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{llllll}
+\toprule
+ & map on $(n,m)$ & $r$ & chord $X$ & $Q$ & log chart $(\xi,\eta)$\\
+\midrule
+$S_0$ & mirror $y\to-y$ & $r$ & $X$ & $Q$ & identity\\
+$S_1$ & $(1/n,\;m)$ & $1/r$ & $X/r^2$ & $Q/r^4$ & $(-\xi,-\eta)$\\
+$S_2$ & $(1/n,\;-m)$ & $r$ & $-(1+r^2)-X$ & $2X'^2-r^2$ & $(\xi,-\eta)$\\
+$S_1S_2$ & $(n,\;-m)$ & $1/r$ & see text & & $(-\xi,\eta)$\\
+$T$ & $(\sqrt n,\;2m)$ & $r$ & changes & & $(\xi,\eta/2)$\\
+\bottomrule
+\end{tabular}
+\caption{Symmetries of the construction. All entries were verified symbolically.}
+\label{tab:sym}
+\end{table}
+
+\paragraph{$S_0$: mirror in the $x$-axis.} It swaps the two points of \texttt{sol}. $Q$ is the product over the pair and is therefore invariant.
+
+\paragraph{$S_1$: inversion in the unit circle, $z\mapsto z/|z|^2$.} It fixes $-1$ and sends $n\mapsto 1/n$, so $\Cn\mapsto C_{1/n}$. It sends $\Sr\mapsto S_{1/r}$ and leaves $m$ unchanged. Lengths along the axis near radius $r$ shrink by $1/r^2$:
+\begin{equation}
+X\!\left(\tfrac1n,\tfrac1{r^2}\right)=\frac{X(n,r^2)}{r^2},\qquad Q\mapsto \frac{Q}{r^4}.
+\end{equation}
+\begin{proposition}[palindromic polynomials]
+With $r^2=x$, $S_1$ gives $x^2\,Q_\pm(1/x)=Q_\pm(x)$. Both $-x$ and $2x^2+3x+2$ are palindromic. Your identity
+\[
+Q_-(1/t)=\frac{Q_+(1/t)\,Q_-(t)}{Q_+(t)}
+\]
+says exactly that both transform by the same factor $1/t^2$ under the inversion.
+\end{proposition}
+$S_1$ keeps real points real. In the log chart it is the point reflection through the origin.
+
+\paragraph{$S_2$: the pairing $(n,m)\mapsto(1/n,-m)$, i.e.\ $(1/7)^{-1/2}=7^{1/2}$.} It keeps $r$, so both configurations use the \emph{same} circle $\Sr$, while the $n$-circle is replaced by $C_{1/n}$. From \eqref{eq:X},
+\begin{equation}\label{eq:mirror}
+\boxed{\;X(n)+X(1/n)=-(1+r^2)\;}
+\end{equation}
+so the chord is reflected about the line $x=-\tfrac{1+r^2}{2}$. That line has its own meaning: it is the radical axis of $\Sr$ and the \emph{point circle} at the dipole $-1$ (the locus where $|z|^2-r^2=|z+1|^2$). For $r^2=7$: $0\leftrightarrow-8$ about $-4$. In the log chart $S_2$ is $\eta\to-\eta$. It swaps the real sector with the limit-point region, which is why the two \texttt{sol} calls look so different. In polynomials:
+\begin{equation}
+Q_-(x)-Q_+(x)=2(1+x)^2 ,
+\end{equation}
+which is just $2X^2$ evaluated at the reflected chord $X=-(1+x)$.
+
+\paragraph{$S_1S_2$: $(n,m)\mapsto(n,-m)$.} Same $n$-circle, radius $r\mapsto1/r$. From \eqref{eq:X}: $X(n,r^2)+r^2X(n,1/r^2)=-(1+r^2)$. In the log chart it is $\xi\to-\xi$.
+
+\paragraph{$T$: base substitution $n\mapsto\sqrt n$, $m\mapsto 2m$.} It keeps $r$ ($n^m=(\sqrt n)^{2m}$) and maps the isoline $C_m$ onto $C_{2m}$. In the log chart it is the scaling $\eta\to\eta/2$. It contains no geometry beyond the dyadic compass construction of $n^{k/2^j}$.
+
+\paragraph{Summary in the log chart.} All four maps are linear maps of the $(\xi,\eta)$-plane: the reflections in the two axes, their product, and the scaling of $\eta$. The real points form the sector $0<\xi/\eta<1$, bounded by the two tangency lines $m=0$ and $m=1$. Only $S_1$ (and trivially $S_0$) preserves this sector.
+
+\section{The sevens and elevens}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{4.6cm}p{10.2cm}}
+\toprule
+occurrence & origin\\
+\midrule
+Khufu: $h/b=7/11$, $D=77$, $351^2-77\cdot40^2=1$ & $7$ palms per royal cubit; seked $5\tfrac12$ palms gives $h/b=7/(2\cdot5\tfrac12)=7/11$.\\
+Ibi: $40\cdot60+1=2401=7^4$ & Pell hit at $D=6$; round base $60$ (survey, $p=0.18$ for one non-Khufu hit).\\
+$7/11$ near $0.636$ & Convergent of both $2/\pi$ and $\sqrt\varphi/2$: the simplest fraction there.\\
+Bases $7$ and $11$ in the 2023 notebook & Chosen examples (grid lines at $7,11,\sqrt7,\sqrt{11}$). The same notebook ends with the Giza list (Khufu $280/440$): one author, one attention.\\
+Discriminant $-7$ of $2x^2+3x+2$ & $3^2-4\cdot2\cdot2$, forced by $Q_-=2(1+x)^2-x$: the $2$ comes from \eqref{eq:Q}, the $1+x$ from the dipole at $-1$. Independent of the base.\\
+$Q_-(7)=121=11^2$ & Pell: $8\,Q_-(x)=(4x+3)^2+7$, so $(4x+3)^2-8y^2=-7$. Integer solutions $x\le10^6$: $2,7,94,263,3218,8959,109342,304367$ (two classes, unit $3+\sqrt8$). Among bases $1,\dots,20$ two hits, so a random small base hits with odds of about $10\%$. Base $11$ gives $277$, not a square.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Assessment.} There are six occurrences with four independent sources: an Egyptian unit (7 palms), approximation theory (the convergent $7/11$), the author's choice of examples, and two arithmetic accidents of a polynomial whose coefficients are fixed by the construction. No mechanism links them. The Pell equations involved are different: $D=77$ for Khufu, $D=8$ (norm $-7$) here. None of this touches the factual errata of the pyramid survey (swapped Khafre/Menkaure ratios, derived angles quoted as measured, shaft slope vs.\ $h/b$). The $11^2$ is a coincidence with roughly one-in-ten prior odds.
+
+\end{document}

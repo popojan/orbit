@@ -1,7 +1,24 @@
 # Mathematical Explorations - Status Tracker
 
 **Repository:** popojan/orbit
-**Last Updated:** September 28, 2026
+**Last Updated:** October 5, 2026
+
+---
+
+## October 5, 2026: geodesic lift of the square-root nomograph — banked surface, valley along the y-axis
+
+### Status
+🔬 NUMERICALLY VERIFIED (formulas) + ✅ local existence (Cauchy–Kowalevski); global existence ⏸️ OPEN. Session `sessions/2026-10-05-nomograph-geodesic-lift/`. Jan: a third coordinate $Z$ making the $m$-isolines $C_m$ "straight" (geodesics) in 3D while projecting to the existing drawing; possible in $-1<x<0$?
+
+### Summary
+1. Literal 3D lines impossible (projections of lines are lines; $C_m$ straight only for $m=\tfrac12,1$).
+2. Geodesic condition for a lifted plane curve: $Z_\nu Z_{ss}=-\kappa(1+Z_s^2)$ (banked curve). For $C_m$ it is an evolution equation in $m$, forward-parabolic toward the $y$-axis from both sides, degenerate on it; no $C_m$ has an inflection; the $y$-axis is forced to be a valley/ridge ($Z_x=0$).
+3. Local solutions exist everywhere incl. the strip (two free functions). Orthogonality to the lifted $n$-circles is impossible (overdetermined). Orthogonality to the lifted unit circle is compatible: the $C_m$ leave it radially (exact), so the lifts start horizontally and one free function (height profile of the start circle) remains.
+4. Unit circle as a level curve: impossible for a smooth graph at any height ($\kappa_0(m)=(2m-1)\sqrt{1-m}/(6m^{3/2})\ne0$); formally possible with a vertical rim, leading profile forced to $Z-c\simeq K e^{-1/(4m)}\sqrt{\log n}$, one constant per further order; homogeneous modes $m^{-k(k-1)/3}e^{-k(2k+1)/(12m)}$; convergence to order 23 inconclusive (root test still rising), usable for $w\lesssim1$. Companion note `symmetries.tex`: real vs limit points, symmetries $S_1$ (inversion, palindromic $2x^2+3x+2$), $S_2$ ($(n,m)\to(1/n,-m)$, chord reflected about $x=-(1+r^2)/2$), 7/11 occurrences assessed as coincidence.
+5. Side: the 2026-05-29 "monopole/dipole elsewhere" direction rejected under today's gate check (on-axis = affine reparametrisation of $n$, off-axis destroys the straight $m=\tfrac12$ line). Recursive base substitution $n\to\sqrt n$ = the map $T(C_m)=C_{2m}$, linear $\eta\mapsto\eta/2$ in the log chart; only the known dyadic construction, no new geometry.
+
+### Open
+Global existence on the whole strip (method-of-lines march loses $Z_{ss}>0$ at the far boundary — artefact or obstruction undecided); whether global regularity pins the remaining free function.
 
 ---
 
