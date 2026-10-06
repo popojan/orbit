@@ -440,6 +440,53 @@ written $1-\zeta$, here it is the pencil coordinate of the period-$p$ member. Ch
 the minimal polynomials of $\tau$ and of $2\cos(\pi/p)+2$ are Eisenstein for every prime
 $3\le p\le31$, and $U_k(2,1+\tau)\equiv k$ for $p=7$, $k\le14$.
 
+The same statement holds point by point.
+
+\label[corpgon]
+\cor [(the $p$-gon reduces to the naturals)]
+On the member $\eps g^2=\tau$ the orbit of the step is
+$$
+m_k={\tan(k\pi/p)\over\sqrt\eps}=g\,{\tan(k\pi/p)\over\tan(\pi/p)},\qquad k=0,\dots,p-1,
+$$
+the $p$ points with $(1+m\,i)^p$ real, i.e. the $p$-torsion of the member; for $\eps=1$,
+$g=\tan(\pi/p)$ they are the vertices of the regular $p$-gon. For $g=1$ one has
+$K(i)=\Q(\zeta)$ and $(1+m_ki)/(1-m_ki)=\zeta^k$, so the torsion is $\mu_p$ itself. Each
+$m_k$ lies in $K$, and
+$$
+m_k\equiv k\,g\pmod{\pid}.
+$$
+Modulo $\pid$ the $p$-gon is the counting orbit $0,g,2g,\dots$ on the parabola.
+\endcor
+
+\proof
+Write $t=\tan(\pi/p)$. The imaginary and the real part of $(1+it)^k$ are $t\,N_k(t^2)$ and
+$D_k(t^2)$ with
+$$
+N_k(x)=\sum_{j\ {\rm odd}}{k\choose j}(-1)^{(j-1)/2}x^{(j-1)/2},\qquad
+D_k(x)=\sum_{j\ {\rm even}}{k\choose j}(-1)^{j/2}x^{j/2},
+$$
+so $\tan(k\pi/p)/\tan(\pi/p)=N_k(\tau)/D_k(\tau)\in K$. Since $N_k(0)=k$, $D_k(0)=1$ and
+$\tau\in\pid$, the quotient is $\equiv k$ modulo $\pid$. With $i^2=-\tau$ the element
+$i\tan(\pi/p)^{-1}$ squares to $-1$, so $K(i)=K(\sqrt{-1}\tan(\pi/p))=\Q(\zeta)$, and
+$(1+m_ki)/(1-m_ki)=(1+m_ki)^2/(1+\tau m_k^2)=\cos(2k\pi/p)+\sqrt{-1}\sin(2k\pi/p)$.
+\endproof
+
+Checked: $N_k-kD_k$ is divisible by $x$ for $p\le31$; the field norm of
+$\tan(k\pi/p)/\tan(\pi/p)-k$ is divisible by $p$ for $p\le17$ (for $p=5$ the three
+values are $2+\sqrt5$, $-2-\sqrt5$, $-1$); the symbolic orbit of $g=1$ on $\eps=\tau_7$ has
+$m_k-k$ of norms $0,-7,-56,203,56,7$.
+
+The corollary is the point-level form of Proposition~\ref[propuni]. On the elliptic side
+the $p$-torsion is $\mu_p$, the kernel of Kummer theory; on the parabola in characteristic
+$p$ the counting orbit is $\F_p\subset\G_a$, the kernel of $x\mapsto x^p-x$ of
+Artin--Schreier theory. Group schemes over the ring of integers of a $p$-adic field whose
+generic fibre is $\G_m$ and whose special fibre is $\G_a$, with the Kummer isogeny
+degenerating to the Artin--Schreier isogeny, are the subject of Waterhouse, {\it A unified
+Kummer--Artin--Schreier sequence\/} (Math.\ Ann.\ 277, 1987) and Sekiguchi, Oort and Suwa,
+{\it On the deformation of Artin--Schreier to Kummer\/} (Ann.\ Sci.\ ENS 22, 1989). The
+pencil is an elementary model of the same degeneration for the norm-one torus of
+$\Q(\zeta)/K$, with $\tan^2(\pi/p)$ in the role of the uniformiser $\zeta-1$.
+
 \medskip
 Two smaller consequences of the same coordinate.
 
@@ -511,6 +558,9 @@ the group of a conic over a finite field: the non-split and the split Cartan tor
 $SL_2(\F_p)$ and the additive group (Lemmermeyer, ``Conics, a poor man's elliptic curves'') \cr
 $\tan^2(\pi/p)$ generates $\pid$ &
 total ramification of $p$ in $\Q(\zeta_p)$; the usual uniformiser is $1-\zeta_p$ \cr
+$p$-gon $\to$ counting orbit modulo $\pid$ &
+$\mu_p$ degenerating to $\Z/p$: deformation of Artin--Schreier to Kummer
+(Waterhouse 1987; Sekiguchi--Oort--Suwa 1989) \cr
 Pell on $\eps=-D$ &
 Brahmagupta composition as the chord law on $x^2-Dy^2=1$ \cr
 \crl
@@ -530,7 +580,15 @@ Section~\ref[modp] reads the mod-$p$ results of the April session in the same pi
 The three rules for the period become one count of points at infinity, and the question
 left open there, whether the parabolic and the elliptic mechanism for period $p$ are
 related, is answered by the ramification of $p$: the period-$p$ members are the parabola
-modulo the prime above $p$. The Wagstaff period halving is not reinterpreted.
+modulo the prime above $p$, and point by point the regular $p$-gon of torsion points is
+the counting orbit (Corollary~\ref[corpgon]). The naturals modulo $p$ are the reduction of
+the $p$-gon. This is where the unification of complex, dual and split-complex numbers
+stops being cosmetic: over $\R$ the three algebras are three isomorphism classes and
+$\eps$ is a scale, over an arithmetic base the pencil is the degeneration of a torus to
+$\G_a$ with $\mu_p$ going to $\Z/p$, which is known theory. The Wagstaff period halving is
+not reinterpreted: in the pencil's normalisation the Wagstaff number acquires the factor
+$p^{(p-1)/2}$ and is always composite, so the integer scale of the April notes is the right
+one for that question.
 
 \medskip
 {\typoscale[850/850]\DarkGrey
@@ -544,6 +602,7 @@ modulo the prime above $p$. The Wagstaff period halving is not reinterpreted.
   configurations, no exception.
 * \code{scripts/pencil-mod-p.wl}: Proposition~\ref[propfp] on 579 random $(\eps,g,p)$;
   Proposition~\ref[propuni] (Eisenstein polynomials for $p\le31$, $U_k\equiv k$ for $p=7$);
+  Corollary~\ref[corpgon] (polynomial identity $p\le31$, norms $p\le17$, symbolic orbit $p=7$);
   Proposition~\ref[proppell] for seven values of $D$; the scan of Corollary~\ref[corcryst].
 * \code{scripts/pencil-figure.wl}: Figure~\ref[figpencil].
 \enditems

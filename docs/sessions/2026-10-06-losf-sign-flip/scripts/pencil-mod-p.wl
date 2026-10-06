@@ -38,6 +38,22 @@ Do[With[{sol = fund[d]}, With[{g = sol[[2]]/sol[[1]], e = -d},
   {d, {2, 3, 5, 6, 7, 13, 61}}];
 Print["H12 eps=-2, g=1 (norm -1 unit 1+sqrt2): (p_k,q_k) = ", NestList[step[-2, 1], {1, 0}, 7], " (A001333, A000129)"];
 
+(* H14: the p-torsion of the period-p member reduces to the counting orbit: tan(k pi/p)/tan(pi/p) == k mod the prime above p *)
+Nk[k_, x_] := Sum[Binomial[k, j] (-1)^((j - 1)/2) x^((j - 1)/2), {j, 1, k, 2}];
+Dk[k_, x_] := Sum[Binomial[k, j] (-1)^(j/2) x^(j/2), {j, 0, k, 2}];
+Print["H14 (a) N_k(x) - k D_k(x) divisible by x for all k < p, p <= 31: ",
+  AllTrue[Prime[Range[2, 11]], With[{p = #}, AllTrue[Range[1, p - 1], PolynomialMod[Nk[#, x] - # Dk[#, x], x] === 0 &]] &],
+  "; r_k = N_k(tau)/D_k(tau) check at p=7, k=1..6: ", Table[FullSimplify[Nk[k, Tan[Pi/7]^2]/Dk[k, Tan[Pi/7]^2] - Tan[k Pi/7]/Tan[Pi/7]], {k, 1, 6}]];
+rk[k_, jp_, p_] := Tan[k jp Pi/p]/Tan[jp Pi/p];  (* conjugate under cos(pi/p) -> cos(jp pi/p), jp odd *)
+normDiff[k_, p_] := Round[N[Product[rk[k, jp, p] - k, {jp, 1, p - 2, 2}], 60]];
+Print["H14 (b) {p, all field norms of r_k - k divisible by p, norms for k=2,3}: ",
+  Table[{p, AllTrue[Range[2, p - 1], Divisible[normDiff[#, p], p] &], normDiff[2, p], normDiff[3, p]}, {p, {5, 7, 11, 13, 17}}]];
+Print["H14 (b) p=5 explicit r_2, r_3, r_4: ", RootReduce /@ {rk[2, 1, 5], rk[3, 1, 5], rk[4, 1, 5]}, " = 2, 3, 4 mod sqrt5"];
+orbitAlg[e_, g_, n_] := NestList[RootReduce[(# + g)/(1 - e # g)] &, 0, n];
+Print["H14 (c) p=7, g=1, eps=tan^2(pi/7): orbit m_k, and constant terms of MinimalPolynomial[m_k - k] (norms, all divisible by 7): ",
+  With[{orb = orbitAlg[Tan[Pi/7]^2, 1, 6]}, {orb === (RootReduce[Tan[# Pi/7]/Tan[Pi/7]] & /@ Range[0, 6]),
+    Table[With[{c = MinimalPolynomial[orb[[k + 1]] - k, x] /. x -> 0}, {c, Divisible[c, 7]}], {k, 1, 6}]}]];
+
 (* H13: rational eps g^2 with a periodic projective orbit *)
 Print["H13 rational eps g^2 = r/s, r,s<=12, with q_k = 0 for some 0<k<=60, and the first such k: ",
   Map[{#, First@FirstPosition[Rest@lucasU[2, 1 + #, 60], 0]} &,
