@@ -1,7 +1,22 @@
 # Mathematical Explorations - Status Tracker
 
 **Repository:** popojan/orbit
-**Last Updated:** October 5, 2026
+**Last Updated:** October 6, 2026
+
+---
+
+## October 6, 2026: iterating 1+x² and 4(1+x²) = losf(x)+losf(−x) — Aho–Sloane form; the sign flip has no nomograph role
+
+### Status
+🔬 NUMERICALLY VERIFIED (closed forms) + ❌/✅ pre-registered hypotheses. Session `sessions/2026-10-06-losf-sign-flip/`.
+
+### Summary
+1. $a_{n+1}=1+a_n^2$, $a_0=0$ (A003095): $a_n=\lfloor k^{2^{n-1}}\rfloor$, $k=1.502836801\ldots$ (Aho–Sloane; $\sqrt k$ = A076949). The map $4(1+y^2)$ is $z\mapsto z^2+16$ under $z=4y$: $y_n=\lfloor K^{2^n}/4\rfloor$, $K=4.061196142\ldots$. No elementary form ($z^2+c$ is integrable only for $c=0,-2$). The nomograph symmetry $S_1$ does not commute with the map.
+2. $x\to-x$ turns $S_r$ into an imaginary circle, so no point map realises it. $\mathrm{losf}(-x)$ is realised by a real configuration only for $x>3/2$, through the second root of the parabola $Q(n,-\tfrac12)=\mathrm{losf}(1/n)$. No single configuration gives $\lambda(1+x^2)$.
+3. The match of $\{7/8,\,3/2-7/8=5/8\}$ (losf minimum and reflection constant) with the CircFunctions offsets $\{7/4,5/4\}$ is a coincidence. A menu of simple combinations hits this pair exactly for 8 % of random parabolas and mod 2 for 64 %, the same rate as any other pair of odd quarters.
+4. Geometry of the pairing: lifted to the saddle $z=x^2-y^2$, $Q$ is the midpoint height of the `sol` pair. Flip ∘ axis reflection is a translation by $3/2$. With the conic as Cayley–Klein absolute, a product of two involutions is a rotation about the pole of the line through their centres. That rotation is elliptic (Circ), parabolic (losf: pole on the parabola at infinity) or hyperbolic. Checked in 3758/3758 random cases; classical.
+5. Link to 2026-04-04: the conics tangent to the successor line at $P$ form one pencil containing a parabola, hyperbolas, the parallel line pair $Y(1+2aR+aY)=0$ (the line is a component) and ellipses including the circle. That is all three types in one family (classical pencil theory). Jan's `trip` parametrisation is exactly translation invariant but not similarity invariant (the coupling $u\leftrightarrow2\pi/u$ fixes a unit). Its circle point is rational only at quarter turns (Niven), and at integer $t$ it sits at $P$.
+6. Successor on the pencil (`pencil-successor.md`): the slope from $P$ gives one rational coordinate for all members, with law $(m_1+m_2)/(1-\varepsilon m_1m_2)$, $\varepsilon=s/(s-a)$ (parabola 0, circle 1, hyperbolas <0). The successor $(1+g i_\varepsilon)^k$ has $q_k=g\,U_k(2,1+\varepsilon g^2)$ (Lucas), so the regime is the member type. Counting lives on the parabola; the successor line is the degenerate member, where the law collapses. Classical ingredients (Yaglom, Inönü–Wigner); the assembly is the session's contribution.
 
 ---
 

@@ -1,6 +1,6 @@
 # Documentation Index
 
-**Generated:** 2026-09-28 18:30:06
+**Generated:** 2026-10-06 10:59:23
 
 ## Theorems (Master References)
 
@@ -58,6 +58,8 @@
 - [Counting Primes Without Listing Them: the Meissel–Lehmer Method](learning/prime-counting-meissel-lehmer.md)
 - [Primorial fractional part: Wilson decomposition](learning/primorial-fractional-wilson-decomposition.md)
 - [RH in Orbit Language: Working Notes](learning/rh-orbit-intuition.md)
+- [The Rogers–Ramanujan Continued Fraction at $q = e^{-2\pi}$](learning/rogers-ramanujan-golden-value.md)
+- [Seked, Cubit and Pyramid Slopes: What Is Attested, What Is Interpretation](learning/seked-cubit-pyramid-slopes.md)
 - [Semiconvergents vs Full Convergents: Sturmian Transposition View](learning/semiconvergent-vs-convergent-sturmian.md)
 - [Claude Shannon and Information Theory](learning/shannon-information-theory.md)
 - [六十心 (Liù Shí Xīn) — The Sixty Minds](learning/sixty-minds-buddhism.md)
@@ -71,16 +73,16 @@
 
 ## Recent Sessions (Last 10)
 
-- [The unit-fraction walk is the lower semiconvergent path: literature, the complementary pair EF(q) ∪ EF(1−q), and a dictionary to digital straight lines for the Beatty ballot theorem](sessions/2026-09-28-one-sided-approximation-literature-dsl/README.md) *()*
-- [Annotated bibliography: one-sided approximation, Egyptian fraction algorithms, digital lines, and the neighbouring applications](sessions/2026-09-28-one-sided-approximation-literature-dsl/literature.md) *()*
-- [2026-09-28 (evening) — The gated item: $q_\mp(\alpha,\varepsilon)$ in closed form per plateau, and the increment of $C$ as an exact family sum](sessions/2026-09-28-local-law-plateaus-family-factor/README.md) *()*
-- [Closed forms for gcd, and exactly what they cost](sessions/2026-09-24-tri-normalization-farey/gcd-closed-forms.md) *()*
-- [The `tri` normalization: Farey neighbours, the CF mirror, and xgcd-free batch Egyptian enumeration](sessions/2026-09-24-tri-normalization-farey/README.md) *()*
-- [2026-09-22 — Irrational slopes: gate-check of the renormalisation idea, and the sharp local law of $C$ at an irrational](sessions/2026-09-22-irrational-slopes-local-law/README.md) *(2026-09-22)*
-- [2026-09-22 — Irreducibility of the kernel polynomial is a theorem (Schinzel); Galois certificates for every slope with $p+q \le 100$; paper revision](sessions/2026-09-22-irreducibility-theorem-paper-revision/README.md) *(2026-09-22)*
-- [Closed form for the conjugates $C_S$, and a proof of "palindromic $\iff p = q+1$" (one direction)](sessions/2026-09-21-cs-closed-form-palindromic/README.md) *(2026-09-22)*
-- [The map α ↦ C(α) seen from outside lattice-path counting](sessions/2026-09-09-c-alpha-map-outside-view/README.md) *(2026-09-09)*
-- [Column representation and the Sparre Andersen formula for C(α)](sessions/2026-09-09-spitzer-column-formula/README.md) *(2026-09-09)*
+- [Successor Orbit as Ellipse Projection](sessions/2026-04-04-algebraic-sine-successor/successor-ellipse-interpretation.md) *(2026-10-06)*
+- [The Parabolic Limit: Prime-Period Seeds Approaching the Naturals](sessions/2026-04-04-algebraic-sine-successor/parabolic-limit.md) *(2026-10-06)*
+- [Orbit Period Mod q and Wagstaff Divisibility](sessions/2026-04-04-algebraic-sine-successor/orbit-period-wagstaff.md) *(2026-10-06)*
+- [Geodesic Lift of the Square-root Nomograph](sessions/2026-10-05-nomograph-geodesic-lift/README.md) *(2026-10-06)*
+- [Square-root Nomograph and its Dipole Reading](sessions/2026-05-29-nomograph-dipole/README.md) *(2026-10-06)*
+- [Does x → −x in `losf` have a geometric role in the nomograph?](sessions/2026-10-06-losf-sign-flip/README.md) *()*
+- [Successor on a pencil of conics](sessions/2026-10-06-losf-sign-flip/pencil-successor.md) *()*
+- [Pyramid Pell Survey: h·b + 1 = □ beyond Giza](sessions/2026-10-05-pyramid-pell-survey/README.md) *()*
+- [Rogers–Ramanujan values at other τ: classification of $F(\tau)=(1/R-R)/2$](sessions/2026-09-30-rogers-ramanujan-cm-values/README.md) *()*
+- [2026-09-28 (evening) — The gated item: $q_\mp(\alpha,\varepsilon)$ in closed form per plateau, and the increment of $C$ as an exact family sum](sessions/2026-09-28-local-law-plateaus-family-factor/README.md) *(2026-09-28)*
 
 ## Navigation
 

@@ -1,0 +1,405 @@
+% pencil-successor.tex -- the successor on a pencil of conics (OpTeX, Unicode math).
+% Compile from this directory:  for i in 1 2 3; do optex pencil-successor.tex; done
+% Figure: figures/pencil-orbits.pdf (scripts/pencil-figure.wl)
+% Checks: scripts/pencil-successor.wl, scripts/involution-trichotomy.wl
+
+\loadmath{[texgyrepagella-math]}
+\fontfam[Equity]
+\margins/1 a4 (2.4,2.4,2.4,2.4)cm
+\typosize[10.5/13]
+\emergencystretch=2em
+\raggedbottom
+\hyperlinks \Blue \Blue
+\def\Blue{\setrgbcolor{0 0 .55}}
+\def\DarkGrey{\setrgbcolor{.35 .35 .35}}
+
+\let\_plaintable=\table
+\def\table#1#2{{\setff{+tnum}\rm\_plaintable{#1}{#2}}}
+
+\def\Q{{\bbchar Q}}
+\def\R{{\bbchar R}}
+\def\Z{{\bbchar Z}}
+\def\A{{\bbchar A}}
+\def\G{{\bbchar G}}
+\def\RP{{\bbchar R}{\rm P}^1}
+\def\C{\Gamma}
+\def\eps{\varepsilon}
+\def\ot{\mathbin{\otimes}}
+
+\def\defn{\medskip\bgroup \numberedpar A{Definition}}
+\def\enddefn{\par\egroup\medskip}
+\def\prop{\medskip\bgroup\it \numberedpar A{Proposition}}
+\def\endprop{\par\egroup\medskip}
+\def\cor{\medskip\bgroup\it \numberedpar A{Corollary}}
+\def\endcor{\par\egroup\medskip}
+\def\rem{\medskip\bgroup \numberedpar A{Remark}}
+\def\endrem{\par\egroup\medskip}
+\def\proof{\smallskip\noindent{\it Proof.}\ }
+\def\endproof{\ \hfill$\square$\par\medskip}
+\def\note#1{\medskip{\typoscale[850/850]\DarkGrey #1\par}\medskip}
+
+\def\_thednum{(\_the\_secnum.\_the\_dnum)}
+
+\tit Rotation, counting, growth
+
+\centerline{\it A successor on one pencil of conics}
+\medskip
+\centerline{Notes for the orbit project, 6 October 2026}
+\bigskip
+
+\noindent
+The session of 4 April 2026 found the successor ``next $=$ (current$^2-$seed)/previous''
+in three regimes: oscillation, counting and exponential growth. Each regime lived on its
+own curve: an ellipse, a degenerate line or point, a hyperbola. No single object held all
+three, and the parabolic case had no parabola.
+
+These notes give such an object. Take a parabola, its vertex tangent and a circle touching
+that tangent at the vertex. These are the curves of the polynomial
+$\ell(x)=2x^2+3x+2$ (vertex $(-3/4,\,7/8)$), the circle of the picture we started from.
+The circle and the parabola span a pencil of conics. One rational coordinate and one
+formula then work on every member:
+$$
+m_1\ot m_2={m_1+m_2\over 1-\eps\,m_1m_2},
+$$
+where $\eps$ is a projective parameter along the pencil. Repeating a fixed step gives a
+rotation on the ellipses ($\eps>0$), counting on the parabola ($\eps=0$) and exponential
+growth on the hyperbolas ($\eps<0$). The regime belongs to the curve, not to the step.
+
+Sections~\ref[pencil]--\ref[line] develop this in the project's own terms: rational
+parameters, a Circ-like product, a Chebyshev successor and its Cassini invariant.
+Section~\ref[classical] then maps every piece to its classical name. Every ingredient is
+classical. The assembly is what is new.
+
+\label[pencil]
+\sec The pencil
+
+Fix $a>0$ and $R>0$, and work in coordinates $(X,Y)$ centred at the point $P=(0,0)$.
+
+\defn
+For $s\in\R\cup\{\infty\}$ let
+\label[pencileq]
+$$
+\C_s:\quad Y-aX^2+s\,(X^2+Y^2+2RY)=0,
+\eqmark
+$$
+where $\C_\infty$ is the circle $X^2+Y^2+2RY=0$ of radius $R$ below $P$. Put
+$$
+\eps(s)={s\over s-a}.
+$$
+\enddefn
+
+Every member passes through $P$ and has the tangent $Y=0$ there: the equation has no
+constant term, and its only linear term is $(1+2Rs)\,Y$. The quadratic part
+$(s-a)X^2+sY^2$ fixes the type, and $\eps$ is the ratio of its two coefficients up to sign.
+The map $s\mapsto\eps$ is a projective bijection of $\RP$:
+
+\medskip
+\table{p{0.24\hsize}p{0.20\hsize}p{0.44\hsize}}{
+\crl
+$s$ & $\eps$ & member \cr
+\crl
+$0$ & $0$ & parabola $Y=aX^2$ \cr
+$0<s<a$ & $(-\infty,0)$ & hyperbolas \cr
+$a$ & $\infty$ & line pair $Y\,(1+2aR+aY)=0$ \cr
+$s>a$ & $(1,\infty)$ & ellipses \cr
+$\infty$ & $1$ & the circle \cr
+$s<0$ & $(0,1)$ & ellipses \cr
+\crl
+}
+\medskip
+
+\noindent
+The line pair contains the tangent $Y=0$ itself, together with the parallel line
+$Y=-(1+2aR)/a$. Going once around the pencil, the type changes only at the two members
+whose quadratic part is degenerate: the parabola and the line pair. They separate the
+hyperbolic arc from the elliptic arc.
+
+\rem [(the starting picture)]
+Moving $P$ to the vertex $(-3/4,\,7/8)$ of $\ell$ gives the parabola $y=7/8+2(x+3/4)^2$
+($a=2$) and the unit circle with centre $(-3/4,\,-1/8)$ ($R=1$). For these values the
+second line of the line pair is $y=-13/8$. Nothing below depends on the particular $a$,
+$R$ or position of $P$.
+\endrem
+
+\medskip
+\centerline{\picw=9.2cm \inspic{figures/pencil-orbits.pdf}}
+\label[figpencil]
+\caption/f Members of the pencil for $a=2$, $R=1$. Dots: the orbit of $P$ under the
+successor with step $g=1/2$ (Section~\ref[successor]), for $k=-7,\dots,7$. On the circle
+and the ellipse the dots go round by a constant step angle, on the parabola they keep a
+constant horizontal spacing, and on the hyperbola they run off to infinity. Dashed: the line pair.
+\medskip
+
+\label[product]
+\sec One rational coordinate and one product
+
+Every member passes through $P$, so one coordinate serves the whole pencil: the slope of
+the line from $P$.
+
+\defn
+For a point $A\neq P$ of $\C_s$ let $m(A)$ be the slope of the line $PA$. Put $m(P)=0$,
+since the tangent at $P$ has slope $0$.
+\enddefn
+
+Substituting $Y=mX$ into \ref[pencileq] and dividing by $X$ gives the point with
+coordinate $m$:
+\label[point]
+$$
+A(m)=\bigl(X(m),\,mX(m)\bigr),\qquad X(m)=-{(1+2Rs)\,m\over s(1+m^2)-a},
+\eqmark
+$$
+and $X(m)=-2Rm/(1+m^2)$ on the circle. The coordinate is rational: a rational $m$ gives
+a rational point, and the other way round.
+
+\defn
+For points $A,B$ of $\C_s$ let $A\ot B$ be the point $C$ for which the chord $PC$ is
+parallel to the chord $AB$. For $A=B$ use the tangent at $A$.
+\enddefn
+
+\label[proplaw]
+\prop [(one product for the whole pencil)]
+In the coordinate $m$,
+$$
+m_1\ot m_2={m_1+m_2\over 1-\eps\,m_1m_2},\qquad \eps={s\over s-a}.
+$$
+The formula does not contain $R$, and it is invariant under similarities.
+\endprop
+
+\proof
+Write $D(m)=s(1+m^2)-a$ and $K=1+2Rs$. By \ref[point], $X_j=-Km_j/D_j$ and $Y_j=m_jX_j$,
+so the factor $-K/(D_1D_2)$ cancels from the slope of the chord $A_1A_2$:
+$$
+{Y_1-Y_2\over X_1-X_2}={m_1^2D_2-m_2^2D_1\over m_1D_2-m_2D_1}.
+$$
+The numerator is $(s-a)(m_1^2-m_2^2)$ and the denominator is
+$(m_1-m_2)\,(s-a-s\,m_1m_2)$. Dividing by $(s-a)(m_1-m_2)$ gives the formula. Under
+$X,Y\mapsto\lambda X,\lambda Y$ the member $\C_s$ becomes $\C_{s/\lambda}$ for the
+parameters $a/\lambda$ and $\lambda R$, and $\eps$ does not change.
+\endproof
+
+The product has a one-line model. Let $\A_\eps=\R[i]/(i^2+\eps)$. These are the complex
+numbers for $\eps>0$, the dual numbers for $\eps=0$ and the split-complex numbers for
+$\eps<0$. Then
+\label[model]
+$$
+(1+m_1i)(1+m_2i)=(1-\eps\,m_1m_2)+(m_1+m_2)\,i,
+\eqmark
+$$
+so $m\mapsto[1+mi]$, the class of $1+mi$ up to a real factor, turns $\ot$ into
+multiplication. Hence $\ot$ is associative, $P$ ($m=0$) is the identity, and $-m$ is the
+inverse of $m$. The value $m=\infty$ corresponds to the class $[i]$, the second point of
+$\C_s$ on the vertical line through $P$. On a hyperbola the two slopes with
+$1+\eps m^2=0$ are missing: lines through $P$ in these directions meet the curve only at
+infinity.
+
+\rem [(Circ in a rational coordinate)]
+\code{CircFunctions} keeps the angle parameter rational and makes the product additive,
+$t_1\ot t_2=t_1+t_2+7/4$. Here the coordinate is rational and the product is a Möbius
+map. Section~\ref[circ] relates the two on the circle; they agree only on the parabola.
+\endrem
+
+\label[successor]
+\sec The successor
+
+\defn
+Fix a rational step $g\ne0$ on a member $\C_s$ and put $m_0=0$, $m_{k+1}=m_k\ot g$.
+\enddefn
+
+By \ref[model], $m_k$ is the slope of $(1+gi)^k$. Write
+\label[pq]
+$$
+(1+g\,i)^k=p_k+q_k\,i,\qquad m_k={q_k\over p_k},\qquad N=1+\eps g^2 .
+\eqmark
+$$
+
+\label[proplucas]
+\prop [(the successor is a Lucas sequence)]
+Both $p_k$ and $q_k$ satisfy
+$$
+x_{k+1}=2x_k-N\,x_{k-1},
+$$
+and $q_k=g\,U_k(2,N)$, where $U_k(P,Q)$ is the Lucas sequence with $U_0=0$, $U_1=1$ and
+$U_{k+1}=P\,U_k-Q\,U_{k-1}$. Its Cassini invariant is
+$$
+q_k^2-q_{k-1}q_{k+1}=g^2N^{k-1}.
+$$
+\endprop
+
+\proof
+$z=1+gi$ satisfies $(z-1)^2=g^2i^2=-\eps g^2$, so $z^2=2z-N$. Multiplying by $z^{k-1}$
+gives the recurrence for $z^k$, and hence for both components. With $q_0=0$ and $q_1=g$
+this is $g\,U_k(2,N)$. The Cassini identity $U_k^2-U_{k-1}U_{k+1}=Q^{k-1}$ of Lucas
+sequences gives the last formula.
+\endproof
+
+\label[corregimes]
+\cor [(the regime is the member)]
+Let $\theta$ be the step angle, with $\tan\theta=g\sqrt\eps$ for $\eps>0$ and
+$\tanh\theta=g\sqrt{-\eps}$ for $\eps<0$. Then
+$$
+m_k=\cases{\displaystyle{\tan k\theta\over\sqrt\eps}, & $\eps>0$ (rotation),\cr
+\noalign{\smallskip}
+k\,g, & $\eps=0$ (counting),\cr
+\noalign{\smallskip}
+\displaystyle{\tanh k\theta\over\sqrt{-\eps}}, & $\eps<0$ (growth).\cr}
+$$
+The normalised Chebyshev parameter $c=1/\sqrt N=\cos\theta$ (or $\cosh\theta$ when
+$\eps<0$) is below $1$, equal to $1$ or above $1$ exactly when the member is an ellipse,
+the parabola or a hyperbola.
+\endcor
+
+\proof
+For $\eps>0$, $1+gi=\sqrt N\,(\cos\theta+i\sin\theta/\sqrt\eps)$ in $\A_\eps$, where $i/\sqrt\eps$
+squares to $-1$. Powers multiply the angle. The case $\eps<0$ is the same with $\cosh$
+and $\sinh$, and $\eps=0$ is $(1+gi)^k=1+kg\,i$ because $i^2=0$.
+\endproof
+
+On the parabola $X_k=kg/a$: the points march along the parabola at equal horizontal
+spacing, and $q_k=kg$ are the naturals for $g=1$. The Cassini invariant is the constant
+$g^2$, the ``corrected scaling'' of the April session. On the other members the Cassini
+invariant grows like $N^{k-1}$. Dividing by $N^{k/2}$ makes it constant and gives the
+April form $f_{k+1}=2c\,f_k-f_{k-1}$, which is rational exactly when $N$ is a square.
+
+\label[circ]
+\sec The circle and the Circ framework
+
+On the circle ($\eps=1$) a point at central angle $\phi$ from $P$ has slope
+$-\tan(\phi/2)$ (inscribed angle). The step $g$ therefore turns the circle through the
+central angle $2\arctan g$, and two descriptions are available:
+
+\begitems
+* {\it Periodic, algebraic.} The step $g=\tan(\pi/n)$ returns to $P$ after exactly $n$
+  steps (checked for $n=3,\dots,12$). This is the analogue of $\rho[n]$ in \code{CircFunctions}.
+* {\it Rational, not periodic.} A rational step gives a rational orbit, for instance
+  $g=1/2$ gives 0, 1/2, 4/3, 11/2, −24/7, −41/38, … It returns to $P$ only for
+  $g=\pm1$ (period 4), because $\tan(r\pi)$ with rational $r$ is rational only for
+  $0,\pm1$ (Niven).
+\enditems
+
+\noindent
+Circ uses the central angle as its additive parameter. The coordinate $m$ is a tangent of
+it, and the tangent is the identity only in the limit $\eps\to0$. So the parabola is the
+only member on which uniform motion and rational coordinates coincide. A circle point that
+moves at uniform speed is rational only at quarter turns.
+
+The normalisation $c=1/\sqrt N$ is rational exactly when $1+\eps g^2$ is a square. On the
+circle these are the Pythagorean steps $g=(r^2-1)/(2r)$, and for $\eps=-1$ the steps
+$g=2r/(1+r^2)$.
+
+\label[involutions]
+\sec The step as a pair of reflections
+
+For a slope $d$ let $\sigma_d$ send a point $A$ of $\C_s$ to the second intersection of
+$\C_s$ with the line through $A$ of slope $d$. This is the involution of the conic with
+centre at the point at infinity in direction $d$.
+
+\label[propsigma]
+\prop [(two reflections make one step)]
+$$
+\sigma_d(m)={d-m\over 1+\eps\,d\,m},\qquad m\ot\sigma_d(m)=d,\qquad
+\sigma_g\circ\sigma_0=(\,\cdot\,)\ot g .
+$$
+\endprop
+
+\proof
+The chord from $m$ to $\sigma_d(m)$ has slope $d$, which is $m\ot\sigma_d(m)=d$ by
+definition. Solve it for $\sigma_d(m)$ using Proposition~\ref[proplaw]. Since
+$\sigma_0(m)=-m$, we get $\sigma_g(\sigma_0(m))=(g+m)/(1-\eps gm)$.
+\endproof
+
+Both centres lie on the line at infinity, and the type of the product is decided by the
+pole of that line, which is the centre of the conic. The following is classical.
+
+\label[proptrich]
+\prop [(rotation about a point at infinity)]
+Let $\sigma_1,\sigma_2$ be involutions of a non-degenerate conic with centres
+$P_1\ne P_2$, and let $O$ be the pole of the line $P_1P_2$. Then $\sigma_2\sigma_1$ is
+elliptic if $O$ is inside the conic, parabolic if $O$ lies on it and hyperbolic if $O$ is
+outside. In the Cayley--Klein geometry with the conic as absolute it is a rotation about
+$O$, a limit rotation about an ideal point, or a translation along $P_1P_2$.
+\endprop
+
+\noindent
+This was checked on 3758 random configurations with no exception. For the ellipses $O$ is
+the centre, so the step is a rotation. For the parabola, the line at infinity is tangent
+and $O$ is the parabola's point at infinity, so the step is a translation, a rotation
+about that point. The Euclidean form of the same fact: the rotation
+$z\mapsto c+e^{i\phi}(z-c)$ with $c=i\,d/\phi$ tends to $z\mapsto z+d$ as $\phi\to0$.
+
+\rem [(where it started)]
+For $\ell(x)=2x^2+3x+2$ with $P$ at the vertex, $m=2(x+3/4)$. The flip $x\mapsto-x$ is
+$\sigma_3$ and the reflection in the axis is $\sigma_0$. The identity
+$\ell(-x)=\ell(x-3/2)$ is $\sigma_0\circ\sigma_3$, one successor step with $g=-3$.
+\endrem
+
+\label[line]
+\sec The successor line carries no product
+
+The line $Y=0$, on which the April naturals were drawn, is a component of the
+degenerate member $s=a$ ($\eps=\infty$). There the construction collapses. A line through
+$P$ with slope $m\ne0$ meets the member only on the second line $Y=-(1+2aR)/a$, every
+chord of that line is horizontal, and so every product equals $P$. This is also the
+limit of $(m_1+m_2)/(1-\eps m_1m_2)$ as $\eps\to\infty$.
+
+The counting group lives on the parabola. The line is its vertical shadow: the points
+$(X_k,0)$ and $(X_k,aX_k^2)$ share the abscissa $X_k=kg/a$. Compared with the April table,
+the parabolic regime now has a genuine parabola, and the line is the place where the
+pencil degenerates.
+
+\label[classical]
+\sec The classical reading
+
+\medskip
+\table{p{0.34\hsize}p{0.56\hsize}}{
+\crl
+in these notes & classical name \cr
+\crl
+$\ot$, parallel chord through $P$ &
+group law of a conic with identity $P$ and the line at infinity as absolute; the
+groups are $S^1$, $\G_a$ and $\G_m$ for $0$, $1$ and $2$ points at infinity \cr
+$\A_\eps$, $i^2=-\eps$ &
+complex, dual and split-complex numbers; Yaglom's three planar geometries (Cayley--Klein) \cr
+$(m_1+m_2)/(1-\eps m_1m_2)$ &
+addition law of the generalised tangent: $\tan$, identity, $\tanh$ \cr
+successor $q_k$ &
+Lucas sequence $U_k(2,1+\eps g^2)$ with discriminant $-4\eps g^2$; $U_k(2,1)=k$ is the
+repeated-root case \cr
+$\eps\to0$ along the pencil &
+Inönü--Wigner contraction $SO(2)\to\R$, here realised as a path through a pencil of conics \cr
+step $=\sigma_g\circ\sigma_0$ &
+product of two harmonic homologies with centres on the line at infinity; elliptic,
+parabolic or hyperbolic by the position of the pole \cr
+the pencil $\C_s$ &
+pencil of conics with a double base point; its two parabolic members separate the
+elliptic and the hyperbolic arc \cr
+\crl
+}
+\medskip
+
+\sec What is new and what is not
+
+Each row of the table is textbook material. The contribution of these notes is the
+assembly. A single pencil, tangent to the successor line at $P$, carries one rational
+coordinate and one product formula. Rotation, counting and growth are then the same
+successor on different members, and the regime can be read off from the member. The
+parabolic case is a parabola that carries the counting group, and the successor line is
+the degenerate member of the pencil.
+
+The notes do not add number theory: periods modulo primes and the Wagstaff structure of
+the April session are not reinterpreted here.
+
+\medskip
+{\typoscale[850/850]\DarkGrey
+\noindent Checks, in the session folder \code{docs/sessions/2026-10-06-losf-sign-flip}:
+\begitems
+* \code{scripts/pencil-successor.wl}: Propositions~\ref[proplaw], \ref[proplucas] and
+  \ref[propsigma] symbolically in $s$, $a$, $R$, $\eps$, $g$; the periods of
+  $g=\tan(\pi/n)$ for $n=3,\dots,12$, computed from $q_k$ because the affine orbit passes
+  $m=\infty$ for even $n$; rational steps of height up to 6.
+* \code{scripts/involution-trichotomy.wl}: Proposition~\ref[proptrich] on 3758 random
+  configurations, no exception.
+* \code{scripts/pencil-figure.wl}: Figure~\ref[figpencil].
+\enditems
+\par}
+
+\bye
