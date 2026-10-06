@@ -1,7 +1,7 @@
 % pencil-successor.tex -- the successor on a pencil of conics (OpTeX, Unicode math).
 % Compile from this directory:  for i in 1 2 3; do optex pencil-successor.tex; done
 % Figure: figures/pencil-orbits.pdf (scripts/pencil-figure.wl)
-% Checks: scripts/pencil-successor.wl, scripts/involution-trichotomy.wl
+% Checks: scripts/pencil-successor.wl, scripts/involution-trichotomy.wl, scripts/pencil-mod-p.wl
 
 \loadmath{[texgyrepagella-math]}
 \fontfam[Equity]
@@ -21,10 +21,14 @@
 \def\Z{{\bbchar Z}}
 \def\A{{\bbchar A}}
 \def\G{{\bbchar G}}
+\def\F{{\bbchar F}}
+\def\pid{{\frak p}}
+\def\Pid{{\frak P}}
 \def\RP{{\bbchar R}{\rm P}^1}
 \def\C{\Gamma}
 \def\eps{\varepsilon}
 \def\ot{\mathbin{\otimes}}
+\def\secant{\mathop{\rm sec}\nolimits}
 
 \def\defn{\medskip\bgroup \numberedpar A{Definition}}
 \def\enddefn{\par\egroup\medskip}
@@ -67,8 +71,9 @@ growth on the hyperbolas ($\eps<0$). The regime belongs to the curve, not to the
 
 Sections~\ref[pencil]--\ref[line] develop this in the project's own terms: rational
 parameters, a Circ-like product, a Chebyshev successor and its Cassini invariant.
-Section~\ref[classical] then maps every piece to its classical name. Every ingredient is
-classical. The assembly is what is new.
+Section~\ref[modp] reads the same picture over a finite field, where it answers a question
+left open in April. Section~\ref[classical] then maps every piece to its classical name.
+Every ingredient is classical. The assembly is what is new.
 
 \label[pencil]
 \sec The pencil
@@ -346,6 +351,135 @@ $(X_k,0)$ and $(X_k,aX_k^2)$ share the abscissa $X_k=kg/a$. Compared with the Ap
 the parabolic regime now has a genuine parabola, and the line is the place where the
 pencil degenerates.
 
+\label[modp]
+\sec Reduction modulo a prime
+
+The construction is algebraic, so it can be read over any field $k$ of characteristic
+$\ne2$ in which $a$, $R$, $s$ and the step are defined. So far $k=\R$. Over a finite field
+the same picture carries the mod-$p$ results of the April session, and it answers the
+question with which the April notes on the orbit period end.
+
+\label[propfp]
+\prop [(the regime is the number of points at infinity)]
+For $x\in k$ let $\chi(x)$ be $1$, $0$ or $-1$ according as $x$ is a nonzero square, zero,
+or a nonsquare. A member $\C_s$ with $\eps$ finite has $1+\chi(-\eps)$ points on the line
+at infinity, and its $k$-points off that line form a group under $\ot$, of order
+$|k|+1-(1+\chi(-\eps))$ when $k$ is finite. For $k=\F_p$, $p$ odd, the order is
+$p-\chi(-\eps)$; the projective period of the successor with a step $g\in\F_p^\times$,
+$1+\eps g^2\ne0$, divides $p-\chi(-\eps)$, and for $\eps=0$ it equals $p$.
+\endprop
+
+\proof
+The points at infinity of $\C_s$ are the zeros of its quadratic part $(s-a)X^2+sY^2$,
+i.e. the directions $m$ with $1+\eps m^2=0$; there are $1+\chi(-\eps)$ of them, for
+$\eps=0$ the single direction $X=0$. The slope from $P$ puts the points of a
+non-degenerate conic with a $k$-point in bijection with $k\cup\{\infty\}$, which gives
+$|k|+1$ points. In the model \ref[model] the points off the line at infinity are the
+classes $[1+mi]$ with $1+\eps m^2\ne0$, together with $[i]$ when $\eps\ne0$, that is, the
+group $\A_\eps^\times/k^\times$. Its order is $p+1$, $p$ or $p-1$ for
+$\A_\eps=\F_{p^2}$, $\F_p[\delta]/(\delta^2)$, $\F_p\times\F_p$. The step is the element
+$[1+gi]$ of this group, and for $\eps=0$ every element $1+g\delta\ne1$ has order $p$.
+\endproof
+
+Over $\R$ the count is $0$, $1$, $2$ points at infinity for ellipse, parabola and
+hyperbola, so Corollary~\ref[corregimes] and Proposition~\ref[propfp] are one statement.
+Over $\F_p$ a fixed rational member is an ``ellipse'' for the primes with
+$\chi(-\eps)=-1$, a ``hyperbola'' for those with $\chi(-\eps)=1$, and the parabola for
+$p\mid\eps$. The April session had this in three parts: the splitting rule, ``the period
+divides $p\mp1$ by the residue character of the discriminant'' (the discriminant of the
+step is $-4\eps g^2$); the unipotent period $p$ of the naturals; and a list of excluded
+primes, which are those dividing a denominator, the step, or $1+\eps g^2$, where the step
+is a point at infinity. Checked on 579 random $(\eps,g,p)$ with $p\le281$: every period
+divides $p-\chi(-\eps)$, and all 17 cases with $p\mid\eps$ have period exactly $p$.
+
+\medskip
+The open question. Period $p$ occurs twice in the April notes: on the parabola, because
+$(1+g\delta)^p=1+pg\delta=1$, and on the ellipses with step angle $\pi/p$, because
+$M^p=-I$ there. Can the degeneration $c\to1$ transfer information between the two
+mechanisms? In the pencil the period-$p$ members for the step $g$ are
+$\eps g^2=\tan^2(j\pi/p)$, $j=1,\dots,(p-1)/2$, and the degeneration is $\eps\to0$.
+
+\label[propuni]
+\prop [(the period-$p$ members are the parabola modulo $p$)]
+Let $p$ be an odd prime, $\zeta=e^{2\pi i/p}$, $K=\Q(\zeta+\bar\zeta)$ and $\pid$ the
+unique prime of $K$ above $p$. Then $\tau=\tan^2(\pi/p)$ generates $\pid$. Its minimal
+polynomial has degree $(p-1)/2$, is Eisenstein at $p$ and has constant term $\pm p$.
+Consequently, for $\eps g^2=\tau$,
+$$
+U_k(2,1+\eps g^2)\equiv k\pmod{\pid},\qquad
+(1+g\,i)^p=-\secant^p(\pi/p)\equiv1\pmod{\pid}.
+$$
+\endprop
+
+\proof
+From $1-\cos(2\pi/p)=(1-\zeta)(1-\bar\zeta)/2$ and $1+\cos(2\pi/p)=(1+\zeta)(1+\bar\zeta)/2$,
+$$
+\tau={1-\cos(2\pi/p)\over1+\cos(2\pi/p)}={(1-\zeta)(1-\bar\zeta)\over(1+\zeta)(1+\bar\zeta)}.
+$$
+Here $1+\zeta=(1-\zeta^2)/(1-\zeta)$ is a unit, because $1-\zeta^2$ and $1-\zeta$ are
+associates, while $1-\zeta$ and $1-\bar\zeta$ generate the prime $\Pid$ of $\Q(\zeta)$
+above $p$, with $\Pid^{p-1}=(p)$ and $\Pid^2=\pid\,\Z[\zeta]$. Hence $(\tau)=\pid$. The
+conjugates of $\tau$ generate $\sigma(\pid)=\pid$, so the non-leading coefficients of the
+minimal polynomial, symmetric functions of them and rational integers, lie in
+$\pid\cap\Z=p\Z$, and the constant term is $\pm N_{K/\Q}(\tau)=\pm N\pid=\pm p$. The degree
+is $(p-1)/2$ because $\tau$ is a Möbius function of $\cos(2\pi/p)$, which generates $K$.
+Modulo $\pid$ we have $\eps g^2\equiv0$, so $N=1+\eps g^2\equiv1$ and
+$U_k(2,N)\equiv U_k(2,1)=k$. In characteristic $0$, $1+gi=\secant(\pi/p)\,(\cos(\pi/p)+j\sin(\pi/p))$
+with $j^2=-1$, so $(1+gi)^p=-\secant^p(\pi/p)$. Finally $2\cos(\pi/p)+2=(1+\zeta')(1+\bar\zeta')$
+with $\zeta'=e^{i\pi/p}=-\zeta^{(p+1)/2}$ also generates $\pid$, so $\secant(\pi/p)\equiv-1$
+and, $p$ being odd, $-\secant^p(\pi/p)\equiv1$.
+\endproof
+
+So the transfer asked for in April is reduction modulo $\pid$. The elliptic identity
+$M^p=-I$ and the unipotent identity $(1+g\delta)^p=1$ are the same identity read in two
+characteristics: the half-period sign $-1$ is $-\secant^p(\pi/p)$, and $\secant(\pi/p)\equiv-1$.
+All $(p-1)/2$ members of period $p$ collapse onto the parabola modulo $\pid$, while modulo
+any other prime they are ellipses or hyperbolas by Proposition~\ref[propfp]. This is the
+total ramification of $p$ in $\Q(\zeta)$ read on the pencil; the uniformiser is usually
+written $1-\zeta$, here it is the pencil coordinate of the period-$p$ member. Checked:
+the minimal polynomials of $\tau$ and of $2\cos(\pi/p)+2$ are Eisenstein for every prime
+$3\le p\le31$, and $U_k(2,1+\tau)\equiv k$ for $p=7$, $k\le14$.
+
+\medskip
+Two smaller consequences of the same coordinate.
+
+\label[proppell]
+\prop [(Pell on the hyperbolic arc)]
+Let $D>0$ be a non-square integer and $(x_1,y_1)$ the fundamental solution of
+$x^2-Dy^2=1$. On the member $\eps=-D$ with step $g=y_1/x_1$ the successor is
+$m_k=y_k/x_k$, where $x_k+y_k\sqrt D=(x_1+y_1\sqrt D)^k$, and $N=1+\eps g^2=1/x_1^2$,
+so the normalised parameter of Corollary~\ref[corregimes] is $c=1/\sqrt N=x_1$.
+\endprop
+
+\proof
+In $\A_{-D}$ we have $i^2=D$ and $1+gi=(x_1+y_1i)/x_1$, so $(1+gi)^k=(x_k+y_ki)/x_1^k$
+and $m_k=q_k/p_k=y_k/x_k$. The norm of $1+gi$ is $(x_1^2-Dy_1^2)/x_1^2$.
+\endproof
+
+Checked for $D=2,3,5,6,7,13,61$. The slope coordinate thus carries the convergents of the
+project's Pell and Egyptian square-root work on the hyperbolas, the Pythagorean steps of
+Section~\ref[circ] on the circle and the naturals on the parabola, and the condition ``$c$
+rational'' of Section~\ref[circ] says that the step is a rational multiple of an element of
+norm one. For $\eps=-2$, $g=1$ the step is the unit $1+\sqrt2$ itself, $(p_k,q_k)$ are the
+Pell numbers, and the Cassini invariant is $(-1)^{k-1}$.
+
+\label[corcryst]
+\cor [(rational periodic members)]
+For rational $\eps$ and $g\ne0$ the orbit is periodic exactly when
+$\eps g^2\in\{1,3,1/3\}$, with projective periods $4$, $3$ and $6$.
+\endcor
+
+\proof
+Period $k$ means $\tan^2\theta=\eps g^2$ with $\theta=j\pi/k$, and then
+$\cos2\theta=(1-\eps g^2)/(1+\eps g^2)$ is rational. By Niven's theorem
+$\cos2\theta\in\{0,\pm1/2,\pm1\}$, i.e. $\tan^2\theta\in\{1,1/3,3,0,\infty\}$, and the
+last two are the parabola and a step at infinity.
+\endproof
+
+This is the crystallographic restriction. On the circle it leaves $g=\pm1$, the statement
+of Section~\ref[circ]; on the pencil it adds the ellipses $\eps=3/g^2$ and $\eps=1/(3g^2)$.
+A scan of $\eps g^2=r/s$ with $r,s\le12$ finds exactly these three values.
+
 \label[classical]
 \sec The classical reading
 
@@ -372,6 +506,13 @@ parabolic or hyperbolic by the position of the pole \cr
 the pencil $\C_s$ &
 pencil of conics with a double base point; its two parabolic members separate the
 elliptic and the hyperbolic arc \cr
+group of order $p-\chi(-\eps)$ over $\F_p$ &
+the group of a conic over a finite field: the non-split and the split Cartan torus of
+$SL_2(\F_p)$ and the additive group (Lemmermeyer, ``Conics, a poor man's elliptic curves'') \cr
+$\tan^2(\pi/p)$ generates $\pid$ &
+total ramification of $p$ in $\Q(\zeta_p)$; the usual uniformiser is $1-\zeta_p$ \cr
+Pell on $\eps=-D$ &
+Brahmagupta composition as the chord law on $x^2-Dy^2=1$ \cr
 \crl
 }
 \medskip
@@ -385,8 +526,11 @@ successor on different members, and the regime can be read off from the member. 
 parabolic case is a parabola that carries the counting group, and the successor line is
 the degenerate member of the pencil.
 
-The notes do not add number theory: periods modulo primes and the Wagstaff structure of
-the April session are not reinterpreted here.
+Section~\ref[modp] reads the mod-$p$ results of the April session in the same picture.
+The three rules for the period become one count of points at infinity, and the question
+left open there, whether the parabolic and the elliptic mechanism for period $p$ are
+related, is answered by the ramification of $p$: the period-$p$ members are the parabola
+modulo the prime above $p$. The Wagstaff period halving is not reinterpreted.
 
 \medskip
 {\typoscale[850/850]\DarkGrey
@@ -398,6 +542,9 @@ the April session are not reinterpreted here.
   $m=\infty$ for even $n$; rational steps of height up to 6.
 * \code{scripts/involution-trichotomy.wl}: Proposition~\ref[proptrich] on 3758 random
   configurations, no exception.
+* \code{scripts/pencil-mod-p.wl}: Proposition~\ref[propfp] on 579 random $(\eps,g,p)$;
+  Proposition~\ref[propuni] (Eisenstein polynomials for $p\le31$, $U_k\equiv k$ for $p=7$);
+  Proposition~\ref[proppell] for seven values of $D$; the scan of Corollary~\ref[corcryst].
 * \code{scripts/pencil-figure.wl}: Figure~\ref[figpencil].
 \enditems
 \par}
