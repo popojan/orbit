@@ -178,3 +178,15 @@ The notes end with "periods modulo primes and the Wagstaff structure of the Apri
 - **H13 ✅, PROVEN.** The scan finds exactly $\{1,\tfrac13,3\}$ with first returns $4,6,3$; the Niven argument is the proof.
 
 **Assessment.** H11 is the one place where the pencil was a lever rather than a lens: it turned "can the degeneration $c\to1$ transfer information?" into "which prime makes $\varepsilon$ vanish?", and that has a one-line answer. H10, H12 and H13 are consolidation: one formula where April had three, and the project's Pell and Pythagorean steps located on the hyperbolic and elliptic arcs. Not reinterpreted: the Wagstaff period halving, which concerns the affine sequence $(p_k,q_k)$ and the scale.
+
+## Follow-up: the $p$-gon reduces to the naturals (H14)
+
+Discussion (Jan: is the complex/dual/split-complex unification load-bearing or cosmetic?). Over $\mathbb R$ it is cosmetic: $\mathbb A_\varepsilon$ has three isomorphism classes and $\varepsilon$ is a scale. Over an arithmetic base it is load-bearing, and H11 is the parameter-level shadow of a point-level statement: the $p$-torsion of the period-$p$ member should reduce, point by point, to the counting orbit on the parabola. That would be the torus version of the degeneration of Kummer theory ($\mu_p$) to Artin–Schreier theory ($\mathbb Z/p$) over the prime above $p$.
+
+### H14 — 🤔 (stated before the recorded run)
+
+On the member $\varepsilon g^2=\tau_p=\tan^2(\pi/p)$ the orbit of the step is $m_k=\tan(k\pi/p)/\sqrt{\varepsilon}=g\,\tan(k\pi/p)/\tan(\pi/p)$, $k=0,\dots,p-1$; these are the $p$ points with $(1+m\,i)^p$ real, the $p$-torsion of the member, and for $\varepsilon=1$, $g=\tan(\pi/p)$ the vertices of the regular $p$-gon. **Prediction:** $r_k=\tan(k\pi/p)/\tan(\pi/p)$ lies in $K=\mathbb Q(\cos2\pi/p)$ and $r_k\equiv k\pmod{\mathfrak p}$ for every $k$, so $m_k\equiv k\,g$: modulo $\mathfrak p$ the $p$-gon is the counting orbit. **Reason:** $r_k=N_k(\tau)/D_k(\tau)$ with $N_k(x)=\sum_{j\ \mathrm{odd}}\binom kj(-1)^{(j-1)/2}x^{(j-1)/2}$ and $D_k(x)=\sum_{j\ \mathrm{even}}\binom kj(-1)^{j/2}x^{j/2}$ (imaginary and real part of $(1+it)^k$), and $N_k(0)=k$, $D_k(0)=1$, $\tau\in\mathfrak p$. **Checks:** (a) $N_k(x)-k\,D_k(x)$ is divisible by $x$ as a polynomial, $k\le p-1$, $p\le31$; (b) the field norm of $r_k-k$ over the $(p-1)/2$ real embeddings is an integer divisible by $p$, $p\le17$; (c) for $p=7$ the symbolic orbit of $g=1$ on $\varepsilon=\tau_7$ has $m_k-k$ of norm divisible by $7$. **Falsify:** any $k$ with $p\nmid$ norm, or a polynomial $N_k-kD_k$ not divisible by $x$. *(An exploratory scratch run of (b) preceded this commit; (a) and (c) are new.)*
+
+### H14 result
+
+*(pending)*
