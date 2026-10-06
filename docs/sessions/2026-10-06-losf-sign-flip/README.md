@@ -156,3 +156,20 @@ Questions: other parabolas? Is the construction essentially translation invarian
 ## Follow-up: successor on the pencil
 
 Developed in [pencil-successor.md](pencil-successor.md), typeset as `pencil-successor.tex` (OpTeX, 5 pages; figure `figures/pencil-orbits.pdf` from `scripts/pencil-figure.wl`): one rational coordinate (the slope from $P$) and one law $m_1\otimes m_2=(m_1+m_2)/(1-\varepsilon m_1m_2)$, $\varepsilon=s/(s-a)$, on every member of the pencil. The successor $(1+g\,i_\varepsilon)^k$ rotates on ellipses, counts on the parabola and grows on hyperbolas; its $q$-part is the Lucas sequence $U_k(2,1+\varepsilon g^2)$. Classical reading: group law of a conic, Yaglom's complex/dual/split-complex numbers, Inönü–Wigner contraction along the pencil.
+
+## Follow-up: the pencil over $\mathbb F_p$ (the gap the notes left)
+
+The notes end with "periods modulo primes and the Wagstaff structure of the April session are not reinterpreted here". Discussion (Jan, Claude): is the pencil a lens only, or does it make a recorded open question answerable? The candidate is the open direction at the end of `../2026-04-04-algebraic-sine-successor/orbit-period-wagstaff.md`: period $p$ arises on the parabola by unipotence and on the period-$p$ ellipse by $M^p=-I$; can the degeneration $c\to1$ transfer information between the two? In the pencil, $c\to1$ is $\varepsilon\to0$, and the period-$p$ members for the step $g$ sit at $\varepsilon g^2=\tan^2(j\pi/p)$.
+
+### Pre-registered hypotheses — 🤔 (stated before computing)
+
+*Recorded run: `scripts/pencil-mod-p.wl`, results in the next commit. An exploratory scratch run of the same checks preceded this commit; the predictions below were written down in the discussion before it.*
+
+- **H10 (one formula for the period mod $p$).** Over any field the group of a member is the conic minus its points at infinity, and a member has $1+\chi(-\varepsilon)$ of them, where $\chi$ is $+1$, $0$, $-1$ for a nonzero square, zero, a nonsquare. Over $\mathbb R$ this is $0,1,2$ for ellipse, parabola, hyperbola. **Prediction:** for an odd prime $p$ not dividing the denominators of $\varepsilon,g$, with $g\not\equiv0$ and $1+\varepsilon g^2\not\equiv0$, the projective period of $(1+g\,i_\varepsilon)^k$ mod $p$ divides $p-\chi(-\varepsilon)$ (Legendre, $\chi(0)=0$), and equals $p$ when $p\mid\varepsilon$. This would absorb April's splitting rule ($p\mp1$), the unipotent period $p$ and the list of excluded primes into one expression. **Confirm:** all of $\ge500$ random $(\varepsilon,g,p)$. **Falsify:** one case.
+- **H11 (the period-$p$ members are the parabola mod $p$).** **Prediction:** the minimal polynomial of $\tau_p=\tan^2(\pi/p)$ is Eisenstein at $p$ with constant term $\pm p$, for $p=3,\dots,31$, so $\tau_p$ generates the prime $\mathfrak p$ above $p$ in $\mathbb Q(\cos2\pi/p)$ and $U_k(2,1+\tau_p)\equiv k\pmod{\mathfrak p}$ (checked for $p=7$, $k\le14$). Then the elliptic and the parabolic mechanism for period $p$ are one mechanism read in characteristic $0$ and $p$, which answers the April question. **Falsify:** one $p$ with a non-Eisenstein polynomial. If confirmed, a proof via $(1-\zeta)$ and the unit $1+\zeta$ goes into the notes.
+- **H12 (Pell on the hyperbola).** **Prediction:** on $\varepsilon=-D$ with step $g=y_1/x_1$ from the fundamental solution of $x^2-Dy^2=1$, the orbit is $m_k=y_k/x_k$ with $x_k+y_k\sqrt D=(x_1+y_1\sqrt D)^k$, and $N=1+\varepsilon g^2=1/x_1^2$. Checked for $D\in\{2,3,5,6,7,13,61\}$. Dictionary only: the hyperbolic arc carries the project's Pell/Egypt-sqrt convergents in the pencil's own coordinate.
+- **H13 (rational periodic members).** **Prediction:** rational $\varepsilon g^2=r/s$, $r,s\le12$, gives a periodic projective orbit ($q_k=0$ for some $k\le60$) only for $\varepsilon g^2\in\{1,3,\tfrac13\}$, with periods $4,3,6$. Reason: $\cos2\theta=(1-\varepsilon g^2)/(1+\varepsilon g^2)$ is rational, so Niven leaves $2\theta\in\{\pi/2,\pi/3,2\pi/3\}$ (crystallographic restriction). Extends S4 from the circle to the pencil. **Falsify:** any other rational value with a periodic orbit.
+
+### Results
+
+*(pending)*
