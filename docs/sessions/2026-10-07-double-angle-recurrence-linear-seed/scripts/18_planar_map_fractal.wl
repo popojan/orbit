@@ -36,7 +36,7 @@ Print["(b) diffusive escape: median escape time from defect Delta0 at random ang
 escapeTimeBig = Compile[{{x0, _Real}, {y0, _Real}, {nmax, _Integer}},
   Module[{x = x0, y = y0, n = 0, xn = 0.}, While[n < nmax && x^2 + y^2 < 100., xn = 1 - 2 y^2; y = 2 x y; x = xn; n++]; n]];
 SeedRandom[3];
-Do[Module[{r = Sqrt[1 + d0], ths = RandomReal[{0, 2 Pi}, 200], ts},
+Do[Module[{r = Sqrt[1 + 10.^-k], ths = RandomReal[{0, 2 Pi}, 200], ts},
   ts = Table[escapeTimeBig[r Cos[th], r Sin[th], 20000], {th, ths}];
   Print["    Delta0 = 10^-", k, "   median T = ", Median[ts], "   (log Delta0)^2/var = ", N[(k Log[10])^2/(Pi^2/3), 3], "   fraction capped: ", N[Count[ts, 20000]/200, 2]]], {k, {1, 2, 3, 4, 6, 8}}]; 
 Print["    (double precision cannot follow one orbit for that long; the statistics of the pseudo-orbit are those of the random walk)"];
@@ -52,9 +52,9 @@ Module[{t = SetPrecision[1/2^9, 600], z, dlog = {}, n = 0, esc = -1},
 Print["(e) parameter plane of z^2 - |z|^2 + c: orbit of the critical value c, escape cap 80"];
 escapeC = Compile[{{cr, _Real}, {ci, _Real}, {nmax, _Integer}},
   Module[{x = cr, y = ci, n = 0, xn = 0.}, While[n < nmax && x^2 + y^2 < 100., xn = cr - 2 y^2; y = ci + 2 x y; x = xn; n++]; n]];
-Lc = 2.2; Nc = 700;
+Lc = 2.2; Nc = 701;   (* odd, so that the middle row is exactly Im c = 0 *)
 gridC = Table[escapeC[cr, ci, nmax], {ci, -Lc, Lc, 2 Lc/(Nc - 1)}, {cr, -Lc, Lc, 2 Lc/(Nc - 1)}];
-Print["    bounded fraction of the window: ", N[Count[Flatten[gridC], nmax]/Nc^2, 3], ";  real axis row all bounded: ", AllTrue[gridC[[(Nc + 1)/2]], # == nmax &]];
+Print["    bounded fraction of the window: ", N[Count[Flatten[gridC], nmax]/Nc^2, 3], ";  real axis row (Im c = 0) all bounded: ", AllTrue[gridC[[(Nc + 1)/2]], # == nmax &], ";  bounded fraction of the row Im c = 0.5: ", N[Count[gridC[[(Nc + 1)/2 + Round[0.5 (Nc - 1)/(2 Lc)]]], nmax]/Nc, 3]];
 figC = ArrayPlot[Reverse[gridC], ColorFunction -> col, ColorFunctionScaling -> False, Frame -> True, FrameTicks -> None,
   PlotLabel -> Style["parameter plane of z \[RightArrow] z\.b2 \[Minus] |z|\.b2 + c: escape time of the orbit of c, window [\[Minus]2.2, 2.2]\.b2", 11], ImageSize -> 640];
 Export[figDir <> "planar-map-parameter.png", figC, ImageResolution -> 150];
