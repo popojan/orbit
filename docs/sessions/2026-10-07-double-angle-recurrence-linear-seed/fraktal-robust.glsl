@@ -16,6 +16,8 @@
 // INTERIOR 0: orbit trap min|Delta| as in fraktal.glsl (at c = 0 this is now a flat disk, as it should be).
 // INTERIOR 1: colour by log10|Delta| after N steps, N cycling with time: the angle-doubling cascade,
 //             smooth bands for small N, 2^N oscillations across the disk for large N. This texture is real.
+//             The step count is an integer, so for a smooth animation the colour is blended between the
+//             values after N+1 and N+2 steps with the fractional part of the time (SPEED = steps per second).
 
 #define MODE 0
 #define INTERIOR 1
@@ -23,6 +25,7 @@
 #define BAILOUT 64.0
 #define CENTER vec2(0.0, 0.0)
 #define ZOOM 1.6
+#define SPEED 1.0
 
 vec2 w_of(vec2 z) {                                       // z^2 - (|z|^2 - 1)
     return vec2(1.0 - 2.0*z.y*z.y, 2.0*z.x*z.y);
@@ -49,8 +52,10 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
 
     float dlt = dot(z, z) - 1.0;                          // exact enough at the start (|z| not near 1 to 1e-7)
     float trap = abs(dlt);
-    int nShow = 1 + int(mod(iTime*2.0, 40.0));           // for INTERIOR 1
-    float dltShow = dlt;
+    float tN = mod(iTime*SPEED, 39.0);                    // continuous step counter for INTERIOR 1
+    int   N  = int(tN);                                   // blend the values after steps N+1 and N+2
+    float fr = tN - float(N);
+    float dltA = dlt, dltB = dlt;
     int i;
     for (i = 0; i < MAX_ITER; i++) {
         vec2 w = w_of(z);
@@ -60,7 +65,8 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
         float r2 = 1.0 + dlt;                             // the radius the exact Delta dictates
         if (r2 > 0.0) z *= sqrt(r2 / max(dot(z, z), 1e-30));
         trap = min(trap, abs(dlt));
-        if (i + 1 == nShow) dltShow = dlt;
+        if (i == N)     dltA = dlt;                       // after step N+1
+        if (i == N + 1) dltB = dlt;                       // after step N+2
         if (dlt > BAILOUT*BAILOUT - 1.0) break;
     }
 
@@ -74,7 +80,9 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
 #if INTERIOR == 0
         col = vec3(0.02, 0.02, 0.04) + 0.6*palette(2.0*trap + 0.1)*exp(-3.0*trap);
 #else
-        float l = log(max(abs(dltShow), 1e-30)) / log(10.0);   // log10 |Delta_N|, typically -30 .. 0
+        float lA = log(max(abs(dltA), 1e-30)) / log(10.0);  // log10 |Delta| after N+1 steps, typically -30 .. 0
+        float lB = log(max(abs(dltB), 1e-30)) / log(10.0);  // ... after N+2 steps
+        float l  = mix(lA, lB, fr);                          // linear in time between the two integer step counts
         col = 0.15 + 0.7*palette(-0.04*l + 0.2);
 #endif
     }
