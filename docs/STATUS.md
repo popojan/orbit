@@ -32,6 +32,8 @@ $\sigma_m(x)-\sigma(x)=\tfrac83\,4^{-m}x^3\cos(x+\pi/4)+O(16^{-m})$, i.e. $\sigm
 
 13. **The $\sqrt2$ is removable (H18 ✅).** It is the amplitude normalisation: $h=\sin x+\cos x$ obeys $h(x)=h(-\tfrac x2)(h(\tfrac x2)-h(-\tfrac x2))+1$, seed $1+x$, all dyadic, $h_m=S_m+C_m$; the submitted form is $h_m(\sqrt2y)/\sqrt2$. Unit amplitude needs $1/\sqrt2$ once at the end; a Pell/Newton channel (doubly exponential, 4 steps for double precision) supplies it and the product does not simplify, as Jan expected. Pell doubling = hyperbolic double angle on $x^2-2y^2=1$ (self-healing form $\cosh2u=1+2\sinh^2u$): direction at infinity from an exact point vs point at a transcendental angle from an inexact seed. Classical, cosmetic here.
 
+14. **Notes and the last law.** $x_+-x_-=\pi-\tfrac76\pi^3 4^{-m}$ for the zeros of the $\sqrt2$-free $h_m$ (ratio $1+5\cdot10^{-17}$ at $m=30$): $\pi$ from dyadic polynomials with nothing irrational anywhere. Session summarised in `sessions/2026-10-07-double-angle-recurrence-linear-seed/double-angle-notes.tex` (OpTeX, 5 pages: clean form, lineage, the five differences, phase law, stability and the 2015 question, seeds and cost, $\pi$ as output).
+
 ### Open
 Jan's call: a note to the authors would need their MATLAB test set to exclude an Octave-specific approximant issue (errors $10^3$–$10^7u$ at $s=0$ for $m\ge16$, not investigated). A per-matrix formula choice from the approximant's sine/cosine error ratio at $\theta_m$ and the eigenvalue spread is a suggestion only.
 

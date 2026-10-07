@@ -1,0 +1,404 @@
+% double-angle-notes.tex -- a doubling recurrence for sin x + cos x (OpTeX, Unicode math).
+% Compile from this directory:  for i in 1 2 3; do optex double-angle-notes.tex; done
+% Checks: scripts/01 ... scripts/17 in this folder; details and the pre-registered hypotheses in README.md.
+
+\loadmath{[texgyrepagella-math]}
+\fontfam[Equity]
+\margins/1 a4 (2.4,2.4,2.4,2.4)cm
+\typosize[10.5/13]
+\emergencystretch=2em
+\raggedbottom
+\hyperlinks \Blue \Blue
+\def\Blue{\setrgbcolor{0 0 .55}}
+\def\DarkGrey{\setrgbcolor{.35 .35 .35}}
+
+\let\_plaintable=\table
+\def\table#1#2{{\setff{+tnum}\rm\_plaintable{#1}{#2}}}
+
+\def\Q{{\bbchar Q}}
+\def\R{{\bbchar R}}
+\def\Z{{\bbchar Z}}
+\def\eps{\varepsilon}
+\def\binom#1#2{{#1\choose #2}}
+\def\tfrac#1#2{{\textstyle{#1\over#2}}}   % OpTeX has no \tfrac
+\def\Im{\mathop{\rm Im}\nolimits}
+\def\arctg{\mathop{\rm arctan}\nolimits}
+
+\def\prop{\medskip\bgroup\it \numberedpar A{Proposition}}
+\def\endprop{\par\egroup\medskip}
+\def\cor{\medskip\bgroup\it \numberedpar A{Corollary}}
+\def\endcor{\par\egroup\medskip}
+\def\rem{\medskip\bgroup \numberedpar A{Remark}}
+\def\endrem{\par\egroup\medskip}
+\def\proof{\smallskip\noindent{\it Proof.}\ }
+\def\endproof{\ \hfill$\square$\par\medskip}
+\def\note#1{\medskip{\typoscale[850/850]\DarkGrey #1\par}\medskip}
+
+\def\_thednum{(\_the\_secnum.\_the\_dnum)}
+
+\tit A doubling recurrence for $\sin x+\cos x$
+
+\centerline{\it Euler's seed, Serbin and Blalock's doubling, and one step that forgives}
+\medskip
+\centerline{Notes for the orbit project, 7 October 2026}
+\bigskip
+
+\noindent
+The session started from a two-line Mathematica definition,
+$$
+g_1(y)=y+{\sqrt2\over2},\qquad
+g_k(y)=\sqrt2\Big[g_{k-1}(-\tfrac y2)\big(g_{k-1}(\tfrac y2)-g_{k-1}(-\tfrac y2)\big)+\tfrac12\Big],
+$$
+with $g_m(x/\sqrt2)$ plotted against $(\cos x+\sin x)/\sqrt2$ for $m=4$. Three questions:
+is this one of the classical methods, is the approximation any good, and what are the
+$\sqrt2$ and the period $2\pi$ doing in a recurrence that mentions neither $\pi$ nor any
+transcendental number. The short answers: it is Euler's construction of the sine with the
+cosine step of a 2015 matrix algorithm; as a polynomial it wastes its degree and as an
+algorithm it is slow, but the step it uses is the one that is forward stable, which
+explains an open question in that 2015 paper; the $\sqrt2$ is a normalisation and can be
+dropped; $\pi$ is an output. Sections~\ref[clean]--\ref[pi] give the statements, each with
+the check that supports it. Every hypothesis was written down before the run; the README of
+the session keeps the ones that failed.
+
+\label[clean]
+\sec The recurrence, and its clean form
+
+Write $S_m,C_m$ for the pair produced from the seed $(t,1)$, $t=x/2^{m-1}$, by $m-1$
+applications of
+\label[step]
+$$
+(s,c)\ \longmapsto\ (2sc,\ 1-2s^2).
+\eqmark
+$$
+\label[propclean]
+\prop [(clean form)]
+Let $h(x)=\sin x+\cos x$. Then
+$$
+h(x)=h(-\tfrac x2)\big(h(\tfrac x2)-h(-\tfrac x2)\big)+1,\qquad h(0)=1,\quad h'(0)=1,
+$$
+and the polynomials $h_m$ defined by this recurrence from the seed $h_1(x)=1+x$ are
+$h_m=S_m+C_m$, with dyadic rational coefficients. The submitted $g_m$ is $h_m(\sqrt2\,y)/\sqrt2$.
+More generally $g=A\sin(x+\pi/4)$ satisfies
+$g(x)=(\sqrt2/A)\big[g(-\tfrac x2)(g(\tfrac x2)-g(-\tfrac x2))+A^2/2\big]$,
+which is rational exactly when $A\in\sqrt2\,\Q$.
+\endprop
+\proof
+$h(\tfrac x2)-h(-\tfrac x2)=2\sin\tfrac x2$ and $h(-\tfrac x2)=\cos\tfrac x2-\sin\tfrac x2$, so the
+product is $\sin x-(1-\cos x)$. The pair statement is the same computation written for the
+even and odd parts: $c=(h(x)+h(-x))/2$, $s=(h(x)-h(-x))/2$, and \ref[step] is
+$\sin2t=2\sin t\cos t$, $\cos2t=1-2\sin^2t$. Checked symbolically for $m\le6$.
+\endproof
+
+So the $\sqrt2$ of the submitted form has two sources, both choices: the amplitude
+normalised to 1 puts $\sqrt2$ into the step, and the variable $y=x/\sqrt2$ puts it into
+the odd coefficients. The phase $\pi/4$ is not a choice: $\sin(\varphi-x)=\cos(x+\varphi)$
+forces $\varphi=\pi/4$ modulo $\pi/2$, and this is the only phase at which one function and
+its reflection carry both $\sin$ and $\cos$. That is why a single-function recurrence
+exists at all. In complex form, $z=c+is$,
+$$
+z\ \longmapsto\ 1+2i\,\Im(z)\,z\;=\;z^2-(|z|^2-1),
+$$
+squaring on the unit circle with a correction that is first order in the radial defect.
+
+\label[propuniq]
+\prop [(uniqueness)]
+Among power series, the functional equation of Proposition~\ref[propclean] forces
+$h(0)=1$, leaves $h'(0)=\lambda$ free, and determines every further coefficient
+(the coefficient of $a_n$ at order $n$ is $1-2^{1-n}$ for odd $n$ and $1$ for even $n$);
+the solution is $\sin\lambda x+\cos\lambda x$.
+\endprop
+
+\noindent
+Checked to order 9. The free slope is the radian scale; it is the only place where the
+normalisation of the angle enters, and the period will follow from it (Section~\ref[pi]).
+
+\label[lineage]
+\sec Classical lineage
+
+\medskip
+\table{p{0.30\hsize}p{0.58\hsize}}{
+\crl
+ingredient & classical name \cr
+\crl
+seed $(t,1)$: $\sin t\approx t$, $\cos t\approx1$ &
+Euler, {\it Introductio\/} (1748) §138: take $z$ infinitely small and $j$ infinitely
+large with $jz=v$; then $\sin z=v/j$ and $\cos z=1$, and de Moivre gives
+$\cos v=[(1+iv/j)^j+(1-iv/j)^j]/2$. With $j=2^{m-1}$ the power is $m-1$ squarings. \cr
+halve the argument, double back &
+scaling and squaring (Moler, Van Loan 1978/2003 for $e^A$); for the cosine Serbin and
+Blalock, {\it SIAM J. Sci. Stat. Comput.\/} 1 (1980), with $\cos2A=2\cos^2A-I$ after a
+Taylor or Padé seed; Higham, Smith (2003); Hargreaves, Higham (2005) for the pair. \cr
+the cosine step $1-2s^2$ &
+Al-Mohy, Higham, Relton, {\it SIAM J. Sci. Comput.\/} 37 (2015), Algorithm 6.2: ``using
+$\cos(2X)=I-2\sin^2X$ generally gives more accurate computed results, sometimes
+significantly so, though a theoretical explanation for this observation is currently
+lacking.'' \cr
+the same identity backwards &
+Archimedes' polygons, Ptolemy's chords, Viète's product: the half-angle recurrence
+from the octant point $\cos(\pi/4)=\sin(\pi/4)=1/\sqrt2$. \cr
+\crl
+}
+\medskip
+
+\noindent
+The recurrence is therefore Euler's construction with the weakest admissible seed and the
+2015 choice of cosine step, packaged into one function by the self-dual phase. The
+differences from the established methods are few, and the rest of these notes is about
+them:
+
+\begitems
+* the seed has degree one, so the convergence is two bits per level, far below any
+  practical scheme (Section~\ref[cost]);
+* the step \ref[step] makes the whole error a {\it phase\/} error, with an explicit law
+  (Section~\ref[phase]);
+* the same property makes the step forward stable in floating point and explains, and
+  bounds, the 2015 observation (Section~\ref[stable]);
+* seeds can be tuned to the doubling and then converge as $4^n$ for degree $n$
+  (Section~\ref[cost]);
+* $\pi$ can be read off the polynomials with no irrational input (Section~\ref[pi]).
+\enditems
+
+\label[phase]
+\sec The error is a phase
+
+\label[propdefect]
+\prop [(defect recursion)]
+For $\Delta=s^2+c^2-1$ the step \ref[step] gives exactly $\Delta'=4s^2\Delta$. Hence
+$\Delta_m=t^2\prod_j4S_j^2\approx x^{2m}/2^{m(m-1)}$: the point returns to the circle faster
+than exponentially. For the alternatives, $c\leftarrow c^2-s^2$ gives $\Delta'=\Delta(2+\Delta)$
+and $c\leftarrow2c^2-1$ gives $\Delta'=4c^2\Delta$.
+\endprop
+\proof
+$(2sc)^2+(1-2s^2)^2-1=4s^2(s^2+c^2-1)$; the other two the same way.
+\endproof
+
+On the circle the step is exactly $\theta\mapsto2\theta$. The first step sends the seed
+$(t,1)$ to $(2t,1-2t^2)$, whose phase is
+$\arctg{2t\over1-2t^2}=2t+\tfrac43t^3-\tfrac85t^5+\dots$ and whose defect is $4t^4$.
+After that the phase error doubles exactly and the defect dies, feeding the phase once more
+at order $t^5$. Doubling $\tfrac43t^3$ through the remaining $m-2$ levels gives:
+
+\label[propphase]
+\prop [(phase law)]
+With $\theta_m(x)=\arg(C_m+iS_m)-x$,
+$$
+\lim_{m\to\infty}4^m\theta_m(x)=\tfrac83x^3\quad\hbox{for every $x$},\qquad
+\theta_m={8\over3}{x^3\over4^m}+{256\over5}{x^5\over16^m}+\dots,
+$$
+so that, with $\sigma(x)=\sin(x+\pi/4)$ and $\sigma_m=(S_m+C_m)/\sqrt2$,
+\label[eqphase]
+$$
+\sigma_m(x)-\sigma(x)={8\over3}\,{x^3\over4^m}\cos\Big(x+{\pi\over4}\Big)+O(16^{-m}),
+\qquad\hbox{equivalently}\qquad \sigma_m(x)=\sigma(\tilde x),\quad
+\tilde x-x={8\over3}{x^3\over4^m}.
+\eqmark
+$$
+\endprop
+
+\noindent
+Measured: $4^m\theta_m/x^3$ is 2.66667 at $m=14$ for $x={1\over2},1,2,3,\pi$; the ratio of
+the error to the first term of \ref[eqphase] is 1.0000 to 1.00014 at $m=10$ for $x\le\pi$;
+the backward error $\tilde x-x$ checks to six digits. The recurrence returns the exact
+function at a slightly stretched argument; its amplitude is exact to all orders $4^{-km}$.
+
+\label[corcoef]
+\cor
+Every coefficient is the Taylor coefficient $c_k=(-1)^{(k-1)/2}/k!$ times a universal
+damping, $[x^k]S_m=c_k\big(1-16\binom k3 4^{-m}+O(16^{-m})\big)$, the same factor for $C_m$
+against $\cos$; exact at $k=3,4$. The degree of $\sigma_m$ is
+$\lceil2^m/3\rceil$ (Jacobsthal: $\deg S_m=(2^m-(-1)^m)/3$), not $2^{m-1}$, because $c^2$
+is never formed. The submitted plot at $m=4$ is a degree-6 polynomial.
+\endcor
+
+\noindent
+This is where the degree goes: the coefficients are the right ones, shrunk by
+$16\binom k3/4^m$, so all the high ones are wrong until $m$ is huge. On $[-3,3]$ the
+degree-6 polynomial has error 0.53 (Taylor of degree 6: 0.38, Chebyshev: 0.0047), and in
+the degree $d\approx2^m/3$ the error decays like $d^{-2}$ where the best polynomial decays
+faster than any geometric rate. No exact closed form for all coefficients is expected: the
+map $z\mapsto z^2+1-|z|^2$ is not holomorphic, so nothing plays the role the logarithm plays
+for Euler's $z\mapsto z^2$, whose coefficients are $\prod_{j<k}(1-j/n)/k!$.
+
+\label[stable]
+\sec The step forgives: rounding, and the 2015 question
+
+In double precision, with a seed exact to rounding and $s$ doublings, the three cosine
+steps behave very differently (median over 60 random $x\in[\tfrac12,3]$, in units of
+$u=2^{-52}$):
+
+\medskip
+\table{p{0.30\hsize}p{0.13\hsize}p{0.13\hsize}p{0.13\hsize}p{0.13\hsize}}{
+\crl
+cosine step & $s=5$ & $s=10$ & $s=20$ & $s=30$ \cr
+\crl
+$c\leftarrow1-2s^2$ (submitted) & 1.0 & 1.2 & 1.5 & 1.6 \cr
+$c\leftarrow c^2-s^2$ (Euler) & 4.5 & 119 & $1.3\cdot10^5$ & $3.0\cdot10^7$ \cr
+$c\leftarrow2c^2-1$ (Serbin, Blalock) & 68 & $7\cdot10^4$ & $7\cdot10^{10}$ & $7\cdot10^{15}$ \cr
+\crl
+}
+\medskip
+
+\noindent
+The mechanism is Proposition~\ref[propdefect] together with one fact about floating
+point: rounding is relative. The phase error injected at a level with angle $a_j$ is
+$u\,a_j$, and the doubling that follows restores exactly $2^{s-j}u\,a_j=u\,x$ per level, so
+the phase channel accumulates $\lesssim s\,u\,|x|$ in all three variants. The radial channel
+receives absolute errors $u$ (from $c\approx1$) and is multiplied per step by $4s^2\approx4a_j^2$,
+by $2$, or by $4c^2\approx4$. Linearised, the error vector $(\delta s,\delta c)$ propagates by
+$$
+\pmatrix{2c&2s\cr-4s&0\cr},\qquad
+\pmatrix{2c&2s\cr-2s&2c\cr},\qquad
+\pmatrix{2c&2s\cr0&4c\cr}
+$$
+at the exact angle; the second row is the whole difference: whether the cosine's error is
+rebuilt from the sine's or carried from the cosine's.
+
+For matrices the statement is per eigencomponent. An eigenvalue $\Lambda$ of $A$ meets the
+angles $\Lambda/2^s,\dots,\Lambda/2$, and $2C^2-I$ quadruples its error at every small
+angle, $\approx(\|A\|/|\Lambda|)^2$ in total, while $I-2S^2$ annihilates it. Eigenvalues
+much smaller than the norm, the situation of non-normal matrices and spread spectra, are
+therefore where $I-2\sin^2X$ wins; when all eigenvalues have modulus $\approx\|A\|$ the
+outcome depends on the angle sequence and the seed, and it can reverse. Both halves were
+tested on the authors' own \code{cosmsinm.m} under Octave, patched in that one line:
+
+\begitems
+* spectrum $\rho,\rho/2,\dots,\rho/128$: $I-2S^2$ wins 15 of 17 cases with $s\ge4$, and
+  its error sits in the largest eigencomponents (the conditioning floor $u\Lambda$),
+  that of $2C^2-I$ in the smallest ($1.8\cdot10^5u$ at $\lambda=1/128$ against $474u$ at
+  $\lambda=1$);
+* spectrum $\pm\rho$: $2C^2-I$ wins 23 of 23 cases with doublings, by 2 to 50×, because at
+  the authors' scaling the approximant's sine is ten times less accurate than its cosine
+  ($351u$ against $34u$ at $\rho=6$) and $I-2S^2$ rebuilds the cosine from the sine. Pushing
+  the {\it measured\/} seed error through the Jacobian products above predicts both variants'
+  errors to three digits for $s=1,\dots,12$ (e.g.\ $958\,000u$ measured, $976\,000u$
+  predicted at $s=12$).
+\enditems
+
+\noindent
+So the 2015 preference is explained and bounded: it is a statement about spectra with
+eigenvalues far below the norm, not a universal one. On the Schur path the diagonal is
+recomputed exactly and, for normal matrices, the choice is immaterial.
+
+\label[cost]
+\sec Seeds and cost
+
+{\it Seeds.} The step is exact, so the seed is the only source of error, and what counts is
+the phase after the doublings, not the distance from $(\sin t,\cos t)$: the first step
+turns the seed's defect into phase once, then the phase doubles and the defect heals.
+Writing the seed as sine part $t+\beta_3t^3+\dots$ and cosine part $1+\alpha_2t^2+\dots$,
+the $x^3$ error coefficient is $(2\sqrt2/3)(2+3\alpha_2+3\beta_3)\,4^{-m}$ for every $m$;
+killing it, $\alpha_2+\beta_3=-2/3$, and the next orders are $m$-independent polynomial
+conditions. The tuned quadratic $(t,\,1-2t^2/3)$, in the submitted variable
+$1/\sqrt2+y-(2\sqrt2/3)\,y^2$, converges with ratio 16 instead of 4 and is the exact
+preimage of the Taylor cubic under one doubling, $D(t,\,1-2t^2/3)=(T-T^3/6,\,1-T^2/2)$
+at $T=2t$, just as $D(t,1)$ is the Taylor quadratic. The tuned cubic
+($\beta_3=(-35+\sqrt{1045})/15$) converges with ratio 64 against Taylor's 16, the tuned
+quintic towards 1024 against 64: degree $n$ buys $4^n$ where Taylor buys $4^{(n+1)/2}$.
+Two limits: the tuned seeds carry an $O(t^2)$ defect on purpose and need the step
+\ref[step] (with $c^2-s^2$ they fall to ratio 2, with $2c^2-1$ they stall, and even the
+linear seed never converges with $2c^2-1$), and with one or two doublings from a large angle
+there is no guarantee. Richardson extrapolation across levels also works (ratios 16 and 64)
+but costs two runs.
+
+{\it Cost, in two currencies.} ``The degree is wasted'' is a statement per degree
+(Corollary~\ref[corcoef]). The recurrence does not pay per degree: it pays
+$2(m-1)\approx3\log_2X+\log_2(1/\eps)$ multiplications for its degree-$\lceil2^m/3\rceil$
+polynomial. For $10^{-16}$ on $[-X,X]$:
+
+\medskip
+\table{p{0.34\hsize}p{0.11\hsize}p{0.11\hsize}p{0.11\hsize}p{0.11\hsize}}{
+\crl
+half-width $X$ & $\pi$ & $10\pi$ & $100\pi$ & $1000\pi$ \cr
+\crl
+Chebyshev degree $d$ for $10^{-16}$ & 21 & 67 & 388 & 3297 \cr
+recurrence levels $m$ & 30 & 35 & 40 & 45 \cr
+recurrence multiplications $2(m-1)$ & 58 & 68 & 78 & 88 \cr
+hidden degree $\lceil2^m/3\rceil$ & $3.6\cdot10^8$ & $1.1\cdot10^{10}$ & $3.7\cdot10^{11}$ & $1.2\cdot10^{13}$ \cr
+\crl
+}
+\medskip
+
+\noindent
+The best polynomial needs degree $X+O(X^{1/3})$, about $\pi$ per period, and Horner
+evaluation costs as many multiplications; the recurrence overtakes it beyond eleven
+periods, loses to Paterson, Stockmeyer evaluation ($\approx2\sqrt d$) everywhere, and loses
+to reduction modulo $2\pi$ followed by a degree-13 polynomial (about 8 multiplications) by
+an order of magnitude. Halving is range reduction done by arithmetic, at $\tfrac32\log_2|x|$
+extra levels, without a stored constant.
+
+\label[pi]
+\sec $\pi$ as an output
+
+Reduction modulo $2\pi$ needs $\pi$ as data, to as many bits as the largest argument
+demands. The pair form of the recurrence has no irrational input at all, and $\pi$ comes
+out of it:
+
+\label[proppi]
+\prop
+Let $x^*_m$ be the zero of $C_m$ nearest $\pi/2$, and $x_\pm$ the zeros of
+$h_m=S_m+C_m$ nearest $-\pi/4$ and $3\pi/4$. Then
+$$
+2x^*_m=\pi-\tfrac23\pi^3\,4^{-m}+O(16^{-m}),\qquad
+x_+-x_-=\pi-\tfrac76\pi^3\,4^{-m}+O(16^{-m}).
+$$
+\endprop
+\proof
+$C_m\approx\cos(x+\theta_m)$ and $h_m\approx\sqrt2\sin(x+\tfrac\pi4+\theta_m)$ with
+$\theta_m=\tfrac83x^34^{-m}$ by Proposition~\ref[propphase]; solve for the zeros and use
+$\tfrac83\big[(\tfrac{3\pi}4)^3+(\tfrac\pi4)^3\big]=\tfrac76\pi^3$.
+\endproof
+
+\noindent
+Measured ratio to the predicted deviation: 1.0072 ($m=6$), 1.00003 ($m=10$),
+1.0000000000000000 ($m=30$) for the first law, 1.0000000000000000522 at $m=30$ for the
+second; 4, 10 and 16 correct digits of $\pi$ at $m=10,20,30$. The second law uses only the
+dyadic polynomial $h_m$: no $\sqrt2$, no normalisation, nothing irrational enters. The
+radian slope $h'(0)=1$ (Proposition~\ref[propuniq]) fixes the period to $2\pi$ rather than
+$2\pi/\lambda$; the period itself is produced by the doubling dynamics, as for the Taylor
+series or $y''=-y$.
+
+The $\sqrt2$ of the submitted form is $\sin(\pi/4)=\cos(\pi/4)$, the algebraic
+coordinate of the octant point, and it is exactly the anchor of the classical computation
+of $\pi$ in the opposite direction: the half-angle recurrence
+$(s,c)\mapsto\big(\sqrt{(1-c)/2},\sqrt{(1+c)/2}\big)$ from $(1/\sqrt2,1/\sqrt2)$ gives
+$2^n\sin(\pi/2^n)=\pi-\pi^3/(6\cdot4^n)+\dots$ (checked), and the doubling \ref[step]
+undoes the half-angle step on the circle. Both converge with ratio 4 for the same reason,
+$\sin t\approx t$ at the bottom; forward from a rational seed the map computes the function,
+backward from the octant point it computes the period. If unit amplitude is wanted, $1/\sqrt2$
+is needed once, at the end; a Pell or Newton channel ($y/x\to1/\sqrt2$, doubly exponential)
+supplies it, and the product with $h_m$ does not simplify, nor should it: the Pell doubling
+is the hyperbolic double angle on $x^2-2y^2=1$, with $\cosh2u=1+2\sinh^2u$ as the twin of
+\ref[step], and its target $\sqrt2$ is a direction at infinity reached by exact doubling
+from an exact point, while the trig target is a point at a finite transcendental angle
+reached from an inexact seed.
+
+\sec What is new and what is not
+
+The method is classical in every ingredient: Euler's seed, Serbin and Blalock's doubling,
+the 2015 cosine step, Archimedes' anchor. Not new either is the idea that a seed should be
+judged by its backward error, which is our phase error. What the session adds is small and
+exact: the defect recursion $\Delta'=4s^2\Delta$ and its consequences (pure phase error with
+the law \ref[eqphase], the Jacobsthal degree, the coefficient damping $1-16\binom k3 4^{-m}$,
+the absence of rounding growth), the component-wise explanation of the 2015 preference
+together with its boundary and a reversal the authors' own code exhibits, the tuned seeds
+(degree $n$, ratio $4^n$, only with the forgiving step), the two-currency reading of the
+cost, and the two laws by which $\pi$ falls out of dyadic polynomials. None of it is a
+theorem anyone needs; all of it was predicted before it was measured.
+
+\medskip
+{\typoscale[850/850]\DarkGrey
+\noindent Checks, in \code{docs/sessions/2026-10-07-double-angle-recurrence-linear-seed/scripts}:
+\begitems
+* \code{01}, \code{02}: identity, pair and complex form, degrees, Propositions~\ref[propdefect]
+  and \ref[propphase], Corollary~\ref[corcoef], sup errors against Taylor and Chebyshev.
+* \code{03}: the rounding table of Section~\ref[stable]. \code{04}, \code{07}, \code{08}: the matrix
+  mechanism in an own implementation. \code{10}, \code{11}: the authors' \code{cosmsinm.m} under
+  Octave, 118 cases, and the seed propagation to three digits.
+* \code{05}, \code{09}: the single-function form in floating point; Proposition~\ref[propuniq].
+* \code{06}, \code{12}: approximation theory, degree per period, the cost table.
+* \code{13}, \code{14}: tuned seeds, their need for the step \ref[step], Richardson.
+* \code{15}, \code{16}, \code{17}: Proposition~\ref[proppi], Archimedes, the $\sqrt2$-free form.
+\enditems
+\par}
+
+\bye
