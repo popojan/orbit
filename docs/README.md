@@ -1,6 +1,6 @@
 # Documentation Index
 
-**Generated:** 2026-10-06 12:00:51
+**Generated:** 2026-10-07 19:43:46
 
 ## Theorems (Master References)
 
@@ -73,6 +73,7 @@
 
 ## Recent Sessions (Last 10)
 
+- [Double-angle recurrence for $\sin(x+\pi/4)$ from a linear seed: Euler's §138 with a renormalised cosine step](sessions/2026-10-07-double-angle-recurrence-linear-seed/README.md) *(2026-10-07)*
 - [Does x → −x in `losf` have a geometric role in the nomograph?](sessions/2026-10-06-losf-sign-flip/README.md) *(2026-10-06)*
 - [Successor on a pencil of conics](sessions/2026-10-06-losf-sign-flip/pencil-successor.md) *(2026-10-06)*
 - [Successor Orbit as Ellipse Projection](sessions/2026-04-04-algebraic-sine-successor/successor-ellipse-interpretation.md) *(2026-10-06)*
@@ -82,7 +83,6 @@
 - [Square-root Nomograph and its Dipole Reading](sessions/2026-05-29-nomograph-dipole/README.md) *(2026-10-06)*
 - [Pyramid Pell Survey: h·b + 1 = □ beyond Giza](sessions/2026-10-05-pyramid-pell-survey/README.md) *()*
 - [Rogers–Ramanujan values at other τ: classification of $F(\tau)=(1/R-R)/2$](sessions/2026-09-30-rogers-ramanujan-cm-values/README.md) *()*
-- [2026-09-28 (evening) — The gated item: $q_\mp(\alpha,\varepsilon)$ in closed form per plateau, and the increment of $C$ as an exact family sum](sessions/2026-09-28-local-law-plateaus-family-factor/README.md) *(2026-09-28)*
 
 ## Navigation
 

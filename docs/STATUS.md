@@ -1,7 +1,25 @@
 # Mathematical Explorations - Status Tracker
 
 **Repository:** popojan/orbit
-**Last Updated:** October 6, 2026
+**Last Updated:** October 7, 2026
+
+---
+
+## October 7, 2026: double-angle recurrence for sin(x+π/4) from a linear seed — Euler §138 / Serbin–Blalock with the forward-stable cosine step
+
+### Status
+✅ PROVEN (identity, defect recursion) + 🔬 NUMERICALLY VERIFIED (error law, rounding growth); pre-registered H1–H8, two details ❌. Session `sessions/2026-10-07-double-angle-recurrence-linear-seed/`. Jan: a recurrence approximating $(\cos x+\sin x)/\sqrt2$ by a polynomial with $\sqrt2$ in it; is it classical, is it any good?
+
+### Summary
+1. **Exact identity.** $\sigma(x)=\sin(x+\pi/4)$ satisfies $\sigma(x)=\sqrt2[\sigma(-x/2)(\sigma(x/2)-\sigma(-x/2))+\tfrac12]$. $\pi/4$ is the only phase whose reflection $\sigma(-x)=\cos(x+\pi/4)$ is the quadrature partner, so one function carries $(\sin,\cos)$; the $\sqrt2$ is only that normalisation, all other coefficients are dyadic rationals. In pair coordinates the step is $(s,c)\mapsto(2sc,\,1-2s^2)$, complex $z\mapsto1+2i\,\mathrm{Im}(z)\,z=z^2-(|z|^2-1)$; the seed $(t,1)$ is Euler's "$\sin z=v/j$, $\cos z=1$" (*Introductio* 1748 §138). **Classical:** scaling and squaring for the cosine (Serbin–Blalock 1980; Higham–Smith 2003; Al-Mohy–Higham–Relton 2015) with the weakest admissible seed.
+2. **Degree** $\lceil2^m/3\rceil$ (Jacobsthal: $\deg S_m=(2^m-(-1)^m)/3$), not $2^{m-1}$, because $c^2$ is never formed. The submitted $m=4$ plot is a degree-6 polynomial.
+3. **The whole error is a phase error.** Exactly $\Delta'=4s^2\Delta$ for $\Delta=s^2+c^2-1$, so the Pythagorean defect is $\approx x^{2m}/2^{m(m-1)}$; on the circle the step is $\theta\mapsto2\theta$, hence $\lim_m4^m\theta_m(x)=\tfrac83x^3$ (verified at $x=\tfrac12..\pi$ to 7 digits) and
+$\sigma_m(x)-\sigma(x)=\tfrac83\,4^{-m}x^3\cos(x+\pi/4)+O(16^{-m})$, i.e. $\sigma_m(x)=\sigma(\tilde x)$ with $\tilde x-x=\tfrac83x^3/4^m$. Two bits per level.
+4. **Any good?** As an approximation no: $m=4$ has error $0.53$ at $x=3$ (one bit; Taylor of the same degree 6 gives $0.38$, Chebyshev $0.0047$); double precision on $[-\pi/4,\pi/4]$ needs $m=27$, 52 multiplications against 7 for Taylor. Variants: Euler's $c\leftarrow c^2-s^2$ converges with ratio 2 (radial error $x^2/2n$), cubic seed with ratio 16 (phase $-\tfrac45x^5/16^m$), cubic seed + Euler ratio 8 (radial $-x^4/(3\cdot8^m)$); all leading constants exact.
+5. **Floating point (H8).** With $c\leftarrow1-2s^2$ the rounding error stays at $\approx1.5u$ for any number of doublings; $c\leftarrow c^2-s^2$ grows like $2^s$, $c\leftarrow2c^2-1$ like $4^s$ (wrong by $0.7$ after 30 doublings). Mechanism: relative rounding injects phase errors $u\,a_j$ that the doubling restores to $u\,x$ per level, radial errors are damped by $4s^2$ (against $\times4c^2$ and $\times(2+\Delta)$). This is the mechanism for the open question closing Al-Mohy–Higham–Relton 2015 (why $I-2\sin^2X$ beats $2\cos^2X-I$ in their Algorithm 6.2): complete for the scalar recurrence, first-order for matrices, untested on their matrix code. No published explanation found.
+
+### Open
+Speculative, Jan's call: test the mechanism of item 5 on the matrix Algorithm 6.2 (MATLAB `cosm_sinm`) with non-normal matrices.
 
 ---
 
@@ -36,6 +54,38 @@
 
 ### Open
 Global existence on the whole strip (method-of-lines march loses $Z_{ss}>0$ at the far boundary — artefact or obstruction undecided); whether global regularity pins the remaining free function.
+
+---
+
+## October 5, 2026: Pyramid Pell survey — h·b + 1 = □ beyond Giza is at chance level; errata for the December 2025 Giza numerology
+
+### Status
+✅ CONFIRMED (null): session `sessions/2026-10-05-pyramid-pell-survey/`.
+
+### Summary
+1. **Survey of 26 Old/Middle Kingdom pyramids** (nominal cubit reconstructions; 20 testable with q | b): Pell hits are Khufu (280 × 440) and **Ibi** (40 × 60, 2401 = 49²). Non-Khufu E = 0.20, H′ = 1, p = 0.18. Round-design grid (quarter-palm sekeds 4–7½, bases multiples of 10 in [50, 500]): 6/171 = 3.5 % hits.
+2. **Absolute sizes = round modules, not number theory.** 18/20 bases are multiples of 10 cubits; under that prior both hits are forced (440 is the only multiple of 110 in [400, 500]). Meidum and Nyuserre reuse seked 5½ without the hit; the 100 × 150 (five kings) and 200-cubit modules are Pell-blind. The integer apothem/edge "hits" (3-4-5, edge = 9k at seked 4, 20-21-29) hold for every size.
+3. **Errata list** for `2025-12-08-gamma-framework/pyramid-internal-geometry.md`, `golden-ratio-pyramid.md`, `egypt-pyramid-index.md`: Khafre and Menkaure swapped (kills "decreasing convergents"), shaft tan vs h/b confusion, QC shafts are 37°28′/38°28′ not 9/11, wrong seked↔angle pairs (Bent lower, Red, Menkaure), Djedefre's "two slopes" misreads Rossi. Three proposed fixes for `giza-convergents.tex` (5p 2½d is not quarter-palm; Rossi's Menkaure seked 5½ conflicts with Petrie; round-base probability + survey).
+
+### Open
+Apply the paper fixes and add superseded banners to the December docs (Jan's call).
+
+---
+
+## September 30, 2026: Rogers–Ramanujan values at CM points — degree formula and a rational involution with fixed point φ
+
+### Status
+🔬 NUMERICALLY VERIFIED 16/16 (pre-registered). Most likely a consequence of known CM theory, not new. Session `sessions/2026-09-30-rogers-ramanujan-cm-values/`, background `learning/rogers-ramanujan-golden-value.md`. It came out of the 2026-09-29 φ/π/e coincidence thread: φ²≈5π/6 and π/e≈5φ/7 ❌ generic (Dirichlet-level, 7 % of constant pairs), while R(e^{−2π}) = √(2+φ)−φ is the structural counterpart.
+
+### Summary
+1. $F=(1/R-R)/2$ satisfies $F(i/t)=(F(it)+2)/(2F(it)-1)$ (a ℚ-involution); its fixed point is φ.
+2. $\deg F(i\sqrt n) = h(-4n)\,(5-(\tfrac{-4n}{5}))/u$ for $n=1..16$ ($u=2$ at $n=1$), i.e. the class number of the conductor-5 order.
+3. For non-CM $\tau$: transcendental whenever $q$ is algebraic (Barré-Sirieix–Diaz–Gramain–Philibert 1996) or $\tau$ is algebraic (Schneider).
+
+Side fix (2026-09-29): `sessions/2026-04-07-chebyshev-wigner-semicircle/stirling-ballot.md` 🔙 — $b/n\to3$, not $e$.
+
+### Open
+None pursued.
 
 ---
 
