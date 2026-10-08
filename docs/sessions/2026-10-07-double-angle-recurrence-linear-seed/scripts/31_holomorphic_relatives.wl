@@ -28,3 +28,26 @@ Print["seed 1 + i x/2^N, N steps, x = 1, N = 20: |z_N - e^{ix}| for n = 1, 2, 3,
 Print["n = 0 (parabolic, multiplier 1): z_N from 1 + i/2^20 after 20 steps: ", N[Nest[fn[0], N[1 + I/2^20, 60], 20], 6]];
 Print["F_1 limit function: lim F_1^N(1 + i x/2^N) = (1 + e^{2ix})/2 = e^{ix} cos x; |error vs e^{ix}| at x = 1: ", N[1 - Cos[1], 10]];
 Print["limit B, frac log2 log2 B: ", N[bB, 25], ",  ", N[FractionalPart[Log2[Log2[bB]]], 15], ";  alpha = ", N[al, 30]];
+
+(* (c) the pair step on C^2 in zeta = c + i s, eta = c - i s; complex argument; quotient = tangent doubling; the m = 3 circle |div| = 1 *)
+step[{s_, c_}] := {2 s c, 1 - 2 s^2};
+(* coordinates zeta = c + i s, eta = c - i s on C^2 *)
+{sp, cp} = step[{s, c}];
+Print["zeta' == zeta^2 - (zeta eta - 1): ", Expand[(cp + I sp) - ((c + I s)^2 - ((c + I s) (c - I s) - 1))] === 0,
+  ";  eta' == eta^2 - (zeta eta - 1): ", Expand[(cp - I sp) - ((c - I s)^2 - ((c + I s) (c - I s) - 1))] === 0];
+Print["on the complex conic zeta eta = 1: zeta' = zeta^2;  invariance: (zeta eta)' - 1 = ", Factor[Expand[(cp + I sp) (cp - I sp) - 1]], "  (= 4 s^2 (s^2 + c^2 - 1))"];
+sc[x_, m_] := Nest[step, {x/2^(m - 1), 1}, m - 1];
+Print["complex argument x = 1 + i, m = 20: {S, C} - {sin, cos} = ", N[sc[N[1 + I, 50], 20] - {Sin[1 + I], Cos[1 + I]}, 4]];
+
+nest[{s_, c_}] := {2 s c, 1 - 2 s^2}
+div[x_, m_] := Divide @@ Nest[nest, {1, 2^-m x}, m]
+Print["div[x,m] + tan x at x = 0.7, m = 5, 10, 15, 20: ", Table[N[div[N[7/10, 50], m] + Tan[7/10], 5], {m, {5, 10, 15, 20}}], "  (times 4^m: ", Table[N[(div[N[7/10, 50], m] + Tan[7/10]) 4^m, 5], {m, {10, 20}}], ")"];
+Print["s'/c' in terms of t = s/c on the conic: ", Simplify[(2 s c)/(1 - 2 s^2) /. s -> t c /. c -> 1/Sqrt[1 + t^2]], "  (tangent doubling 2t/(1 - t^2))"];
+Print["tangent doubling from t0 = x/2^m is a Moebius conjugate of zeta^2 (Cayley zeta = (1 + i t)/(1 - i t)): ",
+  Simplify[((1 + I (2 t/(1 - t^2)))/(1 - I (2 t/(1 - t^2)))) - ((1 + I t)/(1 - I t))^2] === 0];
+tanD[x_, m_] := Nest[2 #/(1 - #^2) &, x/2^m, m];
+Print["tangent doubling from t0 = x/2^m: tan x error at x = 0.7, m = 10, 20 (times 4^m, -> -x^3/3 (1+tan^2 x) = ", N[-(7/10)^3/3 (1 + Tan[7/10]^2), 6], "): ",
+  Table[N[(tanD[N[7/10, 50], m] - Tan[7/10]) 4^m, 6], {m, {10, 20}}]];
+
+f3 = Together[div[x, 3]];
+Print["m=3: f(x) f(4/x) = ", Simplify[f3 (f3 /. x -> 4/x)], ";  |f| on |x| = 2 (min, max over 400 angles): ", MinMax[Table[Abs[f3 /. x -> 2. Exp[I phi]], {phi, 0., 2 Pi, 2 Pi/400}]]];

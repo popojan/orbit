@@ -418,6 +418,28 @@ variables, and $S_m$, $C_m$ are polynomials that may be evaluated at complex $x$
 conjugate appears only when the two real coordinates are packed into one complex number
 $c+is$. And on the unit circle $\bar z=1/z$, so there the step is $z\mapsto z^2$.
 
+More precisely, in the coordinates $\zeta=c+is$, $\eta=c-is$ of ${\bbchar C}^2$ (independent
+when $s,c$ are complex) the pair step reads
+$$\zeta'=\zeta^2-(\zeta\eta-1),\qquad \eta'=\eta^2-(\zeta\eta-1),$$
+a holomorphic map of ${\bbchar C}^2$; on the real plane $\eta=\bar\zeta$ it is \ref[step].
+The conjugate is the trace of restricting a holomorphic map of two variables to a real
+plane. One-variable holomorphic maps appear on invariant complex curves: the complexified
+circle $\zeta\eta=1$ is invariant, $(\zeta\eta)'-1=4s^2(s^2+c^2-1)$, and on it the step is
+$\zeta\mapsto\zeta^2$. The complex variable that matters is the argument $x$: $S_m$ and $C_m$
+are real polynomials, so they may be evaluated at complex $x$, and they approximate $\sin x$,
+$\cos x$ there as well (error $10^{-11}$ at $x=1+i$, $m=20$).
+
+The quotient $t=s/c$ obeys a closed recurrence only on the circle, where
+$1-2s^2=c^2-s^2$ and $t\mapsto2t/(1-t^2)$, the tangent doubling. This is a rational map of one
+variable, conjugate to $\zeta\mapsto\zeta^2$ by the Cayley transform
+$\zeta=(1+it)/(1-it)$; its Julia set is the real line (the image of the unit circle), and
+$\pm i$ are superattracting, in accordance with $\tan x\to\pm i$ as $\Im x\to\pm\infty$. From
+$t_0=x/2^m$ it gives $\tan x$ with error $-\tfrac13x^3(1+\tan^2x)\,4^{-m}$ (measured
+$-0.1954471$ against $-0.1954471$ at $x=0.7$): the Cayley seed of result 22 of the README in
+tangent form. The quotient $S/C$ of the pair recurrence started at $(s,c)=(1,x/2^m)$, a seed
+at the quarter turn, gives $-\tan x$ ($2^m\cdot\pi/2\equiv0$), with error $-1.5636\cdot4^{-m}$
+at $x=0.7$.
+
 \label[propholo]
 \prop [(no holomorphic forgiving step)]
 A function $f$ holomorphic near the unit circle with $f(e^{i\theta})=e^{2i\theta}$ is $f(z)=z^2$.
