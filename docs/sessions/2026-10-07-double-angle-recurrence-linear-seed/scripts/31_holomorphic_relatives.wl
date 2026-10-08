@@ -39,6 +39,7 @@ Print["on the complex conic zeta eta = 1: zeta' = zeta^2;  invariance: (zeta eta
 sc[x_, m_] := Nest[step, {x/2^(m - 1), 1}, m - 1];
 Print["complex argument x = 1 + i, m = 20: {S, C} - {sin, cos} = ", N[sc[N[1 + I, 50], 20] - {Sin[1 + I], Cos[1 + I]}, 4]];
 
+
 nest[{s_, c_}] := {2 s c, 1 - 2 s^2}
 div[x_, m_] := Divide @@ Nest[nest, {1, 2^-m x}, m]
 Print["div[x,m] + tan x at x = 0.7, m = 5, 10, 15, 20: ", Table[N[div[N[7/10, 50], m] + Tan[7/10], 5], {m, {5, 10, 15, 20}}], "  (times 4^m: ", Table[N[(div[N[7/10, 50], m] + Tan[7/10]) 4^m, 5], {m, {10, 20}}], ")"];
@@ -51,3 +52,9 @@ Print["tangent doubling from t0 = x/2^m: tan x error at x = 0.7, m = 10, 20 (tim
 
 f3 = Together[div[x, 3]];
 Print["m=3: f(x) f(4/x) = ", Simplify[f3 (f3 /. x -> 4/x)], ";  |f| on |x| = 2 (min, max over 400 angles): ", MinMax[Table[Abs[f3 /. x -> 2. Exp[I phi]], {phi, 0., 2 Pi, 2 Pi/400}]]];
+
+(* notes Section 7: h = sin + cos and the paclet circle function gamma *)
+sub[x_, m_] := Subtract @@ Nest[nest, {1, 2^-m x}, m]
+Print["sub[x, m] - sqrt2 Circ[-x/pi] at x = 0.7 and x = 1 + i, m = 20: ", N[{sub[N[7/10, 50], 20] - Sqrt[2] Cos[5 Pi/4 - 7/10], sub[N[1 + I, 50], 20] - Sqrt[2] Cos[5 Pi/4 - (1 + I)]}, 4]];
+h[x_] := Sin[x] + Cos[x];
+Print["single-function doubling for complex x: h(2x) == h(-x)(h(x) - h(-x)) + 1: ", FullSimplify[h[2 x] - (h[-x] (h[x] - h[-x]) + 1)] == 0];
