@@ -1,6 +1,6 @@
 # Documentation Index
 
-**Generated:** 2026-10-08 10:35:17
+**Generated:** 2026-10-08 13:53:54
 
 ## Theorems (Master References)
 
@@ -26,6 +26,7 @@
 - [Friedrich Wilhelm Bessel (1784–1846)](learning/bessel-biography.md)
 - [Bottom-Up Primality: Euclid–Mullin, Pratt Certificates, and Maurer / Shawe–Taylor](learning/bottom-up-primality-construction.md)
 - [Character Sums over Finite Fields](learning/character-sums-introduction.md)
+- [Constants from doubling recurrences: one curve, one doubling formula, one family of constants](learning/constants-from-doubling.md)
 - [Coprimality Probability and ζ(2)](learning/coprimality-zeta.md)
 - [The Dirichlet Class Number Formula for Real Quadratic Fields](learning/dirichlet-class-number-real-quadratic.md)
 - [Decoding Wolfram Symbolic Forms: $e$-Convergents in Bessel Disguise](learning/e-convergents-bessel-hypergeometric.md)
