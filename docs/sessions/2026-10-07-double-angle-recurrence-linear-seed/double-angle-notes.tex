@@ -215,9 +215,45 @@ This is where the degree goes: the coefficients are the right ones, shrunk by
 $16\binom k3/4^m$, so all the high ones are wrong until $m$ is huge. On $[-3,3]$ the
 degree-6 polynomial has error 0.53 (Taylor of degree 6: 0.38, Chebyshev: 0.0047), and in
 the degree $d\approx2^m/3$ the error decays like $d^{-2}$ where the best polynomial decays
-faster than any geometric rate. No exact closed form for all coefficients is expected: the
-map $z\mapsto z^2+1-|z|^2$ is not holomorphic, so nothing plays the role the logarithm plays
-for Euler's $z\mapsto z^2$, whose coefficients are $\prod_{j<k}(1-j/n)/k!$.
+faster than any geometric rate.
+
+\label[propclosed]
+\prop [(closed form in the level)]
+Write $\theta_m(x)=2^m\varphi(x/2^m)$. Then $\varphi$ is one universal power series,
+$$
+\varphi(u)=\tfrac83u^3+\tfrac{256}{5}u^5+\tfrac{24576}{7}u^7+\tfrac{7929856}{9}u^9+\dots,
+$$
+and $C_m+iS_m=e^{\,i(x+\theta_m(x))}(1+\rho_m)$ with $\rho_m=O(x^{2m})$, so for $k<2m$ the
+coefficients of $S_m$ and $C_m$ are those of $\sin$ and $\cos$ of $x+2^m\varphi(x/2^m)$. For
+each fixed $k$ and every level $m>k/2$ the coefficient $[x^k](\sigma_m-\sigma)$ is therefore
+an exact finite sum of exponentials in $m$:
+$$
+\sqrt2\,[x^3]=\tfrac83\,4^{-m},\qquad
+\sqrt2\,[x^5]=-\tfrac43\,4^{-m}+\tfrac{256}{5}\,16^{-m},\qquad
+\sqrt2\,[x^7]=\tfrac19\,4^{-m}-\tfrac{1312}{45}\,16^{-m}+\tfrac{24576}{7}\,64^{-m}.
+$$
+\endprop
+
+\noindent
+Below the level $m>k/2$ the formulas fail (at $k=7$ the residuals are $-\tfrac{849}{16}$,
+$-\tfrac34$, $-\tfrac1{128}$ for $m=1,2,3$, zero from $m=4$). Checked exactly: the constants were solved from three levels and the residual at every
+further level tested ($m\le11$, powers up to $x^9$) is zero; the coefficients of $\varphi$
+come out identical from $m=8$ and $m=9$; the parts predicted by Proposition~\ref[propphase] alone
+($\tfrac83$; $-\tfrac43$, $\tfrac{256}5$; $\tfrac19$, $-\tfrac{1312}{45}$) agree. The
+mechanism is algebraic: the recursion for the jets is triangular,
+$[t^k]s_{j+1}=2\,[t^k]s_j+$ products of lower coefficients, an inhomogeneous linear
+recurrence whose solutions are exponential sums; the scaling form $2^m\varphi(x/2^m)$ says that
+every contribution to the phase is a first-step quantity doubled through the remaining
+levels. What has no closed form is $\varphi$ itself as a function of the index (denominators
+$2r+1$, numerators $8,\,256,\,24576,\,7929856$ with no visible rule; it is a lacunary sum over
+the orbit), and a formula uniform in $k$ such as Euler's $\prod_{j<k}(1-j/n)/k!$. The
+obstruction is not the lack of a linearising coordinate as such (Koenigs' and Böttcher's
+coordinates linearise $z\mapsto z^2+c$ locally) but the coupling of radius and angle. Euler's
+$z\mapsto z^2$ is linear in $(\log r,\theta)$ jointly, so the radial error of the seed never
+enters the phase; our step is angle doubling only on the circle, and off it the defect feeds
+the phase at every level. Put the seed on the circle, the Cayley point
+$(t,\,1-t^2/4)/(1+t^2/4)$ at angle $2\arctg(t/2)$, and the closed form returns: the phase
+is $2^m\arctg(x/2^m)$, i.e.\ $\varphi(u)=\arctg u-u$, with exact amplitude.
 
 \label[stable]
 \sec The step forgives: rounding, and the 2015 question
@@ -378,7 +414,8 @@ The method is classical in every ingredient: Euler's seed, Serbin and Blalock's 
 the 2015 cosine step, Archimedes' anchor. Not new either is the idea that a seed should be
 judged by its backward error, which is our phase error. What the session adds is small and
 exact: the defect recursion $\Delta'=4s^2\Delta$ and its consequences (pure phase error with
-the law \ref[eqphase], the Jacobsthal degree, the coefficient damping $1-16\binom k3 4^{-m}$,
+the law \ref[eqphase], the Jacobsthal degree, the coefficient damping $1-16\binom k3 4^{-m}$ and its exact completion
+as exponential sums in the level (Proposition~\ref[propclosed]),
 the absence of rounding growth), the component-wise explanation of the 2015 preference
 together with its boundary and a reversal the authors' own code exhibits, the tuned seeds
 (degree $n$, ratio $4^n$, only with the forgiving step), the two-currency reading of the
@@ -395,7 +432,7 @@ theorem anyone needs; all of it was predicted before it was measured.
   mechanism in an own implementation. \code{10}, \code{11}: the authors' \code{cosmsinm.m} under
   Octave, 118 cases, and the seed propagation to three digits.
 * \code{05}, \code{09}: the single-function form in floating point; Proposition~\ref[propuniq].
-* \code{06}, \code{12}: approximation theory, degree per period, the cost table.
+* \code{06}, \code{12}: approximation theory, degree per period, the cost table. \code{24}: Proposition~\ref[propclosed].
 * \code{13}, \code{14}: tuned seeds, their need for the step \ref[step], Richardson.
 * \code{15}, \code{16}, \code{17}: Proposition~\ref[proppi], Archimedes, the $\sqrt2$-free form.
 \enditems
