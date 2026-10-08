@@ -1,6 +1,6 @@
 % double-angle-notes.tex -- a doubling recurrence for sin x + cos x (OpTeX, Unicode math).
 % Compile from this directory:  for i in 1 2 3; do optex double-angle-notes.tex; done
-% Checks: scripts/01 ... scripts/17 in this folder; details and the pre-registered hypotheses in README.md.
+% Checks: scripts/01 ... scripts/32 in this folder; details and the pre-registered hypotheses in README.md.
 
 \loadmath{[texgyrepagella-math]}
 \fontfam[Equity]
@@ -408,6 +408,85 @@ is the hyperbolic double angle on $x^2-2y^2=1$, with $\cosh2u=1+2\sinh^2u$ as th
 from an exact point, while the trig target is a point at a finite transcendental angle
 reached from an inexact seed.
 
+\label[holo]
+\sec The holomorphic relatives
+
+The complex form \ref[step] of the recurrence, $z\mapsto z^2-(z\bar z-1)$, is not
+holomorphic, and the conjugate is not an accident of notation. Two remarks first. The pair
+form $(s,c)\mapsto(2sc,\,1-2s^2)$ is a polynomial map of ${\bbchar C}^2$, holomorphic in both
+variables, and $S_m$, $C_m$ are polynomials that may be evaluated at complex $x$: the
+conjugate appears only when the two real coordinates are packed into one complex number
+$c+is$. And on the unit circle $\bar z=1/z$, so there the step is $z\mapsto z^2$.
+
+\label[propholo]
+\prop [(no holomorphic forgiving step)]
+A function $f$ holomorphic near the unit circle with $f(e^{i\theta})=e^{2i\theta}$ is $f(z)=z^2$.
+Its derivative at $1$ is $2$ in every direction, so it doubles a radial error
+($\Delta'=\Delta(2+\Delta)$, Euler's step), whereas the step \ref[step] has the real
+Jacobian ${\rm diag}(0,2)$ at $1$ in the radial and tangential directions: it kills the
+radial error and doubles the angle.
+\endprop
+\proof
+$f$ and $z^2$ agree on the circle, hence everywhere (identity theorem). A holomorphic map
+has a conformal derivative, a multiple of a rotation, which cannot be ${\rm diag}(0,2)$.
+\endproof
+
+\noindent
+So every holomorphic relative of the recurrence is Euler's $z\mapsto z^2$ in some disguise,
+at one bit per level, or something worse. Two disguises are worth seeing. They need the
+following classical theorem.
+
+\label[propboettcher]
+\prop [(Böttcher)]
+Let $p$ be a polynomial of degree $d\ge2$ with leading coefficient $a$. There is a
+holomorphic map $\varphi$ on a neighbourhood of $\infty$, $\varphi(z)=a^{1/(d-1)}z+O(1)$,
+with
+$$\varphi\big(p(z)\big)=\varphi(z)^d .$$
+For every $z$ whose orbit tends to $\infty$ the limit
+$G(z)=\lim_{n\to\infty}d^{-n}\log|p^{\,n}(z)|$ exists, $G=\log|\varphi|$ near $\infty$, and
+therefore $\log|p^{\,n}(z)|=d^{\,n}G(z)+O(1)$: escaping orbits grow like $e^{d^nG}$, doubly
+exponentially, with a constant fixed by the starting point.
+\endprop
+
+\noindent
+Near the superattracting fixed point $\infty$ the polynomial is conjugate to the pure power
+$\zeta\mapsto\zeta^d$; the theorem is the analogue at $\infty$ of Koenigs' linearisation at a
+repelling fixed point, and Euler's $(1+x/n)^n$ is the case $p(z)=z^2$, $\varphi(z)=z$.
+(J.~Milnor, {\it Dynamics in One Complex Variable}, 3rd ed., Princeton 2006, Chapter~9,
+``Böttcher's theorem and polynomial dynamics''; in the lecture notes arXiv:math/9201272 it
+is Theorem~6.7, stated for a superattracting fixed point at $0$.)
+
+{\it Replacing $z\bar z$ by $z(1-z)$} gives $q(z)=2z^2-z+1$, in the variable $w=2z$ the monic
+$w\mapsto w^2-w+2$, affinely conjugate to $u\mapsto u^2+\tfrac54$. Since $\tfrac54$ lies outside
+the Mandelbrot set, almost every orbit escapes; from the seed the orbit is
+$1,2,7,92,16837,566952302,\dots$ Proposition~\ref[propboettcher] with $B=\varphi(2)$ gives
+$\log_2\log_2 z_k=k+\log_2\log_2B+O(2^{-k})$, with
+$$B=1.91847222585230920226\dots,\qquad \log_2\log_2B=-0.08933198628675115\dots,$$
+so the fractional part of $\log_2\log_2 z_k$ tends to $0.91066801\dots$ (measured $0.90466$,
+$0.90767$, $0.90917$, $0.90992$, $0.91029$ for $k=8,\dots,12$, the gap halving per step).
+The seed $1+ix/2^m$ also oscillates: since $\varphi$ conjugates $q$ to squaring,
+$${z_m(x)\over z_m(0)}\approx\Big({\varphi(2+2ix/2^m)\over\varphi(2)}\Big)^{2^m}
+=\Big(1+{i\alpha x\over2^m}+O(4^{-m})\Big)^{2^m}\longrightarrow e^{i\alpha x},$$
+$$\alpha={2\varphi'(2)\over\varphi(2)}=0.77245088782947162551\dots,$$
+which is Euler's construction in Böttcher's coordinate, with the error $0.0319\cdot2^{-m}$
+at $x=2$, one bit per level. Rescaling $x$ by $\alpha$, computed along the orbit as
+$\alpha_m=2^{-m}\Im\big(i\prod_k(4z_k-1)/z_m\big)$, recovers $e^{ix}$ ($1.3\cdot10^{-8}$ at $m=20$).
+
+{\it Replacing $\bar z=1/z$ by its Taylor polynomials at $1$} gives the family
+$$F_n(z)=z^2+(1-z)^{n+1},\qquad z\sum_{k\le n}(1-z)^k=1-(1-z)^{n+1}.$$
+$F_0=z^2-z+1$ is conjugate to $u^2+\tfrac14$, the cauliflower at the cusp of the
+Mandelbrot set, with a parabolic fixed point at $1$ (multiplier $1$): it does not compute
+anything. $F_1=2z^2-2z+1$ is $u^2$ itself in the coordinate $z=(u+1)/2$; its Julia set is
+the circle $|z-\tfrac12|=\tfrac12$, and from the seed $1+ix/2^N$ it computes
+$(1+e^{2ix})/2=e^{ix}\cos x$, not $e^{ix}$. For $n\ge2$ the Julia sets are genuine fractals
+of degree $n+1$; they pass through the repelling fixed point $1$ but otherwise do not follow
+the unit circle (pieces lie well outside it, figure \code{holomorphic-relatives.png}); the limit functions are
+$e^{ix}+O(x^{n+1})$ (error at $x=1$: $0.46$, $0.18$, $0.069$ for $n=1,2,3$). Only the exact
+$\bar z=1/z$, i.e.\ $z^2$, gives $e^{ix}$. The holomorphic fractal closest to the algorithm
+is therefore the Mandelbrot set of $z^2+c$, with the algorithm at its centre $c=0$, where the
+Julia set is the round circle: the fractal structure appears only when $c\ne0$, and with it
+the algorithm is lost.
+
 \sec What is new and what is not
 
 The method is classical in every ingredient: Euler's seed, Serbin and Blalock's doubling,
@@ -435,6 +514,7 @@ theorem anyone needs; all of it was predicted before it was measured.
 * \code{06}, \code{12}: approximation theory, degree per period, the cost table. \code{24}: Proposition~\ref[propclosed].
 * \code{13}, \code{14}: tuned seeds, their need for the step \ref[step], Richardson.
 * \code{15}, \code{16}, \code{17}: Proposition~\ref[proppi], Archimedes, the $\sqrt2$-free form.
+* \code{31}, \code{32}: Section~\ref[holo], Böttcher's constant, the frequency $\alpha$, the family $F_n$.
 \enditems
 \par}
 
