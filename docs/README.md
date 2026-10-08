@@ -1,6 +1,6 @@
 # Documentation Index
 
-**Generated:** 2026-10-08 10:29:16
+**Generated:** 2026-10-08 10:35:17
 
 ## Theorems (Master References)
 
@@ -73,7 +73,7 @@
 
 ## Recent Sessions (Last 10)
 
-- [Double-angle recurrence for $\sin(x+\pi/4)$ from a linear seed: Euler's §138 with a renormalised cosine step](sessions/2026-10-07-double-angle-recurrence-linear-seed/README.md) *(2026-10-07)*
+- [Double-angle recurrence for $\sin(x+\pi/4)$ from a linear seed: Euler's §138 with a renormalised cosine step](sessions/2026-10-07-double-angle-recurrence-linear-seed/README.md) *(2026-10-08)*
 - [Does x → −x in `losf` have a geometric role in the nomograph?](sessions/2026-10-06-losf-sign-flip/README.md) *(2026-10-06)*
 - [Successor on a pencil of conics](sessions/2026-10-06-losf-sign-flip/pencil-successor.md) *(2026-10-06)*
 - [Successor Orbit as Ellipse Projection](sessions/2026-04-04-algebraic-sine-successor/successor-ellipse-interpretation.md) *(2026-10-06)*
