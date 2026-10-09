@@ -1,7 +1,24 @@
 # Mathematical Explorations - Status Tracker
 
 **Repository:** popojan/orbit
-**Last Updated:** October 7, 2026
+**Last Updated:** October 9, 2026
+
+---
+
+## October 9, 2026: the descent limit of n/(n+1) — a Sylvester analogue D^(M), lock-in to Sylvester's recurrence, closed forms
+
+### Status
+✅ PROVEN (lock-in persistence, Σ = 1 given no stall, α ≥ 1 ⇒ Sylvester) + 🔬 NUMERICALLY VERIFIED (lock-in for 10 moduli, α family, egypt CF members); pre-registered H1–H6 (H4 ❌), H7–H8 added before their runs. Session `sessions/2026-10-09-descent-limit-sylvester/`. Jan: egypt's `--descent` (after OpenAI's *Short Egyptian fractions*, https://github.com/openai/math/blob/main/preprints/Short-Egyptian-fractions-September-25-2026/Short-Egyptian-fractions-September-25-2026.pdf) gives "almost the same" expansions for n/(n+1); can the limit be formalised, does it sum to 1, how free are the rules, is there a closed form besides Sylvester's?
+
+### Summary
+1. **Limit.** n/(n+1) = 1 − ε; for fixed M the descent prefix converges to D^(M), the lexicographic (leading part, ε part) argmin sequence over d | M. It is infinite and Σ 1/D_k = 1 (assuming no stall). For finite n there is a transition term D_k + D_k²/n where D_k² ≈ n, so the prefix grows like log₂log₂ n.
+2. **Lock-in.** Once the remainder is 1/m − ε with M | m, every candidate ties at h = 1/m, the ε part picks d = 1, and D' = D² − D + 1 holds forever. This was reached for p₄# … p₁₂#, 12!, lcm(1..30) and 53# (egypt's K = 16, after 9 terms). So D^(16) = 2, 3, 7, 43, 1833, 122655, 315491000, 2546233327458184, 15103821525005386115267, then D_{10+j} = ⌊θ^(2^j) + ½⌋ with θ ≈ 1.3419142627·10⁴³, and 1 = Σ_{k≤9} 1/D_k + 1/m exactly.
+3. **Rule family h/z^α.** α ≥ 1 − log₂(4/3)/log₂M gives exactly Sylvester's sequence (greedy). Below that, a finite kick phase and then a Sylvester tail. α < 0 tails are M·(Sylvester-type), y' = y² + y. The tie-break (larger d) never fired.
+4. **Other closed forms.** Remainder 1/m with term 1/(m+a), a | m², gives m' = m(m+a)/a: a = 1 Sylvester, a = m binary, a = m² telescoping. egypt's unbisected CF expansion of n/(n+1) is the telescoping member; `-l 2` starts with the binary member (prefix ≈ log₂n/8).
+5. **Combining steps (follow-up).** Sylvester's step is y ↦ y² + ¼ (not integrable). Doubling before or after it gives c = 0 or c = −2, so the k-th term has a closed form: 1 = Σ_k [2/(5^(2^k) − 1) + 2/(5^(2^k) + 1)]; terms from (3^(2^k) − 1)/2; terms from (L_(6·2^k) − 2)/16 (Lucas). Among the 49 one-S words of length ≤ 4, exactly these rotations are integrable.
+6. **The kick as a defect.** It is frozen into the rate constant E_M < E (never heals), and as M = p_K# grows it moves to the first Sylvester number not dividing M (index 4 for K ≤ 13, 5 for K ≤ 33, 6 from K = 34). Limit rule: minimise (T − m)/rad(T), so lim_K D^(p_K#) = Sylvester if Sylvester's sequence is squarefree (open; s₀…s₈ squarefree). The converse holds up to an unproved gap: it needs a beating term just above a non-squarefree s_j. For lcm(1..N) the limit is Sylvester unconditionally. A reformulation, not a tool.
+7. **Open.** Lock-in for every M and α (only persistence is proved); rigour of the prefix theorem; the transition-term law.
+8. **Notes.** `sessions/2026-10-09-descent-limit-sylvester/descent-limit-notes.pdf` (OpTeX, 4 pages), with the literature check: none of the sequences is in the OEIS; the tails are Kamio's generalized Sylvester sequences (arXiv:2503.02317); the explicit members are classical telescoping identities.
 
 ---
 

@@ -1,0 +1,331 @@
+% descent-limit-notes.tex -- the descent limit of n/(n+1) and its relatives (OpTeX, Unicode math).
+% Compile from this directory:  for i in 1 2 3; do optex descent-limit-notes.tex; done
+% Checks: scripts/01 ... scripts/07 in this folder; the pre-registered hypotheses H1-H15 in README.md.
+
+\loadmath{[texgyrepagella-math]}
+\fontfam[Equity]
+\margins/1 a4 (2.4,2.4,2.4,2.4)cm
+\typosize[10.5/13]
+\emergencystretch=2em
+\raggedbottom
+\hyperlinks \Blue \Blue
+\def\Blue{\setrgbcolor{0 0 .55}}
+\def\DarkGrey{\setrgbcolor{.35 .35 .35}}
+
+\let\_plaintable=\table
+\def\table#1#2{{\setff{+tnum}\rm\_plaintable{#1}{#2}}}
+
+\def\eps{\varepsilon}
+\def\tfrac#1#2{{\textstyle{#1\over#2}}}
+\def\rad{\mathop{\rm rad}\nolimits}
+\def\lcm{\mathop{\rm lcm}\nolimits}
+
+\def\prop{\medskip\bgroup\it \numberedpar A{Proposition}}
+\def\endprop{\par\egroup\medskip}
+\def\rem{\medskip\bgroup \numberedpar A{Remark}}
+\def\endrem{\par\egroup\medskip}
+\def\proof{\smallskip\noindent{\it Proof.}\ }
+\def\sketch{\smallskip\noindent{\it Sketch.}\ }
+\def\endproof{\ \hfill$\square$\par\medskip}
+\def\status#1{{\DarkGrey[#1]}}
+
+\def\_thednum{(\_the\_secnum.\_the\_dnum)}
+
+\tit The descent limit of $n/(n+1)$
+
+\centerline{\it A Sylvester sequence with a finite defect, and the rules that have closed forms}
+\medskip
+\centerline{Notes for the orbit project, 9 October 2026}
+\bigskip
+
+\noindent
+The session began in the \code{egypt} utility. Its new option \code{--descent} implements the
+divisor-residue step from the proof of OpenAI's preprint {\it Short Egyptian fractions}
+(25 September 2026,
+\ulink[https://github.com/openai/math/blob/main/preprints/Short-Egyptian-fractions-September-25-2026/Short-Egyptian-fractions-September-25-2026.pdf]{\code{github.com/openai/math}, \code{preprints/Short-Egyptian-fractions-September-25-2026}},
+with a Lean formalization), which proves that every $a/b$ has an expansion of length
+$O(\log\log b)$. On $n/(n+1)$ the expansions looked ``almost the same'': their leading terms
+settled one after another. The questions were whether this limit can be described, whether
+it sums to~1, how much freedom the rule has, which rules have a closed form, and what happens
+to the part that does not settle.
+
+Short answers. The limit is an infinite expansion of~1 that agrees with Sylvester's sequence
+for a few terms, takes a finite detour, and then obeys Sylvester's recurrence again from a
+new seed (Section~\ref[lock]). Sylvester's own recurrence has no closed form, but mixing its
+step with doubling gives expansions of~1 that do (Section~\ref[words]). As the modulus grows,
+the detour moves to the first Sylvester number that does not divide it. In the primorial
+limit this ties the detour to the open question whether Sylvester's numbers are squarefree
+(Section~\ref[defect]). Labels: \status{proved}, \status{sketch} (argument with a named gap),
+\status{numerical}.
+
+\label[setup]
+\sec The step and its limit on $1-\eps$
+
+For a remainder $u/(MQ)$ and a divisor $t\mid M$ the step is
+$$
+{u\over MQ}={1\over (M/t)\,z}+{h\over zMQ},\qquad z=\Big\lceil{Qt\over u}\Big\rceil,\quad h=uz-Qt=(-Qt)\bmod u,
+$$
+and the rule takes the $t$ with the smallest $h$. \code{egypt} uses $M=\lcm(p_K\#,b)$ with
+$K=\lceil\hbox{bits}(a)/3\rceil\in[4,16]$, so $M\supseteq 53\#$ once $n\ge2^{45}$.
+
+Write $n/(n+1)=1-\eps$ and $d=M/t$. The candidates split into $d\mid p_K\#$, a finite set
+independent of $n$, and huge $d\ge(n+1)/p_K\#$, which leave almost the whole remainder.
+The remainder after each term is $R_k-\eps$ with exact rational $R_k$, and the normalised
+residue of a candidate is
+$$
+h=(zR-1/d)-z\eps,\qquad z=\lceil 1/(dR)\rceil\ \hbox{($+1$ when $1/(dR)$ is an integer)}.
+$$
+The choice is the lexicographic minimum of finitely many affine functions of~$\eps$:
+leading part first, then the $\eps$ part (larger $z$), then larger~$d$.
+
+\label[propprefix]
+\prop [(prefix limit)] \status{sketch}
+For fixed $M$ there is a sequence $D^{(M)}_1,D^{(M)}_2,\dots$ and thresholds $N_k$ such that
+for $n\ge N_k$ the descent of $n/(n+1)$ begins with $1/D_1,\dots,1/D_k$. The sequence is infinite.
+\endprop
+\sketch
+Induction on $k$: a lexicographic minimum of affine functions of $\eps$ is the minimum
+for all small $\eps>0$. It is infinite because $h=0$ would need $z\eps=0$. Gaps: the exclusion
+of the huge $d$ for all large $n$, and that the distinctness check never changes the minimiser.
+\endproof
+
+\label[propsum]
+\prop [(sum)] \status{proved, assuming the rule never stalls}
+$\sum_k 1/D_k=1$.
+\endprop
+\proof
+$R_k$ decreases to some $L\ge0$. If $L>0$, then $D_k=z_kd_k\le d_k(1/(d_kR_k)+1)\le 1/L+M$, so
+infinitely many distinct $D_k$ would be bounded.
+\endproof
+
+\noindent For $M=53\#$:
+$$
+D^{(16)}=2,\ 3,\ 7,\ 43,\ 1833,\ 122655,\ 315491000,\ 2546233327458184,\ 15103821525005386115267,\ \dots
+$$
+(none of the sequences in these notes is in the OEIS). The remainders are $1/2$, $1/6$, $1/42$,
+$1/1806$, as for Sylvester, and then $3/367822$. For finite $n$ the expansion is
+$D_1,\dots,D_{k-1}$, then a transition term $D_k(n)=D_k+D_k^2/n\cdot(1+o(1))$ at the first $k$
+with $D_k^2\gtrsim n$, then an $n$-dependent tail \status{numerical: $n=2^b+12345$,
+$b=46\dots196$, ratio $1.0000$ for most $b\ge88$; at $b=76,82,94$ one term is lost}. The stable prefix
+grows like $\log_2\log_2 n$. For the greedy rule the same construction gives Sylvester's
+sequence, the classical fact that greedy expansions of $n/(n+1)$ begin with it.
+
+\label[lock]
+\sec Lock-in, and the closed form of $D^{(16)}$
+
+\label[proplock]
+\prop [(lock-in)] \status{proved}
+If the remainder is $1/m-\eps$ with $M\mid m$, every later term satisfies $D'=D^2-D+1$.
+\endprop
+\proof
+For every $d\mid M$, $m/d$ is an integer, so $z=m/d+1$ and $h=z/m-1/d=1/m$: all candidates tie on
+the leading part. The $\eps$ part picks the largest $z$, i.e.\ $d=1$. The term is $m+1$, the new
+remainder $1/(m(m+1))$, and $M\mid m(m+1)$.
+\endproof
+
+\noindent
+Lock-in was reached for every modulus tried \status{numerical, run 04}:
+
+\medskip
+\table{lp{0.62\hsize}r}{
+\crl
+$M$ & kick phase (terms before the Sylvester recurrence) & $m/M$ at lock-in \cr
+\crl
+$p_4\#$ & 2, 3, 7, 45 & 3 \cr
+$p_6\#$ & 2, 3, 7, 44, 1001, 12015 & 1602 \cr
+$p_8\#$ & 2, 3, 7, 44, 935, 78546 & 106 \cr
+$p_{10}\#$ & 2, 3, 7, 46, 493, 24035, 2565420, 56070674661 & $4.9\cdot10^{11}$ \cr
+$12!$ & 2, 3, 7, 44, 945, 41600, 87091200 & 26 \cr
+$53\#$ & 2, 3, 7, 43, 1833, 122655, 315491000, $D_8$, $D_9$ (Section~\ref[setup]) & $4.1\cdot10^{23}$ \cr
+\crl
+}
+\medskip
+
+\noindent
+So $D^{(16)}$ has a closed form of the same kind as Sylvester's: nine kick terms, the exact
+identity $1=\sum_{k\le9}1/D_k+1/m$ with $53\#\mid m$, and then
+$$
+D_{10+j}=\big\lfloor\theta^{2^j}+\tfrac12\big\rfloor,\qquad \theta=1.3419142627012707498\ldots\cdot10^{43},
+$$
+equivalently $D_{10}=m+1$ and $D'=D^2-D+1$. The tail is Kamio's generalized Sylvester sequence
+$s_i(m)$ (arXiv:2503.02317, 2025). Sylvester itself is the case $M\in\{1,2\}$, locked from the start,
+with $\theta=E^2$ and Vardi's $E=1.2640847353\ldots$ In Mathematica:
+\begtt
+kick = {2, 3, 7, 43, 1833, 122655, 315491000, 2546233327458184,
+        15103821525005386115267};
+m = 1/(1 - Total[1/kick]);
+D16[k_] := If[k <= 9, kick[[k]], Nest[#^2 - # + 1 &, m + 1, k - 10]]
+\endtt
+
+\label[propalpha]
+\prop [(the rule family $h/z^\alpha$)] \status{proved for $\alpha\ge\alpha_0$; numerical below}
+With $r'=h/z$ the new remainder, the score $h/z^\alpha$ equals $r'z^{1-\alpha}$.
+\begitems
+* For $\alpha\ge\alpha_0(M)=1-\log_2(4/3)/\log_2M$ the sequence is Sylvester's (greedy).
+* For $\alpha<\alpha_0$ there is a kick phase, and after lock-in a Sylvester tail ($\alpha\ge0$)
+  or a scaled one, $M(y+1)$ with $y'=y^2+y$ ($\alpha<0$).
+\enditems
+\endprop
+\proof
+For $\alpha\ge1$: $d=1$ has both the smallest $r'$ (its term is the largest admissible unit fraction)
+and the largest $z$. For $\alpha_0\le\alpha<1$, while the remainder is $1/m-\eps$, a rival term
+$m+j$ with $j\ge2$ needs $j(m+1)/(m+j)<M^{1-\alpha}$; the left side is at least $4/3$.
+The tails follow from the tie in Proposition~\ref[proplock], scored by $z^{-\alpha}$.
+\endproof
+
+\noindent
+At $53\#$ the fifth term is 1807 for $\alpha\ge0.39$, 1820 for $\alpha\in[0.2,0.37]$ and 1833 at
+$\alpha=0$, as predicted by hand from the two rivals $1820=910\cdot2$ and $1833=1833\cdot1$.
+The last tie-break (larger $d$) never fired.
+
+\label[words]
+\sec Words of unit-remainder steps, and which ones are integrable
+
+If the remainder is $1/m$ and the term is $1/(m+a)$, the new remainder is $a/(m(m+a))$, a unit
+fraction exactly when $a\mid m^2$, with $m'=m(m+a)/a$. Three steps give the three classical
+expansions of~1:
+
+\medskip
+\table{llll}{
+\crl
+step & $a$ & $m'$ & expansion of 1 \cr
+\crl
+T & $m^2$ & $m+1$ & $\sum1/(k(k+1))$, terms $m(m+1)$ \cr
+B & $m$ & $2m$ & $\sum 2^{-k}$ \cr
+S & $1$ & $m^2+m$ & Sylvester, terms $m+1$ \cr
+\crl
+}
+\medskip
+
+\noindent
+\code{egypt} contains the first two. Without bisection, $n/(n+1)$ is one CF tuple $(1,1,1,n)$, the
+telescoping sum. \code{-l 2} starts with $2,4,\dots,2^j$, with $j\approx\log_2 n/8$ (12 at
+$n=10^{30}$) \status{numerical, run 02}.
+
+A word over these steps is an expansion of~1 with distinct terms. A period with one S is a quadratic
+map $P(m)=Am^2+Bm+C$. It is affinely conjugate to $v\mapsto v^2+c$ with $c=AC+B/2-B^2/4$, and
+among quadratics only $c=0$ (powers) and $c=-2$ (Chebyshev) have iterates in closed form. For S alone,
+$y=m+\tfrac12$ gives $y'=y^2+\tfrac14$: the parabolic point at the cusp of the Mandelbrot set,
+the same map $F_0=z^2-z+1$ that appeared in the double-angle notes of 7 October as the one that
+``does not compute anything''. That is why Sylvester's sequence has only its recurrence.
+An affine prefix $L(m)=pm+q$ before S gives $c=pq+p/2-p^2/4$.
+
+\label[propwords]
+\prop [(integrable words)] \status{proved}
+\begitems
+* Over $\{$T, B, S$\}$ with one S per period, $c\in\{0,-2\}$ exactly for the rotations of
+  B,S and of B,B,S, for any word length.
+* With all steps $a\mid m^2$ allowed (for example $\times(c+1)$ via $a=m/c$), $c=0$ holds exactly
+  for $p=2(2j+1)$, $q=j$, and $c=-2$ only for $p=4$, $q=0$.
+\enditems
+\endprop
+\proof
+Over $\{$T, B$\}$ the prefix is $L(m)=2^bm+q$ with $q\ge0$. $c=0$ means $q=p/4-\tfrac12$, which is an
+integer only for $p=2$, $q=0$. $c=-2$ means $q=(p-4)(p+2)/(4p)$; this forces $p\mid 8$ and
+leaves only $p=4$, $q=0$. Run 06 lists all $p\le64$.
+\endproof
+
+\noindent
+The resulting expansions of 1, with explicit terms (run 06, $k\le8$):
+$$
+\displaylines{
+\hbox{B,S:}\quad 1=\sum_{k\ge0}\Big({2\over5^{2^k}-1}+{2\over5^{2^k}+1}\Big)={1\over2}+{1\over3}+{1\over12}+{1\over13}+{1\over312}+{1\over313}+\cdots\cr
+\hbox{S,B:}\quad m_k={3^{2^k}-1\over2}:\quad {1\over2}+{1\over4}+{1\over5}+{1\over40}+{1\over41}+{1\over3280}+\cdots\cr
+\hbox{B,B,S:}\quad m_k={L_{6\cdot2^k}-2\over16}\ \hbox{(Lucas)}:\quad {1\over2}+{1\over4}+{1\over5}+{1\over40}+{1\over80}+{1\over81}+{1\over12960}+\cdots\cr
+\hbox{B,$\times3$,T,S:}\quad m_k={45^{2^k}-9\over36}:\quad {1\over2}+{1\over3}+{1\over42}+{1\over8}+{1\over112}+\cdots\cr}
+$$
+The first is the classical telescoping $\sum x^{2^k}/(1-x^{2^{k+1}})=x/(1-x)$ (each $n=2^k\cdot$odd once)
+at $x=1/5$, times~4. In this sense the explicit members are old. The new part is only the
+classification in Proposition~\ref[propwords]. A systematic treatment of the family $a\mid m^2$ was not found.
+
+\label[defect]
+\sec The kick phase as a defect
+
+For a remainder $R-\eps$, a term $T>1/R$ is reachable with divisor $d$ iff $d\mid\gcd(T,M)$ and
+$d\ge T-1/R$, and its normalised residue is $(TR-1)/d$. The rule therefore picks
+$$
+T\ \hbox{minimising}\ {TR-1\over\gcd(T,M)},\qquad \gcd(T,M)\ge T-1/R,
+$$
+with ties to the larger $T/\gcd(T,M)$; for $R=1/m$ the value is $(T-m)/(m\gcd(T,M))$. This needs
+no list of divisors, so large $M$ are cheap while $T\lesssim M$ (run 07 checks it against the
+exhaustive rule).
+
+\label[propsyl]
+\prop [(where the defect sits)] \status{proved}
+If $m+1\mid M$, the rule takes $T=m+1$. Hence $D^{(M)}$ follows Sylvester's sequence for as long as
+$s_j\mid M$.
+\endprop
+\proof
+For $d\le m$ the value is at least $1/d\ge1/m$. For $d\ge m+1$ it is $(d-m)/d$, smallest at
+$d=m+1$, where it is $1/(m+1)$.
+\endproof
+
+\noindent
+For primorials the first deviation sits at the first Sylvester number not dividing $p_K\#$
+\status{numerical, run 07}: the 4th term for $K\le13$ (43), the 5th for $14\le K\le33$
+($1807=13\cdot139$), and the 6th for $K=34,50,100,1000$ ($3263443$ is prime). The same holds for
+$\lcm(1..N)$ with $N=50,139,10^4$. As $K\to\infty$, $\gcd(T,p_K\#)\to\rad T$ and the rule becomes
+``minimise $(T-m)/\rad T$''.
+
+\label[propsqf]
+\prop [(primorial limit)] \status{proved one way; converse up to a gap}
+If every Sylvester number is squarefree, then $\lim_K D^{(p_K\#)}$ is Sylvester's sequence, termwise.
+For $M=\lcm(1..N)$ or $N!$ the limit $N\to\infty$ is Sylvester's sequence unconditionally.
+\endprop
+
+\noindent
+The converse needs, at a non-squarefree $s_j=p^2r$ ($p\ge5$), some $T=s_j+i-1$ with
+$2\le i<p$ and $i/\rad T<1/\rad s_j$; a squarefree $s_j+1$ suffices. That such a $T$ exists is
+near-certain but not proved, since CRT allows long runs of non-squarefree numbers.
+Whether every $s_j$ is squarefree is open: Vardi (1991) found no prime below $5\cdot10^7$ whose
+square divides a Sylvester number, and later tables have found none either. Here $s_0,\dots,s_8$
+are squarefree (run 07). The reformulation is not a tool, since seeing the deviation at index $j$
+needs $p_K$ above the largest prime factor of $s_j$.
+
+Along the sequence the defect never heals. By the optimality of Sylvester's partial sums
+(Curtiss 1922, Takenouchi 1921), $D_N\approx E_M^{2^N}$ with $E_M<E$:
+$\ln E_M/\ln E=0.86,\ 0.59,\ 0.69,\ 0.41,\ 0.39,\ 0.41$ at lock-in for $p_4\#$, $p_6\#$,
+$p_8\#$, $p_{10}\#$, $12!$, $53\#$. A later kick costs less ($\ln D_7/2^7/\ln E\le0.86$ for
+$K\le33$, $0.88$--$0.96$ for $K\ge34$), but whether $E_{p_K\#}\to E$ is open even under the
+squarefree conjecture.
+
+\sec What is new and what is not, and what was set aside
+
+Old: the splitting $1/m=1/(m+a)+a/(m(m+a))$; Sylvester's sequence as the greedy limit of
+$n/(n+1)$ and as the best underapproximation of~1; its pairwise coprimality and the thin set of
+its prime factors (Odoni 1985: $O(x/(\log x\log\log\log x))$ primes below $x$); the generalized
+Sylvester tails (Kamio 2025); the power and Lucas identities behind the integrable words.
+New, and tied to the 2026 rule: the limit object $D^{(M)}$, lock-in, the closed form of $D^{(16)}$,
+the dichotomy at $\alpha_0$, the classification of integrable words, and the gcd form of the rule
+with its primorial limit.
+
+\medskip
+\noindent{\it Considered and set aside.}
+\begitems
+* {\it Squarefreeness as a working assumption.} The Wieferich-type heuristic gives an expected
+  number of exceptions $\sum1/p$ over the prime factors of Sylvester numbers. Fermat numbers
+  have factors $\equiv1\pmod{2^{n+2}}$, so their sum converges and one expects no exceptions.
+  For Sylvester, Odoni's bound allows divergence like $\log\log x/\log\log\log x$: the heuristic
+  does not decide, and any counterexample would be beyond reach. State results conditionally.
+* {\it ``Does every $M$ lock in?''} Natural and computable, but about the rule, not about
+  Egyptian fractions; the interesting content is where the defect sits (Section~\ref[defect]),
+  which does not need it.
+* {\it Divisibility of the explicit families.} These are generalized Fermat numbers
+  $(a^{2^k}\pm1)/2$ and Lucas numbers $L_{3\cdot2^k}$, with classical theory (factors
+  $\equiv1\pmod{2^{k+1}}$, primitive divisors). Nothing new is expected there.
+\enditems
+
+\medskip
+{\typoscale[850/850]\DarkGrey
+\noindent Checks, in \code{docs/sessions/2026-10-09-descent-limit-sylvester/scripts}:
+\begitems
+* \code{01}: the family $h/z^\alpha$ for $p_8\#$ and $53\#$ (Proposition~\ref[propalpha]).
+* \code{02}: \code{egypt}'s CF modes on $n/(n+1)$ (telescoping, binary prefix).
+* \code{03}, \code{04}, \code{05}: unit steps $a_k$, lock-in for ten moduli, $\theta$, the identity for $53\#$, the $\alpha<0$ tails.
+* \code{06}: words over T, B, S, the invariant $c$, the explicit expansions, Proposition~\ref[propwords].
+* \code{07}: the gcd form of the rule, primorials up to $K=1000$, $\lcm(1..N)$, squarefreeness of $s_0..s_8$, rates.
+* The finite-$n$ data of Section~\ref[setup] come from \code{egypt --descent} (branch \code{divisor-descent}).
+\enditems
+\par}
+
+\bye
