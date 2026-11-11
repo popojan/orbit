@@ -2551,6 +2551,61 @@ plateau, the family and the rational sum for a given $\alpha$ and
 $\varepsilon$.
 \end{remark}
 
+\begin{remark}[The local exponent, and the slope $\pi$]\label{rem:exponent}
+Put $\theta_\mp(\varepsilon) = \log q_\mp(\varepsilon)/\log(1/\varepsilon)$,
+so that by Corollary~\ref{cor:locallaw} the increment of $C$ over
+$(\alpha - \varepsilon, \alpha)$ is
+$\exp\bigl(-\varepsilon^{-\theta_-(\varepsilon) + o(1)}\bigr)$, and
+likewise on the right.
+Let $\kappa(\alpha)$ be the irrationality exponent of $\alpha$, the
+supremum of the $\omega$ for which $\lvert\alpha - p/q\rvert < q^{-\omega}$
+has infinitely many solutions, and $\omega_-(\alpha)$, $\omega_+(\alpha)$
+the same with $p/q$ restricted to one side; all are at least $2$, and
+$\kappa = \max(\omega_-, \omega_+)$.
+Proposition~\ref{prop:plateau}(a) gives, on either side,
+\[
+\liminf_{\varepsilon \to 0}\theta_\mp(\varepsilon) = \frac{1}{\omega_\mp(\alpha)},
+\qquad
+\limsup_{\varepsilon \to 0}\theta_\mp(\varepsilon) = 1 - \frac{1}{\kappa(\alpha)} .
+\]
+Indeed $\theta_\mp$ decreases along each plateau.
+At the bottom of the plateau of a convergent it equals
+$\log q_{n+1}/\log(1/\lvert\alpha - p_{n+1}/q_{n+1}\rvert)$, while
+$d_{n,m} \geq 1/(4q^2)$ at the other semiconvergents; this is the lower
+limit.
+At the top of the plateau of $s_{n,m}$ one has
+$\varepsilon \leq 2/(q\,q_n)$ and $q \leq q_{n+1}$ for $m \geq 2$, with
+both of exact order in the middle of a long family, and
+$\varepsilon = \lvert\alpha - p_{n-1}/q_{n-1}\rvert$, $q < 2q_n$ for
+$m = 1$; since $q_{n+1} = q_n^{\kappa_n - 1 + o(1)}$ when
+$\lvert\alpha - p_n/q_n\rvert = q_n^{-\kappa_n}$, this is the upper limit,
+and it involves the convergents of both sides.
+So $\theta_\mp(\varepsilon) \to \tfrac12$ on one side, equivalently on
+both, exactly when $\kappa(\alpha) = 2$, which is the case for almost
+every slope, for algebraic slopes and for $e$; and the function
+$\theta_\mp$ jumps from $1/\kappa_n$ to $1 - 1/\kappa_n + o(1)$ as
+$\varepsilon$ passes the distance of a convergent $p_n/q_n$ of quality
+$\kappa_n$.
+
+For $\alpha = \pi$ the best proved bound, $\kappa(\pi) \leq 7.1032$
+\cite{ZeilbergerZudilin2020}, confines both limits to $[0.1408, 0.8592]$.
+A recent machine-generated preprint, accompanied by a Lean formalization
+but not refereed, states that $\kappa(\pi) = 2$
+\cite{OpenAIPiExponent2026}; granting it, $\theta_\mp(\varepsilon) \to
+\tfrac12$ at $\pi$ on both sides, as at $\varphi$.
+The accessible range shows nothing of this limit, being ruled by the
+partial quotient $292$ of $\pi = [3; 7, 15, 1, 292, \ldots]$:
+$\lvert\pi - 355/113\rvert = 113^{-3.20}$, so $q_+(\varepsilon) = 113$ for
+$2.7\cdot 10^{-7} < \varepsilon \leq 1.3\cdot 10^{-3}$, where $\theta_+$
+falls from $0.71$ to $0.31 = 1/3.20$ and then jumps to $0.69$; below
+$\pi$ the family $(333 + 355m)/(106 + 113m)$, $1 \leq m \leq 292$, makes
+$q_-(\varepsilon) \approx 1/(113\,\varepsilon)$ for $\varepsilon$ from
+$8.3\cdot 10^{-5}$ down to $5.8\cdot 10^{-10}$.
+At $\varepsilon = 10^{-6}$ this gives $q_+ = 113$ against $q_- = 6999$:
+with $\mu(\pi) = 0.5591$ the leading term $q\log_{10}(1/\mu(\pi))$ of
+$\log_{10}(1/D)$ is $28.5$ above $\pi$ and $1767$ below it.
+\end{remark}
+
 \subsection{The pure-jump structure}
 
 The jumps are \emph{all} there is: the Lebesgue--Stieltjes measure of
