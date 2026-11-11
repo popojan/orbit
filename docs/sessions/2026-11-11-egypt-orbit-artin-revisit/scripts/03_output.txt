@@ -1,0 +1,12 @@
+{73,205}: 801 orbit elements, signatures [[73, 205]], min tail 5, T_min 3, at 146/351
+{105,127}: 801 orbit elements, signatures [[105, 127]], min tail 5, T_min 3, at 127/547
+{127,205}: 801 orbit elements, signatures [[127, 205]], min tail 5, T_min 3, at 205/459
+{127,219}: 801 orbit elements, signatures [[127, 219]], min tail 5, T_min 3, at 219/473
+{165,257}: 801 orbit elements, signatures [[165, 257]], min tail 5, T_min 3, at 165/679
+{165,259}: 801 orbit elements, signatures [[165, 259]], min tail 5, T_min 3, at 165/683
+{205,241}: 801 orbit elements, signatures [[205, 241]], min tail 5, T_min 3, at 205/15629
+{219,257}: 801 orbit elements, signatures [[219, 257]], min tail 5, T_min 3, at 219/16667
+{305,377}: 801 orbit elements, signatures [[305, 377]], min tail 4, T_min 2, at 305/24433
+{75025,1449}: 801 orbit elements, signatures [[1449, 75025]], min tail 3, T_min 2, at 1449/80557480347049
+{7,19}: 801 orbit elements, signatures [[7, 19]], min tail 2, T_min 1, at 19/28691
+{3,5}: 801 orbit elements, signatures [[3, 5]], min tail 2, T_min 1, at 5/11

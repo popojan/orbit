@@ -1,0 +1,17 @@
+== H1 (sampled, 4000 random coprime odd pairs A < B <= N): distribution of T_min
+  N=   100: T_min=1:  84.7%  T_min=2:  15.3%
+  N=   300: T_min=1:  76.5%  T_min=2:  23.5%  T_min=3:   0.1%
+  N=  1000: T_min=1:  66.7%  T_min=2:  33.1%  T_min=3:   0.2%
+  N=  3000: T_min=1:  61.4%  T_min=2:  38.1%  T_min=3:   0.5%
+  N= 10000: T_min=1:  55.0%  T_min=2:  44.5%  T_min=3:   0.5%
+  N= 30000: T_min=1:  48.9%  T_min=2:  50.7%  T_min=3:   0.5%
+== H3: |S_3(N)| / log^2 N, 12 random odd N per decade
+  N~   1000: min 0.44  mean 0.82  max 1.22
+  N~  10000: min 0.73  mean 0.98  max 1.33
+  N~ 100000: min 0.40  mean 0.82  max 1.42
+== Mersenne pairs {2^a-1, 2^b-1}, gcd(a,b)=1: exact T_min
+  T_min=1: 171 pairs, first [(3, 4), (3, 7), (3, 10), (3, 13), (3, 16), (3, 19)]
+  T_min=2: 637 pairs, first [(3, 5), (3, 8), (3, 11), (3, 14), (3, 17), (3, 20)]
+  T_min=3: 252 pairs, first [(8, 13), (8, 21), (8, 29), (8, 37), (8, 45), (8, 53)]
+  T_min=4: 11 pairs, first [(21, 34), (21, 55), (29, 47), (29, 50), (30, 49), (31, 49)]
+  largest: 4 [(21, 34), (21, 55), (29, 47), (29, 50), (30, 49), (31, 49), (31, 50), (34, 47), (34, 55), (37, 60)]

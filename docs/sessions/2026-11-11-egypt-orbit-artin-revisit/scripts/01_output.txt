@@ -1,0 +1,15 @@
+== H0: validation
+mismatches coset vs brute (pairs <= 60, alpha,beta < 40): 4
+  610/987: signature {305,377}  canonical T=7  min tail=4 T_min=2 witness 305/24433
+  75025/121393: signature {75025,1449}  canonical T=12  min tail=3 T_min=2 witness 1449/80557480347049
+== H0/H1: hard fraction (T_min >= 2) among coprime odd A < B <= N
+  N=   30 include A=1: True   pairs=      91  hard=  2.20%  T_min>=3: 0
+  N=   30 include A=1: False  pairs=      77  hard=  2.60%  T_min>=3: 0
+  N=   50 include A=1: True   pairs=     255  hard=  8.24%  T_min>=3: 0
+  N=   50 include A=1: False  pairs=     231  hard=  9.09%  T_min>=3: 0
+  N=  100 include A=1: True   pairs=    1003  hard= 14.36%  T_min>=3: 0
+  N=  100 include A=1: False  pairs=     954  hard= 15.09%  T_min>=3: 0
+  N=  300 include A=1: True   pairs=    9116  hard= 23.39%  T_min>=3: 8
+  N=  300 include A=1: False  pairs=    8967  hard= 23.78%  T_min>=3: 8
+  N= 1000 include A=1: True   pairs=  101330  hard= 32.37%  T_min>=3: 257
+  N= 1000 include A=1: False  pairs=  100831  hard= 32.53%  T_min>=3: 257

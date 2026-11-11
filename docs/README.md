@@ -1,6 +1,6 @@
 # Documentation Index
 
-**Generated:** 2026-10-08 13:53:54
+**Generated:** 2026-11-11 03:11:11
 
 ## Theorems (Master References)
 
@@ -55,6 +55,7 @@
 - [Mertens Constant: Why Fast Convergence Doesn't Help Find Primes](learning/mertens-constant-prime-extraction.md)
 - [Minkowski Geometries: L^p Norms and the Many Values of Pi](learning/minkowski-geometries.md)
 - [Möbius Contraction from Fractional-Part Iteration](learning/mobius-fractional-part-iteration.md)
+- [Wolfram's `NumberField*` Functions, and Where Euclid Hides](learning/number-field-functions.md)
 - [Poisson Summation, Jacobi Theta, and the EOP-θ Kernel](learning/poisson-theta-eop.md)
 - [Counting Primes Without Listing Them: the Meissel–Lehmer Method](learning/prime-counting-meissel-lehmer.md)
 - [Primorial fractional part: Wilson decomposition](learning/primorial-fractional-wilson-decomposition.md)
@@ -63,6 +64,7 @@
 - [Seked, Cubit and Pyramid Slopes: What Is Attested, What Is Interpretation](learning/seked-cubit-pyramid-slopes.md)
 - [Semiconvergents vs Full Convergents: Sturmian Transposition View](learning/semiconvergent-vs-convergent-sturmian.md)
 - [Claude Shannon and Information Theory](learning/shannon-information-theory.md)
+- [Six Quadratic Rings: $\mathbb{Z}[i]$, $\mathbb{Z}[\sqrt{-2}]$, $\mathbb{Z}[\omega]$ and Their Real Twins](learning/six-quadratic-rings.md)
 - [六十心 (Liù Shí Xīn) — The Sixty Minds](learning/sixty-minds-buddhism.md)
 - [Split-kvaterniony (Coquaterniony)](learning/split-quaternions.md)
 - [Stirling's Asymptotic Series: Two Derivations and the Mangaldan Generator](learning/stirling-series-mangaldan-generator.md)
@@ -74,16 +76,16 @@
 
 ## Recent Sessions (Last 10)
 
+- [Egypt Compression under Calkin-Wilf Involution Orbits](sessions/2026-04-19-egypt-compression-involution-orbits/README.md) *()*
+- [2026-11-11 — Egypt orbit × Artin, revisited: is the Artin channel the right one, and is "T_min ≤ 2" true?](sessions/2026-11-11-egypt-orbit-artin-revisit/README.md) *()*
+- [Wildberger's spread polynomials: what the rational-trigonometry wrapping hides](sessions/2026-10-15-wildberger-spread-polynomials/README.md) *()*
+- [The planar map $z\mapsto z^k-(|z|^2-1)$ for general integer $k$](sessions/2026-10-14-power-k-planar-map/README.md) *(2026-10-14)*
+- [The descent limit of n/(n+1): a Sylvester analogue D^(M), and which rules have closed forms](sessions/2026-10-09-descent-limit-sylvester/README.md) *(2026-10-09)*
 - [Double-angle recurrence for $\sin(x+\pi/4)$ from a linear seed: Euler's §138 with a renormalised cosine step](sessions/2026-10-07-double-angle-recurrence-linear-seed/README.md) *(2026-10-08)*
 - [Does x → −x in `losf` have a geometric role in the nomograph?](sessions/2026-10-06-losf-sign-flip/README.md) *(2026-10-06)*
 - [Successor on a pencil of conics](sessions/2026-10-06-losf-sign-flip/pencil-successor.md) *(2026-10-06)*
 - [Successor Orbit as Ellipse Projection](sessions/2026-04-04-algebraic-sine-successor/successor-ellipse-interpretation.md) *(2026-10-06)*
 - [The Parabolic Limit: Prime-Period Seeds Approaching the Naturals](sessions/2026-04-04-algebraic-sine-successor/parabolic-limit.md) *(2026-10-06)*
-- [Orbit Period Mod q and Wagstaff Divisibility](sessions/2026-04-04-algebraic-sine-successor/orbit-period-wagstaff.md) *(2026-10-06)*
-- [Geodesic Lift of the Square-root Nomograph](sessions/2026-10-05-nomograph-geodesic-lift/README.md) *(2026-10-06)*
-- [Square-root Nomograph and its Dipole Reading](sessions/2026-05-29-nomograph-dipole/README.md) *(2026-10-06)*
-- [Pyramid Pell Survey: h·b + 1 = □ beyond Giza](sessions/2026-10-05-pyramid-pell-survey/README.md) *()*
-- [Rogers–Ramanujan values at other τ: classification of $F(\tau)=(1/R-R)/2$](sessions/2026-09-30-rogers-ramanujan-cm-values/README.md) *()*
 
 ## Navigation
 

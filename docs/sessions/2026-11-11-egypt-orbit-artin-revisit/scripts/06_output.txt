@@ -1,0 +1,2 @@
+(i) 76025 first remainders, (ii) 72021 unwrapped recursions, (iii) 71115 wrapped recursions, (iv) 147140 states F >= l(c/a): all hold for a < 90
+(v) min tail over the orbit = l(a/b) for all 1196 coprime pairs 2 <= a < b <= 64

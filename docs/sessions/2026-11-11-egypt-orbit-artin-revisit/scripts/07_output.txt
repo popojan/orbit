@@ -1,0 +1,4 @@
+base 2: len >= l(c/a) on all 22194 states with a < 48, equality at j = 0
+base 3: len >= l(c/a) on all 22194 states with a < 48, equality at j = 0
+base 5: len >= l(c/a) on all 22194 states with a < 48, equality at j = 0
+base 10: len >= l(c/a) on all 22194 states with a < 48, equality at j = 0

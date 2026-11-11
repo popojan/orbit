@@ -1,0 +1,12 @@
+mismatches <=60 with brute cap 130 (max ord_N(2) for N<=60 is 58):
+   []
+mismatches with cap 40: [(7, 59, 3, 58), (21, 59, 6, 58), (33, 59, 10, 58), (53, 55, 52, 20)]
+pairs A<B<=300 with T_min>=3 (coset), re-checked by brute force alpha,beta < 3*max ord + 20:
+  {73,205}  ord2=(9,20)  min tail coset=5 brute=5  T_min=3  witness 73/893
+  {105,127}  ord2=(12,7)  min tail coset=5 brute=5  T_min=3  witness 105/1121
+  {127,205}  ord2=(7,20)  min tail coset=5 brute=5  T_min=3  witness 127/13247
+  {127,219}  ord2=(7,18)  min tail coset=5 brute=5  T_min=3  witness 127/7135
+  {165,257}  ord2=(20,16)  min tail coset=5 brute=5  T_min=3  witness 165/679
+  {165,259}  ord2=(20,36)  min tail coset=5 brute=5  T_min=3  witness 165/683
+  {205,241}  ord2=(20,24)  min tail coset=5 brute=5  T_min=3  witness 205/15629
+  {219,257}  ord2=(18,16)  min tail coset=5 brute=5  T_min=3  witness 219/16667

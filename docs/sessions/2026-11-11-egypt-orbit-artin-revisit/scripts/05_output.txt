@@ -1,0 +1,13 @@
+  (a,b)=(3,5)  len(a/b)=3  min tail=3  T_min=2
+  (a,b)=(5,8)  len(a/b)=4  min tail=4  T_min=2
+  (a,b)=(8,13)  len(a/b)=5  min tail=5  T_min=3
+  (a,b)=(13,21)  len(a/b)=6  min tail=6  T_min=3
+  (a,b)=(21,34)  len(a/b)=7  min tail=7  T_min=4
+  (a,b)=(34,55)  len(a/b)=8  min tail=8  T_min=4
+  (a,b)=(55,89)  len(a/b)=9  min tail=9  T_min=5
+  (a,b)=(89,144)  len(a/b)=10  min tail=10  T_min=5
+  (a,b)=(144,233)  len(a/b)=11  min tail=11  T_min=6
+  (a,b)=(233,377)  len(a/b)=12  min tail=12  T_min=6
+  (a,b)=(377,610)  len(a/b)=13  min tail=13  T_min=7
+  (a,b)=(610,987)  len(a/b)=14  min tail=14  T_min=7
+  (a,b)=(987,1597)  len(a/b)=15  min tail=15  T_min=8
