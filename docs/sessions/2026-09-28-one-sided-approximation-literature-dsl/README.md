@@ -8,9 +8,9 @@ subsection on Bleicher's Farey-series method (R1′); `beatty-ballot.tex` — Re
 Richards 1981, Debled-Rennesson–Reveillès 1995, de Vieilleville–Lachaud 2006
 **Scripts:** [`complement-probe.py`](complement-probe.py), [`leaning-vs-ballot.py`](leaning-vs-ballot.py)
 **Side document:** [`literature.md`](literature.md) — annotated bibliography with links and BibTeX
-**Related sessions:** [`2026-09-24-tri-normalization-farey`](../2026-09-24-tri-normalization-farey/README.md)
+**Related sessions:** `2026-09-24-tri-normalization-farey` (not in the repository)
 (lo/hi are the Stern–Brocot parents; R13 there: the unary walk is the CF read as runs),
-[`2026-08-14-egypt-selfsimilarity-multiplexing`](../2026-08-14-egypt-selfsimilarity-multiplexing/README.md)
+`2026-08-14-egypt-selfsimilarity-multiplexing` (not in the repository)
 (§1 already lists rate splitting and never-over-reporting lower bounds as applications of the monotone walk),
 [`2026-09-22-irrational-slopes-local-law`](../2026-09-22-irrational-slopes-local-law/README.md)
 (the sharp local law of $C$ is driven by the best one-sided rational),

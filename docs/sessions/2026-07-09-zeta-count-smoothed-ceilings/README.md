@@ -1,7 +1,7 @@
 # Zeta-zero counting as a sum of smoothed ceilings
 
 **Date:** 2026-07-09
-**Follow-up to:** [2026-07-06-rank-variance-denominators](../2026-07-06-rank-variance-denominators/README.md)
+**Follow-up to:** `2026-07-06-rank-variance-denominators` (not in the repository)
 §8.9–8.10 (the Abel/Poisson smoothed ceiling `ceilSmooth`, and the *rejected* zzz bridge §8.10.1) and
 [2026-06-28 the snap-to-ℤ atom](../2026-06-28-cyclotomic-residue-ap-kernels/the-snap-to-Z-atom.md).
 

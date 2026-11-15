@@ -509,4 +509,4 @@ Directions 1–3 closed in one stroke — see
 - [`left-limit-closed-form.md`](./left-limit-closed-form.md) — derivation, proof strategy, verification, erratum #2
 - [`jump-decay-and-rates.md`](./jump-decay-and-rates.md) — renewal formula, Cramér rate μ(α), pure-jump verdict
 - `../../papers/c-alpha-one-sided-regularity.tex` — the formal note (Theorem 0, nonsingularity, Theorems A–C)
-- Parent sessions: [Egyptian telescoping](../2026-04-01-egyptian-telescoping-revisited/README.md), [boundary correction](../2026-04-13-boundary-correction/INTERPOLATION-SCHEME.md), [polynomial invariants](../2026-04-11-polynomial-invariants/README.md)
+- Parent sessions: [Egyptian telescoping](../2026-04-01-egyptian-telescoping-revisited/README.md), boundary correction (`2026-04-13-boundary-correction/INTERPOLATION-SCHEME.md`, not in the repository), [polynomial invariants](../2026-04-11-polynomial-invariants/README.md)

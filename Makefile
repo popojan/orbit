@@ -58,10 +58,8 @@ generate-index:
 	@for file in $$(find docs/sessions -name '*.md' -type f | while read f; do \
 		if git ls-files --error-unmatch "$$f" >/dev/null 2>&1; then \
 			COMMIT_TIME=$$(git log -1 --format=%ct "$$f" 2>/dev/null || echo 0); \
-		else \
-			COMMIT_TIME=$$(stat -c %Y "$$f" 2>/dev/null || stat -f %m "$$f" 2>/dev/null || echo 0); \
+			echo "$$COMMIT_TIME $$f"; \
 		fi; \
-		echo "$$COMMIT_TIME $$f"; \
 	done | sort -rn | head -10 | cut -d' ' -f2-); do \
 		TITLE=$$(grep -m1 '^# ' "$$file" 2>/dev/null | sed 's/^# //' || echo "$$(basename $$file .md)"); \
 		COMMIT_DATE=$$(git log -1 --format=%ci "$$file" 2>/dev/null | cut -d' ' -f1 || echo "unknown"); \

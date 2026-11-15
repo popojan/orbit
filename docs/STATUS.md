@@ -3,6 +3,9 @@
 **Repository:** popojan/orbit
 **Last Updated:** November 15, 2026
 
+> Some entries describe sessions whose folders are kept locally and are not part of this repository.
+> They are named in plain text, not linked; the summaries here are then the only public record of them.
+
 ---
 
 ## November 15, 2026: n^k | lcm(1..n) revisited — corrections to the July 14 session, exact extremals, the binomial gcd as a denominator
@@ -671,7 +674,7 @@ multiplicative-line counterpart of the additive-circle `Circ` machinery, sharing
 the same Chebyshev kernel as Pell.
 
 ### Documentation
-- [sessions/2026-05-03-factor-chebyshev-probe/README.md](sessions/2026-05-03-factor-chebyshev-probe/README.md) — motivation, identities, open directions.
+- `sessions/2026-05-03-factor-chebyshev-probe/README.md` (not in the repository) — motivation, identities, open directions.
 
 ### Open directions (from session README)
 - ~~Lucas reformulation of `ForFactiMod`~~ → **Resolved 2026-05-04**: running-product gives `~28×` speedup at 8-digit n (`~3.16×/decade`, consistent with `O(n)→O(√n)`); "Lucas" framing falsified — it's a first-order multiplicative recurrence, not Lucas-V. See `D1-running-product-forFactiMod.md`. Paclet integration deferred pending user decision.
@@ -722,13 +725,13 @@ Continued the same evening. The bounded smoothing $\mathrm{EOP}(n, M) = \sum_d 1
 - **Mellin in $M$** gives one-parameter family $L_\sigma(s)$ for $\sigma \in (0, 1)$ via $\widetilde{\mathrm{EOP}}(n, \sigma) = \int M^{\sigma-1}\mathrm{EOP}\,dM$.
 - **Phase transition at $\sigma=1/2$**: pole order at $s=1$ jumps from double ($\sigma > 1/2$) to **TRIPLE** ($\sigma = 1/2$) and back to simple+separated ($\sigma < 1/2$). The triple pole at $\sigma = 1/2$ has coefficient $1/2$. Qualitative match to weight-1 Eisenstein obstruction (log-divergence in pole order, not coefficients).
 
-Documentation: [sessions/2026-05-01-LM-cheatsheet-review/L_EOP_pole_structure.md](sessions/2026-05-01-LM-cheatsheet-review/L_EOP_pole_structure.md)
+Documentation: `sessions/2026-05-01-LM-cheatsheet-review/L_EOP_pole_structure.md` (not in the repository)
 
 ### Documentation
 
-- [sessions/2026-05-01-LM-cheatsheet-review/Le_convergence_results.md](sessions/2026-05-01-LM-cheatsheet-review/Le_convergence_results.md) — $L_{\rm Eis}(s)$ pole structure, double pole verified.
-- [sessions/2026-05-01-LM-cheatsheet-review/L_EOP_pole_structure.md](sessions/2026-05-01-LM-cheatsheet-review/L_EOP_pole_structure.md) — $L_{\rm EOP}$ closed form $c_2(M)$ + $\sigma$-family phase transition.
-- [sessions/2026-05-01-LM-cheatsheet-review/Le_convergence_test.wl](sessions/2026-05-01-LM-cheatsheet-review/Le_convergence_test.wl), `eop_pole_structure.wl` — verification scripts.
+- `sessions/2026-05-01-LM-cheatsheet-review/Le_convergence_results.md` (not in the repository) — $L_{\rm Eis}(s)$ pole structure, double pole verified.
+- `sessions/2026-05-01-LM-cheatsheet-review/L_EOP_pole_structure.md` (not in the repository) — $L_{\rm EOP}$ closed form $c_2(M)$ + $\sigma$-family phase transition.
+- `sessions/2026-05-01-LM-cheatsheet-review/Le_convergence_test.wl` (not in the repository), `eop_pole_structure.wl` — verification scripts.
 
 ### Off-topic (recorded, not pursued)
 
@@ -771,8 +774,8 @@ Two optimizations combined:
 
 ### Documentation
 
-- [sessions/2026-04-22-primorial-minimal-weights/README.md](sessions/2026-04-22-primorial-minimal-weights/README.md) — master document with full history (including falsified explorations)
-- [sessions/2026-04-22-primorial-minimal-weights/scripts/recurrence_kfact_frac.wl](sessions/2026-04-22-primorial-minimal-weights/scripts/recurrence_kfact_frac.wl) — **primary deliverable**: optimized recurrence for paper's k! algorithm
+- `sessions/2026-04-22-primorial-minimal-weights/README.md` (not in the repository) — master document with full history (including falsified explorations)
+- `sessions/2026-04-22-primorial-minimal-weights/scripts/recurrence_kfact_frac.wl` (not in the repository) — **primary deliverable**: optimized recurrence for paper's k! algorithm
 
 ### Possible future work
 
