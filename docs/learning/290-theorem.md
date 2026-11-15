@@ -1,6 +1,6 @@
 # The 290-Theorem
 
-**Status:** Proved (Bhargava-Hanke, ~2005)
+**Status:** Announced 2005 (Bhargava–Hanke). The proof is a preprint; according to [Wikipedia](https://en.wikipedia.org/wiki/15_and_290_theorems) (read 2026-11-15) it has not been published as of 2026 and the supporting code is no longer available. The 15 theorem is proved and published (Bhargava 2000).
 **Field:** Arithmetic of quadratic forms
 
 ---
@@ -176,4 +176,4 @@ Compare with other "small determines large" results:
 
 - [Manjul Bhargava](manjul-bhargava.md) — biography and Sanskrit mathematics connection
 - [Jonathan Hanke](jonathan-hanke.md) — co-author, computational expertise
-- [Small Numbers Conjecture](../sessions/2025-12-12-vymazalova-reflections/small-numbers-conjecture.md) — philosophical framework
+- [Small numbers: what the intuition can and cannot mean](../sessions/2025-12-12-vymazalova-reflections/small-numbers-conjecture.md) — where this theorem sits among other "finite test set" results, and the evidence against the general philosophy

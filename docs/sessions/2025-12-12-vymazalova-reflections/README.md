@@ -209,7 +209,7 @@ This connects to modern computation theory.
 
 ## Related Documents in This Session
 
-- [Small Numbers Conjecture](small-numbers-conjecture.md) — Philosophical formalization of "small numbers encode all structure"
+- [Small numbers: what the intuition can and cannot mean](small-numbers-conjecture.md) — the "small numbers encode all structure" intuition, sorted into proved, conjectural and false statements (rewritten 2026-11-15)
 
 ---
 

@@ -222,7 +222,7 @@ Both involve "special" numbers between 190 and 300, and that is all:
 |---|---|---|
 | depends on the base | yes | no |
 | structure | digit manipulation | quadratic forms |
-| status | open | proved (Bhargava–Hanke) |
+| status | open | announced 2005 (Bhargava–Hanke); the proof is a preprint, unpublished as of 2026 |
 
 ---
 
@@ -289,7 +289,8 @@ their consequences for the trajectory of 196.
 ## Related in Orbit
 
 - [290-Theorem](290-theorem.md) — unrelated, compared above
-- [Small Numbers Conjecture](../sessions/2025-12-12-vymazalova-reflections/small-numbers-conjecture.md)
+- [Small numbers: what the intuition can and cannot mean](../sessions/2025-12-12-vymazalova-reflections/small-numbers-conjecture.md)
+  — 196 appears there as a small number about which nothing is known
 - Chebyshev polynomials in the variable $(x+1/x)/2$ recur across the paclet (square-root
   rationalisations, Pell); the palindrome form above is the same substitution, here only as a
   rewriting.
