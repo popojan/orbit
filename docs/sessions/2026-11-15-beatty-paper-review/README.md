@@ -67,7 +67,32 @@ Wolfram 1998, Kirgizov 2022. Compiles (pdflatex ×2 after bibtex), no undefined 
 
 ---
 
-## 2. Review findings not yet applied to the paper
+## 1b. State at the end of 2026-11-15 (evening)
+
+**All review findings are now applied to the paper** (58 pp, compiles clean): 25 patches from reviewer A,
+14 from B, 25 from C, nine introduction/abstract changes, plus Corollary `cor:degree` and the closed
+form of the leading coefficients in `rem:compound`. The patches as applied are in `patches/`
+(`A.json`, `B.json`, `C.json`, `B_intro.txt`, `C_intro.txt`), the reviewers' check scripts in
+`scripts/reviewer-{a,b,c}/`. Section 2 below is kept as the list of what was found.
+
+New statements that entered the paper with proofs written by the reviewers (each checked numerically
+by its author, see the `note` fields in the patch files):
+`prop:ruin-root`, `prop:exact`, `prop:survival`, `thm:master` as an iff, `prop:q-roots` (Rouché, with
+\|t\| ≤ ρ₀), `prop:meander`, `rem:normfree`, `prop:collapse`, `rem:transpose`, the closed form of
+c₁(k), `lem:onesided`, `cor:locallaw` (two-sided), `cor:singlejump`, `thm:differentiable`,
+`cor:differentiable`, `thm:ballotjump` with ε = 2^{−3/2}μ^q(1 + O(1/q)), `prop:slack`,
+`prop:lower-bound` (new form), and by me `lem:disc`, `thm:galois-even`, `cor:galois-all`, `cor:degree`.
+
+**⚠ Independent verification of these new proofs is NOT done.** Two fresh checkers were started and
+stopped after a few minutes at Jan's request (usage limits). Only `thm:galois-even` has had an
+independent adversarial check. Until the others are checked by someone who did not write them, treat
+them as author-verified only. To resume: one checker for the labels up to `rem:compound`, one for
+`lem:onesided` onwards, with the instruction to break each proof and to test numerically.
+
+Paclet (same day): `BeattyBarrierConjugates`, `BeattyBarrierPolynomial[..., "Form" -> "Product"]`,
+closed-form symbolic leading coefficients, no factoring in the exact constant except at 5/2.
+
+## 2. Review findings (as found; applied, see 1b)
 
 No theorem was found false. Line numbers refer to the paper **before** today's edit (after it, add about
 125 from line 1300 on).

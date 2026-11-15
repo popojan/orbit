@@ -1,0 +1,29 @@
+B_intro.txt -- wanted changes in lines 1-250 (not patched by me). Exact old/new pairs; each OLD occurs once in the current file.
+
+=== I1 (error: inconsistency with the body, where S(x) = floor(px/q), line 731) ===
+OLD:
+A lattice path under the staircase $\floor{x \cdot q/p}$ for rational
+$p/q$ leads to a random walk with \emph{position-dependent} steps
+NEW:
+A lattice path under the staircase $\floor{px/q}$ of a rational slope
+$p/q$ leads to a random walk with \emph{position-dependent} steps
+REASON: p/q > 1 is the slope throughout (abstract: y = floor(alpha x); Section 6: S(x) = floor(px/q)); floor(x q/p) is the staircase of the reciprocal slope.
+
+=== I2 (over-statement + new results) ===
+OLD:
+inside the unit disk (Theorem~\ref{thm:closedform}); the conjugates of
+$C(p/q)$ are the analogous products over arbitrary $q$-subsets of all
+$p+q-1$ roots, its norm is a power of $p - q$, and its minimal
+polynomial is palindromic exactly when $p = q + 1$
+NEW:
+inside the unit disk (Theorem~\ref{thm:closedform}; for these roots it
+is the meander constant of Banderier and Flajolet,
+Proposition~\ref{prop:meander}); at every slope other than $5/2$ the
+conjugates of $C(p/q)$ are the analogous products over all $q$-subsets
+of the $p+q-1$ roots, so that $\deg C(p/q) = \binom{p+q-1}{q}$
+(Corollary~\ref{cor:degree}); its norm is $(p-q)^{q\deg C/(p+q-1)}$
+(Remark~\ref{rem:normfree}), and its minimal
+polynomial is palindromic exactly when $p = q + 1$
+REASON: "the conjugates are the products over arbitrary q-subsets" fails at 5/2 (9 of 15 subset products are conjugates; computed). The norm is now an exact formula, valid at every slope (at 5/2 it gives 3^(2*9/6) = 27, the computed norm). Needs patches B1 (prop:meander) and B3 (rem:normfree) and the coordinator's cor:degree.
+
+No change is requested in the abstract.

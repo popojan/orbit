@@ -1,0 +1,74 @@
+C_intro.txt -- wanted changes in lines 1-262 (abstract, introduction; not patched by me).
+Exact OLD/NEW pairs; each OLD occurs exactly once in the current file (checked by C_apply_test.py,
+which also applies them to the scratch copy before compiling).
+
+=== I1 (overstatement; abstract l.67-68) ===
+OLD:
+is continuous at every
+irrational with a stretched-exponential modulus set by the Diophantine type,
+NEW:
+is continuous at every
+irrational, with a stretched-exponential modulus set by the Diophantine type
+when that type is finite, is differentiable with derivative zero at every
+irrational that is not a Liouville number (an exact criterion in terms of
+the convergents decides the remaining slopes),
+REASON: at Liouville slopes there is no stretched-exponential modulus (Remark rem:locallaw says so itself),
+and C can fail to be differentiable or Hoelder there (new Theorem thm:differentiable, Corollary cor:differentiable).
+
+=== I2 (strengthening; abstract l.76) ===
+OLD:
+(1+O(\sqrt{q}\,\mu^{q}))$ and
+NEW:
+(1+O(\mu^{q}))$ and
+REASON: Theorem thm:ballotjump now proves eps(p/q) = 2^{-3/2} mu^q (1+O(1/q)) (patch C9/C9b).
+
+=== I3 (overstatement; introduction, "Real slopes") ===
+OLD:
+infinite order from the right, and a stretched-exponential modulus of
+continuity at irrationals.
+NEW:
+infinite order from the right, a stretched-exponential modulus of
+continuity at irrationals of finite Diophantine type, and an exact
+criterion for differentiability at every irrational
+(Theorem~\ref{thm:differentiable}).
+REASON: as I1.
+
+=== I4 (strengthening; introduction) ===
+OLD:
+$J(p/q) = C^-(p/q)\,b(p/q)\,(1 + O(\sqrt q\,\mu^q))$ with
+NEW:
+$J(p/q) = C^-(p/q)\,b(p/q)\,(1 + O(\mu^q))$ with
+REASON: as I2.
+
+=== I5 (strengthening, optional; introduction) ===
+OLD:
+is an upper bound for $C$, attained exactly at the integers
+(Theorem~\ref{conj:upper-bound}).
+NEW:
+is an upper bound for $C$, attained exactly at the integers
+(Theorem~\ref{conj:upper-bound}) and asymptotically as $\alpha \downarrow 1$,
+where $C(\alpha) = (\alpha - 1)\bigl(1 + O(\sqrt{\alpha - 1})\bigr)$
+(Proposition~\ref{prop:slack}).
+REASON: new Proposition prop:slack (patch C20) replaces the former non-rigorous limit q C((q+1)/q) -> 1.
+
+=== I6 (strengthening, optional; abstract, last sentence) ===
+OLD:
+multinacci values is an upper bound, attained exactly at the integers.
+NEW:
+multinacci values is an upper bound, attained exactly at the integers and
+asymptotically as $\alpha \downarrow 1$, where $C(\alpha) \sim \alpha - 1$.
+REASON: as I5.
+
+=== I7 (wording, optional; "Organization") ===
+OLD:
+rationals, continuity at irrationals and the pure-jump structure;
+NEW:
+rationals, continuity and the differentiability criterion at irrationals,
+and the pure-jump structure;
+REASON: new subsection "Differentiability at irrationals" (patch C8).
+
+Not in my territory and left unchanged, for information:
+- Lemma lem:columns(c) (before the section "One-sided regularity"): its m_* is two-sided; the new Lemma lem:onesided
+  (patch C2) supplies the one-sided version and states the relation m_* <= min(q_-, q_+). No change needed there.
+- The sentence "the barrier lowered by one unit in phase 0" before Definition def:sharp is now consistent with the
+  definition (patch C1).
