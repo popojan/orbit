@@ -819,4 +819,149 @@ VerificationTest[
   TestID -> "BeattyBarrierPolynomial-norm-7-3"
 ]
 
+(* Corollary [Degree of C(p/q)]: irreducible for every coprime slope except 5/2, both parities of p+q *)
+VerificationTest[
+  IrreduciblePolynomialQ[BeattyBarrierPolynomial[#, x]] & /@ {2, 3, 3/2, 4/3, 5/3, 7/2, 7/3, 5/4, 9/2, 7/5},
+  ConstantArray[True, 10],
+  TestID -> "BeattyBarrierPolynomial-irreducible"
+]
+
+VerificationTest[
+  Sort[Exponent[#, x] & /@ Select[First /@ FactorList[BeattyBarrierPolynomial[5/2, x]], Exponent[#, x] > 0 &]],
+  {3, 3, 9},
+  TestID -> "BeattyBarrierPolynomial-5-2-factors"
+]
+
+(* the canonical exact value is found without factoring: the Root object carries the full degree *)
+VerificationTest[
+  With[{c = BeattyBarrierConstant[7/3, Method -> "KernelRoots", WorkingPrecision -> Infinity]},
+    {Head[c], Exponent[MinimalPolynomial[c, x], x],
+     Abs[N[c, 30] - BeattyBarrierConstant[7/3, WorkingPrecision -> 30]] < 10^-25}],
+  {Root, 84, True},
+  TestID -> "BeattyBarrierConstant-exact-7-3-full-degree"
+]
+
+VerificationTest[
+  With[{c = BeattyBarrierConstant[5/2, Method -> "KernelRoots", WorkingPrecision -> Infinity]},
+    {Exponent[MinimalPolynomial[c, x], x],
+     Abs[N[c, 30] - BeattyBarrierConstant[5/2, WorkingPrecision -> 30]] < 10^-25}],
+  {9, True},
+  TestID -> "BeattyBarrierConstant-exact-5-2-degree-9"
+]
+
+(* leading coefficients in closed form: c_j = Binomial[Binomial[p+q, q], j] while q j < p *)
+VerificationTest[
+  Table[With[{P = BeattyBarrierPolynomial[r, x], p = Numerator[r], q = Denominator[r]},
+    Table[(-1)^j Coefficient[P, x, Exponent[P, x] - j] == Binomial[Binomial[p + q, q], j],
+      {j, 0, Ceiling[p/q] - 1}]], {r, {7/2, 11/2, 7/3, 10/3, 9/4, 8/5}}] // Flatten // Union,
+  {True},
+  TestID -> "BeattyBarrierPolynomial-leading-coefficients-closed-form"
+]
+
+VerificationTest[
+  Table[FullSimplify[FunctionExpand[Coefficient[BeattyBarrierPolynomial[{p, q}, x, 3], x, Binomial[p + q - 1, q] - i] -
+      (-1)^i Binomial[Binomial[p + q, q], i]]], {q, 1, 3}, {i, 1, 3}] // Flatten // Union,
+  {0},
+  TestID -> "BeattyBarrierPolynomial-symbolic-closed-form"
+]
+
+(* ---------------------------------------------------------- *)
+(* BeattyBarrierConjugates and the product form               *)
+(* ---------------------------------------------------------- *)
+
+VerificationTest[
+  Length[BeattyBarrierConjugates[#]] & /@ {2, 3, 3/2, 5/3, 7/3, 5/2},
+  {2, 3, 6, 35, 84, 9},
+  TestID -> "BeattyBarrierConjugates-count"
+]
+
+(* C(p/q) comes first *)
+VerificationTest[
+  Table[Abs[N[First[BeattyBarrierConjugates[r]], 30] - BeattyBarrierConstant[r, WorkingPrecision -> 30]] < 10^-25,
+    {r, {2, 3/2, 5/2, 7/3, 5/4}}],
+  {True, True, True, True, True},
+  TestID -> "BeattyBarrierConjugates-first-is-C"
+]
+
+(* exact: products of 1 - Root[...], and they are the roots of the conjugate polynomial *)
+VerificationTest[
+  With[{c = BeattyBarrierConjugates[3/2]},
+    {FreeQ[c, _Real | _Complex], ! FreeQ[c, Root],
+     Max[Abs[BeattyBarrierPolynomial[3/2, x] /. x -> N[c, 60]]] < 10^-30,
+     RootReduce[First[c]] === Root[#^6 - 10 #^5 + 39 #^4 - 69 #^3 + 39 #^2 - 10 # + 1 &, 1]}],
+  {True, True, True, True},
+  TestID -> "BeattyBarrierConjugates-exact-3-2"
+]
+
+(* integer slope: the conjugates are 1 - y_i *)
+VerificationTest[
+  Sort[N[BeattyBarrierConjugates[3], 20]],
+  Sort[N[x /. Solve[x^3 - 4 x^2 + 6 x - 2 == 0, x], 20]],
+  SameTest -> (Max[Abs[#1 - #2]] < 10^-15 &),
+  TestID -> "BeattyBarrierConjugates-integer-slope"
+]
+
+(* norm and trace from the conjugates: (p-q)^Binomial[p+q-2, q-1] and Binomial[p+q, q] *)
+VerificationTest[
+  With[{c = BeattyBarrierConjugates[7/3, WorkingPrecision -> 60]},
+    {Abs[Times @@ c - 4^28]/4^28 < 10^-40, Abs[Total[c] - Binomial[10, 3]] < 10^-40}],
+  {True, True},
+  TestID -> "BeattyBarrierConjugates-norm-trace-7-3"
+]
+
+(* at 5/2 the nine conjugates are the roots of the degree-9 factor *)
+VerificationTest[
+  With[{c = BeattyBarrierConjugates[5/2, WorkingPrecision -> 40],
+     m = First[Select[First /@ FactorList[BeattyBarrierPolynomial[5/2, x]], Exponent[#, x] == 9 &]]},
+    Max[Abs[m /. x -> c]] < 10^-25],
+  True,
+  TestID -> "BeattyBarrierConjugates-5-2-degree-9"
+]
+
+(* the product form equals the expanded polynomial, also at 5/2 where it has all 15 factors *)
+VerificationTest[
+  Table[With[{x0 = 17/10 + 3 I/7},
+    Abs[N[BeattyBarrierPolynomial[r, x0, "Form" -> "Product"], 40]/BeattyBarrierPolynomial[r, x0] - 1] < 10^-30],
+    {r, {2, 3/2, 5/2, 5/3, 7/3}}],
+  {True, True, True, True, True},
+  TestID -> "BeattyBarrierPolynomial-product-form"
+]
+
+VerificationTest[
+  Length[BeattyBarrierPolynomial[5/2, x, "Form" -> "Product"]],
+  15,
+  TestID -> "BeattyBarrierPolynomial-product-form-5-2-factors"
+]
+
+(* numerical conjugates where the expanded polynomial is out of reach *)
+VerificationTest[
+  With[{c = TimeConstrained[BeattyBarrierConjugates[11/8, WorkingPrecision -> 25], 60]},
+    {Length[c], Abs[First[c] - BeattyBarrierConstant[11/8, WorkingPrecision -> 25]] < 10^-18}],
+  {43758, True},
+  TestID -> "BeattyBarrierConjugates-large-numeric"
+]
+
+VerificationTest[
+  BeattyBarrierPolynomial[3/2, x, "Form" -> "Nonsense"],
+  $Failed,
+  {BeattyBarrierPolynomial::form},
+  TestID -> "BeattyBarrierPolynomial-bad-form"
+]
+
+VerificationTest[
+  Head[BeattyBarrierConjugates[1/2]] === BeattyBarrierConjugates,
+  True,
+  TestID -> "BeattyBarrierConjugates-slope-below-one"
+]
+
+(* the inactive form keeps the subsets unenumerated and activates to the product form *)
+VerificationTest[
+  With[{in = BeattyBarrierPolynomial[7/3, x, "Form" -> "Inactive"], x0 = 17/10 + 3 I/7},
+    {Head[in] === Inactive[Product], LeafCount[in] < 2000, ! FreeQ[in, Inactive[Subsets]],
+     Abs[N[Activate[in] /. x -> x0, 40]/BeattyBarrierPolynomial[7/3, x0] - 1] < 10^-30,
+     Length[Activate[in]]}],
+  {True, True, True, True, 84},
+  TestID -> "BeattyBarrierPolynomial-inactive-form"
+]
+
 EndTestSection[]

@@ -73,27 +73,57 @@ BeattyBarrierPolynomial::usage = "BeattyBarrierPolynomial[p/q, x] gives the poly
 Product_S (x - Product_{i in S} (1 - y_i)) over the q-element subsets S of the roots y_i of the
 kernel polynomial (y^(p+q) - 2 y^q + 1)/(y - 1), whose roots are the conjugates of
 C(p/q) = BeattyBarrierConstant[p/q]. It is the characteristic polynomial of the q-th compound
-(exterior power) of the companion matrix of Product_i (z - (1 - y_i)), and the minimal
-polynomial of C(p/q) whenever it is irreducible (every slope tested except 5/2, where it is the
-minimal polynomial times two cubics). Degree Binomial[p+q-1, q]; computed in exact integer
-arithmetic from power sums, with no root-finding.
+(exterior power) of the companion matrix of Product_i (z - (1 - y_i)). For p/q in lowest terms
+other than 5/2 it is irreducible, hence the minimal polynomial of C(p/q): the Galois group of the
+kernel polynomial is the full symmetric group, which acts primitively on q-subsets. At 5/2 it is
+the minimal polynomial (degree 9) times two cubics. Since S_n is not solvable for n >= 5, C(p/q)
+has an expression in radicals only for p + q <= 5 and at 5/2. Degree Binomial[p+q-1, q]; computed
+in exact integer arithmetic from power sums, with no root-finding.
 
 BeattyBarrierPolynomial[k, x] with a symbolic k gives the closed form for integer slopes,
 (-1)^(k+1) ((1 - x)^(k+1) + 2 x - 1)/x, the alternating Pascal row k+1.
 
 BeattyBarrierPolynomial[{p, q}, x, j] with a symbolic p and an integer q gives the j leading
-terms x^D - c_1 x^(D-1) + ... + (-1)^j c_j x^(D-j), D = Binomial[p+q-1, q], with each c_i a
-polynomial in p of degree q i; valid for p > q j (below that the last coefficients of the shifted
-kernel polynomial acquire the correction -2 Binomial[q, p+q-m]).
+terms x^D - c_1 x^(D-1) + ... + (-1)^j c_j x^(D-j), D = Binomial[p+q-1, q], where
+c_i = Binomial[Binomial[p+q, q], i], a polynomial in p of degree q i; valid for p > q j (below that
+the last coefficients of the shifted kernel polynomial acquire the correction
+-2 Binomial[q, p+q-m]). In other words Product_S (1 - t Pi_S) = (1 - t)^Binomial[p+q, q] modulo
+t^Ceiling[p/q].
 
 The elementary symmetric functions of the shifted roots 1 - y_i are
 e_m = Binomial[p+q, m] - 2 Binomial[q, p+q-m]; the trace of C(p/q) is e_q = Binomial[p+q, q].
 See docs/sessions/2026-09-22-irrational-slopes-local-law/ (scripts 05, 06).
 
+Option \"Form\" -> \"Product\" returns the same polynomial unexpanded, as the product of x - Pi_S over
+the q-element subsets S, each Pi_S a product of 1 - Root[...] over roots of the kernel polynomial of
+degree p+q-1 (or a number, with WorkingPrecision -> prec). Nothing of size Binomial[p+q-1, q]^2 is
+computed and no large integers appear, so this form exists where the expanded one is out of reach
+(11/8: 43758 factors in a fraction of a second), and it evaluates stably at numerical x.
+\"Form\" -> \"Inactive\" leaves the subsets unenumerated: an Inactive[Product] over
+Inactive[Subsets][Range[p+q-1], {q}] of size p+q-1, which Activate turns into the product form.
+
 Examples:
   BeattyBarrierPolynomial[3/2, x]        (* -> x^6 - 10 x^5 + 39 x^4 - 69 x^3 + 39 x^2 - 10 x + 1 *)
   BeattyBarrierPolynomial[k, x]          (* -> (-1)^(1+k) (-1 + 2 x + (1 - x)^(1+k))/x *)
-  BeattyBarrierPolynomial[{p, 2}, x, 2]  (* -> x^D - Binomial[p+2, 2] x^(D-1) + p(p+1)(p+2)(p+3)/8 x^(D-2) *)";
+  BeattyBarrierPolynomial[{p, 2}, x, 2]  (* -> x^D - Binomial[p+2, 2] x^(D-1) + p(p+1)(p+2)(p+3)/8 x^(D-2) *)
+  BeattyBarrierPolynomial[3/2, x, \"Form\" -> \"Product\"]   (* six factors x - (1 - Root[..])(1 - Root[..]) *)";
+
+BeattyBarrierConjugates::usage = "BeattyBarrierConjugates[p/q] gives the conjugates of
+C(p/q) = BeattyBarrierConstant[p/q], with C(p/q) itself first: the products
+Product_{i in S} (1 - y_i) over the q-element subsets S of the roots y_i of the kernel polynomial
+(y^(p+q) - 2 y^q + 1)/(y - 1). For p/q other than 5/2 these are all Binomial[p+q-1, q] subset
+products (the Galois group of the kernel polynomial is the full symmetric group); at 5/2, where the
+kernel polynomial factors into two cubics, they are the 9 products taking one root from each
+factor (the product form of BeattyBarrierPolynomial has all 15).
+
+The result is exact, each conjugate a product of 1 - Root[...] over roots of a polynomial of degree
+p+q-1; N gives any precision. WorkingPrecision -> prec computes numerically from the start, which
+is much faster for large degrees.
+
+Examples:
+  BeattyBarrierConjugates[2]                             (* -> {1 + (1 - Sqrt[5])/2, 1 + (1 + Sqrt[5])/2}, the first is 1/GoldenRatio^2 *)
+  N[BeattyBarrierConjugates[3/2]]                        (* six numbers, the first 0.251848 *)
+  Length[BeattyBarrierConjugates[11/8, WorkingPrecision -> 20]]   (* -> 43758 *)";
 
 BeattyBarrierSurvival::usage = "BeattyBarrierSurvival[alpha, n] gives the exact probability sigma_n that
 the fair-coin gap walk of slope alpha survives its first n columns, P(S_j <= Floor[alpha j] for
@@ -382,8 +412,9 @@ kernelRootsC[alpha_Rational | alpha_Integer, wp_] :=
 
 (* Exact value.  "Reduce" -> False keeps the product of (1 - y_i) over the exact Root objects of
    the kernel polynomial.  Otherwise the canonical Root[m, k] is built from the conjugate
-   polynomial BeattyBarrierPolynomial (exact power sums, no root-finding): factor it, take the
-   factor vanishing at a 60-digit approximation of C, locate the index of C among its real roots
+   polynomial BeattyBarrierPolynomial (exact power sums, no root-finding), which is the minimal
+   polynomial except at 5/2, where it is factored and the factor vanishing at a 60-digit
+   approximation of C is taken; locate the index of C among its real roots
    with RootIntervals, and verify N[Root[m, k], 60] against the approximation.  Measured
    (2026-09-22, session scripts 06-08): degree 210 in 0.5 s and 924 in about 9 s in total, where
    RootReduce of the product needs 59 s at 210 and does not finish at 252. *)
@@ -403,7 +434,9 @@ kernelRootsCanonical[alpha_] :=
     x0 = kernelRootsC[alpha, 60];
     If[x0 === $Failed, Return[$Failed]];
     poly = BeattyBarrierPolynomial[alpha, \[FormalX]];
-    factors = Select[First /@ FactorList[poly], Exponent[#, \[FormalX]] > 0 &];
+    (* irreducible except at 5/2 (Galois group S_n, paper Cor. [Degree of C(p/q)]): no factoring *)
+    factors = If[alpha === 5/2,
+      Select[First /@ FactorList[poly], Exponent[#, \[FormalX]] > 0 &], {poly}];
     m = First[MinimalBy[factors, Abs[N[# /. \[FormalX] -> x0, 60]] &]];
     iv = First[RootIntervals[m]];
     k = FirstPosition[iv, {a_, b_} /; a <= x0 <= b, {None}, {1}, Heads -> False][[1]];
@@ -440,21 +473,70 @@ compoundCoefficients[e_List, nn_, q_, jmax_] :=
     big = Table[Last[newtonElementary[Table[ps[[r m]], {r, 1, q}], q]], {m, 1, jmax}];
     newtonElementary[big, jmax]];
 
-BeattyBarrierPolynomial[alpha_Rational | alpha_Integer, x_] /; alpha > 1 :=
+Options[BeattyBarrierPolynomial] = {"Form" -> "Expanded", WorkingPrecision -> Infinity};
+Options[BeattyBarrierConjugates] = {WorkingPrecision -> Infinity};
+
+BeattyBarrierPolynomial::form = "Form `1` should be \"Expanded\", \"Product\" or \"Inactive\".";
+
+BeattyBarrierPolynomial[alpha_Rational | alpha_Integer, x_, OptionsPattern[]] /; alpha > 1 :=
+  Switch[OptionValue["Form"],
+    "Expanded", beattyBarrierPolynomialExpanded[alpha, x],
+    "Product", Times @@ (x - First[kernelSubsetProducts[alpha, OptionValue[WorkingPrecision]]]),
+    "Inactive", kernelInactiveProduct[alpha, x, OptionValue[WorkingPrecision]],
+    _, Message[BeattyBarrierPolynomial::form, OptionValue["Form"]]; $Failed];
+
+beattyBarrierPolynomialExpanded[alpha_, x_] :=
   Module[{p = Numerator[alpha], q = Denominator[alpha], nn, dd, e, c},
     nn = p + q - 1; dd = Binomial[nn, q];
     e = Table[kernelShiftedE[p, q, m], {m, 1, nn}];
     c = compoundCoefficients[e, nn, q, dd];
     x^dd + Sum[(-1)^j c[[j]] x^(dd - j), {j, 1, dd}]];
 
+(* Roots of the kernel polynomial with the q roots inside the unit disk first, each tagged with the
+   index of its irreducible factor (one factor except at 5/2).  wp = Infinity gives Root objects. *)
+kernelRootsTagged[alpha_, wp_] :=
+  Module[{facs, tagged, num, inside},
+    facs = Select[First /@ FactorList[kernelPolyY[alpha]], Exponent[#, \[FormalY]] > 0 &];
+    tagged = Flatten[MapIndexed[
+       Function[{f, i}, {#, First[i]} & /@ If[wp === Infinity,
+          Table[Root[Evaluate[f /. \[FormalY] -> #] &, k], {k, Exponent[f, \[FormalY]]}],
+          \[FormalY] /. NSolve[f == 0, \[FormalY], WorkingPrecision -> wp]]], facs], 1];
+    num = If[wp === Infinity, N[tagged[[All, 1]], 30], tagged[[All, 1]]];
+    inside = TrueQ[Abs[#] < 1] & /@ num;
+    Join[Pick[tagged, inside], Pick[tagged, inside, False]]];
+
+(* The same product with the subsets left unenumerated: size p+q-1 instead of Binomial[p+q-1, q];
+   Activate gives the "Product" form. *)
+kernelInactiveProduct[alpha_, x_, wp_] :=
+  With[{u = 1 - kernelRootsTagged[alpha, wp][[All, 1]], q = Denominator[alpha]},
+    With[{n = Length[u]},
+      Inactive[Product][x - Inactive[Apply][Times, Inactive[Part][u, \[FormalS]]],
+        {\[FormalS], Inactive[Subsets][Range[n], {q}]}]]];
+
+(* {subset products, subsets, factor tags}; the first subset is S_0, the roots inside the disk *)
+kernelSubsetProducts[alpha_, wp_] :=
+  Module[{tagged = kernelRootsTagged[alpha, wp], u, subs},
+    u = 1 - tagged[[All, 1]];
+    subs = Subsets[Range[Length[u]], {Denominator[alpha]}];
+    {Times @@ u[[#]] & /@ subs, subs, tagged[[All, 2]]}];
+
+(* The conjugates are the subset products in the orbit of S_0: all of them when the kernel
+   polynomial is irreducible, otherwise (5/2) those meeting each factor as often as S_0 does. *)
+BeattyBarrierConjugates[alpha_Rational | alpha_Integer, OptionsPattern[]] /; alpha > 1 :=
+  Module[{prods, subs, tags, type},
+    {prods, subs, tags} = kernelSubsetProducts[alpha, OptionValue[WorkingPrecision]];
+    If[Length[Union[tags]] == 1, prods,
+      type = Sort[tags[[First[subs]]]];
+      Pick[prods, Sort[tags[[#]]] === type & /@ subs]]];
+
 BeattyBarrierPolynomial[k_, x_] /; ! NumericQ[k] :=
   (-1)^(k + 1) ((1 - x)^(k + 1) + 2 x - 1)/x;
 
+(* While q i < p the power sums involved are those of p+q ones, so the subset products behave like
+   Binomial[p+q, q] ones: c_i = Binomial[Binomial[p+q, q], i]. *)
 BeattyBarrierPolynomial[{p_, q_Integer?Positive}, x_, j_Integer?NonNegative] /; ! NumericQ[p] :=
-  Module[{dd = Binomial[p + q - 1, q], e, c},
-    e = Table[Binomial[p + q, m], {m, 1, q j}];
-    c = Factor[FunctionExpand[#]] & /@ compoundCoefficients[e, Infinity, q, j];
-    x^dd + Sum[(-1)^i c[[i]] x^(dd - i), {i, 1, j}]];
+  Module[{dd = Binomial[p + q - 1, q], bb = Binomial[p + q, q]},
+    x^dd + Sum[(-1)^i Factor[FunctionExpand[Binomial[bb, i]]] x^(dd - i), {i, 1, j}]];
 
 BeattyBarrierConstant[alpha_?NumericQ, OptionsPattern[]] /; TrueQ[alpha <= 1] := 0;
 
