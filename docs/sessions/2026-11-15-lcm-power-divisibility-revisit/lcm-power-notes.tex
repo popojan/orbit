@@ -1,0 +1,344 @@
+% lcm-power-notes.tex -- powers of n dividing lcm(1..n): the least such n, and the binomial gcd
+% (OpTeX, Unicode math).
+% Compile from this directory:  for i in 1 2 3; do optex lcm-power-notes.tex; done
+% Checks: scripts/00 ... scripts/05 in this folder; pre-registered hypotheses H1-H7 in README.md.
+
+\loadmath{[texgyrepagella-math]}
+\fontfam[Equity]
+\margins/1 a4 (2.4,2.4,2.4,2.4)cm
+\typosize[10.5/13]
+\emergencystretch=2em
+\raggedbottom
+\hyperlinks \Blue \Blue
+\def\Blue{\setrgbcolor{0 0 .55}}
+\def\DarkGrey{\setrgbcolor{.35 .35 .35}}
+
+\let\_plaintable=\table
+\def\table#1#2{{\setff{+tnum}\rm\_plaintable{#1}{#2}}}
+
+\def\lcm{\mathop{\rm lcm}\nolimits}
+\def\pp{\mathop{\rm pp}\nolimits}
+\def\fl#1{\lfloor #1\rfloor}
+
+\def\thm{\medskip\bgroup\it \numberedpar A{Theorem}}
+\def\endthm{\par\egroup\medskip}
+\def\lem{\medskip\bgroup\it \numberedpar A{Lemma}}
+\def\endlem{\par\egroup\medskip}
+\def\cor{\medskip\bgroup\it \numberedpar A{Corollary}}
+\def\endcor{\par\egroup\medskip}
+\def\proof{\smallskip\noindent{\it Proof.}\ }
+\def\endproof{\ \hfill$\square$\par\medskip}
+\def\status#1{{\DarkGrey[#1]}}
+
+\def\_thednum{(\_the\_secnum.\_the\_dnum)}
+
+\tit Powers of $n$ dividing $\lcm(1,\dots,n)$
+
+\centerline{\it The least such $n$ exactly, and a gcd of binomial coefficients that is a denominator}
+\medskip
+\centerline{Notes for the orbit project, 15 November 2026}
+\bigskip
+
+\noindent
+The starting point was Jan's list of the $n$ for which $n^2$ divides $\lcm(1,\dots,n)$:
+30, 60, 70, 84, 90, 105, $\dots$ In July we studied the same condition written with a shift,
+conjectured a closed form for the least $n$ with $n^k\mid\lcm(1,\dots,n)$, and believed the
+sequence to be new. A second look found the list, the sequence and the asymptotics in the
+literature, and found the conjecture false. It also left two statements with short proofs
+that are worth keeping, and these notes contain only them.
+
+Short answers. The least $n$ with $n^k\mid\lcm(1,\dots,n)$ is a divisor of $\lcm(1,\dots,M)$
+for a prime power $M$ that is pinned down to a short window, and it lies between $M_0^k$
+and $2M_0^k$ for an explicit $M_0$ (Section~\ref[least]). The gcd of binomial coefficients
+which Guo et al.\ proved to be 1 exactly on Jan's list has an exact value for every $n$: it
+is the denominator of the fraction $\lcm(1,\dots,n)/n^2$ (Section~\ref[binom]). The
+corrections to the July documents, the experiments and the questions about primorials are
+in the session README. Labels: \status{proved}, \status{numerical}.
+
+\label[setup]
+\sec Setting
+
+Write $L(n)=\lcm(1,\dots,n)$. A prime $p$ divides $L(n)$ exactly $\fl{\log_p n}$ times, because
+the largest power of $p$ among $1,\dots,n$ is $p^{\fl{\log_p n}}$. For $n\ge2$ let $\pp(n)$ be
+the largest prime power exactly dividing $n$: $\pp(12)=4$, $\pp(30)=5$, $\pp(27)=27$.
+
+\label[basic]
+\lem \status{proved}
+$n^k\mid L(n)$ if and only if $\pp(n)^k\le n$. For $k\ge2$ equality cannot occur, so the
+condition is $\pp(n)^k<n$.
+\endlem
+
+\proof
+Let $q^e$ be the exact power of a prime $q$ in $n$. Then $q^{ke}\mid L(n)$ iff
+$ke\le\fl{\log_q n}$ iff $q^{ke}\le n$. This holds for all $q$ iff it holds for the largest
+$q^e$. If $n=\pp(n)^k$ with $k\ge2$ then $n$ is a prime power, so $\pp(n)=n$, a contradiction.
+\endproof
+
+\noindent
+Let $S_k$ be the set of $n\ge2$ with $n^k\mid L(n)$, $K(n)$ the largest $k$ with
+$n^k\mid L(n)$, and $b(k)$ the least element of $S_k$. Jan's list is $S_2$.
+
+{\it The shift.} The July documents use $(n-1)^k\mid L(n)$. This is the same condition for
+$m=n-1$: $L(m+1)=\lcm(L(m),m+1)$ and $\gcd(m,m+1)=1$, so $m^k\mid L(m+1)$ iff $m^k\mid L(m)$.
+
+{\it What is known.} $S_2$ is the sequence A051283 of the OEIS (numbers whose largest
+prime-power component is below their square root), $K(n)$ is A346418, and
+$b(2),\dots,b(6)=30$, 420, 27720, 1531530, 58198140 is A110612. Erdős asked how large
+$K(n)$ can be (Amer.\ Math.\ Monthly, Problem 10192, 1992); the answer
+$\max_{n\le x}K(n)\sim\log x/\log\log x$ was published by R.~Stong in 1997. We have not read
+Stong's two pages, so we do not know whether Section~\ref[least] is contained in them. The
+numbers $n-1$ with $n\in S_2$ form A080170, defined through binomial coefficients; that is
+the subject of Section~\ref[binom].
+
+{\it How many.} \status{proved} A member of $S_k$ has all prime factors at most $n^{1/k}$, and
+the $n\le x$ with that property which are not in $S_k$ number $O(x^{1-1/(2k)})$ (they have a
+component $q^e$, $e\ge2$, with $q^{ke}>n$). So $S_k$ has the density of the $n^{1/k}$-smooth
+numbers, Dickman's $\rho(k)$; for Jan's list this is $1-\ln2\approx0.307$. The approach is
+slow and from below: five members up to 100, 13.4\,\% up to $10^3$, 26.5\,\% up to $10^7$.
+
+\label[least]
+\sec The least element
+
+For $M\ge2$ and $k\ge2$ let $g(M,k)$ be the least divisor of $L(M)$ that exceeds $M^k$
+(and $g(M,k)=\infty$ if $L(M)\le M^k$).
+
+\label[A]
+\thm [(the set as a union)] \status{proved}
+$S_k$ is the union over $M\ge2$ of the sets $\{d : d\mid L(M),\ d>M^k\}$. Hence
+$b(k)=\min_M g(M,k)$, and the minimum can be taken over prime powers $M$.
+\endthm
+
+\proof
+If $d\mid L(M)$ then every prime-power component of $d$ is at most $M$, so
+$\pp(d)^k\le M^k<d$ and $d\in S_k$ by Lemma~\ref[basic]. Conversely let $n\in S_k$ and
+$M=\pp(n)$. Every component of $n$ is at most $M$, so $n\mid L(M)$, and $n>M^k$. Finally, if
+$M$ is not a prime power and $M'<M$ is the largest prime power below it, then $L(M')=L(M)$
+and $M'^k<M^k$, so $g(M',k)\le g(M,k)$.
+\endproof
+
+\label[B]
+\thm [(sandwich and window)] \status{proved}
+Let $M_0=M_0(k)$ be the least $M$ with $L(M)>M^k$, and
+$J_0=\lceil L(M_0)/M_0^k\rceil-1$. Then $M_0$ is a power of a prime $q_0$,
+$1\le J_0<q_0$, $g(M_0,k)=L(M_0)/J_0$, and
+$$
+M_0^k<b(k)\le{L(M_0)\over J_0}\le\Bigl(1+{1\over J_0}\Bigr)M_0^k\le2M_0^k. \eqmark
+$$
+Moreover $b(k)=g(M,k)$ for a prime power $M$ with $M_0\le M<2^{1/k}M_0$.
+\endthm
+
+\proof
+If $M_0$ were not a prime power, then $L(M_0-1)=L(M_0)>M_0^k>(M_0-1)^k$, against the
+minimality of $M_0$. By minimality $L(M_0-1)\le(M_0-1)^k$, so
+$L(M_0)=q_0L(M_0-1)<q_0M_0^k$. Thus $1<L(M_0)/M_0^k<q_0$, which gives $1\le J_0\le q_0-1$.
+
+A divisor $d=L(M_0)/j$ exceeds $M_0^k$ iff $j<L(M_0)/M_0^k$ iff $j\le J_0$. Every integer up to
+$M_0$ divides $L(M_0)$, so $j=J_0$ is allowed and it is the largest allowed cofactor:
+$g(M_0,k)=L(M_0)/J_0$. Since $J_0+1\ge L(M_0)/M_0^k$, this is at most $(1+1/J_0)M_0^k$.
+
+For $M<M_0$ we have $g(M,k)=\infty$, and for $M\ge M_0$, $g(M,k)>M^k\ge M_0^k$. So
+$b(k)>M_0^k$ by Theorem~\ref[A], and an $M$ with $M^k\ge2M_0^k$ cannot give the minimum.
+\endproof
+
+\label[asym]
+\cor \status{proved}
+$\ln b(k)=k\ln M_0(k)+\theta_k$ with $0<\theta_k\le\ln2$, where $M_0(k)$ is the least prime
+power $M$ with $\psi(M)>k\ln M$ ($\psi$ is Chebyshev's function, $\psi(M)=\ln L(M)$). By
+Chebyshev's bounds $M_0(k)$ is of order $k\ln k$, so $\ln b(k)\sim k\ln k$, which is the
+Erdős--Stong asymptotics read backwards.
+\endcor
+
+\noindent
+So $b(k)$ is found in three steps: locate $M_0$, take $L(M_0)/J_0$, and compare with the few
+prime powers $M$ in the window, for which $g(M,k)$ is the least divisor of $L(M)$ above
+$M^k$. Some values:
+
+\medskip
+\centerline{\table{rrrl}{
+$k$ & $M_0$ & $J_0$ & $b(k)$ \crl
+2 & 5 & 2 & $L(5)/2=30$ \cr
+3 & 7 & 1 & $L(7)=420$ \cr
+4 & 11 & 1 & $L(11)=27720$ \cr
+5 & 17 & 8 & $L(17)/8=1531530$ \cr
+6 & 19 & 4 & $L(19)/4=58198140$ \cr
+12 & 47 & 3 & $L(47)/3$ \cr
+22 & 103 & 3 & $L(103)/3$ \cr
+23 & 107 & 1 & $L(109)/116$\quad(window) \cr
+24 & 109 & 1 & $L(109)$ \cr
+25 & $125=5^3$ & 1 & $L(127)/168$\quad(window) \cr
+33 & $169=13^2$ & 1 & $L(169)$ \cr
+}}
+\medskip
+
+{\it What happens to the July conjecture.} It said that $b(k)=L(P)/\fl{L(P)/(P^k-1)}$ for the
+least admissible {\it prime} $P$, and that $b(k)$ divides $L(P)$ for its own largest prime
+factor $P$. Theorem~\ref[B] shows two ways for this to fail, and both occur.
+\status{numerical}
+
+\begitems
+* {\it A neighbour in the window wins.} At $k=23$, $L(107)/107^{23}=1.637$, so $J_0=1$ and
+  the candidate is $L(107)$ itself. But $(109/107)^{23}=1.531$ and $L(109)/109^{23}=116.55$,
+  so $L(109)/116=0.94\,L(107)$ is a smaller member of $S_{23}$. In general a prime power at
+  distance $g$ above $M_0$ costs a factor $(1+g/M_0)^k\approx e^{g/\ln M_0}$, which is of the
+  same size as the slack $1+1/J_0$ when $J_0$ is small.
+* {\it $M_0$ is a proper prime power.} At $k=33$, $M_0=169=13^2$, $J_0=1$ and the window is
+  empty, so $b(33)=L(169)$. Its largest prime factor is 167 and it does not divide $L(167)$,
+  because it contains $13^2$.
+\enditems
+
+\noindent
+For $2\le k\le2000$: $b(k)=L(M_0)/J_0$ in 1956 cases out of 1999; a window neighbour wins in
+43 (always the next prime power, at distance 2, 4 or 6, and only for $J_0\le3$); $M_0$ is a
+proper prime power in 19. The July closed form fails for 61 values of $k$, the first being
+23, 25, 33 and 99; it holds for every $k\le22$, which is why the twelve values computed in
+July (all correct) could not reveal it. Which $k$ deviate depends on prime powers a few
+units apart near $k\ln k$, a prime-gap question about which nothing can be proved; the
+formula itself is exact either way.
+
+\label[binom]
+\sec The binomial gcd is a denominator
+
+For $n\ge3$ put
+$$
+D_n=\gcd\Bigl\{{q(n-1)\choose n-1} : 2\le q\le n\Bigr\}.
+$$
+B.~Cloitre recorded the $n-1$ with $D_n=1$ as A080170, R.~Stephan conjectured in 2004 that
+they are exactly the $n-1$ with $n\in S_2$, and D.~Guo, R.~Qiu, Y.~Cao, R.~Feng and X.-S.~Gao
+proved it in 2026 (arXiv:2606.22997, with a formal proof in Lean). More precisely they show:
+a prime $p$ divides $D_n$ if and only if $p^a$ exactly divides $n$ with $p^{2a}>n$. The
+difficult half is that nothing else divides $D_n$. The following refinement uses that half
+and adds the exact exponents.
+
+\label[D]
+\thm [(value of the gcd)] \status{proved, given Guo et al.}
+For every $n\ge3$,
+$$
+D_n={n^2\over\gcd\bigl(n^2,\,L(n)\bigr)},
+$$
+the denominator of $L(n)/n^2$ in lowest terms. Equivalently, if $p^a$ is the exact power of
+$p$ in $n$, then $p$ divides $D_n$ exactly $\max(0,\,2a-\fl{\log_p n})$ times.
+\endthm
+
+\noindent
+So Jan's test asks whether $L(n)/n^2$ is an integer, and $D_n$ is the denominator of that
+fraction. The values for $n=3,4,5,\dots$ are 3, 4, 5, 3, 7, 8, 9, 5, 11, 2, 13, 7, 5, 16, 17,
+9, 19, 5, 7, 11, 23, 4, $\dots$; the first 1 is at $n=30$.
+
+The proof counts carries. By Kummer's theorem the exact power of $p$ in ${x+y\choose x}$ is
+the number of carries in the addition of $x$ and $y$ in base $p$. Here $x=K=n-1$ and
+$y=(q-1)K$. Digit positions are numbered from 0. Fix $p$, let $A=p^a$ be the exact power of
+$p$ in $n$ and $b=n/A$, so that
+$$
+K=Ab-1=A(b-1)+(A-1): \eqmark
+$$
+the positions $0,\dots,a-1$ of $K$ hold the digit $p-1$, and above them stand the digits of
+$b-1$. The one tool is the following.
+
+\label[run]
+\lem [(forced run)] \status{proved}
+Let $0\le\ell<s$. Consider $s$ consecutive positions of a base-$p$ addition, numbered
+$0,\dots,s-1$. Suppose that one summand contributes $X<p^{\ell+1}$ there, the other
+contributes $Z$ with $p^s-p^{\ell+1}\le Z<p^s$, the carry entering position 0 is
+$\varepsilon\in\{0,1\}$, and $X+Z+\varepsilon\ge p^s$. Then each of the positions
+$\ell,\ell+1,\dots,s-1$ produces a carry.
+\endlem
+
+\proof
+At the positions $\ell+1,\dots,s-1$ the digit of $Z$ is $p-1$ and the digit of $X$ is 0, so
+such a position produces a carry exactly when it receives one. The hypothesis
+$X+Z+\varepsilon\ge p^s$ says that position $s-1$ produces a carry. So it receives one,
+from position $s-2$, and so on downwards; in the end position $\ell$ produces a carry.
+\endproof
+
+\noindent{\it Proof of Theorem~\ref[D].}
+Primes not dividing $n$, and primes with $b>A$, do not divide $D_n$ (Guo et al.); in the
+second case $\fl{\log_p n}=a+\fl{\log_p b}\ge2a$, as claimed. Let $b<A$ and
+$\ell=\fl{\log_p b}$, so $p^\ell\le b<p^{\ell+1}$ and $\ell<a$. We show that the least number
+of carries in $K+(q-1)K$ over $2\le q\le n$ is $a-\ell=2a-\fl{\log_p n}$.
+
+{\it At least $a-\ell$.} Write $q-1=p^su$ with $p\nmid u$, and $y=(q-1)K$.
+
+(1) $s\ge a$. Then $q=1+At$ with $1\le t\le b-1$, and $y=A\bigl(A(tb-1)+(A-t)\bigr)$. The
+positions $0,\dots,a-1$ of $y$ are zero and produce no carry. In the next $a$ positions $K$
+contributes $X=b-1<p^{\ell+1}$ and $y$ contributes $Z=A-t\ge p^a-p^{\ell+1}$, and
+$X+Z=A+(b-1-t)\ge A$. By Lemma~\ref[run] with $s=a$, $\varepsilon=0$ there are at least
+$a-\ell$ carries.
+
+(2) $s<a$. Position $s$ holds $p-1$ in $K$ and a non-zero digit in $y$, so it produces a
+carry; the positions $s+1,\dots,a-1$ hold $p-1$ in $K$ and receive a carry, so they produce
+one too. That is $a-s$ carries, which suffices if $s\le\ell$. Let $s>\ell$. A carry enters
+position $a$. Above position $a-1$, $K$ contributes $b-1$ and $y$ contributes
+$\fl{y/A}=p^sub-c$ with $c=\lceil u/p^{a-s}\rceil$. From $q-1\le Ab-1$ we get
+$u/p^{a-s}<b$, so $1\le c\le b<p^{\ell+1}\le p^s$, and the lowest $s$ digits of $p^sub-c$
+are those of $Z=p^s-c\ge p^s-p^{\ell+1}$. With $X=b-1$ and $\varepsilon=1$,
+$X+Z+\varepsilon=p^s+b-c\ge p^s$, and Lemma~\ref[run] gives $s-\ell$ further carries. In
+total at least $(a-s)+(s-\ell)=a-\ell$.
+
+{\it Exactly $a-\ell$ for a suitable $q$.} If $b=1$, take $q=2$: all digits of $K=A-1$ are
+$p-1$, and $K+K$ has exactly $a$ carries. If $b\ge2$, take $q=1+At$ with
+$t=b-p^\ell$ when $\ell\ge1$, and any $1\le t\le b-1$ when $\ell=0$. As in (1) only the
+block $(b-1)+(A-t)$ and what lies above it matter. Let $x_0,\dots,x_\ell$ be the digits of
+$b-1$; $x_0\le p-2$ because $p\nmid b$. For $\ell\ge1$ the digits of $t=(b-1)+1-p^\ell$ are
+$x_0+1$, $x_1,\dots,x_{\ell-1}$, $x_\ell-1$, so those of $A-t$ are $p-1-x_0$,
+$p-1-x_1,\dots,p-1-x_{\ell-1}$, $p-x_\ell$, followed by $p-1$ up to position $a-1$. The
+digit sums with $b-1$ are $p-1$ at the positions $0,\dots,\ell-1$ (no carry) and $p$ at
+position $\ell$ (a carry), which then runs through the positions $\ell+1,\dots,a-1$:
+$a-\ell$ carries. For $\ell=0$ position 0 gives $(b-1)+(p-t)\ge p$ and the run has length
+$a$. The carry leaving the block meets $tb-1$, whose last digit is not $p-1$ because
+$p\nmid tb$, and stops.
+\endproof
+
+\noindent{\it Example.} $n=48=2^4\cdot3$, $p=2$: $A=16$, $b=3$, $\ell=1$, so 2 should divide
+$D_{48}$ exactly $4-1=3$ times, and indeed $D_{48}=8$. The witness is $t=b-2^\ell=1$,
+$q=17$: in binary $K=47=101111$ and $16K=1011110000$, and their sum has carries at the
+positions 5, 6, 7 only.
+
+\label[one]
+\cor \status{proved, given Guo et al.}
+If the multiplier $q=n+1$ is added, the gcd is 1 for every $n\ge3$:
+$\gcd\{{q(n-1)\choose n-1}:2\le q\le n+1\}=1$.
+\endcor
+
+\proof
+Only primes with $b<A$ are left. For $q=n+1$ we have $qK=n^2-1$, whose positions
+$0,\dots,2a-1$ all hold $p-1$ since $A^2\mid n^2$, while $K<Ab<A^2$ has no digit beyond
+position $2a-1$. So each digit of $K$ is at most the digit of $qK$ at the same position,
+the addition $K+(q-1)K$ has no carry, and $p$ does not divide ${n^2-1\choose n-1}$.
+\endproof
+
+\noindent
+The corollary explains where the threshold of Guo et al.\ comes from. A multiplier with
+$p\nmid{qK\choose K}$ must be $\equiv1$ modulo $A$, and the natural candidates are those
+with $qK\equiv-1$ modulo $A^2$, namely $q=1+At$ with $t\equiv b$ modulo $A$. If $b<A$, the
+least of them is $1+Ab=n+1$, one step outside the range $2\le q\le n$.
+
+{\it No analogue for higher powers.} The mechanism compares the block of digits $p-1$ at
+the end of $n-1$ with the digits above it: one comparison, of $A$ with $b$, that is of
+$A^2$ with $n$. Shortening the range of $q$ to tune the exponent lets other primes in. For
+$n=420$, where $420^3\mid L(420)$, the gcd over $2\le q\le57=\fl{420^{2/3}}+1$ is
+$444155=5\cdot211\cdot421$; the prime $421=n+1$ divides every term up to $q=210$. Replacing
+$n$ by a power of $n$ gives Theorem~\ref[D] for that power and again compares $n$ with
+$A^2$. We found no family of binomial coefficients whose gcd is the denominator of
+$L(n)/n^k$ for $k\ge3$.
+
+\label[new]
+\sec What is new, what is not, and how it was checked
+
+\begitems
+* {\it Known:} the set $S_2$, the function $K(n)$, the first five values of $b(k)$, the
+  asymptotics of $\max K$, and the criterion $D_n=1$. All of Section~\ref[setup].
+* {\it Possibly known:} Theorems~\ref[A] and~\ref[B]. They are a few lines long and may be
+  in Stong's solution, which we could not read.
+* {\it Not found elsewhere:} Theorem~\ref[D] and Corollary~\ref[one]. The paper of Guo et
+  al.\ states only when $D_n=1$ and which primes divide $D_n$, and the sequence of values is
+  not in the OEIS. That is weak evidence of novelty for a statement this elementary, and
+  nothing is claimed.
+* {\it Checks.} Theorem~\ref[B] is asserted inside the program that computes $b(k)$ for
+  $k\le2000$; the values agree with a sieve of $\pp(n)$ up to $10^7$ ($k\le5$) and with the
+  independent July enumeration ($k\le12$). Theorem~\ref[D] agrees with the true binomial
+  coefficients for $n\le200$ and with carry counts for $n\le3000$; Corollary~\ref[one]
+  with the true binomial coefficients for $n\le160$. Scripts \code{01}, \code{02},
+  \code{03} and \code{05} of this folder.
+\enditems
+
+\bye

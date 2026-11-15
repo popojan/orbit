@@ -1,6 +1,6 @@
 # Documentation Index
 
-**Generated:** 2026-11-15 19:06:55
+**Generated:** 2026-11-15 19:09:53
 
 ## Theorems (Master References)
 
@@ -76,9 +76,9 @@
 
 ## Recent Sessions (Last 10)
 
+- [2026-11-15 — n^k | lcm(1..n) revisited: corrections to the July session, exact extremals, and what the original list is](sessions/2026-11-15-lcm-power-divisibility-revisit/README.md) *(2026-11-15)*
 - [LCM Power Divisibility: (n−1)^k | lcm(1..n), Trimmed-LCM Extremals, and the Erdős #458 Neighborhood](sessions/2026-07-14-lcm-power-divisibility-erdos458/README.md) *(2026-11-15)*
 - [ψ-composition notation, K(Ψ(n)) closed form, and the Ψ∘Ψ (double-LCM) conjecture](sessions/2026-07-14-lcm-power-divisibility-erdos458/psi-composition-and-double-lcm-conjecture.md) *(2026-11-15)*
-- [2026-11-15 — n^k | lcm(1..n) revisited: corrections to the July session, exact extremals, and what the original list is](sessions/2026-11-15-lcm-power-divisibility-revisit/README.md) *(2026-11-15)*
 - [2026-11-11 — Egypt orbit × Artin, revisited: is the Artin channel the right one, and is "T_min ≤ 2" true?](sessions/2026-11-11-egypt-orbit-artin-revisit/README.md) *(2026-11-11)*
 - [Egypt Compression under Calkin-Wilf Involution Orbits](sessions/2026-04-19-egypt-compression-involution-orbits/README.md) *(2026-11-11)*
 - [Wildberger's spread polynomials: what the rational-trigonometry wrapping hides](sessions/2026-10-15-wildberger-spread-polynomials/README.md) *()*
