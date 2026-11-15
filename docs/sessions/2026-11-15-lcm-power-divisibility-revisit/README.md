@@ -134,34 +134,261 @@ seems to contain k = 25.
 
 ## 3. Pre-registered hypotheses
 
-Written before any script of this folder except `00` was run.
+Written before any script of this folder except `00` was run; committed in that state (`fae038f`). Statuses filled in afterwards.
 
 | | Hypothesis | Confirms | Falsifies | Status |
 |---|---|---|---|---|
-| H1 | The window algorithm of Theorems A–B (script 01) is correct and July's twelve values stand | equals brute force from a sieve of ppart for k ≤ 5 (script 02) and July's table for k = 2..12 (independent method: July used constructive enumeration in Wolfram) | any mismatch | 🤔 |
-| H2 | Sandwich M₀^k < b(k) ≤ (1 + 1/J₀)M₀^k and J₀ < q₀ for all 2 ≤ k ≤ 2000 (asserted in code) | no assertion fires | an assertion fires (then the proof or the code is wrong) | 🤔 |
-| H3 | **July's Conjecture C is false as stated.** (a) part (i) fails for some k ≤ 500 (winner is a proper prime power); (b) the closed form "least admissible prime P, L(P)/⌊L(P)/(P^k−1)⌋" fails for some k ≤ 100; (c) the corrected generic statement b(k) = L(M₀)/J₀ holds for at least 85 % of k ≤ 2000 | each of (a), (b), (c) as stated | C holds for every k ≤ 500 (then small trims protect the least prime for a reason I do not see) | 🤔 |
-| H4 | Squarefree analogue (Jan's Q2, "is there a restriction that gives primorials only?"): the least squarefree member s(k) of S_k is a trimmed primorial P#/j, and it is a plain primorial only when P₀# < 2·P₀^k — a minority of k, between 5 % and 35 % of 2 ≤ k ≤ 300 | fraction in that range; brute force agrees for k ≤ 5 | primorial for (almost) all k, or for none beyond small k | 🤔 |
-| H5 | Density: #{n ≤ x : n ∈ S_k}/x → ρ(k) (Dickman), i.e. 1 − ln 2 ≈ 0.3069 for Jan's list; S_k differs from the n^{1/k}-smooth numbers by O(x^{1−1/(2k)}). At x = 10⁷: fraction of S_2 in [0.30, 0.335], and (smooth − S_2)/x^{3/4} bounded (below 3) and not growing over x = 10³..10⁷ | as stated | fraction outside the interval or the normalised difference growing | 🤔 |
-| H6 | Binomial face: (a) the Kummer test reproduces Guo et al. (theorem, Lemma 4, Lemma 9) for n ≤ 600; (b) the truncated family fails at n = 420 with the prime 421, τ₄₂₁(420) = 211 (derived by hand above); (c) exploratory, weak prediction: for p^a ∥ n the first q with p ∤ C(q(n−1), n−1) is not a function of p^a alone | (a) zero violations; (b) gcd divisible by 421; (c) several values of (τ−1)/p^a for one p^a | (a) any violation (then my Kummer code is wrong); (b) gcd = 1; (c) a clean law τ = 1 + p^{2a}, which would give a p-local criterion for every k | 🤔 |
-| H7 | Ψ∘Ψ calibration. For m = p(p−1), 3 ≤ p ≤ 10⁹: a collision (proper prime power in (prevprime(m), m]) never comes from a square (it would need no prime in (r², r² + r]); the total number of collisions is between 1 and 8, at most 2 of them with base r > 100, in line with the Cramér-model expectation Σ exp(−(m − x)/ln x) over odd exponents. For m = L(n): no collision for prime powers 3 ≤ n ≤ 200, and the expected number for n ≥ 20 is below 10⁻³ — so the note's "expect it to fail somewhere" should be reversed | as stated | ≥ 15 collisions for p(p−1), a square collision, or any collision for L(n) | 🤔 |
+| H1 | The window algorithm of Theorems A–B (script 01) is correct and July's twelve values stand | equals brute force from a sieve of ppart for k ≤ 5 (script 02) and July's table for k = 2..12 (independent method: July used constructive enumeration in Wolfram) | any mismatch | ✅ |
+| H2 | Sandwich M₀^k < b(k) ≤ (1 + 1/J₀)M₀^k and J₀ < q₀ for all 2 ≤ k ≤ 2000 (asserted in code) | no assertion fires | an assertion fires (then the proof or the code is wrong) | ✅ |
+| H3 | **July's Conjecture C is false as stated.** (a) part (i) fails for some k ≤ 500 (winner is a proper prime power); (b) the closed form "least admissible prime P, L(P)/⌊L(P)/(P^k−1)⌋" fails for some k ≤ 100; (c) the corrected generic statement b(k) = L(M₀)/J₀ holds for at least 85 % of k ≤ 2000 | each of (a), (b), (c) as stated | C holds for every k ≤ 500 (then small trims protect the least prime for a reason I do not see) | ✅ all three; so July's Conjecture C is ❌ FALSIFIED (k = 23, 25, 33) |
+| H4 | Squarefree analogue (Jan's Q2, "is there a restriction that gives primorials only?"): the least squarefree member s(k) of S_k is a trimmed primorial P#/j, and it is a plain primorial only when P₀# < 2·P₀^k — a minority of k, between 5 % and 35 % of 2 ≤ k ≤ 300 | fraction in that range; brute force agrees for k ≤ 5 | primorial for (almost) all k, or for none beyond small k | ✅ (14.0 %) |
+| H5 | Density: #{n ≤ x : n ∈ S_k}/x → ρ(k) (Dickman), i.e. 1 − ln 2 ≈ 0.3069 for Jan's list; S_k differs from the n^{1/k}-smooth numbers by O(x^{1−1/(2k)}). At x = 10⁷: fraction of S_2 in [0.30, 0.335], and (smooth − S_2)/x^{3/4} bounded (below 3) and not growing over x = 10³..10⁷ | as stated | fraction outside the interval or the normalised difference growing | ❌ the interval (0.2647 at 10⁷: I had the sign of the 1/ln x term wrong); ✅ the bounded difference; the limit itself is a theorem |
+| H6 | Binomial face: (a) the Kummer test reproduces Guo et al. (theorem, Lemma 4, Lemma 9) for n ≤ 600; (b) the truncated family fails at n = 420 with the prime 421, τ₄₂₁(420) = 211 (derived by hand above); (c) exploratory, weak prediction: for p^a ∥ n the first q with p ∤ C(q(n−1), n−1) is not a function of p^a alone | (a) zero violations; (b) gcd divisible by 421; (c) several values of (τ−1)/p^a for one p^a | (a) any violation (then my Kummer code is wrong); (b) gcd = 1; (c) a clean law τ = 1 + p^{2a}, which would give a p-local criterion for every k | ✅ (a), (b), (c); post hoc: exact value of the gcd, §4.5 |
+| H7 | Ψ∘Ψ calibration. For m = p(p−1), 3 ≤ p ≤ 10⁹: a collision (proper prime power in (prevprime(m), m]) never comes from a square (it would need no prime in (r², r² + r]); the total number of collisions is between 1 and 8, at most 2 of them with base r > 100, in line with the Cramér-model expectation Σ exp(−(m − x)/ln x) over odd exponents. For m = L(n): no collision for prime powers 3 ≤ n ≤ 200, and the expected number for n ≥ 20 is below 10⁻³ — so the note's "expect it to fail somewhere" should be reversed | as stated | ≥ 15 collisions for p(p−1), a square collision, or any collision for L(n) | ✅ (exactly one collision, p = 37) |
 
 ## 4. Results
 
-*(empty — to be filled after the runs)*
+### 4.1 H1, H2 — the window algorithm and the extremals
+
+Script 01 reproduces July's b(2..12) and the brute-force sieve (script 02: b(2..5) = 30, 420, 27720,
+1531530); no assertion of Theorem B fired for 2 ≤ k ≤ 2000 (0.9 s for all 1999 values).
+b(k) = L(M)/j with:
+
+| k | M₀ | J₀ | winner M | j | b(k) |
+|---|---|---|---|---|---|
+| 13 | 53 | 6 | 53 | 6 | 27374893120839637573200 |
+| 14 | 59 | 1 | 59 | 1 | 9690712164777231700912800 |
+| 15 | 67 | 32 | 67 | 32 | 2475371288590284122601913350 |
+| 16 | 71 | 13 | 71 | 13 | 432618735975163502042426702400 |
+| 17 | 73 | 8 | 73 | 8 | 51319397555053770429782867572200 |
+| 18 | 79 | 2 | 79 | 2 | 16216929627396991455811386152815200 |
+| 19 | 83 | 2 | 83 | 2 | 4038015477221850872497035152050984800 |
+| 20 | 97 | 12 | 97 | 12 | 5810031269142706430377817411276025296400 |
+| 21 | 101 | 5 | 101 | 5 | 1408351579640192038723582940493308531847360 |
+| 22 | 103 | 3 | 103 | 3 | 241767021171566299980881738118017964633796800 |
+| **23** | 107 | 1 | **109** | **116** | 72924019860102873017509233922511470384240657200 |
+| 24 | 109 | 1 | 109 | 1 | 8459186303771933270031071135011330564571916235200 |
+| **25** | **125** | 1 | **127** | **168** | 39743321699397058272034967870357846852794263952527000 |
+| … | | | | | |
+| **33** | **169** | 1 | **169** | 1 | L(169) = 41640927904370300154508936603455936348626591748630593262827592445686864000 |
+
+The structure (M₀, J₀, winner, j) for every k ≤ 2000 is in `data/bk_structure.tsv`; b(k) = L(winner)/j.
+
+### 4.2 H3 — July's Conjecture C is ❌ FALSIFIED; what replaces it
+
+- **k = 23** (first failure of the July closed form). M₀ = 107, L(107)/107²³ = 1.637, so J₀ = 1 and the
+  July value is L(107). But (109/107)²³ = 1.531 < 1.637 and L(109)/109²³ = 116.55, so
+  L(109)/116 = 0.9397·L(107) is a smaller member of S₂₃. The least admissible prime loses to its twin.
+- **k = 25.** M₀ = 125 = 5³ (the hand estimate of §1 was right), L(125)/125²⁵ = 1.986, J₀ = 1. The
+  window prime 127 wins with j = 168. The July formula at P = 127 would divide by ⌊169.6⌋ = 169 = 13²,
+  which does not divide L(127) — Lemma 3's hypothesis j ≤ P − 1 is violated, the formula is not even an
+  integer there.
+- **k = 33** (first failure of part (i)). M₀ = 169 = 13², J₀ = 1, and nothing is in the window
+  ((173/169)³³ = 2.16 > 2). So b(33) = L(169): its largest prime factor is 167, and it does not divide
+  L(167) (it contains 13²).
+- **Counts for 2 ≤ k ≤ 2000:** b(k) = L(M₀)/J₀ in 1956 cases (97.8 %); a window competitor wins in 43
+  (always the *next* prime power, at distance 2, 4 or 6, and only when J₀ ≤ 3; the window never held more
+  than one prime power); M₀ is a proper prime power for 19 values of k and wins in 18 of them (k = 33,
+  125, 139, 187, 245, 388, …: 13², 29², 31², 11³, 43², 5⁵, …); once (k = 1670) a proper prime power
+  (127²) wins from the window. Part (i) fails for 19 k, the July closed form for 61 k (4 of them ≤ 100:
+  k = 23, 25, 33, 99).
+
+**Corrected statement (✅ PROVEN, Theorems A–B):** b(k) is the least divisor exceeding M^k of L(M), minimised
+over the prime powers M ∈ [M₀, 2^{1/k}M₀); generically (🔬 97.8 % of k ≤ 2000) that is L(M₀)/J₀.
+July's Lemma 3 remains true as a statement about divisors of L(P); what fails is that the minimiser
+lies in that class and at the least prime. July's seven "pre-registered confirmations" (k = 6..12) were
+real but uninformative: for k ≤ 22 no proper prime power is M₀ and no window competitor wins.
+
+The two failure mechanisms are prime-gap events (a prime power within ≈ 0.69·ln M₀ of M₀, and J₀ ≤ 3),
+so nothing more can be proved about *which* k deviate without gap information; nothing more is needed
+either, because the window formula is exact and takes microseconds per k.
+
+### 4.3 H4 — squarefree numbers and primorials (Jan's Q2)
+
+For squarefree n the condition is P(n)^k < n with P the largest prime factor, n | P(n)#, and the same
+proof gives s(k) = min over primes P of the least divisor of P# exceeding P^k, with
+P₀^k < s(k) ≤ 2·P₀^k for the least prime P₀ with P₀# > P₀^k. Brute force agrees: s(2..5) = 30, 2310,
+30030, 3233230. Generically s(k) = P₀#/j with j the largest squarefree number below P₀#/P₀^k; the next
+prime wins from the window in 4.3 % of cases. **s(k) is a plain primorial for 42 of 299 values of k ≤ 300
+(14.0 %)**: k = 2, 3, 4, 6, 12, 16, 20, 23, 28, 42, 48, … — when P₀# < 2·P₀^k and no window competitor
+wins (k = 19 is a case where one does: P₀ = 101, but 103#/134 is smaller). So primorials are extremal
+among squarefree numbers only by the accident J₀ = 1, heuristically with frequency ≈ ln 2/ln P₀ → 0.
+
+### 4.4 H5 — how dense is Jan's list
+
+| x | #S₂/x | #{P(n)² ≤ n}/x | (difference)/x^{3/4} | #S₃/x |
+|---|---|---|---|---|
+| 10³ | 0.1340 | 0.2840 | 0.84 | 0.0020 |
+| 10⁴ | 0.1973 | 0.2680 | 0.71 | 0.0089 |
+| 10⁵ | 0.2332 | 0.2668 | 0.60 | 0.0175 |
+| 10⁶ | 0.2531 | 0.2683 | 0.48 | 0.0247 |
+| 10⁷ | 0.2647 | 0.2720 | 0.41 | 0.0308 |
+
+- ✅ **Density theorem.** S_k is contained in the n^{1/k}-smooth numbers {n : P(n)^k ≤ n}; the difference
+  consists of n having a component q^e, e ≥ 2, with q^{ke} > n, and
+  Σ_{Q = q^e, e≥2} min(x/Q, Q^{k−1}) = O(x^{1−1/(2k)}). The smooth set has density ρ(k) (Dickman), so
+  **d(S₂) = 1 − ln 2 ≈ 0.3069, d(S₃) = ρ(3) ≈ 0.0486**.
+- ❌ **My numerical prediction** (0.30–0.335 at 10⁷) was wrong: the approach is from *below* and slow.
+  Corrected count: n fails P(n)² ≤ n iff n = p·m with m < p, so the failures number
+  Σ_{p ≤ √x} (p − 1) + Σ_{p > √x} ⌊x/p⌋ = x ln 2 + γ·x/ln x + o(x/ln x) (Mertens; the fractional parts
+  contribute −(1 − γ)x/ln x). Hence #{P(n)² ≤ n, n ≤ x} = (1 − ln 2)x − γx/ln x + …; check:
+  (0.3069 − fraction)·ln x = 0.46, 0.53, 0.56 at 10⁵, 10⁶, 10⁷ against γ = 0.577.
+- In plain words: eventually 30.7 % of all integers satisfy n² | lcm(1..n), but below 100 only five do
+  (30, 60, 70, 84, 90), below 1000 13.4 %, below 10⁷ 26.5 %.
+
+### 4.5 H6 — the binomial face, and the exact value of the gcd
+
+Write D(n−1) = gcd_{2≤q≤n} C(q(n−1), n−1), and for p^a ∥ n: A = p^a, b = n/A.
+
+- (a) ✅ Kummer-carry implementation reproduces Guo et al. for 3 ≤ n ≤ 600 with no violation (theorem,
+  Lemma 4, Lemma 9), cross-checked against true binomials.
+- (b) ✅ The truncated family is not a cube criterion: gcd_{2≤q≤57} C(419q, 419) = 444155 = 5·211·421,
+  although 420³ | L(420); the first q with 421 ∤ C(419q, 419) is 211, as computed by hand. Foreign
+  primes survive for 840, 1260, 1386, 1540 as well.
+- (c) ✅ The first multiplier q with p ∤ C(q(n−1), n−1) is not a function of p^a (e.g. for p^a = 4,
+  (q − 1)/4 takes the values 1, 2, 3, 4, 7, 9, 11, …).
+
+**Post hoc (not pre-registered; found while looking at (c)).**
+
+*The canonical witness.* A witness must have q ≡ 1 (mod A) (Guo et al., Lemma 9). Among those,
+q = 1 + At with t ≡ b (mod A) gives q(n−1) ≡ −1 (mod A²): the last 2a base-p digits of q(n−1) are all
+p − 1. If b < A the least such q is 1 + Ab = n + 1 — **one step outside the range 2 ≤ q ≤ n** — and it
+*is* a witness, because n − 1 < A² has at most 2a digits. So:
+
+> gcd_{2≤q≤n+1} C(q(n−1), n−1) = 1 for every n ≥ 3
+
+(✅ given Guo et al. for the other primes; 🔬 true binomials, n ≤ 160). The range in A080170 stops exactly
+one multiplier before the gcd becomes trivial. For b > A the canonical q = 1 + A·(b mod A) lies in range
+and is the first witness in 51.8 % of the components with n ≤ 1200.
+
+**Theorem D (exact value; ✅ PROVEN given Guo et al., 🔬 true binomials n ≤ 200, Kummer n ≤ 3000, no
+mismatch).** For n ≥ 3,
+
+> **gcd_{2≤q≤n} C(q(n−1), n−1) = n² / gcd(n², lcm(1..n)),**
+
+i.e. the gcd in A080170 **is the denominator of lcm(1..n)/n²**: v_p = max(0, 2a − ⌊log_p n⌋) for p^a ∥ n.
+Jan's test `Divisible[LCM @@ Range@n, n^2]` asks whether that fraction is an integer; the binomial gcd is
+its denominator. Values for n = 3, 4, …: 3, 4, 5, 3, 7, 8, 9, 5, 11, 2, 13, 7, 5, 16, 17, 9, 19, 5, 7, 11,
+23, 4, 25, 13, 27, 7, 29, 1, … (not found in the OEIS, searched from three windows, 2026-11-15).
+
+*Proof.* Primes not dividing n, and components with b > A, do not divide the gcd (Guo et al., Lemmas 4
+and 9); there 2a − ⌊log_p n⌋ ≤ 0. Let b < A and ℓ = ⌊log_p b⌋ < a, so ⌊log_p n⌋ = a + ℓ and the claim is
+that the least number of carries in the base-p addition K + (q−1)K, K = n − 1 = Ab − 1, over 2 ≤ q ≤ n is
+a − ℓ (Kummer). K has a trailing digits p − 1, followed by the digits of b − 1 (at most ℓ + 1 of them).
+
+*Lower bound.* Let s = v_p(q − 1), q − 1 = p^s u.
+(1) s ≥ a: q = 1 + At with 1 ≤ t ≤ b − 1. No carry in the last a digits. Above them one adds b − 1 and
+t(Ab − 1) = A(tb − 1) + (A − t). In the next a digits, A − t has the digit p − 1 at positions
+ℓ+1, …, a−1 (because t < p^{ℓ+1}) where b − 1 has 0, and (b − 1) + (A − t) ≥ A overflows the block; an
+overflow out of position a − 1 needs a carry into it, and so on down to a carry out of position ℓ: at
+least a − ℓ carries.
+(2) s < a: position s carries (digit p − 1 plus a non-zero digit) and the carry runs through positions
+s, …, a − 1: a − s carries, enough if s ≤ ℓ. If s > ℓ, the carry enters the upper part, where b − 1 meets
+Y = p^s u b − c, c = ⌈u/p^{a−s}⌉ ≤ b; the last s digits of Y are those of p^s − c, again p − 1 at positions
+ℓ+1, …, s−1, and (b − 1) + (p^s − c) + 1 ≥ p^s overflows, forcing s − ℓ further carries. Total ≥ a − ℓ.
+
+*Upper bound.* b = 1: q = 2 gives exactly a carries. b ≥ 2, ℓ = 0: any q = 1 + At, 1 ≤ t ≤ b − 1, gives
+a. ℓ ≥ 1: take t = b − p^ℓ (so 1 ≤ t ≤ b − 1, and t ≡ b ≢ 0 mod p). With x = b − 1 one has t₀ = x₀ + 1,
+t_i = x_i for 0 < i < ℓ, t_ℓ = x_ℓ − 1, so the digit sums of (b − 1) + (A − t) are p − 1 at positions
+0, …, ℓ − 1 (no carry), p at position ℓ (carry), then the forced run to a − 1; the carry leaving the block
+meets tb − 1, whose last digit is not p − 1 since p ∤ tb. Exactly a − ℓ carries. ∎
+
+**No analogue for k ≥ 3 (considered and rejected).** The mechanism compares the trailing block of
+(p − 1)-digits of n − 1 with the digits above it — one comparison, A against b, i.e. A² against n.
+Shortening the q-range lets foreign primes in (b); replacing n by N = n^j gives the same theorem for N,
+which again compares N with ppart(N)², i.e. n with A². A cube criterion would need a different idea.
+
+### 4.6 H7 — the Ψ∘Ψ note
+
+- m = p(p − 1), all integers 3 ≤ p ≤ 10⁹: **exactly one collision, p = 37** (1331 = 11³ in (1327, 1332]).
+  Tested: every proper prime power x ≤ 10¹⁸ with odd exponent, and every even power of a prime r ≤ 10⁶;
+  squares of larger primes need a prime-free interval of length r > 10⁶ below 10¹⁸, where all prime gaps
+  are below 2000. Cramér-model expectation over odd exponents 2.8, dominated by tiny bases.
+- Squares cannot collide unless there is no prime in (r², r² + r] — the second half of Oppermann's
+  conjecture (1877, open) restricted to prime r. No exception for prime r ≤ 10⁶.
+- m = L(n): no collision for prime powers 3 ≤ n ≤ 200; the heuristic expectation Σ L(n)^{−1/2} is
+  0.94 for n ≥ 3 (so nothing surprising about zero), 9·10⁻³ for n ≥ 10, 2.4·10⁻⁵ for n ≥ 20,
+  3·10⁻¹² for n ≥ 50.
+- Added after the first run: m = p# (3 ≤ p < 200) and m = n! (4 ≤ n ≤ 80): no collision; expectation
+  8·10⁻⁵ for p ≥ 23, resp. 10⁻⁶ for n ≥ 15.
+
+So the three families behave differently, and the note's summary was wrong in two places: for p(p − 1)
+the failure at 37 is not the first of a steady stream but very likely one of at most a handful ever
+(the model's expectation of further ones beyond 10⁹ is of order 10⁻³); for L(p), p#, p! the right expectation is that
+**no counterexample exists**, not that one waits "at a scale we simply haven't reached". Neither
+statement is provable (local prime-gap information), which the note did say.
 
 ## 5. Answers to the original questions
 
-*(empty)*
+1. **Was the statement shifted?** Yes, and it made no difference: m^k | L(m+1) ⟺ m^k | L(m). The July
+   session studied Jan's original condition throughout, under another name, and then dismissed the
+   original form as uninteresting. No other session in the repository mentions either form.
+2. **What is the list 30, 60, 70, 84, 90, 105, …?** OEIS A051283. Four equivalent descriptions of n:
+   - n² | lcm(1..n) (Jan);
+   - the largest prime power exactly dividing n is below √n (Quet, 1999);
+   - gcd(C(2k,k), C(3k,k), …, C((k+1)k,k)) = 1 for k = n − 1 (Cloitre 2003, conjectured by Stephan 2004,
+     proved by Guo et al. 2026);
+   - and, tying the first to the third (Theorem D): that gcd *equals* the denominator of lcm(1..n)/n².
+
+   Up to a set of size O(x^{3/4}) the list is the set of √n-smooth numbers; its density is
+   1 − ln 2 ≈ 30.7 %, reached very slowly (five members below 100).
+3. **Higher powers.** K(n) = max{k : n^k | L(n)} = ⌊log n / log ppart(n)⌋ is A346418; S_k has density
+   ρ(k); its least element b(k) is A110612 (five terms there). b(k) is the least divisor of L(M) above
+   M^k for a prime power M in a window of relative width 2^{1/k} − 1 above M₀(k); M₀^k < b(k) ≤ 2M₀^k.
+   Erdős's asymptotics max_{n≤x} K(n) ~ log x/log log x follows in one line.
+4. **Q1 — primorials.** p# ∈ S_k ⟺ p^k < p#. July's answer stands verbatim (k = 2: every p ≥ 5, by
+   Bertrand; for fixed k all but finitely many; k_max(p) = ⌊θ(p)/ln p⌋; the dip criterion).
+5. **Q2 — a restriction that yields primorials only?** No. Among all integers the extremals are
+   trimmed lcm's L(M)/j; among squarefree integers they are trimmed primorials P#/j, a plain primorial
+   only 14 % of the time. Primorials are neither the record-setters nor a natural subfamily of S_k.
+6. **Erdős #458.** Unchanged: related (same object L(prime), same sensitivity to prime-power gaps),
+   not equivalent. The gap-sensitivity July called speculative is now concrete: it is the window of
+   Theorem B, and it bites first at k = 23 (the twins 107, 109).
 
 ## 6. Open directions
 
-*(to be gate-checked and written after the results)*
+Gate-checked (dimension relevance / simplicity / literature / red flags / channel match).
 
-## 7. Scripts
+### Active
+
+1. **Read Stong's solution** (R. Stong, Amer. Math. Monthly 104 (1997) 69–70: the published answer to
+   Erdős's question how large the exponent K(n) can get). Two pages, behind a paywall; needs library
+   access. Purpose: learn whether Theorems A–B (or the window phenomenon) are already there. Until then
+   they are recorded as proved here, with no novelty claim.
+
+### Parked — Jan's call, nothing done
+
+- OEIS: what this session could contribute, if ever wanted — one-line proofs replacing the "(conjectured)"
+  comments in A051283 and A110612; terms of A110612 beyond a(5) (any number: `data/bk_structure.tsv`);
+  the lcm-denominator formula for the gcd values behind A080170. Deliberately not prepared further.
+- Formalising Theorem D in Lean on top of the Guo et al. artifact (no local Mathlib; the statement and
+  the carry-count proof are elementary).
+
+### Considered and rejected
+
+- **Exchange-argument proof of Conjecture C** — C is false (k = 23, 25, 33).
+- **Rigorous write-up of ln b(k) ~ k ln k** — Erdős/Stong; and the corollary of Theorem B already gives
+  it with error at most ln 2.
+- **Which k deviate from L(M₀)/J₀, how often, infinitely often?** — depends on prime powers at distance
+  2, 4, 6 near k ln k: twin-prime species. Nothing to learn that the exact formula does not already give.
+- **Binomial criterion for n^k | L(n), k ≥ 3** — by truncation: dead (foreign primes, n = 420); by
+  N = n^j: same comparison n vs A². A different idea would be needed; none in sight.
+- **Further searches for Ψ∘Ψ counterexamples** — heuristically none exist for L(p), p#, p!; for p(p−1)
+  the search to 10⁹ found only p = 37.
+- **Secondary term of the density, rigorously** — classical (Mertens-level); the numerics agree with γ.
+- July's rejected list (attack #458, re-verify #458, the prime-power-restricted records, bridge to
+  A051453) stands.
+
+## 7. Scripts and data
 
 - `scripts/00_shift_is_cosmetic.wl` — C1/C2 by direct `LCM @@ Range` (k = 2, 3, 4; n ≤ 3000).
-- `scripts/01_bk_exact.py` — Theorems A–B as an algorithm: b(k) and the squarefree s(k), structure tables.
-- `scripts/02_set_density_bruteforce.py` — sieve of ppart to 10⁷: brute-force b(k), s(k), counting function.
-- `scripts/03_binomial_gcd.py` — Kummer-carry version of the Guo et al. criterion, truncation test, first witnesses.
-- `scripts/04_double_lcm_collisions.py` — collisions for p(p−1) and for L(n), with the Cramér expectation.
+- `scripts/01_bk_exact.py` — Theorems A–B as an algorithm: b(k) and the squarefree s(k), structure tables (1 s).
+- `scripts/02_set_density_bruteforce.py` — sieve of ppart to 10⁷: brute-force b(k), s(k), counting function (6 s).
+- `scripts/03_binomial_gcd.py` — Kummer-carry version of the Guo et al. criterion, truncation test, first
+  witnesses; part (d) added after the first run.
+- `scripts/04_double_lcm_collisions.py` — collisions for p(p−1) and for L(n), with the Cramér expectation (4 s); p# and n! added after the first run.
+- `scripts/05_binomial_gcd_value.py` — post hoc: Theorem D against true binomials (n ≤ 200) and carry counts (n ≤ 3000).
+- `data/0?_output.txt` — outputs of the runs of 2026-11-15; `data/bk_structure.tsv`, `data/sk_structure.tsv`.
+
+Not used: Lean (toolchain present, no local Mathlib; the binomial criterion is already formalised by
+Guo et al.). Not read: Stong 1997.

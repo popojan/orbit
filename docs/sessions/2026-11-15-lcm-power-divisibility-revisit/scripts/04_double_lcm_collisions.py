@@ -91,3 +91,32 @@ print("   collisions for 3 <= n <= %d: %s" % (NMAX, found))
 for n0 in (3, 10, 20, 50, 100):
     print("   expected number of collisions with n >= %3d (within n <= %d): %.3g"
           % (n0, NMAX, sum(m ** -0.5 for n, m in vals if n >= n0)))
+
+# ---- added after the first run (not pre-registered): the other two families of the note
+def collisions(ms):
+    out = []
+    for label, m in ms:
+        q = prevprime(m)
+        for e in range(2, m.bit_length() + 1):
+            r, _ = integer_nthroot(m, e)
+            if r < 2:
+                break
+            if r ** e > q and isprime(r):
+                out.append((label, r, e))
+    return out
+
+
+prim, P = [], 1
+for q in primerange(2, 200):
+    P *= q
+    if q >= 3:
+        prim.append((q, P))
+fact, F = [], 1
+for n in range(2, 81):
+    F *= n
+    if n >= 4:
+        fact.append((n, F))
+for name, ms, cuts in (("p#, 3 <= p < 200", prim, (3, 11, 23)), ("n!, 4 <= n <= 80", fact, (4, 10, 15))):
+    print("== m = %s: collisions %s" % (name, collisions(ms)))
+    for c in cuts:
+        print("   expected number of collisions from %d on: %.3g" % (c, sum(m ** -0.5 for l, m in ms if l >= c)))

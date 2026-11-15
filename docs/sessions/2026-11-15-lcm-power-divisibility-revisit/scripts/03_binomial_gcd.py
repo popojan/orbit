@@ -131,6 +131,61 @@ def main():
         ts = [(b, (tau(p, A * b, A * b) - 1) // A) for b in range(A + 1, A + 40) if b % p]
         print("   A = %d:  (b, t):" % A, ts[:22])
 
+    post_hoc()
+
+
+def post_hoc():
+    """(d) Added after the first run (not pre-registered): the canonical witness.
+    For p^a || n, A = p^a, b = n/A:  q = 1 + A t with t = b (mod A) makes q(n-1) = -1 (mod A^2).
+    If b < A the least such q is n + 1, one step outside Guo's range 2 <= q <= n."""
+    print("== (d) post hoc: canonical witness q = 1 + A*(b mod A)")
+    bad1 = bad2 = cnt_b_small = 0
+    stat = [0, 0]
+    for n in range(3, 1201):
+        for p, A in components(n):
+            b = n // A
+            if b < A:
+                cnt_b_small += 1
+                if tau(p, n, n + 1) != n + 1:
+                    bad1 += 1
+            else:
+                t = tau(p, n, n)
+                stat[0] += 1
+                stat[1] += (t == 1 + A * (b % A))
+                if t > 1 + A * (b % A) and no_carry(n - 1, A * (b % A) * (n - 1), p):
+                    bad2 += 1
+    print("   components with b < A: %d, tau != n+1 in %d of them" % (cnt_b_small, bad1))
+    print("   components with b > A: %d, first witness is the canonical one in %d (%.1f%%)"
+          % (stat[0], stat[1], 100 * stat[1] / stat[0]))
+    # direct gcds with true binomials: range q <= n (Guo) and q <= n+1 (one more)
+    worst = 0
+    for n in range(3, 161):
+        g = 0
+        for q in range(2, n + 1):
+            g = gcd(g, comb(q * (n - 1), n - 1))
+        g1 = gcd(g, comb((n + 1) * (n - 1), n - 1))
+        comp = components(n)
+        rad = 1
+        for p, A in comp:
+            if A * A >= n:
+                rad *= p
+        assert all(g % p == 0 for p, A in comp if A * A >= n) and g1 == 1, n
+        x = g
+        for p, A in comp:
+            while x % p == 0:
+                x //= p
+        assert x == 1                       # Lemma 4
+        worst = max(worst, g // rad)
+    print("   direct binomials, 3 <= n <= 160: gcd over q <= n has exactly the binding primes;")
+    print("   gcd over q <= n+1 is 1 for every n; max of D/rad(D): %d" % worst)
+    ex = []
+    for n in (4, 8, 9, 12, 16, 18, 24, 25, 27, 36, 48, 72, 100, 144):
+        g = 0
+        for q in range(2, n + 1):
+            g = gcd(g, comb(q * (n - 1), n - 1))
+        ex.append((n, g))
+    print("   D(n-1) for some n:", ex)
+
 
 if __name__ == "__main__":
     main()

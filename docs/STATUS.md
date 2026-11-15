@@ -1,7 +1,30 @@
 # Mathematical Explorations - Status Tracker
 
 **Repository:** popojan/orbit
-**Last Updated:** October 9, 2026
+**Last Updated:** November 15, 2026
+
+---
+
+## November 15, 2026: n^k | lcm(1..n) revisited — corrections to the July 14 session, exact extremals, the binomial gcd as a denominator
+
+### Status
+🔙 RETRACTED (July: "b(k) not in OEIS", "the shift creates the problem") + ❌ FALSIFIED (July's Conjecture C, at k = 23 and k = 33) + ✅ PROVEN (Theorems A, B, D) + 🔬 NUMERICALLY VERIFIED; pre-registered H1–H7 (H5's numerical interval ❌), committed before the runs. Session `sessions/2026-11-15-lcm-power-divisibility-revisit/`. Jan: the original observation was `Divisible[LCM @@ Range@n, n^2]`, the docs have it shifted.
+
+### Summary
+1. **The shift was cosmetic.** m^k | lcm(1..m+1) ⟺ m^k | lcm(1..m) (gcd(m, m+1) = 1). July studied Jan's original condition and dismissed it in a side remark. S_k := {n : n^k | lcm(1..n)} = {n : ppart(n)^k < n}, ppart = largest prime-power component.
+2. **All of it is in the OEIS.** Jan's list S_2 = A051283; K(n) = A346418; b(k) = min S_k = A110612 (five terms); S_2 − 1 = A080170 (binomial gcd criterion, proved by Guo et al., arXiv:2606.22997). The asymptotics ln b(k) ~ k ln k is Erdős, Monthly Problem 10192 (1992) / Stong (1997; not read, paywalled).
+3. **Exact extremals (Theorems A–B).** b(k) = least divisor exceeding M^k of lcm(1..M), minimised over prime powers M ∈ [M₀, 2^{1/k}M₀), M₀ = least M with lcm(1..M) > M^k; M₀^k < b(k) ≤ (1 + 1/J₀)M₀^k ≤ 2M₀^k. Generic value lcm(1..M₀)/J₀ (97.8 % of k ≤ 2000). July's twelve values confirmed by an independent method; b(k) structure tabulated to k = 2000.
+4. **Conjecture C false.** k = 23: twin 109 beats the least admissible prime 107 (b = lcm(1..109)/116); k = 33: M₀ = 13², b = lcm(1..169) ∤ lcm(1..167). 61 failures of the July closed form for k ≤ 2000. The mechanism is the prime-power window, i.e. the gap-sensitivity July called speculative.
+5. **Density.** d(S_k) = ρ(k) (Dickman): Jan's list has density 1 − ln 2 ≈ 0.307, approached slowly from below (0.134 at 10³, 0.265 at 10⁷; √n-smooth count = (1 − ln 2)x − γx/ln x).
+6. **Primorials (Q2).** Among squarefree n the extremals are trimmed primorials P#/j, a plain primorial for 14 % of k ≤ 300; no restriction yields primorials only.
+7. **Theorem D (binomial face).** gcd_{2≤q≤n} C(q(n−1), n−1) = n²/gcd(n², lcm(1..n)): the A080170 gcd is the denominator of lcm(1..n)/n² (proved by carry counting for the binding components, Guo et al. for the rest; true binomials n ≤ 200, Kummer n ≤ 3000). One more multiplier (q = n + 1) makes the gcd 1 for every n. No analogue for k ≥ 3 (truncation fails at n = 420 with the prime 421).
+8. **Ψ∘Ψ note corrected.** lcm(1..m) = lcm(1..prevprime(m)): for m = p(p−1) the only failure with p ≤ 10⁹ is p = 37 (squares excluded by an Oppermann-type statement); for m = lcm(1..p), p#, p! the expected number of failures is negligible — expect none, not "one somewhere far out".
+
+### Verification
+`docs/sessions/2026-11-15-lcm-power-divisibility-revisit/scripts/00–05` (wolframscript + python; outputs in `data/`). Pre-registration commit `fae038f`.
+
+### Open
+Read Stong 1997 (does it contain Theorems A–B?). Parked, Jan's call: OEIS comments/terms; Lean formalisation of Theorem D. Rejected list in the session README.
 
 ---
 
@@ -371,6 +394,8 @@ T_m decay law (🤔 power law m^{−1.69} leads; wave-averaged/primitive-relatio
 ---
 
 ## July 14, 2026: LCM power divisibility (n−1)^k | lcm(1..n) — trimmed-lcm extremals b(k), primorials dethroned, Erdős #458 neighborhood
+
+> **⚠️ Corrected November 15, 2026** (entry above): the shift is cosmetic; b(k) is OEIS A110612 and the list is A051283 (🔙 "not in OEIS"); the asymptotics is Erdős 1992; Conjecture C is ❌ FALSIFIED at k = 23, 33; item 4 below dismissed the very condition this entry is about. Values b(1..12), Lemma 3, the primorial analysis and the #458 account stand.
 
 ### Status
 Reformulation ✅ PROVEN ((n−1)^k | lcm(1..n) ⟺ q^{ke} ≤ n ∀ q^e ∥ n−1; k=1 vacuous; cross-checked vs direct LCM, exact match); Q1 ✅ (fixed k: co-finitely many primorials satisfy it, never all; k_max(p#+1) = ⌊log_p(p#+1)⌋ ~ p/ln p); Q2 ✅ NEGATIVE (primorial+1 not extremal — beaten by trimmed-lcm numbers already at K=3); extremal b(k) = least m with m^k | lcm(1..m+1) computed exactly k ≤ 12 (exhaustive enumeration); trim closed form ✅ PROVEN (Lemma 3: f(P,k) = lcm(1..P)/⌊lcm(1..P)/(P^k−1)⌋); Conjecture C (minimizer = trimmed lcm(1..P), least admissible P) 🔬 verified k ≤ 12 with **7/7 pre-registered predictions** (k = 6..12, incl. pattern-breaking trims 10 and 3 at k = 11, 12); asymptotics ln b(k) ~ k ln k 🤔 PROOF SKETCH (elementary, Chebyshev-only); b(k) NOT in OEIS (searched 2026-07-14) → submission candidate.
