@@ -8,6 +8,25 @@
 
 ---
 
+## November 15, 2026: review of the Beatty-barrier paper — Gal(N) = S_{p+q−1} at every slope; the multinacci Galois group for all degrees
+
+### Status
+✅ PROVEN (not peer-reviewed; adversarially re-checked the same day) + 🔬 NUMERICALLY VERIFIED. Session `sessions/2026-11-15-beatty-paper-review/`. Jan: "do you suspect the Galois group for odd p+q is wrong?", then "could nothing be done about Martin's open case?"
+
+### Summary
+1. **The odd-p+q theorem is correct** (checked step by step; Step 1 verified at 499 (slope, prime) cases) **but for integer slopes it is Martin's theorem** (J. Pure Appl. Algebra 190 (2004)), by Osada's method; the paper cited neither. Now attributed.
+2. **Even p+q is now a theorem.** disc N = ±((p+q)^{p+q} − 2^{p+q}p^p q^q)/(p−q)² (Swan); for p, q odd its 2-part is 2^{n−1}, n = deg N. At odd primes inertia groups are transpositions; the field F fixed by the stabiliser of an orbit of the group H they generate is unramified outside 2, with |d_F| ≤ 2^{m−1}, m = [F:Q], which contradicts Minkowski's bound unless m = 1. So H is transitive and G = S_n. No information about the wild prime 2 is needed.
+3. **Corollaries.** Gal(N) = S_{p+q−1} for every coprime slope except 5/2 (the paper's conjecture); the multinacci polynomial x^n − … − 1 has group S_n for every n (Martin: n even or prime; reported open for odd composite n > 11 in 2022; Wolfram's 1998 non-solvability conjecture); the palindromic criterion holds at every slope; p^p q^q − ((p+q)/2)^{p+q} is never a perfect square for odd coprime p > q (true for all 18281 pairs with p+q ≤ 600).
+4. **Paper review (three independent reviewers, formulas recomputed):** no theorem false; nine confirmed errors in remarks, tables and wording (wrong "eleven digits" at 377/233, jump table off in the fifth digit, a false "no closed form is known", stale sentences, "Sturmian" for periodic words, an endpoint convention in the local law), four fixable gaps, nine strengthening ideas — listed in the session README, **not yet applied**.
+
+### Verification
+`docs/sessions/2026-11-15-beatty-paper-review/scripts/01–04` (wolframscript). The paper compiles (47 pp).
+
+### Open
+Which review findings to apply (Jan); the degree of C(p/q) = binom(n, q) via primitivity on q-subsets (would close "distinctness of conjugates"); literature check of the Minkowski step (Movahhedi–Salinier 1996, Cohen–Movahhedi–Salinier) before any novelty claim.
+
+---
+
 ## November 15, 2026: n^k | lcm(1..n) revisited — corrections to the July 14 session, exact extremals, the binomial gcd as a denominator
 
 ### Status

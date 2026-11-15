@@ -1,6 +1,6 @@
 # Documentation Index
 
-**Generated:** 2026-11-15 21:20:41
+**Generated:** 2026-11-15 22:12:51
 
 ## Theorems (Master References)
 
@@ -52,6 +52,9 @@
 
 ## Recent Sessions (Last 10)
 
+- [The unit-fraction walk is the lower semiconvergent path: literature, the complementary pair EF(q) ∪ EF(1−q), and a dictionary to digital straight lines for the Beatty ballot theorem](sessions/2026-09-28-one-sided-approximation-literature-dsl/README.md) *(2026-11-15)*
+- [Zeta-zero counting as a sum of smoothed ceilings](sessions/2026-07-09-zeta-count-smoothed-ceilings/README.md) *(2026-11-15)*
+- [TV Map Regularity and the C(α) Bridge: Left Jumps at Rationals](sessions/2026-06-11-tv-map-c-alpha-kinks/README.md) *(2026-11-15)*
 - [The descent limit of n/(n+1): a Sylvester analogue D^(M), and which rules have closed forms](sessions/2026-10-09-descent-limit-sylvester/README.md) *(2026-11-15)*
 - [Successor Orbit as Ellipse Projection](sessions/2026-04-04-algebraic-sine-successor/successor-ellipse-interpretation.md) *(2026-11-15)*
 - [Small numbers: what the intuition can and cannot mean](sessions/2025-12-12-vymazalova-reflections/small-numbers-conjecture.md) *(2026-11-15)*
@@ -59,9 +62,6 @@
 - [2026-11-15 — n^k | lcm(1..n) revisited: corrections to the July session, exact extremals, and what the original list is](sessions/2026-11-15-lcm-power-divisibility-revisit/README.md) *(2026-11-15)*
 - [LCM Power Divisibility: (n−1)^k | lcm(1..n), Trimmed-LCM Extremals, and the Erdős #458 Neighborhood](sessions/2026-07-14-lcm-power-divisibility-erdos458/README.md) *(2026-11-15)*
 - [ψ-composition notation, K(Ψ(n)) closed form, and the Ψ∘Ψ (double-LCM) conjecture](sessions/2026-07-14-lcm-power-divisibility-erdos458/psi-composition-and-double-lcm-conjecture.md) *(2026-11-15)*
-- [2026-11-11 — Egypt orbit × Artin, revisited: is the Artin channel the right one, and is "T_min ≤ 2" true?](sessions/2026-11-11-egypt-orbit-artin-revisit/README.md) *(2026-11-11)*
-- [Egypt Compression under Calkin-Wilf Involution Orbits](sessions/2026-04-19-egypt-compression-involution-orbits/README.md) *(2026-11-11)*
-- [The planar map $z\mapsto z^k-(|z|^2-1)$ for general integer $k$](sessions/2026-10-14-power-k-planar-map/README.md) *(2026-10-14)*
 
 ## Navigation
 
