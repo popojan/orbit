@@ -100,7 +100,8 @@ degree p+q-1 (or a number, with WorkingPrecision -> prec). Nothing of size Binom
 computed and no large integers appear, so this form exists where the expanded one is out of reach
 (11/8: 43758 factors in a fraction of a second), and it evaluates stably at numerical x.
 \"Form\" -> \"Inactive\" leaves the subsets unenumerated: an Inactive[Product] over
-Inactive[Subsets][Range[p+q-1], {q}] of size p+q-1, which Activate turns into the product form.
+Inactive[Subsets][Inactive[Range][p+q-1], {q}] of size p+q-1, which Activate turns into the
+product form.
 
 Examples:
   BeattyBarrierPolynomial[3/2, x]        (* -> x^6 - 10 x^5 + 39 x^4 - 69 x^3 + 39 x^2 - 10 x + 1 *)
@@ -511,7 +512,7 @@ kernelInactiveProduct[alpha_, x_, wp_] :=
   With[{u = 1 - kernelRootsTagged[alpha, wp][[All, 1]], q = Denominator[alpha]},
     With[{n = Length[u]},
       Inactive[Product][x - Inactive[Apply][Times, Inactive[Part][u, \[FormalS]]],
-        {\[FormalS], Inactive[Subsets][Range[n], {q}]}]]];
+        {\[FormalS], Inactive[Subsets][Inactive[Range][n], {q}]}]]];
 
 (* {subset products, subsets, factor tags}; the first subset is S_0, the roots inside the disk *)
 kernelSubsetProducts[alpha_, wp_] :=

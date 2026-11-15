@@ -1846,16 +1846,20 @@ Together with it:
 For every coprime $p > q \geq 1$ other than $(5,2)$ the Galois group of
 the kernel polynomial $N$ is $S_{p+q-1}$.
 In particular the Galois group of the multinacci polynomial
-$x^n - x^{n-1} - \cdots - x - 1$ is $S_n$ for every $n \geq 2$.
+$x^n - x^{n-1} - \cdots - x - 1$ is $S_n$ for every $n \geq 2$, and for
+$n \geq 5$ none of its roots, the multinacci constant $\tau_n$ among
+them, is expressible in radicals.
 \end{corollary}
 
 \begin{remark}
 For the multinacci polynomials Martin~\cite{Martin2004} proved this for
 $n$ even and for $n$ prime, verified it for $n \leq 30$, and expected it
 for all $n$.
-The question goes back to Wolfram~\cite{Wolfram1998}, who conjectured
-that the multinacci constants have no expression in radicals for
-$n \geq 5$; in 2022 it was still reported open for odd composite
+The statement is Wolfram's conjecture~\cite{Wolfram1998}: he found the
+group $S_n$ for $n \leq 11$ by computation, deduced that the equation
+has no solution in radicals for $5 \leq n \leq 11$, and conjectured
+$S_n$ for all $n$.
+In 2022 the question was still reported open for odd composite
 $n > 11$~\cite{Kirgizov2022}, and we have not found that case in the
 literature.
 Steps~1, 2 and~4 are the standard ones (Osada's lemmas); what is added
@@ -1894,7 +1898,7 @@ The second would make all $\Pi_S(1)$ equal; but two subsets that differ
 in one element give $1 - y_i = 1 - y_j$ with $i \neq j$, and the roots
 are distinct.
 If $n = 2q$, that is $p = q + 1$, the only subgroup strictly between
-$S_q \times S_q$ and $S_{2q}$ is the wreath product $S_q \wr S_2$, so the
+$S_q \times S_q$ and $S_{2q}$ is the wreath product $S_q \wr S_2$ (for $q = 1$ it is $S_2$ itself), so the
 one further invariant partition is $\{S, S^c\}$; then
 $\Pi_S(1) = \Pi_{S^c}(1)$ and
 $\Pi_S(1)\,\Pi_{S^c}(1) = N(1) = 1$ would give $C(p/q) = \pm 1$, which is
@@ -2012,7 +2016,7 @@ Indeed that coefficient depends only on the power sums of the $1 - y_i$
 of order at most $qj < p$, which by the display above are those of $p+q$
 ones, and for $p+q$ ones the $\binom{p+q}{q}$ subset products are all
 equal to $1$.
-The first deviation, at $j = \lceil p/q \rceil$, comes from the term
+A deviation can first occur at $j = \lceil p/q \rceil$ (at $7/5$ it vanishes there) and comes from the term
 $-2\binom{q}{p+q-m}$; for $q = 2$ and odd $p$ it is $\pm 2p$.
 The sum of all
 subset products is $e_q(1-y) = \binom{p+q}{q}$; this is the trace of
@@ -4641,12 +4645,16 @@ $h = 0.003$, between the proved bounds $\tfrac14(1 - \sqrt{h})$ and
 $4/\sqrt{\pi} = 2.26$.
 The identity~\eqref{eq:slack} itself was checked to $10^{-12}$ at eight
 slopes, with the law of $X$ computed by dynamic programming.
-Heuristically the limit of $(U - C)/(U\sqrt{h})$ is $3/(2\sqrt{\pi}) =
-0.846$: the columns $x < 1/h$ contribute $1/\sqrt{\pi}$ by the proof
-above, and ruin in a later column has probability
-$\sim 2\sqrt{h/\pi}$ by~\eqref{eq:earlyruin}, with a fractional part
-$\{\alpha X\}$ that should be equidistributed; we have not proved the
-equidistribution.
+Heuristically the limit of $(U - C)/(U\sqrt{h})$ is
+$-\zeta(\tfrac12)/\sqrt{\pi} = 0.824$: if the law
+$P(X = x) \sim x^{-3/2}/\sqrt{\pi}$ of the proof above persists for
+$1/h \leq x \ll 1/h^2$, then $E[\{hX\};\ X < \infty] \sim
+\sqrt{h/\pi}\int_0^\infty \{u\}\,u^{-3/2}\,du = -2\zeta(\tfrac12)\sqrt{h/\pi}$,
+of which the columns $x < 1/h$ contribute $2\sqrt{h/\pi}$ (the fractional
+part is not equidistributed over the first periods, where $x^{-3/2}$ still
+varies; equidistribution would give $3/(2\sqrt{\pi}) = 0.846$).
+Extrapolation linear in $\sqrt{h}$ from $h = 10^{-3}$ and $5\cdot 10^{-4}$
+gives $0.8236$; we have not proved the limit.
 \end{remark}
 
 The band also absorbs the two closed-form lower bounds that are available

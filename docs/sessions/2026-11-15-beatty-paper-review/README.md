@@ -83,11 +83,22 @@ c₁(k), `lem:onesided`, `cor:locallaw` (two-sided), `cor:singlejump`, `thm:diff
 `cor:differentiable`, `thm:ballotjump` with ε = 2^{−3/2}μ^q(1 + O(1/q)), `prop:slack`,
 `prop:lower-bound` (new form), and by me `lem:disc`, `thm:galois-even`, `cor:galois-all`, `cor:degree`.
 
-**⚠ Independent verification of these new proofs is NOT done.** Two fresh checkers were started and
-stopped after a few minutes at Jan's request (usage limits). Only `thm:galois-even` has had an
-independent adversarial check. Until the others are checked by someone who did not write them, treat
-them as author-verified only. To resume: one checker for the labels up to `rem:compound`, one for
-`lem:onesided` onwards, with the instruction to break each proof and to test numerically.
+**Independent verification of the new proofs: done (late evening).** Two fresh checkers, who had not
+written the proofs, were told to break each statement and to test it numerically on their own.
+- First half (`prop:ruin-root` … `rem:compound`, 15 labels): all OK. Two slips in my own text fixed: the
+  "first deviation at j = ⌈p/q⌉" sentence (it vanishes at 7/5) and the q = 1 case of the wreath-product
+  sentence in `cor:degree`.
+- Second half (`lem:onesided` … the approximation remark, 12 labels): all statements and proofs OK,
+  including the Liouville-type slope; the jump table (28 entries) and all quoted figures reproduced.
+  One heuristic constant was wrong: in `rem:alpha-to-one` the conjectured limit of (U − C)/(U√h) is
+  −ζ(½)/√π = 0.824, not 3/(2√π) = 0.846 (the fractional part is not equidistributed over the first
+  periods); extrapolation gives 0.8236. Corrected; it remains a heuristic.
+Also corrected after reading the source: Wolfram's 1998 conjecture is "the Galois group is S_k for all
+k" (Fibonacci Quarterly 36(2), 129–145, read in the journal's archive), and Corollary `cor:galois-all`
+now states the consequence that no root is expressible in radicals for n ≥ 5.
+
+**What "verified" means here:** every new proof has been read and attacked by one agent other than
+its author and tested numerically twice, independently. No human has refereed any of it.
 
 Paclet (same day): `BeattyBarrierConjugates`, `BeattyBarrierPolynomial[..., "Form" -> "Product"]`,
 closed-form symbolic leading coefficients, no factoring in the exact constant except at 5/2.
