@@ -108,8 +108,8 @@ decided by trailing zeros against total length.)
 ### 4. Global statistics are products of local factors — conjecturally
 
 - **Bateman–Horn** (with Hardy–Littlewood's twin-prime conjecture as a special case): the density of
-  prime values of polynomials is an Euler product of local densities, dominated by the small primes.
-  See [the singular series](../../learning/singular-series.wl).
+  prime values of polynomials is an Euler product of local densities (the singular series),
+  dominated by the small primes.
 - **Birch and Swinnerton-Dyer**, in its original numerical form: the rank $r$ of an elliptic curve
   shows in the point counts modulo $p$, $\prod_{p\le x}N_p/p\approx C(\log x)^r$.
 
@@ -151,8 +151,9 @@ Kept here so that it is not mistaken for evidence again.
 
 - **Pyramid ratio.** $7/11=0.63636$, $\sqrt\varphi/2=0.63601$, $2/\pi=0.63662$. Any number is within
   this distance of some fraction with a small denominator about one time in thirty, and coincidences
-  among $\varphi$, $\pi$, $e$ at this level are generic (see the note at the head of
-  [the Rogers–Ramanujan document](../../learning/rogers-ramanujan-golden-value.md)).
+  among $\varphi$, $\pi$, $e$ at this level are generic (tested in this project on
+  $\varphi^2\approx5\pi/6$ and $\pi/e\approx5\varphi/7$, September 2026: about 7 % of pairs of
+  constants show one).
 - **"φ from 11 and 20."** $2\gamma[-11/20]=\varphi$ and $2\gamma[-7/20]=1/\varphi$ are
   $2\cos(\pi/5)$ and $2\cos(2\pi/5)$ written in the shifted parameter of
   $\gamma[t]=\cos(3\pi/4+\pi t)$ — the regular pentagon. The numerators 11 and 7 come from the shift
@@ -164,8 +165,7 @@ Kept here so that it is not mistaken for evidence again.
 - **"The 2/n table is organised by n mod 6."** Stated without a rule or a source; not supported by
   anything in the reading notes.
 - **Continued fractions "determined by small quotients".** True by definition and not informative:
-  for almost every real number the partial quotients are unbounded
-  ([Gauss–Kuzmin](../../learning/gauss-map-metric-theory.md)).
+  for almost every real number the partial quotients are unbounded (Gauss–Kuzmin statistics).
 - **The fine-structure constant, and "RH is really a statement about small primes".** Speculation
   with nothing behind it.
 
