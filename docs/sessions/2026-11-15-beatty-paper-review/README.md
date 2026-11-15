@@ -4,6 +4,7 @@
 the Galois group for odd p+q is wrong?", then "if you reviewed the paper more thoroughly, we might find
 more places to improve or strengthen", and about Martin's open case: "could nothing be done about it?"
 **Paper:** [`docs/papers/lattice-paths-beatty-barrier.tex`](../../papers/lattice-paths-beatty-barrier.tex) (47 pp after today's edit)
+**Digest:** [`beatty-barrier-digest.tex`](beatty-barrier-digest.tex) (OpTeX, 2 pp; compile three times) — what the paper says, without the proofs.
 **Method:** I checked the Galois section line by line and numerically; three independent reviewers (subagents)
 refereed the rest in three parts with the instruction to recompute formulas rather than trust them; a
 fourth was asked to break the new proof. Their numerical claims that I re-ran myself are marked ✓.

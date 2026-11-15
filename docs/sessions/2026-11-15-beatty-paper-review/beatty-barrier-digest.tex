@@ -1,0 +1,138 @@
+% beatty-barrier-digest.tex -- two-page digest of docs/papers/lattice-paths-beatty-barrier.tex
+% (OpTeX, Unicode math).  Compile:  for i in 1 2 3; do optex beatty-barrier-digest.tex; done
+% State of the paper: 15 November 2026 (58 pp).  Labels in brackets are the paper's.
+
+\loadmath{[texgyrepagella-math]}
+\fontfam[Equity]
+\margins/1 a4 (2.2,2.2,2.0,2.0)cm
+\typosize[10/12.4]
+\emergencystretch=2em
+\raggedbottom
+\hyperlinks \Blue \Blue
+\def\Blue{\setrgbcolor{0 0 .55}}
+\def\DarkGrey{\setrgbcolor{.35 .35 .35}}
+\let\_plaintable=\table
+\def\table#1#2{{\setff{+tnum}\rm\_plaintable{#1}{#2}}}
+\def\fl#1{\lfloor #1\rfloor}
+\def\tfrac#1#2{{\textstyle{#1\over#2}}}
+\def\st#1{{\DarkGrey[#1]}}
+\def\head#1{\medskip\noindent{\bf #1}\quad}
+
+\tit Lattice paths under a Beatty staircase: a digest
+
+\centerline{\it What the 58-page paper says, in two pages}
+\centerline{Notes for the orbit project, 15 November 2026}
+\bigskip
+
+\head{The object.}
+Count the lattice paths from $(1,0)$ to $(n,n)$, with steps right and up, that stay weakly
+below the staircase $y=\fl{\alpha x}$ of a slope $\alpha>1$. For $\alpha=1$ these are the
+Catalan paths; for $\alpha=\infty$ all $2n-1\choose n-1$ paths. In between the count is
+$$
+a_\alpha(n)\sim C(\alpha)\,{4^n\over\sqrt{\pi n}},\qquad 0<C(\alpha)<\tfrac12 ,
+$$
+and the paper is about the function $C$: its values, and its shape as $\alpha$ varies.
+
+\head{The one idea.}
+$C(\alpha)$ is half the probability that a fair-coin walk (right or up, each with
+probability $\tfrac12$) never rises above the line of slope $\alpha$ \st{Theorem zero}.
+Read column by column, the number of up-steps in each column is geometric, the columns are
+independent, and the walk survives iff the partial sums satisfy $S_n\le\fl{\alpha n}$ for
+all $n$. Sparre Andersen's formula for such first-passage problems then gives
+$$
+2\,C(\alpha)=\exp\Bigl(-\sum_{n\ge1}{P(S_n>\alpha n)\over n}\Bigr),
+\qquad S_n\ \hbox{negative binomial}.
+$$
+The slope enters only through the integers $\fl{\alpha n}$. Everything below is read off
+this series.
+
+\head{Integer slopes.}
+$C(k)=1-1/\tau_k$, where $\tau_k$ is the $k$-step Fibonacci (multinacci) constant, the
+root near 2 of $x^k=x^{k-1}+\cdots+1$. The reason is the gambler's-ruin equation
+$\rho^{k+1}=2\rho-1$ for the walk with steps $+k$ and $-1$: its root in $(\tfrac12,1)$ is
+$\rho=1/\tau_k$, the ruin probability. So $C(2)=1/\varphi^2$, and $C(k)\to\tfrac12$. There
+is also an exact formula for the counts $a_k(n)$ by first passages \st{prop:exact}.
+
+\head{Rational slopes.}
+For $p/q$ in lowest terms let $N(y)=(y^{p+q}-2y^q+1)/(y-1)$. Exactly $q$ of its roots lie
+inside the unit disk, and
+$$
+C(p/q)=\prod_{|y_i|<1}(1-y_i) \qquad\st{thm:closedform}.
+$$
+The conjugates of this algebraic number are the same products over {\it every} $q$-element
+set of roots, because the Galois group of $N$ is the full symmetric group $S_{p+q-1}$
+\st{cor:galois-all}. Hence the degree of $C(p/q)$ is exactly $p+q-1\choose q$, its norm is
+$(p-q)^{{p+q-2\choose q-1}}$, and it is a unit with a palindromic minimal polynomial iff
+$p=q+1$. The one exception is $5/2$, where $N$ factors into two cubics and the degree is 9
+instead of 15. Example: $C(3/2)=0.251848\dots$ is a root of
+$x^6-10x^5+39x^4-69x^3+39x^2-10x+1$.
+
+\medskip
+\centerline{\table{lccccccc}{
+$\alpha$ & $4/3$ & $3/2$ & $\varphi$ & $5/3$ & 2 & 3 & 4 \crl
+$C(\alpha)$ & 0.19086 & 0.25185 & 0.26843 & 0.28412 & 0.38197 & 0.45631 & 0.48121 \cr
+degree & 20 & 6 & transc. & 35 & 2 & 3 & 4 \cr
+}}
+\medskip
+
+\head{The shape of $C$.}
+$C$ is strictly increasing and right-continuous, and all of its growth happens in jumps at
+the rationals:
+$$
+C(\beta)-C(\alpha)=\sum_{r\in(\alpha,\beta]\cap{\bbchar Q}}J(r)\qquad\st{thm:purejump}.
+$$
+\begitems
+* {\it At a rational $p/q$} there is a jump $J=C-C^-$ from the left, and to the right $C$
+  is flat to infinite order. The left limit $C^-$ is the constant of the same walk with a
+  barrier sharpened by one unit, again algebraic. The ratio $C/C^-$ is Bizley's generating
+  function of paths below the line of slope $p/q$, evaluated at $2^{-(p+q)}$; so the jump is
+  a ballot number, $J(p/q)\approx C^-\,{(p+q-1)!\over p!\,q!}\,2^{-(p+q)}$, of size
+  $q^{-3/2}\mu^q$ with $\mu(\alpha)=(\alpha+1)^{\alpha+1}/(2^{\alpha+1}\alpha^\alpha)<1$.
+  For instance $J(3/2)=0.0273$.
+* {\it At an irrational} $C$ is continuous, and locally its increment is a single jump:
+  $C(\alpha\pm\varepsilon)-C(\alpha)$ is, up to an exponentially small relative error, the
+  jump at the rational of least denominator between $\alpha$ and $\alpha\pm\varepsilon$
+  \st{cor:singlejump}. This makes $C$ computable near any slope from its continued
+  fraction.
+* {\it Differentiability.} With $p_n/q_n$ the convergents of $\alpha$,
+  $$
+  C'(\alpha)\ \hbox{exists}\iff \mu(\alpha)^{q_n}\,{q_{n+1}\over\sqrt{q_n}}\to0,
+  \quad\hbox{and then } C'(\alpha)=0 \qquad\st{thm:differentiable}.
+  $$
+  The jump near $\alpha$ at scale $1/(q_nq_{n+1})$ has size about $q_n^{-3/2}\mu^{q_n}$, and
+  the quotient of the two is the displayed quantity. It tends to zero unless $q_{n+1}$ is
+  exponentially large in $q_n$, so $C'=0$ at every irrational that is not a Liouville
+  number: almost everywhere, at all algebraic irrationals, at $e$ and $\pi$. It fails on a
+  dense uncountable set of measure zero.
+\enditems
+\noindent
+So $C$ is a strictly increasing function whose derivative is zero wherever it exists; it
+is transcendental at all but countably many slopes.
+
+\head{The size of $C$.}
+Let $\rho_0(\alpha)\in(\tfrac12,1)$ solve $\rho_0^{\alpha+1}=2\rho_0-1$, the ruin equation
+with a real exponent. A martingale argument gives
+$$
+\tfrac12\bigl(1-\rho_0^{\alpha}\bigr)<C(\alpha)\le 1-\rho_0(\alpha) \qquad\st{cor:sandwich},
+$$
+with equality on the right exactly at the integers: the smooth curve through the
+multinacci values is an upper envelope, and $C$ hangs below it between integers. Near
+the Catalan end, $C(\alpha)=(\alpha-1)\bigl(1-\Theta(\sqrt{\alpha-1})\bigr)$ \st{prop:slack}.
+
+\head{A by-product.}
+For $q=1$ the polynomial $N$ is the reversed multinacci polynomial, so its Galois group is
+$S_n$ for every degree $n$, and for $n\ge5$ its roots are not expressible in radicals. This
+was conjectured by D.~A.~Wolfram (1998) and proved by P.~A.~Martin (2004) for $n$ even or
+prime. The new step handles the prime 2: the discriminant contains only $2^{n-1}$, too
+little for any subfield ramified at 2 alone (Minkowski's bound) \st{thm:galois-even}.
+
+\head{Status.}
+Nothing here is peer-reviewed. On 15 November 2026 the paper was refereed by three
+independent agents who recomputed its formulas; every proof added that day was then
+attacked by a second agent that had not written it, and all held. Not checked: whether the
+discriminant argument is already in the literature on Galois groups of trinomials, and
+Schinzel's irreducibility theorem (1962), which is used as cited. In the paclet:
+{\tt BeattyBarrierConstant}, {\tt BeattyBarrierJump}, {\tt BeattyBarrierConjugates},
+{\tt BeattyBarrierPolynomial}.
+
+\bye
