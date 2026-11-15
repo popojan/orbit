@@ -1,6 +1,6 @@
 # Documentation Index
 
-**Generated:** 2026-11-15 19:09:53
+**Generated:** 2026-11-15 20:19:53
 
 ## Theorems (Master References)
 
@@ -50,7 +50,7 @@
 - [Lissajous ↔ Chebyshev $T_{n+1} - xT_n$ Lobe Chain](learning/lissajous-chebyshev-lobes-chain.md)
 - [Lissajousovy křivky: Historie objevu](learning/lissajous-historie-cz.md)
 - [Lissajous Curves: Historical Origins](learning/lissajous-history.md)
-- [Lychrel Numbers and the 196 Problem](learning/lychrel-196.md)
+- [Lychrel numbers and the 196 problem](learning/lychrel-196.md)
 - [Manjul Bhargava](learning/manjul-bhargava.md)
 - [Mertens Constant: Why Fast Convergence Doesn't Help Find Primes](learning/mertens-constant-prime-extraction.md)
 - [Minkowski Geometries: L^p Norms and the Many Values of Pi](learning/minkowski-geometries.md)
