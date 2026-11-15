@@ -1,4 +1,4 @@
-.PHONY: preview clean generate-index check-links test
+.PHONY: preview clean generate-index check-links test backup
 
 DOCS := $(shell find . -name '*.md' -not -path './preview/*')
 HTML := $(patsubst %.md,preview/%.html,$(DOCS))
@@ -46,7 +46,7 @@ generate-index:
 	@echo "## Learning Materials" >> docs/README.md
 	@echo "" >> docs/README.md
 	@for file in docs/learning/*.md; do \
-		if [ -f "$$file" ]; then \
+		if [ -f "$$file" ] && git ls-files --error-unmatch "$$file" >/dev/null 2>&1; then \
 			TITLE=$$(grep -m1 '^# ' "$$file" 2>/dev/null | sed 's/^# //' || echo "$$(basename $$file .md)"); \
 			RELPATH=$$(echo "$$file" | sed 's|^docs/||'); \
 			echo "- [$$TITLE]($$RELPATH)" >> docs/README.md; \
@@ -107,6 +107,28 @@ check-links:
 
 test:
 	wolframscript -file Tests/RunAllTests.wl
+
+# Off-site snapshot of the whole working directory: history, stashes, untracked and
+# git-ignored files (papers/, PDFs). Only the generated preview/ is left out.
+# One archive per day; a second run on the same day replaces it.
+BACKUP_REMOTE ?= proton:backup/orbit
+BACKUP_TMP ?= $(HOME)/.cache/orbit-backup
+BACKUP_FILE := orbit-$(shell date +%F).tar.zst
+RCLONE_FLAGS ?= --progress
+
+backup:
+	@command -v rclone >/dev/null || { echo "rclone not found"; exit 1; }
+	@mkdir -p "$(BACKUP_TMP)"
+	@echo "Archiving $(CURDIR) ..."
+	@tar --zstd --exclude='./preview' -cf "$(BACKUP_TMP)/$(BACKUP_FILE)" -C "$(CURDIR)" .
+	@du -h "$(BACKUP_TMP)/$(BACKUP_FILE)"
+	@rclone copy $(RCLONE_FLAGS) "$(BACKUP_TMP)/$(BACKUP_FILE)" "$(BACKUP_REMOTE)/"
+	@if rclone lsl "$(BACKUP_REMOTE)/$(BACKUP_FILE)"; then \
+		rm -f "$(BACKUP_TMP)/$(BACKUP_FILE)"; \
+		echo "✓ Uploaded to $(BACKUP_REMOTE)/$(BACKUP_FILE)"; \
+	else \
+		echo "✗ Upload not confirmed; archive kept at $(BACKUP_TMP)/$(BACKUP_FILE)"; exit 1; \
+	fi
 
 clean:
 	rm -rf preview/

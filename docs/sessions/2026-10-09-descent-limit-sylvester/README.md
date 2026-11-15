@@ -233,7 +233,7 @@ can stop once (TR − 1)/T exceeds the best value, so huge M (no divisor list) a
 
 ## Notes
 
-`descent-limit-notes.tex` → `descent-limit-notes.pdf` (OpTeX, 4 pages): a readable summary of this session, each statement labelled proved / sketch / numerical, with the literature check (OEIS: none of the sequences listed; Kamio 2025 for the generalized Sylvester tails; Vardi 1991 and later tables on squarefreeness; Odoni's bound confirmed in A000058). Compile with `for i in 1 2 3; do optex descent-limit-notes.tex; done`.
+`descent-limit-notes.tex` → `descent-limit-notes.pdf` (OpTeX, 4 pages): a readable summary of this session, each statement labelled proved / sketch / numerical, with the literature check (OEIS: none of the kick sequences listed, searched again 2026-11-15 also from mid-sequence windows; of the explicit families only (3^(2^k) − 1)/2 is there, as A059918; Kamio 2025 for the generalized Sylvester tails; Vardi 1991 and later tables on squarefreeness; Odoni's bound confirmed in A000058). Compile with `for i in 1 2 3; do optex descent-limit-notes.tex; done`.
 
 ## Scripts
 

@@ -127,6 +127,6 @@ The spiral regime is NEW and requires complex λ.
 
 ## Figures
 
-- [figures/successor-ellipse-lambda2.pdf](figures/successor-ellipse-lambda2.pdf) — Ellipse trajectory with orbit points and component circles (λ=2, period 2π)
-- [figures/orbit-vs-cosine.pdf](figures/orbit-vs-cosine.pdf) — Orbit value vs pure cosine overlay
-- [figures/spiral-lambda-i.pdf](figures/spiral-lambda-i.pdf) — Spiral trajectory for λ=i (silver ratio growth, π/2 rotation)
+- `figures/successor-ellipse-lambda2.pdf` (PDF, not in the repository) — Ellipse trajectory with orbit points and component circles (λ=2, period 2π)
+- `figures/orbit-vs-cosine.pdf` (PDF, not in the repository) — Orbit value vs pure cosine overlay
+- `figures/spiral-lambda-i.pdf` (PDF, not in the repository) — Spiral trajectory for λ=i (silver ratio growth, π/2 rotation)
