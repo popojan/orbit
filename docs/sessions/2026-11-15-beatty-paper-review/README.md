@@ -165,19 +165,77 @@ No theorem was found false. Line numbers refer to the paper **before** today's e
 
 ## 3. Open directions
 
-Gate-checked.
+Written 2026-11-15 after the review, in the order of my own expectation of a non-trivial observation
+(intuition, not evidence). Each passed the gate (dimension relevance / simplicity / literature /
+red flags / channel match); what the gate found is stated. The guiding thought: the present model came
+out generic (group S_n), so a variation is worth doing only where genericity must break.
 
 ### Active
-1. Decide which of §2 to apply (Jan). E1–E6 are mechanical; E7 needs care; the strengthening ideas each
-   need a proof read before they enter the paper.
-2. Strengthening idea 1 (degree of C) — verify the primitivity argument; if it holds, one more open
-   question of the paper closes.
-3. Literature for the Minkowski step: Movahhedi–Salinier, "The primitivity of the Galois group of a
-   trinomial" (1996), and Cohen–Movahhedi–Salinier — needs library access.
+
+**D1. Symmetric step sets — palindromic kernel, hyperoctahedral group.** 🤔 speculative, most promising.
+- *What.* Replace the steps {+p, −q} by a symmetric set (e.g. ±1, ±2). The kernel polynomial is then
+  self-reciprocal, its roots pair as y ↔ 1/y, and the Galois group lies in the wreath product
+  S₂ ≀ S_m (order 2^m·m!), not in S_n.
+- *Gate finding, important.* Palindromic kernel ⟺ S(u) = S(1/u) ⟺ **zero drift**. So this is a
+  different regime: there is no positive survival probability; the object is the constant of the
+  n^{−1/2} law of meanders, still a product over the small roots. Seed example, checked by hand:
+  for steps ±1, ±2 at the critical point the kernel is u⁴ + u³ − 4u² + u + 1 = (u − 1)²(u² + 3u + 1),
+  small root −1/φ². The golden ratio again, for a structural reason (pairing), not by coincidence.
+- *Why it could be interesting.* A product over one root from each pair has 2^m conjugates, not a
+  binomial number; (1 − y)(1 − 1/y) = 2 − (y + 1/y) is rational in the trace variable, so C·C′ is a
+  value of the trace polynomial — relations of a kind the present model cannot have. Chebyshev
+  polynomials enter through y + 1/y.
+- *Literature to read first.* Davis–Duke–Sun, "Probabilistic Galois theory of reciprocal polynomials",
+  Expo. Math. 16 (1998): the full wreath product is generic. arXiv:2406.18970 (2024): the main
+  exception is an index-2 subgroup, occurring when (−1)^m f(1)f(−1) is a square — a concrete test for
+  our kernels after removing (u − 1)². Banderier–Flajolet 2002 for the zero-drift meander asymptotics.
+  Not read: any of these in full.
+- *First test (to pre-register).* For symmetric step sets of span ≤ 4: factor the critical kernel,
+  compute the group of the trace polynomial, predict degree 2^m·(degree of trace part) for the
+  constant, and check the square criterion against the index-2 cases.
+
+**D2. A free bias — exceptional parameters of the trinomial family.** 🤔 speculative.
+- *What.* With probability w for the up-step the kernel is w·y^{p+q} − y^q + (1 − w), again with the
+  root 1. For which rational w does the quotient factor, or its group shrink? The fair coin has one
+  such point, 5/2, and it produced the plastic and supergolden numbers.
+- *Gate finding.* A linear factor is trivial by construction: for any rational r,
+  w = (r^q − 1)/(r^{p+q} − 1) makes y = r a root (one chooses the bias so that a ruin probability is
+  rational). That family is a tautology and must be excluded from any "exceptional set". The content,
+  if any, is in quadratic factors and in sporadic points like (5/2, ½).
+- *Literature to read first.* Schinzel, "On reducible trinomials", Dissertationes Math. 329 (1993),
+  with parts II (Publ. Math. Debrecen 56, 2000) and III (Period. Math. Hungar. 43, 2001): reported
+  headline — outside finitely many exceptional pairs a reducible trinomial has a linear or quadratic
+  factor (secondhand, from a 2025 Springer chapter "On quadratic factors of trinomials"; the memoir's
+  tables not seen). Bremner–Ulas, "On the reducibility type of trinomials", Acta Arith. 153 (2012),
+  arXiv:1112.4267: which factorisation types occur is a question of rational points on curves.
+- *Risk.* High chance that the answer is already in Schinzel's tables; then the session is a
+  translation of his list into biased-walk language (still useful for the paper as a remark, not new).
+- *First test (to pre-register).* For p + q ≤ 12 and rational w of height ≤ 50, list all w where the
+  quotient is reducible; remove the linear family; compare what remains with the (7,2) and (7,5)
+  cases and with Schinzel's list once it is at hand.
+
+**D3. Change of regime — two barriers.** speculative, would need a channel check before any work.
+A strip between two Beatty staircases changes the growth rate itself, which then depends on the width;
+this is a transfer-matrix eigenvalue problem, not a product over small roots. Different question,
+possibly richer, certainly longer.
+
+**D4. Literature for the Minkowski step** (carried over): Movahhedi–Salinier 1996, Cohen–Movahhedi–
+Salinier 1997/1999, before any novelty claim for the multinacci Galois group. Needs library access.
+
+**D5. Lean** for the binomial-gcd theorem of the lcm session (elementary, carry counting, builds on
+the Guo et al. artifact). Needs Mathlib locally and disk space.
 
 ### Considered and rejected
-- Announcing the multinacci result as new — not before item 3.
-- The Jones route (degrees ≤ 15) — superseded by the discriminant bound.
+
+- **More step sizes with generic weights** — channel check: nothing ties the roots together, so the
+  expected outcome is another S_n by another proof. A proving exercise.
+- **Squarefreeness of the odd part of the discriminant** (observed in every case computed, already
+  by Martin) — real, but it is the classical hard problem of squarefree values of thin sequences;
+  rediscovery risk with no handle.
+- **Two-dimensional walks / the "group of the walk"** — a large existing theory (finite group ⟺
+  D-finite generating function); not the same notion of group, and not ours to enter casually.
+- **Reading structure of the slope off the Galois group** — closed by the result itself: the group
+  depends only on p + q.
 
 ## 4. Scripts
 
