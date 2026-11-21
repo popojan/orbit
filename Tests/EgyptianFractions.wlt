@@ -126,4 +126,12 @@ VerificationTest[
   TestID -> "Interval-rational-degenerate"
 ]
 
+(* 30/31 has a 2/279 tuple, which symmetric halving cannot split *)
+VerificationTest[
+  {Max[#[[4]] - #[[3]] + 1 & /@ EgyptianFractions[30/31, MaxRecursion -> Infinity, Method -> "Raw"]],
+   Total[EgyptianFractions[30/31, MaxRecursion -> Infinity]]},
+  {1, 30/31},
+  TestID -> "Bisect-Infinity-splits-two-over-b"
+]
+
 EndTestSection[]

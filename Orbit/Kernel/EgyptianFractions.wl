@@ -353,18 +353,22 @@ HalveRawFractionOnce[{u_, v_, i_, j_}, maxTerms_] :=
     Module[{value, a, b, half1, half2},
       value = CalculateRawSum[{u, v, i, j}];
       {a, b} = NumeratorDenominator[value];
-      (* Split into two parts that sum to a/b *)
-      If[OddQ[a],
-        half1 = Floor[a/2]/b;
-        half2 = Ceiling[a/2]/b;
-        ,
-        half1 = (a/2 - 1)/b;
-        half2 = (a/2 + 1)/b;
-      ];
-      (* Convert halves to raw tuples and flatten *)
-      Join[
-        If[half1 > 0, RawFractionsSymbolic[half1], {}],
-        If[half2 > 0, RawFractionsSymbolic[half2], {}]
+      If[a == 2,
+        (* halving 2/b would give 0/b + 2/b; b is odd, so split it into 1/d + 1/(b d) *)
+        With[{d = (b + 1)/2}, {{1, d - 1, 1, 1}, {1, b*d - 1, 1, 1}}],
+        (* Split into two parts that sum to a/b *)
+        If[OddQ[a],
+          half1 = Floor[a/2]/b;
+          half2 = Ceiling[a/2]/b;
+          ,
+          half1 = (a/2 - 1)/b;
+          half2 = (a/2 + 1)/b;
+        ];
+        (* Convert halves to raw tuples and flatten *)
+        Join[
+          If[half1 > 0, RawFractionsSymbolic[half1], {}],
+          If[half2 > 0, RawFractionsSymbolic[half2], {}]
+        ]
       ]
     ]
   ]
