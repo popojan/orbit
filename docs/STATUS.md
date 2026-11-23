@@ -22,9 +22,10 @@
 6. Least sum for hard rationals: integer linear program (least defect, then least length): 1001/997 → {285, 1994}, 10007/9973 → sum 31395, 123457/98765 → sum 144169.
 7. Price of division (§31–35): ✅ PROVEN the least-sum lists of 2^m/p (p odd prime) are {p} ∪ lists of 2^{m−j}/u with p + 1 = 2^j u — a p + 1 chain dual to the Pratt tree; price P(p)/p ∈ [1.33, 2.91] for p < 1000. Peeling negative coordinates (odd primes only; 3/2 cannot repair a negative 2-coordinate) gives the least sum for 576/646. Least sum = shortest path N·t → M·t over integers with steps c → c + c/a (a | c, cost a): exact for all 646 with t ≤ 12, t = 1 for 643; 10007/9973 in 0.00 s against 32 s for the ILP; no proven bound on t.
 8. ⊕-closure of seed sets (`oplus-closure-density.md`, pre-registered): finitely many seeds never put an element in every [n, n+1] (count O((ln X)^r)); any seeds tending to 0 do, so no minimal set; prime-only integer seeds: all p − 1 but one, minimal. For {1, 1/2, 1/3} the closure is a unimodular cone in 2^a 3^b (count ≈ 4.29 (ln X)², confirmed), first empty interval [40, 41]. For {1, 1/a} the first empty interval is governed by ‖ln 2/ln(1 + 1/a)‖ (three-distance gaps), ≈ a ln a only on average.
+9. ✅ PROVEN (`chebyshev-u-product.md`, Jan's limit): ∏_{n≥1}(1 + 1/U_n(x)) = 1/(1 − q), q = x − √(x²−1), partial products (1 − q^{N+2})/((1 − q)(1 + q^{N+1})) by a double telescoping of U_n + 1 = q^{−n}(1+q^n)(1−q^{n+2})/(1−q²); x = 3/2 gives ∏(1 + 1/F_{2n}) = φ; also ∏(1 − 1/U_n) = (1−q)/(1+q²), and 1 + 1/(2T_n) gives a q-Pochhammer quotient.
 
 ### Verification
-Scripts `scripts/00–55` (Wolfram, Python), outputs in `data/`. Paclet module `SuperparticularProducts` (representations with Method/Solver options, coordinates, address, Cantor products, `SuperparticularSqrt` with "Start"): 63 tests.
+Scripts `scripts/00–56` (Wolfram, Python), outputs in `data/`. Paclet module `SuperparticularProducts` (representations with Method/Solver options, coordinates, address, Cantor products, `SuperparticularSqrt` with "Start"): 63 tests.
 
 ### Open
 Infinitely many tie atoms? Candidate bound for the ILP and expansion bound for the chain are empirical; proof of the chain rule beyond 2^m/p; what decides greedy lock-in without knowing (x₁, y₁).

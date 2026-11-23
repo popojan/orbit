@@ -1,0 +1,81 @@
+# ∏ (1 + 1/U_n(x)) = 1/(1 − q): Jan's golden-ratio limit, with proof
+
+**Provenance:** Jan, 2026-11-23:
+
+```wolfram
+Rep[a_] := Fold[(1 + 1/#2) #1 &, 1, a]
+Table[Rep[ChebyshevU[#, 3/2] & /@ Range@k], {k, 21}] // ListPlot[#, GridLines -> {Automatic, {GoldenRatio}}] &
+```
+
+("ověříš prosím ještě tuhle limitu?"). Not pre-registered: the claim is Jan's, the proof below was written before
+the check `scripts/56_chebyshev_u_product.wl` (output `data/56_output.txt`) was run, and the check only confirms it.
+Mathematica's `Product[1 + 1/ChebyshevU[n, 3/2], {n, 1, Infinity}]` stays unevaluated.
+
+## 1. Statement
+
+For real x > 1 put q = x − √(x² − 1) ∈ (0, 1) (so x = (q + 1/q)/2). Then
+
+  ∏_{n=1}^{N} (1 + 1/U_n(x)) = (1 − q^{N+2}) / ((1 − q)(1 + q^{N+1})),
+
+  ∏_{n=1}^{∞} (1 + 1/U_n(x)) = 1/(1 − q) = (1 + √((x + 1)/(x − 1)))/2.
+
+The partial products increase to the limit, with relative error ≈ q^{N+1}(1 + q).
+
+**Jan's case x = 3/2:** q = φ^{−2}, U_n(3/2) = F_{2n+2} (3, 8, 21, 55, …), limit 1/(1 − φ^{−2}) = φ. The partial products
+are F_{N+2}/F_{N+1} for even N and L_{N+2}/L_{N+1} for odd N (4/3, 3/2, 11/7, 8/5, 29/18, 21/13, …): every other one is
+a continued-fraction convergent of φ, but only those below φ. Relative error 3.5·10⁻⁵, 2.3·10⁻⁹, 1.0·10⁻¹⁷ at
+N = 10, 20, 40. In Fibonacci language: ∏_{n≥2} (1 + 1/F_{2n}) = φ (very likely classical; literature not checked).
+
+## 2. Proof ✅
+
+U_n(x) = (q^{−(n+1)} − q^{n+1})/(q^{−1} − q) = q^{−n}(1 − q^{n+1})(1 + q^{n+1})/(1 − q²), and
+
+  U_n(x) + 1 = q^{−n} (1 + q^n)(1 − q^{n+2}) / (1 − q²)
+
+(expand: (1 + q^n)(1 − q^{n+2}) = (1 − q^{2n+2}) + q^n(1 − q²)). So
+
+  1 + 1/U_n = [(1 + q^n)/(1 + q^{n+1})] · [(1 − q^{n+2})/(1 − q^{n+1})],
+
+and both brackets telescope: ∏_{n=1}^{N} = (1 + q)/(1 + q^{N+1}) · (1 − q^{N+2})/(1 − q²). ∎
+
+Checked exactly (RootReduce) for x ∈ {3/2, 2, 5/3, 7, 11/10, 3, 101/100}, N ≤ 25, and as the q-series identity
+∏_{n≥1} (1 + q^n(1 − q²)/(1 − q^{2n+2})) = 1/(1 − q) to O(q⁴⁰). In hyperbolic form, with x = cosh θ, the factor is
+[sinh((n+2)θ/2)/sinh((n+1)θ/2)] · [cosh(nθ/2)/cosh((n+1)θ/2)].
+
+## 3. Siblings from the same factorisation
+
+- **✅ Minus sign.** U_n − 1 = q^{−n}(1 − q^n)(1 + q^{n+2})/(1 − q²), so ∏_{n≥1} (1 − 1/U_n(x)) = (1 − q)/(1 + q²).
+  At x = 3/2: ∏_{n≥2} (1 − 1/F_{2n}) = φ/3 (checked to 20 digits, FullSimplify).
+- **Chebyshev T, no telescoping.** 2T_n(x) = q^{−n}(1 + q^{2n}) and 2T_n + 1 = q^{−n}(1 − q^{3n})/(1 − q^n), so
+  ∏_{n≥1} (1 + 1/(2T_n(x))) = (q³; q³)_∞ / ((q; q)_∞ (−q²; q²)_∞), a quotient of infinite q-Pochhammer products
+  ((a; q)_∞ = ∏_{k≥0}(1 − a q^k), Wolfram `QPochhammer[a, q]`). Checked to 25 digits at x = 3/2 (value 1.6643765972…).
+  Here the shifts do not cancel, so nothing collapses to an elementary number.
+- **Same limit as Cantor's doubling product.** README §14: ∏_{k≥0} (1 + q^{2^k}) = 1/(1 − q), and
+  √((x+1)/(x−1)) = ∏_{k≥0}(1 + 1/T_{2^k}(x)). So 1/(1 − q) is reached both by U_n over *all* n (linear convergence, rate q)
+  and by T_{2^k} over *doubling* indices (quadratic convergence), and the limit here is (1 + that ⊕-square root)/2.
+
+## 4. Where Rep can be evaluated symbolically (answer to Jan: "nabízí se ještě jiné zajímavé symbolické reprezentace?")
+
+Analogy with `ContinuedFractionK`, which Wolfram evaluates when the partial quotients are polynomial in k (the
+answers are ratios of hypergeometric or Bessel functions):
+
+1. **a_n polynomial in n → Gamma functions.** ∏ (a(n) + 1)/a(n) is a quotient of Gamma values at the roots of a and
+   a + 1 (Weierstrass product). Wolfram's `Product` does this: ∏ (1 + 1/n²) = sinh(π)/π; when the roots differ by
+   integers it telescopes to a rational, ∏ (1 + 1/(n(n+2))) = 2.
+2. **a_n a Lucas sequence (U_n(x), T_n(x), Fibonacci, Pell, …) → q-Pochhammer quotients**, q = the smaller root.
+   Elementary exactly when the factors of a_n + 1 and of a_n cancel up to shifts, as for U_n ± 1 (§2–3). Wolfram's
+   `Product` does not find this; writing a_n and a_n + 1 as products of (1 ± c q^m) does.
+3. **a_n doubly exponential (a_{n+1} ≈ a_n², Cantor's condition)** → Cantor's infinite products, rational iff
+   eventually a_{n+1} = a_n² (README §1), square roots via T_{2^k} (§14).
+
+Other "Fold" representations of the same kind, by the gate of CLAUDE.md:
+
+- **Engel expansion** x = 1/a₁ + 1/(a₁a₂) + 1/(a₁a₂a₃) + …, a nondecreasing, i.e. the fold
+  `Fold[(1 + #1)/#2 &, 0, Reverse@a]`. A real alternative with a different symbolic class (e − 1 has Engel digits
+  1, 2, 3, …); see `docs/learning/engel-expansion.md`. Its alternating twin is the **Pierce expansion**. Both are
+  greedy algorithms like Cantor's product, so they suit the same "digits of a real number" questions.
+- **Cantor series** x = Σ d_k/(b₁⋯b_k) (mixed radix, also Cantor 1869): the additive counterpart of the product.
+- *Considered and rejected:* nested radicals and power towers. They have no ⊕ or product structure and do not answer
+  the question of which a_n can be evaluated.
+- Speculative, would need a check before pursuit: classify the integer Lucas-type sequences a_n for which ∏(1 ± 1/a_n)
+  is elementary (cancellation of q-Pochhammer shifts). §2–3 suggest U_n ± 1 and few others; nothing tested beyond these.
