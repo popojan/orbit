@@ -114,3 +114,23 @@ q^{N+1} per factor, the same rate φ^{−2} per step as the convergents). What i
 regrouped, e.g. into ⊕-sums, README §10), one-sided monotone approximation, and a closed form for every x > 1.
 Speculative, not pursued: which monotone Farey paths to a quadratic irrational give Lucas-type digits (Jan's path refines
 each edge of the lower convergent chain by one mediant; for partial quotients > 1 the semiconvergents would enter).
+
+## 6. General x, Jan's points, and the reverse direction (Jan: "co by z produktu vzniklo … nešlo by naopak … efektivněji spočítat Chebyshev? … umíme limity obecně spočítat?")
+
+`scripts/58_general_x.wl`, `data/58_output.txt`.
+
+- **✅ Partial products as functions of x.** With y = cosh(θ/2) = √((x+1)/2) (half angle),
+  P_N(x) = U_{N+1}(y) / (2 T_{N+1}(y)), a rational function of x (U_{N+1}, T_{N+1} have the parity of N+1, so only y² enters):
+  P_1 = (2x+1)/(2x), P_2 = 2x/(2x−1), P_3 = (4x²+2x−1)/(2(2x²−1)). Checked symbolically for N ≤ 12. This is §1 in
+  hyperbolic form: sinh((N+2)θ/2)/sinh(θ/2) = U_{N+1}(y), cosh((N+1)θ/2) = T_{N+1}(y).
+- **✅ Limits in general**: (1 + √((x+1)/(x−1)))/2 = 1/(1 − q) for every x ∉ [−1, 1], including x < −1 and complex x,
+  with q the root of q² − 2xq + 1 = 0 of modulus < 1 (U_n(x) + 1 = 0 would need |q| = 1, so no factor vanishes).
+  Jan's points: x = 5/4 → 2 (q = 1/2), x = 4/3 → (1 + √7)/2; also x = 2 → (1 + √3)/2, x = −3/2 → (5 + √5)/10, x = 2i checked
+  to 12 digits. x = 1 diverges (P_N = (N+2)/2); on (−1, 1) q lies on the unit circle and the factors oscillate.
+- **Rational limits** exactly when (x+1)/(x−1) is a rational square, i.e. q rational, x = (q + 1/q)/2: q = 1/n gives
+  x = (n²+1)/(2n) and limit n/(n−1) (5/4 → 2, 5/3 → 3/2, 17/8 → 4/3, …); q = 2/3 gives 13/12 → 3.
+- **Reverse direction, killed by the channel check.** The limit at x is one algebraic number, a function of q only; it
+  does not depend on n, so it carries no information about any single U_n(x) (many sequences have the same product).
+  The partial products do carry U_{N+1}/T_{N+1} at the half angle, but computing P_N already costs N factors U_1 … U_N,
+  while U_n(x) itself costs O(log n) by doubling (2×2 matrix powers) or the closed form in q. Knowing φ, (1 + √7)/2 or 2
+  at a few points does not shorten that; the identity runs one way usefully: from Chebyshev to the limit.
