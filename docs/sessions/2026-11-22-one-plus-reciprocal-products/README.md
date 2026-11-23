@@ -1105,3 +1105,22 @@ numbers, there is no "negative 2-coordinate".
 - Reading: Jan's "smart expansion" is exactly right in the integer picture: the 2-coordinate problem of peeling is
   divisibility of intermediate integers, and the chain c → c + c/a is the telescoping step of the Egyptian-fraction
   algorithms.
+
+## 36. The expansion bound; `"Solver" -> "Chain"` in the paclet
+
+**Bound on t (Jan: "a tu mez bys odvodit nedokázal, než integruješ chain jako default?").** Not a useful one.
+- ✅ Exact condition: for an ordering of the list and each prime p, v_p(t) ≥ max_i (Σ_{j≤i} v_p(a_j) − Σ_{j<i} v_p(a_j + 1))
+  − v_p(N) (a_i must divide the intermediate number): a ballot condition per prime, min over orderings. For one prime
+  alone, putting the factors with p | a + 1 first makes it 0; the primes compete for the order.
+- ✅ Weak bound: t ≤ ∏ a / N for any order; with a known cost C every better list has ∏ a ≤ e^{C/e}, so t ≤ e^{C/e}/N
+  certifies exactness — usable for tiny C (25/21: t ≤ 224), hopeless for 10007/9973.
+- 🔬 In all 651 cases t ≤ 3, and the t needed are products of 2 and 3 only. No explanation.
+So the chain is added as an option, not as the default.
+
+**Module.** `"Solver" -> "Chain"`, `"Expansion" -> 12`: Dijkstra over integers (priority queue), ties by (sum, length),
+best over t = 1..Expansion. Tests first (4 new): equals Search on 19 rationals; known values incl. the expansions
+25/21 → {9, 14}, 28/25 → {15, 20}, 29/25 → {15, 20, 28}; Expansion 1 gives {7, 24} for 25/21; 1001/997 and 10007/9973 fast.
+Module 67/67. Against the ILP on 250 random rationals: no disagreement. Timing: 1001/997 2.6 ms (ILP 2.5 s),
+10007/9973 0.11 s (ILP 10.1 s), 123457/98765 156 s (ILP 16 s): the graph has about (M − N)·t nodes, all t up to 12 are
+searched. Next: A* with h(c) = f(Mt/c), consistent because a step c → c(a+1)/a costs a and changes f by
+f(a+1) − f(a) ≤ a (the lemma of §5).
