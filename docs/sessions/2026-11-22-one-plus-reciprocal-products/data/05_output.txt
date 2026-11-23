@@ -1,0 +1,5 @@
+vs brute force N<=40, mismatches: {}
+roundtrip rep[MinSumRep[q]] == q, q<=5000: True
+all a+1 prime, q<=5000: True
+last == (largest prime factor of q+1) - 1, q<=5000: True
+MinSumRep[32] = {1, 1, 1, 1, 2, 4, 10}   MinSumRep[10^20] length 87, time 0.000337

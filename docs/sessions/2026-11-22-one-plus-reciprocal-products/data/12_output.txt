@@ -1,0 +1,3 @@
+remainder == 2^max + 2^|p-q| + 1 for all 1<=p,q<=25: True
+rep[A ~Join~ B] == x + y + x y for random lists: True
+union of min-sum reps = min-sum rep of the product: True

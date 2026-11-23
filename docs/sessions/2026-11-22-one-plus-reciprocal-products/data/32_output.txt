@@ -1,0 +1,11 @@
+D=10007 x1 digits 30:  A exact CF 2.3 ms | B' approx + one convergent 0.3 ms | D PellSolve 1.3 ms | agree: 1
+D=100003 x1 digits 174:  A exact CF 2.2 ms | B' approx + one convergent 0.7 ms | D PellSolve 8.2 ms | agree: 1
+D=1000003 x1 digits 251:  A exact CF 2.7 ms | B' approx + one convergent 0.8 ms | D PellSolve 21.2 ms | agree: 1
+D=10000019 x1 digits 223:  A exact CF 2.6 ms | B' approx + one convergent 0.8 ms | D PellSolve 29.9 ms | agree: 1
+D=100000007 x1 digits 3333:  A exact CF 36.1 ms | B' approx + one convergent 13.2 ms | D PellSolve 320.1 ms | agree: 1
+D=1000000007 x1 digits 6382:  A exact CF 109.7 ms | B' approx + one convergent 28.0 ms | D PellSolve 667.8 ms | agree: 1
+
+No more memory available.
+Mathematica kernel has shut down.
+Try quitting other applications and then retry.
+The product exited because an error occurred. For a product older than 12.1, this can mean that the product is unregistered.

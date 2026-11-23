@@ -1,0 +1,6 @@
+D=7 (period 4, x1 has 1 digits): found after j = 3 greedy factors, equals x1: True, denominator of P_j has 2 digits
+D=94 (period 16, x1 has 7 digits): found after j = 7 greedy factors, equals x1: True, denominator of P_j has 15 digits
+D=109 (period 15, x1 has 15 digits): found after j = 9 greedy factors, equals x1: True, denominator of P_j has 50 digits
+D=151 (period 20, x1 has 10 digits): found after j = 8 greedy factors, equals x1: True, denominator of P_j has 26 digits
+D=661 (period 39, x1 has 38 digits): found after j = 11 greedy factors, equals x1: True, denominator of P_j has 85 digits
+D=919 (period 60, x1 has 28 digits): found after j = 11 greedy factors, equals x1: True, denominator of P_j has 64 digits

@@ -1,0 +1,10 @@
+squarefree D <= 3000: 1823; incremental method returns x1: 1823/1823
+J1 j* - log2 R: <|0 -> 1, 1 -> 8, 2 -> 32, 3 -> 109, 4 -> 437, 5 -> 863, 6 -> 372, 7 -> 1|>; corr(j*, log2 R) = 0.9038765145757732
+   j* by D-range: {{2, {2, 7}}, {100, {5, 12}}, {1000, {6, 13}}}
+J2 bound - j* with bound = Ceiling[log2(sqrt(D) ln D)]: <|-5 -> 1, -4 -> 32, -3 -> 162, -2 -> 365, -1 -> 467, 0 -> 428, 1 -> 311, 2 -> 55, 3 -> 2|>
+   largest overshoot at D = {{1295, 6, 4.276473161941219}, {1482, 6, 5.036910434119888}} {D, j*, R}
+J3 D=2389 R=NumberForm[199.83498288968866, 4] j*=13: incremental NumberForm[7.174400000000001, 3] ms, PellSolve NumberForm[2.2594, 3] ms, exact CF NumberForm[1.5762000000000003, 3] ms
+J3 D=2689 R=NumberForm[180.6913787116389, 4] j*=13: incremental NumberForm[5.0760000000000005, 3] ms, PellSolve NumberForm[2.0698000000000003, 3] ms, exact CF NumberForm[1.7266, 3] ms
+J3 D=1621 R=NumberForm[175.22727744350684, 4] j*=12: incremental NumberForm[5.0352, 3] ms, PellSolve NumberForm[8.0422, 3] ms, exact CF NumberForm[1.5044000000000002, 3] ms
+J3 D=2521 R=NumberForm[171.53595412119918, 4] j*=13: incremental NumberForm[6.3334, 3] ms, PellSolve NumberForm[2.3784, 3] ms, exact CF NumberForm[1.4626000000000001, 3] ms
+J3 D=1549 R=NumberForm[163.44494315439866, 4] j*=13: incremental NumberForm[6.0568, 3] ms, PellSolve NumberForm[1.775, 3] ms, exact CF NumberForm[1.3688, 3] ms

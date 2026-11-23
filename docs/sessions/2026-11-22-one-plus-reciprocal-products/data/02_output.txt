@@ -1,0 +1,39 @@
+2 shortest+minsum (1,) 1 | global minsum [(1,)] 1 
+3 shortest+minsum (1, 2) 3 | global minsum [(1, 2)] 3 
+4 shortest+minsum (1, 1) 2 | global minsum [(1, 1)] 2 
+5 shortest+minsum (1, 1, 4) 6 | global minsum [(1, 1, 4)] 6 
+6 shortest+minsum (1, 1, 2) 4 | global minsum [(1, 1, 2)] 4 
+7 shortest+minsum (1, 1, 2, 6) 10 | global minsum [(1, 1, 2, 6)] 10 
+8 shortest+minsum (1, 1, 1) 3 | global minsum [(1, 1, 1)] 3 
+9 shortest+minsum (1, 1, 2, 2) 6 | global minsum [(1, 1, 2, 2)] 6 
+10 shortest+minsum (1, 1, 1, 4) 7 | global minsum [(1, 1, 1, 4)] 7 
+11 shortest+minsum (1, 1, 1, 4, 10) 17 | global minsum [(1, 1, 1, 4, 10)] 17 
+12 shortest+minsum (1, 1, 1, 2) 5 | global minsum [(1, 1, 1, 2)] 5 
+13 shortest+minsum (1, 1, 1, 2, 12) 17 | global minsum [(1, 1, 1, 2, 12)] 17 
+14 shortest+minsum (1, 1, 1, 2, 6) 11 | global minsum [(1, 1, 1, 2, 6)] 11 
+15 shortest+minsum (1, 1, 1, 2, 4) 9 | global minsum [(1, 1, 1, 2, 4)] 9 
+16 shortest+minsum (1, 1, 1, 1) 4 | global minsum [(1, 1, 1, 1)] 4 
+17 shortest+minsum (1, 1, 1, 1, 16) 20 | global minsum [(1, 1, 1, 1, 16)] 20 
+18 shortest+minsum (1, 1, 1, 2, 2) 7 | global minsum [(1, 1, 1, 2, 2)] 7 
+19 shortest+minsum (1, 1, 1, 2, 2, 18) 25 | global minsum [(1, 1, 1, 2, 2, 18)] 25 
+20 shortest+minsum (1, 1, 1, 1, 4) 8 | global minsum [(1, 1, 1, 1, 4)] 8 
+21 shortest+minsum (1, 1, 1, 2, 2, 6) 13 | global minsum [(1, 1, 1, 2, 2, 6)] 13 
+22 shortest+minsum (1, 1, 1, 1, 4, 10) 18 | global minsum [(1, 1, 1, 1, 4, 10)] 18 
+23 shortest+minsum (1, 1, 1, 1, 4, 10, 22) 40 | global minsum [(1, 1, 1, 1, 4, 10, 22)] 40 
+24 shortest+minsum (1, 1, 1, 1, 2) 6 | global minsum [(1, 1, 1, 1, 2)] 6 
+25 shortest+minsum (1, 1, 1, 1, 4, 4) 12 | global minsum [(1, 1, 1, 1, 4, 4)] 12 
+26 shortest+minsum (1, 1, 1, 1, 2, 12) 18 | global minsum [(1, 1, 1, 1, 2, 12)] 18 
+27 shortest+minsum (1, 1, 1, 2, 2, 2) 9 | global minsum [(1, 1, 1, 2, 2, 2)] 9 
+28 shortest+minsum (1, 1, 1, 1, 2, 6) 12 | global minsum [(1, 1, 1, 1, 2, 6)] 12 
+29 shortest+minsum (1, 1, 1, 1, 2, 6, 28) 40 | global minsum [(1, 1, 1, 1, 2, 6, 28)] 40 
+30 shortest+minsum (1, 1, 1, 1, 2, 4) 10 | global minsum [(1, 1, 1, 1, 2, 4)] 10 
+31 shortest+minsum (1, 1, 1, 1, 2, 4, 30) 40 | global minsum [(1, 1, 1, 1, 2, 4, 30)] 40 
+32 shortest+minsum (1, 1, 1, 1, 1) 5 | global minsum [(1, 1, 1, 1, 1)] 5 
+33 shortest+minsum (1, 1, 1, 1, 1, 32) 37 | global minsum [(1, 1, 1, 1, 2, 4, 10)] 20   <-- global min-sum NOT among shortest
+34 shortest+minsum (1, 1, 1, 1, 1, 16) 21 | global minsum [(1, 1, 1, 1, 1, 16)] 21 
+35 shortest+minsum (1, 1, 1, 1, 2, 4, 6) 16 | global minsum [(1, 1, 1, 1, 2, 4, 6)] 16 
+36 shortest+minsum (1, 1, 1, 1, 2, 2) 8 | global minsum [(1, 1, 1, 1, 2, 2)] 8 
+37 shortest+minsum (1, 1, 1, 1, 2, 2, 36) 44 | global minsum [(1, 1, 1, 1, 2, 2, 36)] 44 
+38 shortest+minsum (1, 1, 1, 1, 2, 2, 18) 26 | global minsum [(1, 1, 1, 1, 2, 2, 18)] 26 
+39 shortest+minsum (1, 1, 1, 1, 2, 2, 12) 20 | global minsum [(1, 1, 1, 1, 2, 2, 12)] 20 
+40 shortest+minsum (1, 1, 1, 1, 1, 4) 9 | global minsum [(1, 1, 1, 1, 1, 4)] 9 

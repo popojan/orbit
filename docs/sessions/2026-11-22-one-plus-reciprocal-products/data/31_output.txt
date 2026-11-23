@@ -1,0 +1,6 @@
+D=10007 L=60 x1 digits 30:  A exact CF 2.5 ms | B approx+Convergents 2.0 ms | C Cantor 2.1 ms | D PellSolve 1.3 ms | agree: 1
+D=100003 L=342 x1 digits 174:  A exact CF 2.0 ms | B approx+Convergents 15.8 ms | C Cantor 12.6 ms | D PellSolve 8.3 ms | agree: 1
+D=1000003 L=458 x1 digits 251:  A exact CF 2.7 ms | B approx+Convergents 15.1 ms | C Cantor 18.6 ms | D PellSolve 20.4 ms | agree: 1
+D=10000019 L=442 x1 digits 223:  A exact CF 2.6 ms | B approx+Convergents 15.3 ms | C Cantor 23.1 ms | D PellSolve 29.2 ms | agree: 1
+D=100000007 L=6524 x1 digits 3333:  A exact CF 36.8 ms | B approx+Convergents 500.1 ms | C Cantor 516.0 ms | D PellSolve 243.6 ms | agree: 1
+D=1000000007 L=12352 x1 digits 6382:  A exact CF 101.4 ms | B approx+Convergents 1630.5 ms | C Cantor 983.7 ms | D PellSolve 584.7 ms | agree: 1

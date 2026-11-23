@@ -1,0 +1,9 @@
+10007 30 91472537 quadunit 0 ms quadregulator 0 ms R 69.1497
+100003 174 957556299 quadunit 0 ms quadregulator 0 ms R 400.424
+1000003 251 585179042 quadunit 0 ms quadregulator 0 ms R 576.646
+10000019 223 264530209 quadunit 0 ms quadregulator 0 ms R 513.510
+100000007 3333 749564712 quadunit 1 ms quadregulator 0 ms R 7674.40
+1000000007 6382 1 quadunit 0 ms quadregulator 1 ms R 14693.6
+10000000019 63911 957981241 quadunit 16 ms quadregulator 17 ms R 1.47160 e5
+100000000003 -1 -1 quadunit 0 ms quadregulator 11 ms R 84547.8
+1000000000039 -1 -1 quadunit 0 ms quadregulator 73 ms R 6.31893 e5

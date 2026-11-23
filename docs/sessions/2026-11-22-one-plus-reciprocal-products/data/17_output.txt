@@ -1,0 +1,9 @@
+candidate table: 118821 factors, 3.3 s
+non-prime-only rationals tested: 455; disagreements: 0
+speed-up old/new: median 40.4x, min 0.00x, max 1584151x
+largest |D| (factors with a+1 composite) in an optimum: 3
+83/23 -> (153, [1, 3, 4, 23, 40, 82], 1) 0.000 s
+355/113 -> (213, [1, 4, 6, 19, 70, 113], 1) 0.000 s
+
+[exited with code 144]
+1001/997 -> killed after > 13 min (cap escalation, no memoisation)

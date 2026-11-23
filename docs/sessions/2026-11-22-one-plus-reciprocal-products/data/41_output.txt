@@ -1,0 +1,2 @@
+S7: 455 rationals, disagreements with the exact least sum (or list not among the optima): 0
+ILP time: median 26.5 ms, max 7.46 s

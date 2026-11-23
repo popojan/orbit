@@ -1,10 +1,31 @@
 # Mathematical Explorations - Status Tracker
 
 **Repository:** popojan/orbit
-**Last Updated:** November 15, 2026
+**Last Updated:** November 23, 2026
 
 > Some entries describe sessions whose folders are kept locally and are not part of this repository.
 > They are named in plain text, not linked; the summaries here are then the only public record of them.
+
+---
+
+## November 22–23, 2026: products of (1 + 1/a) — least sum = Pratt tree, basis {p/(p−1)}, ⊕-square root = Cantor/Chebyshev, least sum by ILP
+
+### Status
+✅ PROVEN (popcount theorem; least sum of integers = Pratt tree, unique; prime-only criterion for rationals; {p/(p−1)} and {(p+1)/p} are bases of ℚ>0; ⊕-square root = Cantor product with T_{2^k} denominators; lock-in criterion for greedy Cantor of √D) + ❌ FALSIFIED (primality channel, uniqueness of least sum for rationals, union law beyond prime-only factors, greedy Cantor as a Pell method) + 🔬 NUMERICALLY VERIFIED (ties reduce to three atoms for sum ≤ 45). Partly pre-registered (README marks each section). Session `sessions/2026-11-22-one-plus-reciprocal-products/` (README §1–30), notes `one-plus-reciprocal-notes.pdf`. Jan's `rep[a] = ∏(1+1/aᵢ) − 1`.
+
+### Summary
+1. Least number of factors (a+1)/a with product N is OEIS A277608; ℓ(N) = ⌈log₂ N⌉ ⟺ popcount(N) ≤ 2. Primality does not show in ℓ(p+1) beyond p + 1 mod small primes.
+2. Least sum: Σaᵢ ≥ f(N), f completely additive with f(p) = f(p−1) + p − 1, attained uniquely by the Pratt tree of N (every aᵢ + 1 prime), length A064097(N), last element P(N) − 1.
+3. Rationals: prime-only ⟺ R(n) ⊆ R(m); otherwise ties, reducing to the atoms 20/9 ({1,9} ~ {3,3,4}), 112/81, 135/52 (all 11812 tie pairs with sum ≤ 45); (sum, length) decides every tie there. Union of least-sum lists is least-sum only for prime-only factors (gcd-freeness is not enough: 4/3 · 7).
+4. Signed representation: every rational q > −1 uniquely over {p − 1} ∪ {−p}; address T(q) = ∏ p^{e_p} is an automorphism of ℚ>0; denser than numerator/denominator on average.
+5. ⊕-square root: √((x+1)/(x−1)) = ∏ (1 + 1/T_{2^k}(x)), a free Dedekind bracket; equal to Newton on Pell powers; the egypt sqrt series passes through it at 2^K − 1. Without Pell, start ⌊√(mn)⌋/n gives the same quality (digits/denominator 2.0). Greedy Cantor of √D locks into Pell iff the finite Cantor expansion of (x_n−1)/y_n ends with b² ≤ x_n (607/607); rare for large solutions. PARI quadunit is 20–30× faster than our best explicit method.
+6. Least sum for hard rationals: integer linear program (least defect, then least length): 1001/997 → {285, 1994}, 10007/9973 → sum 31395, 123457/98765 → sum 144169.
+
+### Verification
+Scripts `scripts/00–43` (Wolfram, Python), outputs in `data/`. Paclet module `SuperparticularProducts` (representations with Method/Solver options, coordinates, address, Cantor products, `SuperparticularSqrt` with "Start"): 62 tests, `make test` 646/646.
+
+### Open
+Infinitely many tie atoms? Candidate bound for the ILP is empirical; what decides greedy lock-in without knowing (x₁, y₁).
 
 ---
 

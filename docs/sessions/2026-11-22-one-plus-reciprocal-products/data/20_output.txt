@@ -1,0 +1,10 @@
+n=1: sqrt((n+2)/n) - pp[n,5] = 1.72690760456629954557`5.*^-18;  q_k == ChebyshevT[2^k, n+1]: True;  partial sums of a/n: {1, 3/2, 5/3, 12/7, 19/11, 45/26} partial products: {3/2, 12/7, 168/97}
+n=2: sqrt((n+2)/n) - pp[n,5] = 8.99292832165045310050398677498553`5.*^-25;  q_k == ChebyshevT[2^k, n+1]: True;  partial sums of a/n: {1, 4/3, 7/5, 24/17, 41/29, 140/99} partial products: {4/3, 24/17, 816/577}
+n=3: sqrt((n+2)/n) - pp[n,5] = 5.43870773868133425292960460376`5.*^-29;  q_k == ChebyshevT[2^k, n+1]: True;  partial sums of a/n: {1, 5/4, 9/7, 40/31, 71/55, 315/244} partial products: {5/4, 40/31, 2480/1921}
+fsum[n, 2^K-1] == pp[n, K] for n<=6, K<=5: True
+Cantor condition q_{k+1} >= q_k^2: holds since 2q^2-1 >= q^2 for q >= 1
+D=2 (x,y)={3, 2} error with 4 factors: 1.59486182460505609477250146`5.*^-12
+D=3 (x,y)={2, 1} error with 4 factors: 2.44585024351947482638656535732`5.*^-9
+D=5 (x,y)={9, 4} error with 4 factors: 3.869915959583412293`5.*^-20
+D=7 (x,y)={8, 3} error with 4 factors: 3.0546618190188277319`5.*^-19
+D=13 (x,y)={649, 180} error with 4 factors: 1.1107356643115749769035004366`5.*^-49

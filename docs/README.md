@@ -1,6 +1,6 @@
 # Documentation Index
 
-**Generated:** 2026-11-15 23:14:12
+**Generated:** 2026-11-23 19:32:19
 
 ## Theorems (Master References)
 
@@ -52,6 +52,8 @@
 
 ## Recent Sessions (Last 10)
 
+- [2026-11-22 — Products of (1 + 1/a): shortest and least-sum representations, the basis {p/(p−1)}, Cantor square roots](sessions/2026-11-22-one-plus-reciprocal-products/README.md) *(2026-11-23)*
+- [2026-11-16 — Symmetric step sets: reciprocal kernel, zero drift (direction D1)](sessions/2026-11-16-symmetric-steps-reciprocal-kernel/README.md) *(2026-11-16)*
 - [2026-11-15 — Review of the Beatty-barrier paper; the Galois group of the kernel polynomial for every slope](sessions/2026-11-15-beatty-paper-review/README.md) *(2026-11-15)*
 - [The unit-fraction walk is the lower semiconvergent path: literature, the complementary pair EF(q) ∪ EF(1−q), and a dictionary to digital straight lines for the Beatty ballot theorem](sessions/2026-09-28-one-sided-approximation-literature-dsl/README.md) *(2026-11-15)*
 - [Zeta-zero counting as a sum of smoothed ceilings](sessions/2026-07-09-zeta-count-smoothed-ceilings/README.md) *(2026-11-15)*
@@ -60,8 +62,6 @@
 - [Successor Orbit as Ellipse Projection](sessions/2026-04-04-algebraic-sine-successor/successor-ellipse-interpretation.md) *(2026-11-15)*
 - [Small numbers: what the intuition can and cannot mean](sessions/2025-12-12-vymazalova-reflections/small-numbers-conjecture.md) *(2026-11-15)*
 - [Vymazalová Reading: Reflections and Orbit Connections](sessions/2025-12-12-vymazalova-reflections/README.md) *(2026-11-15)*
-- [2026-11-15 — n^k | lcm(1..n) revisited: corrections to the July session, exact extremals, and what the original list is](sessions/2026-11-15-lcm-power-divisibility-revisit/README.md) *(2026-11-15)*
-- [LCM Power Divisibility: (n−1)^k | lcm(1..n), Trimmed-LCM Extremals, and the Erdős #458 Neighborhood](sessions/2026-07-14-lcm-power-divisibility-erdos458/README.md) *(2026-11-15)*
 
 ## Navigation
 

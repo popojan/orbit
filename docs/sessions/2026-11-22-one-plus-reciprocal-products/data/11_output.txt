@@ -1,0 +1,6 @@
+10: max length MinRep 3, MinSumRep 3; MinSumRep of length > 3: {}; prime-only 9/32
+11: max length MinRep 3, MinSumRep 3; MinSumRep of length > 3: {}; prime-only 9/42
+12: max length MinRep 3, MinSumRep 4; MinSumRep of length > 3: {11/12}; prime-only 11/46
+13: max length MinRep 3, MinSumRep 5; MinSumRep of length > 3: {6/13, 9/13, 10/13, 11/12, 12/13}; prime-only 11/58
+14: max length MinRep 3, MinSumRep 5; MinSumRep of length > 3: {6/13, 9/14, 9/13, 10/13, 11/12, 12/13}; prime-only 11/64
+MinSumRep[7/12] = {2, 18}   MinRep[7/12] = {2, 18}

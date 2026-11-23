@@ -1,0 +1,12 @@
+SuperparticularSqrt[13, 19] (no Pell, x=7/6)   time     57.3 ms   digits  544083   den digits   272043   digits/den 1.999988910725037   cut lo*hi==D True  lo^2<D<hi^2 True
+SuperparticularSqrt[{649,180}, 15] (Pell)      time      7.4 ms   digits  102015   den digits    51008   digits/den 1.9999728992381545   cut lo*hi==D True  lo^2<D<hi^2 True
+SqrtInterval[13, 32200] (= EgyptSqrt, Pell)    time     17.2 ms   digits  100249   den digits    50125   digits/den 1.999987851169458   cut lo*hi==D True  lo^2<D<hi^2 True
+BabylonianSqrt[13, 18/5, 14]                   time     12.0 ms   digits  102015   den digits    51008   digits/den 1.9999728992381545   cut lo*hi==D True  lo^2<D<hi^2 True
+BabylonianSqrt[13, 649/180, 13] (Pell start)   time     11.5 ms   digits  102015   den digits    51008   digits/den 1.9999728992381545   cut lo*hi==D True  lo^2<D<hi^2 True
+NestedChebyshevSqrt[13, 1, {1, 7}]             time     22.7 ms   digits   69250   den digits   101407   digits/den 0.6828913966409192   cut lo*hi==D True  lo^2<D<hi^2 True
+SuperparticularSqrt[13, 18] (no Pell, x=7/6)   time     25.2 ms   digits  272041   den digits   136022   digits/den 1.9999772985572326   cut lo*hi==D True  lo^2<D<hi^2 True
+NestedChebyshevSqrt[13, (x-1)/y, {2, 5}] (Pell time      6.6 ms   digits  102015   den digits    51008   digits/den 1.9999728992381545   cut lo*hi==D True  lo^2<D<hi^2 True
+--- after the default start Floor[Sqrt[m n]]/n (2026-11-23) ---
+SuperparticularSqrt[13, 16] (default start 3)  time      4.4 ms   digits   68009   den digits    34006   digits/den 1.9999223299516957   cut lo*hi==D True  lo^2<D<hi^2 True
+SuperparticularSqrt[13, 17] (default start 3)  time     10.6 ms   digits  136020   den digits    68011   digits/den 1.999968777643943   cut lo*hi==D True  lo^2<D<hi^2 True
+SuperparticularSqrt[13, 15, Start -> 18/5]     time      7.9 ms   digits  102015   den digits    51008   digits/den 1.9999728992381545   cut lo*hi==D True  lo^2<D<hi^2 True

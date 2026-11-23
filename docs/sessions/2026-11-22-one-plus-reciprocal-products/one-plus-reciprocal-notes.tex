@@ -1,0 +1,430 @@
+% one-plus-reciprocal-notes.tex -- products of (1+1/a): shortest and cheapest representations (OpTeX, Unicode math).
+% Compile from this directory:  for i in 1 2 3; do optex one-plus-reciprocal-notes.tex; done
+% Checks: scripts/00 ... scripts/14 in this folder; session record in README.md.
+
+\loadmath{[texgyrepagella-math]}
+\fontfam[Equity]
+\margins/1 a4 (2.4,2.4,2.4,2.4)cm
+\typosize[10.5/13]
+\emergencystretch=2em
+\raggedbottom
+\hyperlinks \Blue \Blue
+\def\Blue{\setrgbcolor{0 0 .55}}
+\def\DarkGrey{\setrgbcolor{.35 .35 .35}}
+
+\let\_plaintable=\table
+\def\table#1#2{{\setff{+tnum}\rm\_plaintable{#1}{#2}}}
+
+\def\tfrac#1#2{{\textstyle{#1\over#2}}}
+\def\rep{\mathop{\rm rep}}
+\def\op{\oplus}
+
+\def\prop{\medskip\bgroup\it \numberedpar A{Proposition}}
+\def\endprop{\par\egroup\medskip}
+\def\rem{\medskip\bgroup \numberedpar A{Remark}}
+\def\endrem{\par\egroup\medskip}
+\def\proof{\smallskip\noindent{\it Proof.}\ }
+\def\endproof{\ \hfill$\square$\par\medskip}
+\def\status#1{{\DarkGrey[#1]}}
+
+\def\_thednum{(\_the\_secnum.\_the\_dnum)}
+
+\tit Products of $1+1/a$
+
+\centerline{\it Shortest and cheapest representations, the Pratt tree, and a second basis of $\bbchar Q_{>0}$}
+\medskip
+\centerline{Notes for the orbit project, 22--23 November 2026}
+\bigskip
+
+\noindent
+The session started as a search for a half-remembered paper: real numbers built from integers
+alone, motivated by counting fence railings in front of a colonnade. It is R.~D.~Arthan, {\it The
+Eudoxus real numbers} (arXiv math/0405454, 2004): a real number is a map $f\colon\bbchar Z\to\bbchar Z$
+with $f(m+n)-f(m)-f(n)$ bounded, such as $f(n)=\lfloor\alpha n\rfloor$, and the picture is
+De~Morgan's. Then Jan wrote
+$$
+  \rep[a_1,\dots,a_k] = \prod_{i=1}^k\Bigl(1+{1\over a_i}\Bigr)-1
+$$
+and asked for the shortest list with $\rep[a]=q$. These notes collect what came out: the
+shortest representations (Section~\ref[short]), why primes do not show in them
+(Section~\ref[primes]), the representation of least sum, which turns out to be the Pratt tree
+(Section~\ref[cheap]), rationals (Section~\ref[rat]), the operation $x\op y=x+y+xy$ with a
+second basis of the positive rationals (Section~\ref[oplus]), the signed representation that
+this basis gives once negative $a$ are allowed (Section~\ref[signed]), and the $\op$-square root,
+whose Cantor expansion has Chebyshev denominators (Section~\ref[sqrt]). Labels: \status{proved},
+\status{numerical}, \status{falsified}, \status{conjecture}. Hypotheses in Sections~\ref[primes]
+and~\ref[rat] were written down before the computations; results seen first are marked
+{\it post hoc}.
+
+\sec[setting] The setting
+
+The order of the $a_i$ does not matter, so lists are taken nondecreasing. Writing $r=q+1$,
+the problem is to write $r$ as a product of {\it superparticular} ratios $(a+1)/a$. Put
+$$
+  x\op y = x+y+xy = (1+x)(1+y)-1 .
+$$
+Then $\rep[a]=1/a_1\op1/a_2\op\cdots\op1/a_k$ and $\rep[A\cup B]=\rep[A]\op\rep[B]$ for
+multisets: a representation is an ``Egyptian fraction for~$\op$''. The two extreme lists are
+$\rep[1,2,\dots,k]=k$ (telescoping) and $\rep[1,\dots,1]=2^k-1$.
+
+\label[exist]
+\prop [(existence)]
+Every rational $r=m/n>1$ is a product of superparticular ratios, with distinct factors:
+$m/n=\prod_{i=n}^{m-1}(i+1)/i$. \status{proved}
+\endprop
+
+\sec[short] Shortest representations
+
+Let $\ell(r)$ be the least number of factors. For integers $N$ this is OEIS A277608 (J.~Myers,
+2016, from problem~5 of the UK Mathematical Olympiad for Girls 2016); requiring the partial
+products to be integers gives A117497, and the two first differ at
+$43=2^5\cdot\tfrac43\cdot\tfrac{129}{128}$. Every factor is at most~2, so
+$\ell(N)\ge\lceil\log_2N\rceil$; from $(2c+1)/c=2\,(1+1/(2c))$ one gets
+$\ell(N)\le\lfloor\log_2N\rfloor+s_2(N)-1$, where $s_2$ is the number of ones in binary.
+
+\label[popcount]
+\prop [(when the lower bound is attained)]
+$\ell(N)=\lceil\log_2N\rceil$ if and only if $s_2(N)\le2$, i.e.\ $N=2^i$ or $N=2^i+2^j$. \status{proved}
+\endprop
+
+\proof For $N=2^i$ all factors must be~2. Let $2^m<N<2^{m+1}$ with $m+1$ factors, $t$ of them with
+$a\ge2$ (each $\le3/2$). Then $2^m<N\le2^{m+1}(3/4)^t$ forces $t\le2$. If $t=1$, then
+$N=2^m(a+1)/a$ and $a\mid2^m$, so $N=2^m+2^{m-j}$. If $t=2$, then $(1+1/a)(1+1/b)>2$ with
+$2\le a\le b$ forces $a=b=2$ and $N=2^m+2^{m-3}$. Conversely $2^i+2^j=2^i(1+1/2^{i-j})$ has $i+1$
+factors.\endproof
+
+The excess $\ell(N)-\lceil\log_2N\rceil$ first takes the values $0,1,2,3,4,5$ at
+$N=2,7,23,59,479,7603$ (b-file of A277608, $N\le10^4$). Whether it is unbounded is open; a counting
+heuristic says yes. \status{conjecture}
+
+{\it Algorithm.} Search with $k=\lceil\log_2r\rceil$ factors, then $k+1$, and so on. With $k$
+factors left and remaining product $r$, the next element $a$ is at least the previous one and at
+least $1/(r-1)$, and at most the largest $a$ with $(1+1/a)^k\ge r$, which is checked in exact
+arithmetic; the last factor is $a=1/(r-1)$. This agrees with the b-file for $N\le1000$ in about a
+second. A first version took the upper bound in floating point and returned 12 instead of 11 for
+$569=2^9\cdot\tfrac{10}9\cdot\tfrac{5121}{5120}$.
+
+\sec[primes] Primes do not show in the shortest representations
+
+Jan's convention reads $\rep[a]=p$, so the product is $p+1$, and primality of $p$ is a statement
+about $N-1$: a different channel from the multiplicative structure of~$N$ that $\ell$ sees.
+Pre-registered test: within strata of equal bit length, $2$-adic valuation and $s_2$ of $N$,
+compare $\ell(N)$ for $N=p+1$ and for $N=c+1$, $c$ odd composite, $N\le10^4$, by permutation of the
+labels within strata ($T$ = sum over primes of $\ell$ minus its expectation).
+
+\medskip
+\centerline{\table{lrrr}{
+ strata & $T$ & null s.d. & $p$ \crli\noalign{\smallskip}
+ bit length, $v_2$, $s_2$ (pre-registered) & $-65.8$ & $15.3$ & $<0.0005$ \cr
+ \quad$+\,N\bmod3$ (post hoc) & $-18.3$ & $13.1$ & $0.17$ \cr
+ \quad$+\,N\bmod3$, $N\bmod5$ (post hoc) & $-12.2$ & $11.2$ & $0.30$ \cr
+}}
+\medskip
+
+\noindent The pre-registered hypothesis of no difference is \status{falsified}, but the whole
+difference sits in $N\bmod3$ and $N\bmod5$: for $p>3$ never $p+1\equiv1\pmod3$, so $3\mid p+1$ more
+often than $3\mid c+1$, and a factor~3 is cheap. Primality reaches $\ell(p+1)$ only as ``$p$ has no
+small prime factor''. Reading the product as $p$ itself, primality shows only through Euclid's
+lemma: $p$ divides $\prod(a_i+1)$, so some $a_j\equiv-1\pmod p$. Two further pre-registered
+statements: the factor carrying $p$ is the largest $a_j$ \status{falsified, 81 of the 302 primes
+below 2000; first $23=2^4\cdot\tfrac43\cdot\tfrac{23}{22}\cdot\tfrac{33}{32}$}; and
+$\ell(p)=\ell(p-1)+1$ fails for a positive share of primes \status{confirmed: $+1$ for 816, $0$
+for 383, $-1$ for 29 of the primes $3\le p<10^4$}.
+
+\sec[cheap] The representation of least sum is the Pratt tree
+
+Ordering the representations of $N$ by $\sum a_i$ instead of by length gives a different, and much
+more structured, choice. Let $f$ be the completely additive function with $f(p)=f(p-1)+p-1$ for
+primes: $f=0,1,3,2,6,4,10,3,6,7,17,\dots$ (not found in OEIS, also not without the first terms).
+
+\label[pratt]
+\prop [(least sum)]
+For every integer $N\ge2$:
+\begitems \style n
+* every list with $\prod(1+1/a_i)=N$ has $\sum a_i\ge f(N)$;
+* equality holds if and only if every $a_i+1$ is prime;
+* exactly one such list exists, $R(N)$: factor $N$, replace each prime $p$ by $p-1$, record $p-1$,
+  and continue with $p-1$. It satisfies $R(mn)=R(m)\cup R(n)$ and $R(p)=R(p-1)\cup\{p-1\}$.
+\enditems
+\status{proved}
+\endprop
+
+\proof (i) $f(m)\le2m-3$ for $m\ge2$: $f(2)=1$; for odd $p$, $f(p)=p+f((p-1)/2)\le2p-3$;
+$f(uv)\le2u+2v-6\le2uv-3$. (ii) For composite $n+1=uv$ with $u,v\ge2$,
+$f(n+1)\le2u+2v-6=n-((u-2)(v-2)+1)<n\le f(n)+n$, while $f(n+1)=f(n)+n$ for prime $n+1$ by
+definition. (iii) Hence $f(N)=\sum_i\bigl(f(a_i+1)-f(a_i)\bigr)\le\sum a_i$, with equality iff all
+$a_i+1$ are prime. (iv) If all factors have the form $p/(p-1)$, counting the prime $q$ gives
+$$
+  \mu(q)=v_q(N)+\sum_{p>q}\mu(p)\,v_q(p-1),
+$$
+since only primes $p>q$ can have $q\mid p-1$. The multiplicities $\mu$ are fixed from the largest
+prime down, and $R(N)$ satisfies them.\endproof
+
+$R(N)$ is the Pratt tree of $N$ with multiplicities, written as the multiset of $p-1$ over its
+nodes: the root primes are the prime factors of $N$, below each $p$ hang the prime factors
+of~$p-1$. Its length is A064097 (the completely additive function with $a(p)=1+a(p-1)$), its
+largest element is $P(N)-1$ with $P$ the largest prime factor, and its nesting depth is the
+height of the tree, the longest prime chain $p_1\mid p_2-1$, $p_2\mid p_3-1,\dots$ ending at a
+prime of $N$. K.~Ford, S.~Konyagin and F.~Luca, {\it Prime chains and Pratt trees} (GAFA~20, 2010,
+arXiv:0904.0473), show that this height is at least $c\log\log p$ and at most $(\log p)^{1-c'}$
+for almost all primes and model the tree by a branching random walk. Proposition~\ref[pratt]
+says that among all factorisations of $N$ into superparticular ratios the Pratt tree is the
+unique one of least cost $\sum(p-1)$; I have not checked whether this is in the literature.
+
+\rem [(shortest versus cheapest)]
+Least sum over all lengths and least sum among the shortest lists first differ at $N=33$:
+$\{1,1,1,1,1,32\}$ (length~6, sum~37) against $R(33)=\{1,1,1,1,2,4,10\}$ (length~7, sum~20).
+For the shortest-then-cheapest choice (Jan's {\tt MinRep}) the last element equals $N-1$ for 281
+values $N-1\le2000$; this needs $\ell(N)=\ell(N-1)+1$ (proved) and is not decided by that: among
+the 303 primes $N$, 220 end in $N-1$, 78 fail the length condition, 5 fail otherwise; and 61
+composite $N$ end in $N-1$ ($33,49,65,121,\dots$). For $R(N)$ the rule is clean: the last element
+is $P(N)-1$, so it equals $N-1$ exactly for prime~$N$. \status{numerical; proved for $R$}
+\endrem
+
+\sec[rat] Rationals
+
+Extend $f$ by $f(m/n)=f(m)-f(n)$. Step (iii) of the proof still gives $\sum a_i\ge f(r)$, with
+equality iff all $a_i+1$ are prime, but now such a list need not exist.
+
+\label[primeonly]
+\prop [(prime-only rationals)]
+For $m/n$ in lowest terms a list with all $a_i+1$ prime exists iff $R(n)\subseteq R(m)$ as
+multisets, and then it is $R(m)\setminus R(n)$ and the unique list of least sum. \status{proved}
+\endprop
+
+\proof The recursion of step (iv) is linear in the exponents $v_q$, so the forced multiplicities
+of $m/n$ are those of $m$ minus those of $n$.\endproof
+
+The smallest rational without such a list is $4/3$. In the Farey sequence of order~14 only 11 of
+the 64 fractions $q\in(0,1]$ have it. Outside this class the least sum is found by
+branch and bound with the bound $\max(f(\hbox{rest}),\,a\cdot k)$, $k$ the number of factors still needed, and
+it is {\it not} unique. \status{falsified, pre-registered as unique} An exhaustive list of all
+multisets of sum $\le45$ (540\,635 of them, grouped by product) gives 8113 products with ties,
+all generated by three primitive ones:
+
+\medskip
+\centerline{\table{lrl}{
+ product & sum & lists \crli\noalign{\smallskip}
+ $20/9$ & 10 & $\{1,9\}$, $\{3,3,4\}$ \cr
+ $112/81$ & 30 & $\{3,27\}$, $\{6,9,15\}$ \cr
+ $135/52$ & 31 & $\{1,4,26\}$, $\{2,2,13,14\}$ \cr
+}}
+\medskip
+
+\noindent ($20/9=2\cdot\tfrac{10}9=(\tfrac43)^2\cdot\tfrac54$.) In all 8113 the shortest list of least
+sum is unique, so (sum, length) decides \status{numerical, sum $\le45$}; for two factors this is
+a proof, since $a+b=c+d$ and equal products force $ab=cd$. Wolfram's {\tt Sort} compares lists by
+length before elements, so Jan's \code{SortBy[..., \{Total@\#, \#\}\&]} is already (sum, length,
+lexicographic).
+
+For $q=k/(k+1)$ the product is $(2k+1)/(k+1)$, so the natural comparison is with
+$R(2k+1)\setminus R(k+1)$, which applies only when $R(k+1)\subseteq R(2k+1)$; for $k\le2000$ that
+happens at $k=1,3,7,15,47,95,127,159,191,383,\dots$, always with $k+1$ of the form $2^a3^b5^c$. The
+structure visible in the table is Euclid's lemma again: for a prime numerator $p$ every list of
+least sum contains $p-1$ (173 rationals, post hoc), e.g.\ $k=11$:
+$\{3,4,10,22\}=\{22\}\cup\{3,4,10\}$, the list of $11/6$. \status{numerical}
+
+\sec[oplus] The operation $\op$ and a second basis of $\bbchar Q_{>0}$
+
+Since $\rep[A\cup B]=\rep[A]\op\rep[B]$, the union of the least-sum lists of $x$ and $y$ is a
+list for $x\op y$; for integers it is the least one ($R(mn)=R(m)\cup R(n)$), e.g.\
+$\rep\bigl(R(2^p+1)\cup R(2^q+1)\bigr)=2^p+2^q+2^{p+q}$. For rationals this holds when both $x+1$
+and $y+1$ are prime-only \status{proved}, and not in general: $\tfrac13\op\tfrac12=1$, the union
+$\{2,3\}$ has sum~5, but $R(2)=\{1\}$ \status{falsified; 134 of 324 pairs in Farey order~7}.
+
+\label[basis]
+\prop [(two bases)]
+Both $\{p/(p-1)\}$ and $\{(p+1)/p\}$, $p$ prime, are bases of the multiplicative group
+$\bbchar Q_{>0}$: every positive rational is $\prod_p(p/(p-1))^{e_p}$ with unique $e_p\in\bbchar Z$,
+and likewise for the second family. \status{proved}
+\endprop
+
+\proof $p=\bigl(p/(p-1)\bigr)\cdot(p-1)$ with $p-1$ a product of smaller primes, so the change
+from the prime basis is unitriangular. For $(p+1)/p$ with $p\ge5$ the largest prime is $p$, in the
+denominator; $3/2$ and $4/3$ span the $\{2,3\}$ part with exponent matrix of determinant~$-1$.\endproof
+
+In the first basis the exponents are the multiplicities of step (iv): $4/3=2\cdot(3/2)^{-1}$,
+$20/9=2^2(3/2)^{-2}(5/4)$; prime-only means all $e_p\ge0$, and $f=\sum e_p(p-1)$ is linear. In $\op$
+language: the seeds $1/(p-1)$ together with their $\op$-inverses $-1/p$ give every rational $q>-1$
+uniquely. In tuning theory the basis reads $2,\tfrac32,\tfrac54,\tfrac76,\tfrac{11}{10},\dots$
+(octave, fifth, major third, \dots), and $\tfrac43=2\cdot(\tfrac32)^{-1}$ is ``a fourth is an octave
+minus a fifth''.
+
+\label[noatoms]
+\prop [(no minimal generating set)]
+If a set $G$ of rationals $>1$ generates every rational $>1$ multiplicatively (every $q>0$ under
+$\op$), then $G\setminus\{g\}$ still does, for each $g\in G$. So no such $G$ is minimal, whatever
+the restriction on the denominators. \status{proved}
+\endprop
+
+\proof Write $g=st$ with $1<s,t<g$ rational. Both are products of elements of $G$, each smaller than
+$g$, so $g$ is generated by $G\setminus\{g\}$.\endproof
+
+With seeds $1/p$, $p$ prime, the generated monoid is free and the seeds are its unique minimal
+generating set, but it reaches an integer $N$ exactly when $N=2^a3^b$: $2=\tfrac32\cdot\tfrac43$ and
+$3=(\tfrac32)^2\cdot\tfrac43$, while the coordinate at the largest prime $P\ge5$ of $N$ is $-v_P(N)<0$ \status{proved; checked $N\le100$}. With seeds $1/(p-1)$ the
+monoid is free as well and contains every integer. Uniqueness of the generators and coverage of
+all rationals exclude each other; with inverses both families cover everything.
+
+\sec[signed] Negative $a$: a signed representation of every rational $q>-1$
+
+The $\op$-inverse of the seed $1/(p-1)$ is $-1/p$, i.e.\ the factor $(p-1)/p=1+1/(-p)$. Adding the
+inverses therefore means allowing negative $a$ in $\rep[a]$, with $a\ne0,-1$; the definition of
+$\rep$ needs no change.
+
+\label[signedrep]
+\prop [(signed representation)]
+Every rational $q>-1$ is $\rep[a]$ for exactly one multiset $a$ over $\{p-1\}\cup\{-p\}$, $p$ prime,
+that never contains both $p-1$ and $-p$: $p-1$ occurs $e_p$ times if $e_p>0$ and $-p$ occurs
+$|e_p|$ times if $e_p<0$, where $q+1=\prod_p(p/(p-1))^{e_p}$. The $e_p$ are computed from the top
+down as in step (iv) of Proposition~\ref[pratt], using the factorisations of numerator,
+denominator and every $p-1$ met on the way; no search. No rational $q\le-1$ is $\rep[a]$ for any
+list with $a\ne0,-1$. \status{proved}
+\endprop
+
+\proof Uniqueness and existence are Proposition~\ref[basis]. Every factor $(a+1)/a$ with
+$a\notin\{0,-1\}$ is positive, so $q+1>0$.\endproof
+
+For integers the signed list is $R(N)$ of Proposition~\ref[pratt]: nothing negative occurs. The
+coordinate vector is again a rational number, the {\it address}
+$$
+  T(q)=\prod_p p^{e_p},
+$$
+the coordinates read in the prime basis. $T$ is an automorphism of the group $\bbchar Q_{>0}$,
+unitriangular with respect to the primes, and maps the seed $p/(p-1)$ to~$p$; for an integer $N$,
+$T(N-1)$ is the product of the primes of the Pratt tree of $N$ with multiplicity.
+
+\medskip
+\centerline{\table{lll}{
+ $q$ & signed list & address $T(q)$ \crli\noalign{\smallskip}
+ $1/3$ & $\{-3,1\}$ & $2/3$ \cr
+ $-1/3$ & $\{-3\}$ & $1/3$ \cr
+ $-1/2$ & $\{-2\}$ & $1/2$ \cr
+ $11/9$ & $\{-3,-3,1,1,4\}$ & $20/9=2^2\cdot5/3^2$ \cr
+ $32$ & $\{1,1,1,1,2,4,10\}$ & $2640=2^4\cdot3\cdot5\cdot11$ \cr
+ $-1/1000$ & $\{-5,-5,-5,-2,-2,2,2,2,2,2,36\}$ & $8991/500=3^5\cdot37/(2^2\cdot5^3)$ \cr
+}}
+\medskip
+
+\noindent What changes against positive lists:
+\begitems
+* {\it One digit per prime is not enough.} $e_p$ is any integer ($4=2^2$ has $e_2=2$, $11/9$ has
+  $e_3=-2$); in the Farey sequence of order~20, 73\,\% of the $q$ have all $|e_p|\le1$.
+* {\it Partial products} are positive but not monotone, not even in absolute value or in
+  logarithm: factors above and below~1 mix.
+* {\it Least sum} plays no role: the signed list is unique, there is nothing to choose. It matters
+  only when all $a$ must be positive, as the price of doing without inverses.
+\enditems
+
+{\it Against numerator and denominator.} The classical description also has one signed exponent
+per prime, $v_p(r)\in\bbchar Z$ in lowest terms, and $T$ translates one into the other; the
+information is the same. The difference is in sparsity and cost:
+
+\medskip
+\centerline{\table{lrrrrr}{
+ set & \multispan2\hfil nonzero exponents\hfil & \multispan2\hfil $\sum|\hbox{exponent}|$\hfil & signed \cr
+     & classical & signed & classical & signed & sparser \crli\noalign{\smallskip}
+ Farey order 30 & 2.84 & 3.42 & 3.86 & 3.91 & 23\,\% \cr
+ random, numerator, denominator $\le10^6$ & 5.07 & 9.74 & 6.19 & 12.38 & 1\,\% \cr
+ integers $N\le10^4$ & 3.43 & 5.21 & 4.20 & 16.02 & 7\,\% \cr
+}}
+\medskip
+
+\noindent The signed coordinates carry the whole Pratt tree, so they are denser on average, and
+computing them needs the factorisation of every $p-1$ down the tree. Since $T$ is a bijection,
+sparsity is moved, not gained: the ``primes'' of the signed basis are the seeds. A quotient of two
+primes usually spreads out: for $p/q$ among the first 40 primes the signed coordinates number
+mostly 4 to~6, two only when one prime lies in the Pratt tree of the other ($23/47$ gives
+$e_2=e_{47}=-1$, as $47-1=2\cdot23$), one only for $3/2$ and $2/3$. Conversely
+$435/434=(3\cdot5\cdot29)/(2\cdot7\cdot31)$, six primes classically, is two seeds,
+$\tfrac{29}{28}\cdot\tfrac{30}{31}$. Products of superparticular ratios are sparse in the signed
+basis, products of primes in the classical one. \status{numerical}
+
+\sec[sqrt] The $\op$-square root and Chebyshev denominators
+
+Merging a list with itself gives $x\op x=x(x+2)=(1+x)^2-1$: in coordinates $e\mapsto2e$. So the
+$\op$-squares are exactly the $q$ with $q+1$ a square, and the Pell equation $x^2-Dy^2=1$ reads
+$Dy^2=(x-1)\op(x-1)$. That is a restatement and gives nothing about Pell. The other direction does:
+the $\op$-square root is an infinite product.
+
+\label[sqrtprod]
+\prop [($\op$-square root)]
+For real $x>1$ put $q_0=x$ and $q_{k+1}=2q_k^2-1$, i.e.\ $q_k=T_{2^k}(x)$. Then
+$$
+  \sqrt{x+1\over x-1}=\prod_{k\ge0}\Bigl(1+{1\over q_k}\Bigr),\qquad
+  P_K<\sqrt{x+1\over x-1}<P_K\,{q_K+1\over q_K-1},
+$$
+where $P_K$ is the product of the first $K$ factors. For integer $x$ this is Cantor's canonical
+product, since $q_{k+1}\ge q_k^2$. If $x^2-Dy^2=1$, then
+$\sqrt D=\bigl((x-1)/y\bigr)\prod_k\bigl(1+1/T_{2^k}(x)\bigr)$. \status{proved}
+\endprop
+
+\proof $s_k=(q_k+1)/(q_k-1)$ satisfies $(1+1/q_k)^2s_{k+1}=(q_k+1)^2/q_k^2\cdot q_k^2/(q_k^2-1)=s_k$, so
+$\sqrt{s_0}=P_K\sqrt{s_K}$ with $1<\sqrt{s_K}<s_K$ and $s_K\to1$. For Pell,
+$((x-1)/y)^2(x+1)/(x-1)=(x^2-1)/y^2=D$.\endproof
+
+In $\op$ language, with $n=x-1$: the $\op$-square root of $2/n$ is $1/q_0\op1/q_1\op1/q_2\op\cdots$
+with $q_k=T_{2^k}(n+1)$, and Jan's doubling sits in the recursion: $q_{k+1}-1=2\bigl((q_k-1)\op(q_k-1)\bigr)$.
+With Pell the denominators $T_{2^k}(x)$ are the $x$-coordinates of $(x+y\sqrt D)^{2^k}$.
+
+{\it The egypt square roots.} The series of {\tt egypt/doc/sqrt.pdf},
+$a(n,0)=n$, $a(n,1)=n/(n+1)$, $a(n,i+1)=a(n,i)^2/\bigl(a(n,i-1)(a(n,i)+1)\bigr)$, passes exactly through
+these products: $\tfrac1n\sum_{i\le2^K-1}a(n,i)=P_K$ for $x=n+1$ \status{numerical, $n\le6$, $K\le5$}. In
+substance this is not new: it follows from the paclet's collapse identity
+$E_k=(T_{k+1}(x)-1)/(y\,U_k(x))$ of {\tt EgyptSqrt} and the classical $U_{2^K-1}=2^K\prod_{j<K}T_{2^j}$.
+New is the reading: the limit that the paclet describes by the continued fraction
+$[1;x-1,2,x-1,2,\dots]$ is a $\op$-square root, and its Cantor expansion has Chebyshev denominators.
+
+{\it Convergence.} After $K$ factors about $2^K\log_{10}(x+\sqrt{x^2-1})$ digits are correct:
+
+\medskip
+\centerline{\table{lrrrrrr}{
+ & $K=1$ & 2 & 3 & 4 & 5 & 6 \crli\noalign{\smallskip}
+ $D=2$, $x=3$ & 1.1 & 2.6 & 5.7 & 11.8 & 24.0 & 48.5 \cr
+ $D=13$, $x=649$ & 5.4 & 11.6 & 24.0 & 49.0 & 98.8 & 198.4 \cr
+ $D=13$, no Pell, $x=7/6$ & $-0.2$ & 0.2 & 1.1 & 3.1 & 7.1 & 15.0 \cr
+}}
+\medskip
+
+\noindent Proposition~\ref[sqrtprod] needs no Pell solution: $x=(D+1)/(D-1)$ works for every $D$, but
+the $q_k$ are then rational and the factors no longer superparticular, and the start is poor
+($x+\sqrt{x^2-1}\approx1+2/\sqrt D$). Pell does not change the rate, it is a head start of a fixed
+number of doublings. Nor is the rate new: $((x-1)/y)P_K=(x_N-1)/y_N$, while $K$ Newton steps
+$t\mapsto(t+D/t)/2$ from $x/y$ give $x_N/y_N$, $N=2^K$ \status{checked $D=2,3,5,7,13,61$, $K\le5$};
+the algebra is $x_{2m}/y_{2m}=(x_m/y_m+Dy_m/x_m)/2$. The Cantor product and Newton are the two sides of
+the same Pell power. The basis of Section~\ref[oplus] plays no part in the computation: $x\op y$ is
+cheaper in plain arithmetic than via coordinates, which cost the factorisation of a Pratt tree.
+
+\sec[context] Context
+
+\begitems
+* {\it Cantor's products.} With the condition $a_{k+1}\ge a_k^2$ every real number $>1$ is a unique
+  infinite product $\prod(1+1/a_k)$, rational iff eventually $a_{k+1}=a_k^2$, since
+  $\prod_j(1+x^{2^j})=1/(1-x)$ (Cantor 1869). A.~and J.~Knopfmacher built $\bbchar R$ on it (1987);
+  see I.~Weiss, {\it The real numbers -- a survey of constructions} (arXiv:1506.03467, \S2.13).
+  The greedy condition is a digit-by-digit choice and works for all reals; the least-length and
+  least-sum choices of these notes are global and finite, and exist only for rationals.
+* {\it Superparticular ratios.} The fourth $4/3$ is a product of three superparticular ratios in
+  26 ways, among them $\tfrac98\cdot\tfrac{10}9\cdot\tfrac{16}{15}$, $\tfrac{10}9\cdot\tfrac{11}{10}\cdot\tfrac{12}{11}$
+  and $\tfrac54\cdot\tfrac{36}{35}\cdot\tfrac{28}{27}$, the tetrachords of Ptolemy and Archytas
+  (attribution from memory).
+* {\it Egyptian fractions.} $\rep[a]$ is the $\op$-analogue of $\sum1/a_i$: least number of terms
+  is A277608, least sum of denominators is the Pratt tree.
+\enditems
+
+\sec Verification
+
+Scripts in \code{scripts/} (Wolfram Language and Python with sympy), outputs in \code{data/}:
+\code{MinimalRep.wl} holds {\tt MinimalRep}, {\tt MinimalProductRep}, {\tt MinSumRep},
+{\tt MinSumProductRep} and the rational search; 00 checks against the A277608 b-file;
+01 the prime tests; 02--03 least sum by brute force for $N\le40$ against $R(N)$ (lemma and product
+for $N\le3000$); 04 the last element of {\tt MinRep}; 05 {\tt MinSumRep} ($q\le5000$, last element
+$P(q+1)-1$); 06 rationals, cross-checked with an independent Python search; 07 and 09 the ties;
+08 the family $k/(k+1)$; 10 prime numerators; 11 Farey orders 10--14; 12--13 $\op$, unions and
+bases; 14 the seeds $1/p$; \code{SignedRep.wl} holds {\tt SignedCoords}, {\tt SignedRep},
+{\tt SignedAddress}, {\tt FromSignedAddress}, checked in 18 (round trips on 3000 random rationals
+each way, equality with {\tt MinSumRep} for integers $\le2000$, the sparsity table); 19 both
+directions of sparsity; 20 Proposition~\ref[sqrtprod] and the egypt series; 21 convergence and the
+comparison with Newton.
+
+\bye

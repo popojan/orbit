@@ -1,0 +1,2 @@
+A* vs first defect solver (which matched the exact search): 455 rationals, disagreements 0
+median ms: A* 1.37, first 0.03; max ms: A* 119, first 1166

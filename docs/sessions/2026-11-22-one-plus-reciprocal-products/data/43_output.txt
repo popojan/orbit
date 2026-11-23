@@ -1,0 +1,6 @@
+28/3 = 4/3 * 7: {3} u {1, 1, 2, 6} (sum 13) vs {1, 1, 1, 6} (sum 9)
+all pairs: 153 pairs, law holds in 119; first failure: {6/5, 5/4}
+U1 gcd-free: 82 pairs, law holds in 78; first failure: {7/5, 11/6}
+U2 no coordinate cancellation: 120 pairs, law holds in 116; first failure: {3/2, 8/5}
+U3 one side prime-only, disjoint from the other's negative support: 106 pairs, law holds in 103; first failure: {3/2, 8/5}
+both prime-only: 45 pairs, law holds in 45; first failure: None

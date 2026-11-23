@@ -1,0 +1,35 @@
+r = 4  (0.2 ms)
+   exact: {1}  check: True
+r = 9/4  (1.1 ms)
+   exact: {2}  check: True
+r = 100/49  (0.2 ms)
+   exact: {-7, -3, 1, 4}  check: True
+r = 2  (0.30000000000000004 ms)
+   Pell D0 = 2, x = 3; prefactor 1 = list {}; Cantor factors (7): Short[{3, 17, 577, 665857, 886731088897, 1572584048032918633353217, 4946041176255201878775086487573351061418968498177}, 2]
+
+                                                                                      6994758511515882344041703704141125838875928425216
+N::meprec: Internal precision limit $MaxExtraPrecision = 50. reached while evaluating ------------------------------------------------- - Sqrt[2].
+                                                                                      4946041176255201878775086487573351061418968498177
+
+                                                                                          6994758511515882344041703704141125838875928425216
+N::meprec: Internal precision limit $MaxExtraPrecision = 50. reached while evaluating Abs[------------------------------------------------- - Sqrt[2]].
+                                                                                          4946041176255201878775086487573351061418968498177
+   digits of SuperparticularProduct[list] vs Sqrt[r]: 97.5
+r = 7  (0.5 ms)
+   Pell D0 = 7, x = 8; prefactor 7/3 = list {1, 6}; Cantor factors (6): Short[{8, 127, 32257, 2081028097, 8661355881006882817, 150038171394905030432003281854339710977}, 2]
+
+                                                                                      396963688677803737074147128650904660736
+N::meprec: Internal precision limit $MaxExtraPrecision = 50. reached while evaluating --------------------------------------- - Sqrt[7].
+                                                                                      150038171394905030432003281854339710977
+
+General::stop: Further output of N::meprec will be suppressed during this calculation.
+   digits of SuperparticularProduct[list] vs Sqrt[r]: 76.2
+r = 5/3  (0.4 ms)
+   Pell D0 = 15, x = 4; prefactor 1 = list {}; Cantor factors (6): Short[{4, 31, 1921, 7380481, 108942999582721, 23737154316161495960243527681}, 2]
+   digits of SuperparticularProduct[list] vs Sqrt[r]: 56.900000000000006
+r = 10/7  (0.5 ms)
+   Pell D0 = 70, x = 251; prefactor 25/21 = list {-7, -3, -3, 1, 4, 4}; Cantor factors (5): Short[{251, 126001, 31752504001, 2016443020667042016001, 8132084911193649669737669154301356680064001}, 2]
+   digits of SuperparticularProduct[list] vs Sqrt[r]: 86.
+r = 61  (0.8 ms)
+   Pell D0 = 61, x = 1766319049; prefactor 29718/3805 = list {-761, -19, -5, -5, 1, 2, 2, 2, 2, 6, 12, 126}; Cantor factors (3): Short[{1766319049, 6239765965720528801, 77869358613928486808166555366140995201}, 2]
+   digits of SuperparticularProduct[list] vs Sqrt[r]: 75.2

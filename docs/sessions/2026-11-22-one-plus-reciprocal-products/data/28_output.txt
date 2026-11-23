@@ -1,0 +1,6 @@
+squarefree D <= 1000: 607; K1 agreement (lock-in index n or 0): 607/607
+   disagreements: {}
+   lock-in at n=1,2,3, none: <|1 -> 109, 0 -> 497, 2 -> 1|>
+K2 non-locked: the finite expansion of T_1 overshoots sqrt(x1) (early exit) in 497 of 497; the others have log10(b_m^2/x1) in {Infinity, -Infinity}
+   locked (n=1): log10(b_m^2/x1) range {-4.290079152101264, 0.}
+   length of the finite expansion of T_1: median locked 5, non-locked 8

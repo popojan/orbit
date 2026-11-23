@@ -1,0 +1,4 @@
+p/q = 1  x = 7/6  digits/factor rate log10(x+sqrt(x^2-1)) = 0.2473819976381500907`4.  k=15: digits 8105, den digits 11871, lo^2<13<hi^2 True
+p/q = 3  x = 11/2  digits/factor rate log10(x+sqrt(x^2-1)) = 1.0377581448975348458`4.  k=15: digits 34004, den digits 17003, lo^2<13<hi^2 True
+p/q = 7/2  x = 101/3  digits/factor rate log10(x+sqrt(x^2-1)) = 1.8281342921569196007`4.  k=15: digits 59903, den digits 37770, lo^2<13<hi^2 True
+p/q = 18/5  x = 649  digits/factor rate log10(x+sqrt(x^2-1)) = 3.1132744346926045372`4.  k=15: digits 102015, den digits 51008, lo^2<13<hi^2 True
