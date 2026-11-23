@@ -194,6 +194,25 @@ VerificationTest[{SuperparticularRepresentation[64/63, Method -> "MinimalSum", "
     SuperparticularRepresentation[128/117, Method -> "MinimalSum", "Solver" -> "ILP"]},
   {{63}, {15, 39}}, TestID -> "MinSum-ILP-pool-grows-when-infeasible"]
 
+(* "Chain": shortest path N t -> M t over integers with steps c -> c + c/a, a | c, cost a (session §35) *)
+VerificationTest[
+  AllTrue[ilpSample, SuperparticularRepresentation[#, Method -> "MinimalSum", "Solver" -> "Chain"] ===
+    SuperparticularRepresentation[#, Method -> "MinimalSum", "Solver" -> "Search"] &],
+  True, TestID -> "MinSum-Chain-equals-Search"]
+
+VerificationTest[
+  SuperparticularRepresentation[#, Method -> "MinimalSum", "Solver" -> "Chain"] & /@ {83/23, 25/22, 25/21, 28/25, 29/25, 20/9},
+  {{1, 3, 4, 23, 40, 82}, {11, 24}, {9, 14}, {15, 20}, {15, 20, 28}, {1, 9}},
+  TestID -> "MinSum-Chain-known-values-and-expansion"]
+
+VerificationTest[SuperparticularRepresentation[25/21, Method -> "MinimalSum", "Solver" -> "Chain", "Expansion" -> 1], {7, 24},
+  TestID -> "MinSum-Chain-expansion-1-is-not-enough"]
+
+VerificationTest[
+  TimeConstrained[{SuperparticularRepresentation[1001/997, Method -> "MinimalSum", "Solver" -> "Chain"],
+    Total@SuperparticularRepresentation[10007/9973, Method -> "MinimalSum", "Solver" -> "Chain"]}, 60, $Aborted],
+  {{285, 1994}, 31395}, TestID -> "MinSum-Chain-hard-cases-fast"]
+
 VerificationTest[SuperparticularRepresentation[20/9, Method -> "MinimalSum", "Solver" -> "Foo"], $Failed,
   {SuperparticularRepresentation::solver}, TestID -> "MinSum-solver-invalid"]
 

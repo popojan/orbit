@@ -47,6 +47,9 @@ If all coordinates are >= 0 the same closed form applies; otherwise an exact bra
   integer program only. \"CandidateBound\" -> 2^17: largest factor a the integer program considers; the pool
   grows by ranges [2^k, 2^(k+1)) and stops when the least defect of the next range exceeds the defect found
   (empirical rule). Example: 1001/997 -> {285, 1994} in about a second.
+  \"Solver\" -> \"Chain\": shortest path over integers N t -> M t with steps c -> c + c/a (a | c, cost a), for
+  t = 1..\"Expansion\" (default 12); much faster than the integer program (10007/9973 in milliseconds), exact
+  only if some optimal list needs no larger expansion (t <= 3 in every case tested; no bound is proved).
 Method -> \"Shortest\": r >= 1, all a >= 1, Length[a] least (OEIS A277608 for integers), ties broken by
 the least sum.
 Ties are broken by length, then lexicographically (Wolfram's Sort order); \"All\" -> True returns every
@@ -54,7 +57,7 @@ optimal list in that order.";
 
 SuperparticularRepresentation::lt1 = "Method `1` needs r >= 1 (all factors > 1); use Method -> \"Signed\" for r < 1.";
 SuperparticularRepresentation::meth = "Unknown Method `1`; use \"Signed\", \"MinimalSum\" or \"Shortest\".";
-SuperparticularRepresentation::solver = "Unknown Solver `1`; use Automatic, \"Search\" or \"ILP\".";
+SuperparticularRepresentation::solver = "Unknown Solver `1`; use Automatic, \"Search\", \"ILP\" or \"Chain\".";
 SuperparticularRepresentation::ilp = "The integer linear program found no representation of `1` with candidates below \"CandidateBound\".";
 
 CantorProductExpansion::usage =
@@ -227,26 +230,62 @@ minSumILP[r_, kmax_] := Module[{e = SuperparticularCoordinates[r], base, cap, ne
   best = ilpList[e, pool, sol[[2]]];
   If[SuperparticularProduct[best] == r, best, $Failed]]
 
-minSumLists[r_, solver_, all_, kmax_] := Module[{e = SuperparticularCoordinates[r], res},
+(* ---------- least sum as a shortest path over integers (session README section 35) ----------
+   A list a_1..a_k for M/N is a chain N t = c_0 -> c_1 -> ... -> c_k = M t with c_(i+1) = c_i + c_i/a_i, a_i | c_i, and
+   every such chain is a list. Dijkstra from N t to M t, cost a = c/g for the step c -> c + g (g | c), ties broken by
+   length; the best over t = 1..tmax is returned (sum, length, lexicographic). Exact for t up to the expansion of an
+   optimal list; no bound on that is known (t <= 3 in all cases tested). *)
+
+chainPath[n_, m_, t_, cap_] := Module[{s = n t, goal = m t, pq = CreateDataStructure["PriorityQueue"], dist = <||>, prev = <||>,
+    item, cost, len, c, nn, a, nd, nl, path, x},
+  dist[s] = {0, 0}; pq["Push", {0, 0, s}];
+  While[! pq["EmptyQ"],
+    item = pq["Pop"]; {cost, len, c} = {-item[[1]], -item[[2]], item[[3]]};
+    If[c == goal,
+      path = {}; x = c;
+      While[x != s, AppendTo[path, prev[x][[1]]]; x = prev[x][[2]]];
+      Return[{cost, Sort[path]}, Module]];
+    If[{cost, len} =!= dist[c] || cost > cap, Continue[]];
+    Do[nn = c + g;
+      If[nn > goal, Break[]];
+      a = c/g; nd = cost + a; nl = len + 1;
+      If[nd <= cap && (! KeyExistsQ[dist, nn] || OrderedQ[{{nd, nl}, dist[nn]}] && {nd, nl} =!= dist[nn]),
+        dist[nn] = {nd, nl}; prev[nn] = {a, c}; pq["Push", {-nd, -nl, nn}]],
+      {g, Divisors[c]}]];
+  $Failed]
+
+chainMinSum[r_, tmax_] := Module[{n = Denominator[r], m = Numerator[r], best = $Failed, cap, res},
+  (* the telescoping chain n -> n+1 -> ... -> m is a valid list: an initial cap *)
+  cap = (n + m - 1) (m - n)/2;
+  Do[res = chainPath[n, m, t, cap];
+    If[res =!= $Failed &&
+        (best === $Failed || res[[1]] < Total[best] ||
+         (res[[1]] == Total[best] && (Length[res[[2]]] < Length[best] || (Length[res[[2]]] == Length[best] && OrderedQ[{res[[2]], best}])))),
+      best = res[[2]]; cap = res[[1]]],
+    {t, 1, tmax}];
+  If[best =!= $Failed && SuperparticularProduct[best] == r, best, $Failed]]
+
+minSumLists[r_, solver_, all_, kmax_, tmax_] := Module[{e = SuperparticularCoordinates[r], res},
   Which[
     AllTrue[Values[e], NonNegative], {seedList[e]},
     all || solver === "Search", minSumSearch[r],
+    solver === "Chain", With[{l = chainMinSum[r, tmax]}, If[l === $Failed, $Failed, {l}]],
     solver === "ILP", With[{l = minSumILP[r, kmax]}, If[l === $Failed, $Failed, {l}]],
     True,
       res = Catch[minSumSearch[r, 20000], "budget"];
       If[res === $Aborted, With[{l = minSumILP[r, kmax]}, If[l === $Failed, $Failed, {l}]], res]]]
 
-Options[SuperparticularRepresentation] = {Method -> "Signed", "All" -> False, "Solver" -> Automatic, "CandidateBound" -> 2^17};
+Options[SuperparticularRepresentation] = {Method -> "Signed", "All" -> False, "Solver" -> Automatic, "CandidateBound" -> 2^17, "Expansion" -> 12};
 
 SuperparticularRepresentation[r_?posRationalQ, OptionsPattern[]] := Module[{m = OptionValue[Method],
     sv = OptionValue["Solver"], kmax = Floor@Log2[Max[2, OptionValue["CandidateBound"]]] - 1, lists},
   Which[
     m === "Signed", lists = {seedList@SuperparticularCoordinates[r]},
     ! MemberQ[{"MinimalSum", "Shortest"}, m], Message[SuperparticularRepresentation::meth, m]; Return[$Failed],
-    ! MemberQ[{Automatic, "Search", "ILP"}, sv], Message[SuperparticularRepresentation::solver, sv]; Return[$Failed],
+    ! MemberQ[{Automatic, "Search", "ILP", "Chain"}, sv], Message[SuperparticularRepresentation::solver, sv]; Return[$Failed],
     r < 1, Message[SuperparticularRepresentation::lt1, m]; Return[$Failed],
     r == 1, lists = {{}},
-    m === "MinimalSum", lists = minSumLists[r, sv, TrueQ@OptionValue["All"], kmax],
+    m === "MinimalSum", lists = minSumLists[r, sv, TrueQ@OptionValue["All"], kmax, OptionValue["Expansion"]],
     m === "Shortest", lists = shortestLists[r]];
   If[lists === $Failed, Message[SuperparticularRepresentation::ilp, r]; Return[$Failed]];
   If[TrueQ@OptionValue["All"], lists, First[lists]]]
