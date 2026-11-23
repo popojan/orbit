@@ -41,10 +41,9 @@ Method -> \"MinimalSum\": r >= 1, all a >= 1, Total[a] least. For integers this 
 (factor, replace each prime p by p-1, continue with p-1): unique, every a+1 prime, length A064097.
 If all coordinates are >= 0 the same closed form applies; otherwise an exact branch and bound is used
 (Total[a] >= f(r) = Sum[(p-1) e_p]), and ties can occur (20/9: {1,9} and {3,3,4}).
-  \"Solver\" -> Automatic (default): branch and bound with a budget of 20000 nodes, then an integer linear
-  program (LinearOptimization over the integers: least defect, then least length; one optimum, ties broken
-  by length). \"Solver\" -> \"Search\": branch and bound only (exact, all ties). \"Solver\" -> \"ILP\": the
-  integer program only. \"CandidateBound\" -> 2^17: largest factor a the integer program considers; the pool
+  \"Solver\" -> Automatic (default) = \"Hybrid\" (below). \"Solver\" -> \"Search\": branch and bound only (exact,
+  all ties). \"Solver\" -> \"ILP\": an integer linear program (LinearOptimization over the integers: least defect,
+  then least length; one optimum, ties broken by length). \"CandidateBound\" -> 2^17: largest factor a the integer program considers; the pool
   grows by ranges [2^k, 2^(k+1)) and stops when the least defect of the next range exceeds the defect found
   (empirical rule). Example: 1001/997 -> {285, 1994} in about a second.
   \"Solver\" -> \"Chain\": shortest path over integers N t -> M t with steps c -> c + c/a (a | c, cost a), for
@@ -297,9 +296,7 @@ minSumLists[r_, solver_, all_, kmax_, tmax_] := Module[{e = SuperparticularCoord
     solver === "Chain", With[{l = chainMinSum[r, tmax]}, If[l === $Failed, $Failed, {l}]],
     solver === "Hybrid", With[{l = hybridMinSum[r, kmax]}, If[l === $Failed, $Failed, {l}]],
     solver === "ILP", With[{l = minSumILP[r, kmax]}, If[l === $Failed, $Failed, {l}]],
-    True,
-      res = Catch[minSumSearch[r, 20000], "budget"];
-      If[res === $Aborted, With[{l = minSumILP[r, kmax]}, If[l === $Failed, $Failed, {l}]], res]]]
+    True, With[{l = hybridMinSum[r, kmax]}, If[l === $Failed, $Failed, {l}]]]]
 
 Options[SuperparticularRepresentation] = {Method -> "Signed", "All" -> False, "Solver" -> Automatic, "CandidateBound" -> 2^17, "Expansion" -> 12};
 

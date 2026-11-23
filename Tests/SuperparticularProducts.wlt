@@ -227,6 +227,11 @@ VerificationTest[
   TimeConstrained[Total@SuperparticularRepresentation[10007/9973, Method -> "MinimalSum", "Solver" -> "Hybrid"], 30, $Aborted],
   31395, TestID -> "MinSum-Hybrid-hard-case"]
 
+VerificationTest[
+  AllTrue[Join[ilpSample, {25/21, 28/25, 29/25, 1001/997}], SuperparticularRepresentation[#, Method -> "MinimalSum"] ===
+    SuperparticularRepresentation[#, Method -> "MinimalSum", "Solver" -> "Hybrid"] &],
+  True, TestID -> "MinSum-Automatic-is-Hybrid"]
+
 VerificationTest[SuperparticularRepresentation[20/9, Method -> "MinimalSum", "Solver" -> "Foo"], $Failed,
   {SuperparticularRepresentation::solver}, TestID -> "MinSum-solver-invalid"]
 
