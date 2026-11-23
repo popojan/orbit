@@ -234,30 +234,39 @@ minSumILP[r_, kmax_] := Module[{e = SuperparticularCoordinates[r], base, cap, ne
    A list a_1..a_k for M/N is a chain N t = c_0 -> c_1 -> ... -> c_k = M t with c_(i+1) = c_i + c_i/a_i, a_i | c_i, and
    every such chain is a list. Dijkstra from N t to M t, cost a = c/g for the step c -> c + g (g | c), ties broken by
    length; the best over t = 1..tmax is returned (sum, length, lexicographic). Exact for t up to the expansion of an
-   optimal list; no bound on that is known (t <= 3 in all cases tested). *)
+   optimal list; no bound on that is known (t <= 3 in all cases tested). The search is A* (below). *)
 
-chainPath[n_, m_, t_, cap_] := Module[{s = n t, goal = m t, pq = CreateDataStructure["PriorityQueue"], dist = <||>, prev = <||>,
-    item, cost, len, c, nn, a, nd, nl, path, x},
-  dist[s] = {0, 0}; pq["Push", {0, 0, s}];
+(* A* with the admissible heuristic h(c) = max(f+(Mt/c), Ceiling[1/(Mt/c - 1)]): every list for x has sum >= f+(x) =
+   Sum (q-1) Max[e_q(x), 0] (session section 37), and every factor of it is at most x. eInt memoises integer coordinates
+   within one call. *)
+chainPath[n_, m_, t_, cap_, eInt_] := Module[{s = n t, goal = m t, pq = CreateDataStructure["PriorityQueue"], dist = <||>,
+    prev = <||>, item, cost, len, c, nn, a, nd, nl, path, x, h, eg},
+  eg = eInt[goal];
+  h[y_] := h[y] = If[y == goal, 0, Max[Ceiling[1/(goal/y - 1)],
+    Total[(#1 - 1) Max[Lookup[eg, #1, 0] - Lookup[eInt[y], #1, 0], 0] & /@ Keys[eg]]]];
+  dist[s] = {0, 0}; pq["Push", {-h[s], 0, 0, s}];
   While[! pq["EmptyQ"],
-    item = pq["Pop"]; {cost, len, c} = {-item[[1]], -item[[2]], item[[3]]};
+    item = pq["Pop"]; {cost, len, c} = {-item[[3]], -item[[2]], item[[4]]};
+    If[{cost, len} =!= dist[c], Continue[]];
     If[c == goal,
       path = {}; x = c;
       While[x != s, AppendTo[path, prev[x][[1]]]; x = prev[x][[2]]];
       Return[{cost, Sort[path]}, Module]];
-    If[{cost, len} =!= dist[c] || cost > cap, Continue[]];
+    If[cost + h[c] > cap, Continue[]];
     Do[nn = c + g;
       If[nn > goal, Break[]];
       a = c/g; nd = cost + a; nl = len + 1;
-      If[nd <= cap && (! KeyExistsQ[dist, nn] || OrderedQ[{{nd, nl}, dist[nn]}] && {nd, nl} =!= dist[nn]),
-        dist[nn] = {nd, nl}; prev[nn] = {a, c}; pq["Push", {-nd, -nl, nn}]],
+      If[nd + If[nn == goal, 0, Ceiling[1/(goal/nn - 1)]] <= cap && nd + h[nn] <= cap &&
+          (! KeyExistsQ[dist, nn] || OrderedQ[{{nd, nl}, dist[nn]}] && {nd, nl} =!= dist[nn]),
+        dist[nn] = {nd, nl}; prev[nn] = {a, c}; pq["Push", {-(nd + h[nn]), -nl, -nd, nn}]],
       {g, Divisors[c]}]];
   $Failed]
 
-chainMinSum[r_, tmax_] := Module[{n = Denominator[r], m = Numerator[r], best = $Failed, cap, res},
+chainMinSum[r_, tmax_] := Module[{n = Denominator[r], m = Numerator[r], best = $Failed, cap, res, eInt},
+  eInt[c_] := eInt[c] = SuperparticularCoordinates[c];
   (* the telescoping chain n -> n+1 -> ... -> m is a valid list: an initial cap *)
   cap = (n + m - 1) (m - n)/2;
-  Do[res = chainPath[n, m, t, cap];
+  Do[res = chainPath[n, m, t, cap, eInt];
     If[res =!= $Failed &&
         (best === $Failed || res[[1]] < Total[best] ||
          (res[[1]] == Total[best] && (Length[res[[2]]] < Length[best] || (Length[res[[2]]] == Length[best] && OrderedQ[{res[[2]], best}])))),
