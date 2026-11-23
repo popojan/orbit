@@ -1,0 +1,283 @@
+BeginTestSection["SuperparticularProducts"]
+
+(* Products of superparticular ratios (a+1)/a; session docs/sessions/2026-11-22-one-plus-reciprocal-products *)
+
+(* OEIS A277608: least number of factors (k+1)/k with product n, n = 1..100 *)
+a277608 = {0, 1, 2, 2, 3, 3, 4, 3, 4, 4, 5, 4, 5, 5, 5, 4, 5, 5, 6, 5, 6, 6, 7, 5, 6, 6, 6, 6, 7, 6,
+  7, 5, 6, 6, 7, 6, 7, 7, 7, 6, 7, 7, 7, 7, 7, 8, 8, 6, 7, 7, 7, 7, 8, 7, 8, 7, 8, 8, 9, 7, 8, 8, 8, 6,
+  7, 7, 8, 7, 8, 8, 9, 7, 8, 8, 8, 8, 8, 8, 9, 7, 8, 8, 9, 8, 8, 8, 9, 8, 9, 8, 9, 9, 9, 9, 9, 7, 8, 8,
+  8, 8};
+
+(* OEIS A064097, independently: completely additive, a(p) = 1 + a(p-1) *)
+a064097[1] = 0;
+a064097[n_] := a064097[n] = Total[If[#1 == n, 1 + a064097[n - 1], #2 a064097[#1]] & @@@ FactorInteger[n]];
+
+(* f: completely additive, f(p) = f(p-1) + p - 1 *)
+fMin[1] = 0;
+fMin[n_] := fMin[n] = Total[If[#1 == n, fMin[n - 1] + n - 1, #2 fMin[#1]] & @@@ FactorInteger[n]];
+
+(* exact bracket check: lo^2 < d < hi^2 (IntervalMemberQ with Sqrt runs out of extra precision) *)
+bracketsSqrt[iv_Interval, d_] := Min[iv] > 0 && Min[iv]^2 < d < Max[iv]^2;
+
+(* all nondecreasing lists with sum <= s and product r *)
+bruteLists[r_, s_] := Module[{out = {}, go},
+  go[rr_, amin_, rem_, pre_] := (If[rr == 1, AppendTo[out, pre]];
+    Do[If[rr (a/(a + 1)) >= 1, go[rr a/(a + 1), a, rem - a, Append[pre, a]]], {a, amin, rem}]);
+  go[r, 1, s, {}]; out];
+
+SeedRandom[20261123];
+randomRationals = Table[RandomInteger[{1, 10^5}]/RandomInteger[{1, 10^5}], 300];
+pellPairs = {{3, 2}, {2, 1}, {9, 4}, {8, 3}, {649, 180}};  (* D = 2, 3, 5, 7, 13 *)
+
+(* ============================================ *)
+(* SuperparticularProduct                       *)
+(* ============================================ *)
+
+VerificationTest[SuperparticularProduct[Range[10]], 11, TestID -> "Product-telescoping"]
+
+VerificationTest[SuperparticularProduct[ConstantArray[1, 7]], 2^7, TestID -> "Product-all-ones"]
+
+VerificationTest[SuperparticularProduct[{-3, 1}], 4/3, TestID -> "Product-negative-a"]
+
+VerificationTest[SuperparticularProduct[{}], 1, TestID -> "Product-empty"]
+
+VerificationTest[Head@SuperparticularProduct[{0, 2}], SuperparticularProduct, TestID -> "Product-rejects-zero"]
+
+VerificationTest[Head@SuperparticularProduct[{-1}], SuperparticularProduct, TestID -> "Product-rejects-minus-one"]
+
+(* ============================================ *)
+(* Coordinates in the basis p/(p-1)             *)
+(* ============================================ *)
+
+VerificationTest[SuperparticularCoordinates[4/3], <|2 -> 1, 3 -> -1|>, TestID -> "Coords-4/3"]
+
+VerificationTest[SuperparticularCoordinates[20/9], <|2 -> 2, 3 -> -2, 5 -> 1|>, TestID -> "Coords-20/9"]
+
+VerificationTest[SuperparticularCoordinates[1], <||>, TestID -> "Coords-identity"]
+
+VerificationTest[
+  AllTrue[randomRationals, FromSuperparticularCoordinates[SuperparticularCoordinates[#]] == # &],
+  True, TestID -> "Coords-roundtrip"]
+
+VerificationTest[
+  AllTrue[Partition[randomRationals, 2],
+    SuperparticularCoordinates[Times @@ #] ===
+      KeySort@DeleteCases[Merge[SuperparticularCoordinates /@ #, Total], 0] &],
+  True, TestID -> "Coords-homomorphism"]
+
+VerificationTest[
+  AllTrue[randomRationals, SuperparticularCoordinates[1/#] === -SuperparticularCoordinates[#] &],
+  True, TestID -> "Coords-inverse"]
+
+VerificationTest[
+  AllTrue[Prime@Range[30], SuperparticularCoordinates[#/(# - 1)] === <|# -> 1|> &],
+  True, TestID -> "Coords-seed-is-unit-vector"]
+
+(* ============================================ *)
+(* Address T = coordinates read in the prime basis *)
+(* ============================================ *)
+
+VerificationTest[AllTrue[Prime@Range[30], SuperparticularAddress[#/(# - 1)] == # &], True,
+  TestID -> "Address-seed-to-prime"]
+
+VerificationTest[SuperparticularAddress[33], 2640, TestID -> "Address-Pratt-primes-33"]
+
+VerificationTest[
+  AllTrue[Partition[randomRationals, 2],
+    SuperparticularAddress[Times @@ #] == Times @@ (SuperparticularAddress /@ #) &],
+  True, TestID -> "Address-homomorphism"]
+
+VerificationTest[
+  AllTrue[randomRationals, FromSuperparticularAddress[SuperparticularAddress[#]] == # &&
+    SuperparticularAddress[FromSuperparticularAddress[#]] == # &],
+  True, TestID -> "Address-roundtrip-both-ways"]
+
+(* ============================================ *)
+(* SuperparticularRepresentation, "Signed"      *)
+(* ============================================ *)
+
+VerificationTest[SuperparticularRepresentation[1], {}, TestID -> "Signed-identity-empty"]
+
+VerificationTest[SuperparticularRepresentation[1/2], {-2}, TestID -> "Signed-1/2"]
+
+VerificationTest[SuperparticularRepresentation[20/9], {-3, -3, 1, 1, 4}, TestID -> "Signed-20/9"]
+
+VerificationTest[
+  AllTrue[randomRationals, SuperparticularProduct[SuperparticularRepresentation[#]] == # &],
+  True, TestID -> "Signed-roundtrip"]
+
+VerificationTest[
+  NoneTrue[randomRationals, With[{s = SuperparticularRepresentation[#]},
+    IntersectingQ[Select[s, Positive] + 1, -Select[s, Negative]]] &],
+  True, TestID -> "Signed-never-seed-and-inverse"]
+
+VerificationTest[
+  AllTrue[Range[2, 300], SuperparticularRepresentation[#] ===
+    SuperparticularRepresentation[#, Method -> "MinimalSum"] &],
+  True, TestID -> "Signed-equals-MinimalSum-on-integers"]
+
+(* ============================================ *)
+(* "MinimalSum"                                 *)
+(* ============================================ *)
+
+VerificationTest[SuperparticularRepresentation[33, Method -> "MinimalSum"], {1, 1, 1, 1, 2, 4, 10},
+  TestID -> "MinSum-33"]
+
+VerificationTest[
+  AllTrue[Range[2, 500], Length@SuperparticularRepresentation[#, Method -> "MinimalSum"] == a064097[#] &],
+  True, TestID -> "MinSum-length-A064097"]
+
+VerificationTest[
+  AllTrue[Range[2, 500], Total@SuperparticularRepresentation[#, Method -> "MinimalSum"] == fMin[#] &&
+    AllTrue[SuperparticularRepresentation[#, Method -> "MinimalSum"] + 1, PrimeQ] &],
+  True, TestID -> "MinSum-integers-sum-f-all-prime"]
+
+VerificationTest[
+  AllTrue[Range[2, 20], With[{b = bruteLists[#, fMin[#]]},
+    {SuperparticularRepresentation[#, Method -> "MinimalSum"]} === MinimalBy[b, Total]] &],
+  True, TestID -> "MinSum-integers-bruteforce"]
+
+VerificationTest[
+  AllTrue[Range[2, 2000], Last@SuperparticularRepresentation[#, Method -> "MinimalSum"] ==
+    FactorInteger[#][[-1, 1]] - 1 &],
+  True, TestID -> "MinSum-last-element-largest-prime"]
+
+VerificationTest[SuperparticularRepresentation[20/9, Method -> "MinimalSum", "All" -> True],
+  {{1, 9}, {3, 3, 4}}, TestID -> "MinSum-tie-20/9"]
+
+VerificationTest[SuperparticularRepresentation[20/9, Method -> "MinimalSum"], {1, 9},
+  TestID -> "MinSum-tie-break-length"]
+
+VerificationTest[SuperparticularRepresentation[22/7, Method -> "MinimalSum"], {1, 4, 7, 10},
+  TestID -> "MinSum-22/7-search"]
+
+VerificationTest[SuperparticularRepresentation[4/3, Method -> "MinimalSum"], {3},
+  TestID -> "MinSum-4/3"]
+
+VerificationTest[
+  AllTrue[{3/2, 5/3, 7/4, 12/7, 9/5, 22/13, 5/2, 7/3},
+    With[{b = bruteLists[#, 60]},
+      SuperparticularRepresentation[#, Method -> "MinimalSum", "All" -> True] ===
+        SortBy[MinimalBy[b, Total], {Length, Identity}]] &],
+  True, TestID -> "MinSum-rationals-bruteforce"]
+
+(* "MinimalSum" with the integer linear program (session §27-29) *)
+ilpSample = {3/2, 5/3, 7/4, 12/7, 9/5, 22/13, 5/2, 7/3, 4/3, 20/9, 112/81, 135/52, 41/18, 23/12, 13/7, 17/9, 25/13, 19/11, 22/7};
+
+VerificationTest[
+  AllTrue[ilpSample, SuperparticularRepresentation[#, Method -> "MinimalSum", "Solver" -> "ILP"] ===
+    SuperparticularRepresentation[#, Method -> "MinimalSum", "Solver" -> "Search"] &],
+  True, TestID -> "MinSum-ILP-equals-Search"]
+
+(* exact search too slow for these; values from the session's exact Python search (07_uniqueness.py) *)
+VerificationTest[{SuperparticularRepresentation[83/23, Method -> "MinimalSum", "Solver" -> "ILP"],
+    SuperparticularRepresentation[25/22, Method -> "MinimalSum", "Solver" -> "ILP"]},
+  {{1, 3, 4, 23, 40, 82}, {11, 24}}, TestID -> "MinSum-ILP-known-values"]
+
+VerificationTest[SuperparticularRepresentation[20/9, Method -> "MinimalSum", "Solver" -> "ILP"], {1, 9},
+  TestID -> "MinSum-ILP-tie-broken-by-length"]
+
+VerificationTest[SuperparticularRepresentation[33, Method -> "MinimalSum", "Solver" -> "ILP"], {1, 1, 1, 1, 2, 4, 10},
+  TestID -> "MinSum-ILP-integer-closed-form"]
+
+VerificationTest[
+  TimeConstrained[SuperparticularRepresentation[1001/997, Method -> "MinimalSum"], 60, $Aborted], {285, 1994},
+  TestID -> "MinSum-hard-1001/997"]
+
+VerificationTest[
+  With[{l = TimeConstrained[SuperparticularRepresentation[10007/9973, Method -> "MinimalSum"], 180, $Aborted]},
+    ListQ[l] && Total[l] == 31395 && SuperparticularProduct[l] == 10007/9973],
+  True, TestID -> "MinSum-hard-10007/9973"]
+
+VerificationTest[SuperparticularRepresentation[20/9, Method -> "MinimalSum", "Solver" -> "Foo"], $Failed,
+  {SuperparticularRepresentation::solver}, TestID -> "MinSum-solver-invalid"]
+
+VerificationTest[SuperparticularRepresentation[1/2, Method -> "MinimalSum"], $Failed,
+  {SuperparticularRepresentation::lt1}, TestID -> "MinSum-rejects-below-one"]
+
+(* ============================================ *)
+(* "Shortest"                                   *)
+(* ============================================ *)
+
+VerificationTest[
+  Length@SuperparticularRepresentation[#, Method -> "Shortest"] & /@ Range[100], a277608,
+  TestID -> "Shortest-A277608"]
+
+VerificationTest[SuperparticularRepresentation[23, Method -> "Shortest"], {1, 1, 1, 1, 4, 10, 22},
+  TestID -> "Shortest-23-sum-then-lex"]
+
+VerificationTest[Length@SuperparticularRepresentation[23, Method -> "Shortest", "All" -> True], 8,
+  TestID -> "Shortest-23-all"]
+
+VerificationTest[SuperparticularRepresentation[33, Method -> "Shortest"], {1, 1, 1, 1, 1, 32},
+  TestID -> "Shortest-differs-from-MinSum-at-33"]
+
+VerificationTest[Length@SuperparticularRepresentation[569, Method -> "Shortest"], 11,
+  TestID -> "Shortest-569-exact-bound"]
+
+VerificationTest[SuperparticularRepresentation[22/7, Method -> "Shortest"], {1, 2, 21},
+  TestID -> "Shortest-22/7"]
+
+(* ============================================ *)
+(* Cantor products and square roots             *)
+(* ============================================ *)
+
+VerificationTest[CantorProductExpansion[Sqrt[3], 4], {2, 7, 97, 18817},
+  TestID -> "Cantor-sqrt3-Chebyshev"]
+
+VerificationTest[CantorProductExpansion[2, 4], {2, 4, 16, 256}, TestID -> "Cantor-rational-tail"]
+
+VerificationTest[
+  With[{c = CantorProductExpansion[Pi, 5]}, And @@ Thread[Rest[c] >= Most[c]^2]], True,
+  TestID -> "Cantor-growth-condition"]
+
+VerificationTest[
+  AllTrue[pellPairs, With[{d = (#[[1]]^2 - 1)/#[[2]]^2},
+    And @@ Table[bracketsSqrt[SuperparticularSqrt[#, k], d], {k, 1, 5}]] &],
+  True, TestID -> "Sqrt-Pell-bracket"]
+
+VerificationTest[
+  AllTrue[pellPairs, With[{x = #[[1]], y = #[[2]]},
+    And @@ Table[Min@SuperparticularSqrt[#, k] == (ChebyshevT[2^k, x] - 1)/(y ChebyshevU[2^k - 1, x]), {k, 1, 5}]] &],
+  True, TestID -> "Sqrt-Pell-Chebyshev-form"]
+
+VerificationTest[
+  AllTrue[pellPairs, And @@ Table[Min@SuperparticularSqrt[#, k] == Min@EgyptSqrt[#, 2^k - 1], {k, 1, 4}] &],
+  True, TestID -> "Sqrt-agrees-with-EgyptSqrt"]
+
+VerificationTest[
+  AllTrue[{2, 5/3, 7, 10/3}, And @@ Table[bracketsSqrt[SuperparticularSqrt[#, k], #], {k, 1, 5}] &],
+  True, TestID -> "Sqrt-rational-bracket"]
+
+(* "Start": lower approximation s of Sqrt[r]; Sqrt[r] = s Sqrt[(x+1)/(x-1)], x = (r + s^2)/(r - s^2) *)
+oldBracket[r_, k_] := Module[{q = (r + 1)/(r - 1), p = 1}, Do[p = p (1 + 1/q); q = 2 q^2 - 1, k]; Interval[{p, p (q + 1)/(q - 1)}]];
+
+VerificationTest[SuperparticularSqrt[13, 10, "Start" -> 1], oldBracket[13, 10],
+  TestID -> "Sqrt-start-1-is-plain-product"]
+
+VerificationTest[
+  With[{iv = SuperparticularSqrt[13, 15]}, Min[iv] Max[iv] == 13 && N[-Log10[Max[iv] - Min[iv]]] > 34000],
+  True, TestID -> "Sqrt-default-start-IntegerSqrt"]
+
+VerificationTest[SuperparticularSqrt[13, 6, "Start" -> 18/5], SuperparticularSqrt[{649, 180}, 6],
+  TestID -> "Sqrt-start-Pell-equals-pair-form"]
+
+VerificationTest[SuperparticularSqrt[13, 6, "Start" -> 4], SuperparticularSqrt[13, 6, "Start" -> 13/4],
+  TestID -> "Sqrt-start-above-is-reflected"]
+
+VerificationTest[SuperparticularSqrt[9/4, 3], Interval[{3/2, 3/2}], TestID -> "Sqrt-perfect-square-exact"]
+
+VerificationTest[
+  AllTrue[{10/7, 5/3, 2/3, 61, 1000003, 7/1000}, With[{iv = SuperparticularSqrt[#, 6]},
+    Min[iv] Max[iv] == # && bracketsSqrt[iv, #]] &],
+  True, TestID -> "Sqrt-default-is-Dedekind-cut"]
+
+VerificationTest[
+  AllTrue[{10^200 + 7, (10^150 + 3)/(10^149 + 1), 7/(10^120 + 9)}, With[{iv = SuperparticularSqrt[#, 3]},
+    Min[iv] Max[iv] == # && bracketsSqrt[iv, #]] &],
+  True, TestID -> "Sqrt-default-start-large-numbers"]
+
+VerificationTest[SuperparticularSqrt[13, 3, "Start" -> -1], $Failed, {SuperparticularSqrt::start},
+  TestID -> "Sqrt-start-invalid"]
+
+EndTestSection[]

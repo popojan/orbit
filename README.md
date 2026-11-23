@@ -51,6 +51,8 @@ The repository includes:
 
 **CircFunctions**: Rational circle algebra where multiplication is addition. Includes operators `⊗` (multiply), `⊙` (power), and Greek-named bridges `κ` (coordinates), `φ` (complex), `ρ` (roots of unity)
 
+**SuperparticularProducts**: Products of superparticular ratios (a+1)/a. Shortest representations (OEIS A277608), the least-sum representation (the Pratt tree), the signed representation of every positive rational in the basis {p/(p−1)}, Cantor products, and square roots from Chebyshev-doubling products
+
 See `CLAUDE.md` for technical details and module documentation.
 
 ## Using the Code

@@ -1,0 +1,282 @@
+(* ::Package:: *)
+
+(* SuperparticularProducts.wl *)
+(* Products of superparticular ratios (a+1)/a: shortest, least-sum and signed representations,
+   the basis {p/(p-1)} of Q>0, Cantor products and square roots *)
+(* Authors: Jan Popelka, Claude Opus 5.5 *)
+(* Date: November 23, 2026 *)
+(* Reference: docs/sessions/2026-11-22-one-plus-reciprocal-products/README.md and one-plus-reciprocal-notes.tex *)
+
+BeginPackage["Orbit`"];
+
+SuperparticularProduct::usage =
+"SuperparticularProduct[{a1, ..., ak}] returns Product[1 + 1/ai], for nonzero integers ai != -1.
+A negative a = -p gives the factor (p-1)/p. SuperparticularProduct[{}] is 1.
+The 'Egyptian' value of the session, rep[a], is SuperparticularProduct[a] - 1.";
+
+SuperparticularCoordinates::usage =
+"SuperparticularCoordinates[r] returns the coordinates of the positive rational r in the basis
+{p/(p-1) : p prime} of the multiplicative group Q>0, as an Association p -> e_p (nonzero e_p only):
+r == Product[(p/(p-1))^e_p]. Computed from the top prime down: e_p = v_p(r) + Sum over larger p' of
+e_p' v_p(p'-1), i.e. it factors numerator, denominator and every p-1 of the Pratt tree; no search.
+The map is a group homomorphism: coordinates of a product are the sums of coordinates.";
+
+FromSuperparticularCoordinates::usage =
+"FromSuperparticularCoordinates[<|p -> e_p, ...|>] returns Product[(p/(p-1))^e_p].";
+
+SuperparticularAddress::usage =
+"SuperparticularAddress[r] returns T(r) = Product[p^e_p], the coordinates of r read in the prime basis.
+T is an automorphism of Q>0 sending the seed p/(p-1) to p; for an integer N, T(N) is the product of the
+primes of the Pratt tree of N with multiplicity (T(33) = 2640 = 2^4 3 5 11).";
+
+FromSuperparticularAddress::usage =
+"FromSuperparticularAddress[t] is the inverse of SuperparticularAddress.";
+
+SuperparticularRepresentation::usage =
+"SuperparticularRepresentation[r] returns a sorted list a with SuperparticularProduct[a] == r.
+
+Method -> \"Signed\" (default): any rational r > 0. The unique list over {p-1} (seed p/(p-1)) and {-p}
+(its inverse) that never contains both p-1 and -p; from SuperparticularCoordinates, no search.
+Method -> \"MinimalSum\": r >= 1, all a >= 1, Total[a] least. For integers this is the Pratt tree of r
+(factor, replace each prime p by p-1, continue with p-1): unique, every a+1 prime, length A064097.
+If all coordinates are >= 0 the same closed form applies; otherwise an exact branch and bound is used
+(Total[a] >= f(r) = Sum[(p-1) e_p]), and ties can occur (20/9: {1,9} and {3,3,4}).
+  \"Solver\" -> Automatic (default): branch and bound with a budget of 20000 nodes, then an integer linear
+  program (LinearOptimization over the integers: least defect, then least length; one optimum, ties broken
+  by length). \"Solver\" -> \"Search\": branch and bound only (exact, all ties). \"Solver\" -> \"ILP\": the
+  integer program only. \"CandidateBound\" -> 2^17: largest factor a the integer program considers; the pool
+  grows by ranges [2^k, 2^(k+1)) and stops when the least defect of the next range exceeds the defect found
+  (empirical rule). Example: 1001/997 -> {285, 1994} in about a second.
+Method -> \"Shortest\": r >= 1, all a >= 1, Length[a] least (OEIS A277608 for integers), ties broken by
+the least sum.
+Ties are broken by length, then lexicographically (Wolfram's Sort order); \"All\" -> True returns every
+optimal list in that order.";
+
+SuperparticularRepresentation::lt1 = "Method `1` needs r >= 1 (all factors > 1); use Method -> \"Signed\" for r < 1.";
+SuperparticularRepresentation::meth = "Unknown Method `1`; use \"Signed\", \"MinimalSum\" or \"Shortest\".";
+SuperparticularRepresentation::solver = "Unknown Solver `1`; use Automatic, \"Search\" or \"ILP\".";
+SuperparticularRepresentation::ilp = "The integer linear program found no representation of `1` with candidates below \"CandidateBound\".";
+
+CantorProductExpansion::usage =
+"CantorProductExpansion[x, k] returns the first k terms of Cantor's product x = Product[1 + 1/a_j] for a
+real x > 1, greedy with a_(j+1) >= a_j^2 (Cantor 1869): a_j is the least integer with 1 + 1/a_j < x_j.
+x is rational iff eventually a_(j+1) == a_j^2. Example: CantorProductExpansion[Sqrt[3], 4] = {2, 7, 97, 18817},
+the Chebyshev values T_(2^j)(2).";
+
+SuperparticularSqrt::usage =
+"SuperparticularSqrt[{x, y}, k] returns an Interval containing Sqrt[(x^2-1)/y^2] from k factors of
+Sqrt[(x+1)/(x-1)] = Product[1 + 1/q_j], q_0 = x, q_(j+1) = 2 q_j^2 - 1 = ChebyshevT[2^j, x], with the
+prefactor (x-1)/y. For a Pell solution x^2 - D y^2 = 1 this brackets Sqrt[D]; the lower end equals
+(ChebyshevT[2^k, x] - 1)/(y ChebyshevU[2^k - 1, x]), the lower end of EgyptSqrt[{x, y}, 2^k - 1], and k Newton
+steps from x/y give the matching x_N/y_N, N = 2^k. Correct digits grow like 2^k Log10[x + y Sqrt[D]].
+SuperparticularSqrt[r, k] brackets Sqrt[r] for a positive rational r: Sqrt[r] = s Sqrt[(x+1)/(x-1)] with a
+lower approximation s of Sqrt[r] and x = (r + s^2)/(r - s^2); no Pell solution is needed. The result is a
+Dedekind cut: lower * upper == r exactly.
+Option \"Start\" -> Automatic (default) takes s = Floor[Sqrt[m n]]/n (integer square root) for r = m/n, which gives the optimal size of
+the rationals (as Pell-based methods); \"Start\" -> s uses any positive rational s (one above Sqrt[r] is
+replaced by r/s); \"Start\" -> 1 is the plain product with x = (r+1)/(r-1), the slowest start.
+A square r gives the exact Interval[{Sqrt[r], Sqrt[r]}].";
+
+SuperparticularSqrt::start = "Start `1` must be Automatic or a positive rational.";
+
+Begin["`Private`"];
+
+posRationalQ[r_] := (IntegerQ[r] || Head[r] === Rational) && r > 0;
+
+(* ---------- products ---------- *)
+
+SuperparticularProduct[a_List /; VectorQ[a, IntegerQ] && FreeQ[a, 0 | -1]] := Times @@ (1 + 1/a)
+
+(* ---------- coordinates in the basis p/(p-1) ---------- *)
+
+primeExponents[n_Integer] := If[n == 1, {}, FactorInteger[n]]
+
+SuperparticularCoordinates[r_?posRationalQ] := Module[{cnt = <||>, e = <||>, p, m},
+  Scan[(cnt[#[[1]]] = #[[2]]) &, primeExponents[Numerator[r]]];
+  Scan[(cnt[#[[1]]] = Lookup[cnt, #[[1]], 0] - #[[2]]) &, primeExponents[Denominator[r]]];
+  While[Length[cnt] > 0,
+    p = Max@Keys[cnt]; m = cnt[p]; KeyDropFrom[cnt, p];
+    If[m != 0,
+      e[p] = m;
+      Scan[(cnt[#[[1]]] = Lookup[cnt, #[[1]], 0] + m #[[2]]) &, primeExponents[p - 1]]]];
+  KeySort[e]]
+
+FromSuperparticularCoordinates[e_Association /; AllTrue[Keys[e], PrimeQ] && VectorQ[Values[e], IntegerQ]] :=
+  Times @@ KeyValueMap[(#1/(#1 - 1))^#2 &, e]
+
+SuperparticularAddress[r_?posRationalQ] := Times @@ KeyValueMap[#1^#2 &, SuperparticularCoordinates[r]]
+
+FromSuperparticularAddress[t_?posRationalQ] := FromSuperparticularCoordinates[
+  Association@Join[Rule @@@ primeExponents[Numerator[t]], (#1 -> -#2) & @@@ primeExponents[Denominator[t]]]]
+
+(* ---------- representations ---------- *)
+
+seedList[e_Association] := Sort@Flatten@KeyValueMap[
+  If[#2 > 0, ConstantArray[#1 - 1, #2], ConstantArray[-#1, -#2]] &, e]
+
+(* f(r) = Sum (p-1) e_p: lower bound for Total[a], attained iff every a+1 is prime *)
+fBound[r_] := Total@KeyValueMap[(#1 - 1) #2 &, SuperparticularCoordinates[r]]
+
+(* largest a with (1 + 1/a)^k >= r; the float is only a starting guess *)
+aMax[r_, k_] := Module[{a = Max[1, Floor[1/(N[r, 30]^(1/k) - 1)]]},
+  While[(1 + 1/(a + 1))^k >= r, a++];
+  While[a >= 1 && (1 + 1/a)^k < r, a--];
+  a]
+
+(* all (or the first) nondecreasing lists of exactly k factors >= amin with product r *)
+fixedLength[r_, 1, amin_, all_] := If[r > 1, With[{a = 1/(r - 1)}, If[IntegerQ[a] && a >= amin, {{a}}, {}]], {}]
+fixedLength[r_, k_, amin_, all_] := If[r <= 1, {}, Module[{out = {}, sub},
+  Do[
+    sub = fixedLength[r a/(a + 1), k - 1, a, all];
+    If[sub =!= {}, out = Join[out, Prepend[#, a] & /@ sub]; If[! all, Break[]]],
+    {a, Max[amin, Ceiling[1/(r - 1)]], aMax[r, k]}];
+  out]]
+
+allShortest[r_] := Module[{k = Max[1, Ceiling[Log2[r]]], s},
+  While[(s = fixedLength[r, k, 1, True]) === {}, k++];
+  s]
+
+shortestLists[r_] := SortBy[allShortest[r], {Total, Identity}]
+
+(* exact branch and bound over all lengths; collects every list of least sum.
+   With a finite budget it throws "budget" after that many nodes. *)
+firstShortest[r_] := Module[{k = Max[1, Ceiling[Log2[r]]], s},
+  While[(s = fixedLength[r, k, 1, False]) === {}, k++];
+  First[s]]
+
+minSumSearch[r_, budget_ : Infinity] := Module[{best, sols, dfs, nodes = 0},
+  (* any upper bound will do: the first shortest list, or the telescoping list m/n = Prod_{i=n}^{m-1} (i+1)/i *)
+  best = Min[Total@firstShortest[r], (Numerator[r] + Denominator[r] - 1) (Numerator[r] - Denominator[r])/2];
+  sols = {};
+  dfs[rr_, amin_, s_, pre_] := Module[{a},
+    If[rr == 1,
+      If[s < best, best = s; sols = {}];
+      If[s == best, AppendTo[sols, pre]];
+      Return[]];
+    a = Max[amin, Ceiling[1/(rr - 1)]];
+    While[(If[++nodes > budget, Throw[$Aborted, "budget"]];
+        s + Max[fBound[rr], a Max[1, Ceiling[N[Log[rr], 20]/N[Log[1 + 1/a], 20] - 10^-9]]] <= best),
+      dfs[rr a/(a + 1), a, s + a, Append[pre, a]]; a++]];
+  dfs[r, 1, 0, {}];
+  Sort@DeleteDuplicates[sols]]
+
+(* ---------- least sum as an integer linear program (session README sections 27-29) ----------
+   Total[a] = f(r) + Sum d(a) x_a with the defect d(a) = a - f(a+1) + f(a) >= 0 (0 iff a+1 prime), subject to
+   Sum c(a)_p x_a <= e_p(r) for every prime p, c(a) = coordinates of (a+1)/a; seeds (a+1 prime) fill the
+   nonnegative residual at zero cost. Stage 1 minimises the defect, stage 2 the length at that defect.
+   Candidates a are added by dyadic ranges [2^k, 2^(k+1)); the pool stops growing once the least defect in
+   the next range exceeds the defect found (an empirical stopping rule: the least defect per range grows
+   quickly, but no proof bounds it from below). *)
+
+(* f(n) for n <= 2^(kmax+1)+1 from the completely additive recursion f(p) = f(p-1) + p - 1; memoised *)
+fTableUpTo = 1; fTable = {0};   (* f(1) = 0 *)
+ensureFTable[nmax_] := If[nmax > fTableUpTo, Module[{t = PadRight[fTable, nmax]},
+    Do[t[[n]] = With[{fi = FactorInteger[n]}, If[fi[[1, 1]] == n && fi[[1, 2]] == 1, t[[n - 1]] + n - 1, Total[#2 t[[#1]] & @@@ fi]]],
+      {n, fTableUpTo + 1, nmax}];
+    fTable = t; fTableUpTo = nmax]]
+
+defectOf[a_] := a - fTable[[a + 1]] + fTable[[a]]     (* a >= 1, table must reach a + 1; fTable[[1]] = f(1) = 0 *)
+
+(* least defect over a in [2^k, 2^(k+1)) with a+1 composite; a lower bound for the candidates of that range *)
+rangeMinDefect[k_Integer] := rangeMinDefect[k] = (ensureFTable[2^(k + 1) + 1];
+  Min[Infinity, defectOf /@ Select[Range[2^k, 2^(k + 1) - 1], ! PrimeQ[# + 1] &]])
+
+candEntry[a_] := candEntry[a] = With[{c = SuperparticularCoordinates[(a + 1)/a]},
+  If[AnyTrue[Values[c], Negative], {a, c, defectOf[a], 1 - Total[c]}, Nothing]]
+
+(* candidates a < 2^(k+1), a+1 composite, defect <= lim, some coordinate negative *)
+candidatesUpTo[k_, lim_] := (ensureFTable[2^(k + 1) + 1];
+  candEntry /@ Select[Range[1, 2^(k + 1) - 1], ! PrimeQ[# + 1] && defectOf[#] <= lim &])
+
+ilpStage[e_, pool_] := Module[{primes, row, n = Length[pool], mat, ub, dvec, lvec, ineq, x1, x2, dOpt},
+  primes = Union[Flatten[Keys /@ pool[[All, 2]]], Keys[e]];
+  row = AssociationThread[primes -> Range@Length@primes];
+  mat = SparseArray[Flatten[MapIndexed[Function[{c, j}, KeyValueMap[{row[#1], j[[1]]} -> #2 &, c]], pool[[All, 2]]], 1],
+    {Length[primes], n}];
+  ub = Lookup[e, primes, 0]; dvec = pool[[All, 3]]; lvec = pool[[All, 4]];
+  ineq = {Join[-mat, IdentityMatrix[n, SparseArray]], Join[ub, ConstantArray[0, n]]};   (* ub - mat.x >= 0, x >= 0 *)
+  x1 = Quiet@LinearOptimization[dvec, ineq, Integers];
+  If[! VectorQ[x1, IntegerQ], Return[$Failed]];
+  dOpt = dvec . x1;
+  x2 = Quiet@LinearOptimization[lvec, ineq, {{dvec}, {-dOpt}}, Integers];
+  {dOpt, If[VectorQ[x2, IntegerQ], x2, x1]}]
+
+ilpList[e_, pool_, x_] := Module[{used = Flatten@Position[x, _?Positive], resid},
+  resid = DeleteCases[Merge[{e, -Merge[(pool[[#, 2]] x[[#]]) & /@ used, Total]}, Total], 0];
+  Sort@Join[Flatten[ConstantArray[pool[[#, 1]], x[[#]]] & /@ used], seedList[resid]]]
+
+minSumILP[r_, kmax_] := Module[{e = SuperparticularCoordinates[r], base, cap, negs, k0, kStop, pool, sol, best},
+  base = Total@KeyValueMap[(#1 - 1) #2 &, e];
+  negs = Keys@Select[e, Negative];
+  (* the telescoping list m/n = Prod_{i=n}^{m-1} (i+1)/i bounds the defect *)
+  cap = With[{m = Numerator[r], n = Denominator[r]}, (n + m - 1) (m - n)/2 - base];
+  (* a factor that raises the coordinate at q has q in its Pratt tree, so a >= q *)
+  k0 = Max[3, Ceiling@Log2[Max[negs] + 1]];
+  If[k0 > kmax, Return[$Failed]];
+  pool = candidatesUpTo[k0, cap];
+  If[! AllTrue[negs, Function[q, AnyTrue[pool[[All, 2]], Lookup[#, q, 0] < 0 &]]], Return[$Failed]];
+  sol = ilpStage[e, pool];
+  If[sol === $Failed, Return[$Failed]];
+  (* grow the pool until the least defect of the next range exceeds the defect found *)
+  kStop = k0;
+  While[kStop < kmax && rangeMinDefect[kStop + 1] <= sol[[1]], kStop++];
+  If[kStop > k0, pool = candidatesUpTo[kStop, Min[cap, sol[[1]]]]; sol = ilpStage[e, pool]];
+  best = ilpList[e, pool, sol[[2]]];
+  If[SuperparticularProduct[best] == r, best, $Failed]]
+
+minSumLists[r_, solver_, all_, kmax_] := Module[{e = SuperparticularCoordinates[r], res},
+  Which[
+    AllTrue[Values[e], NonNegative], {seedList[e]},
+    all || solver === "Search", minSumSearch[r],
+    solver === "ILP", With[{l = minSumILP[r, kmax]}, If[l === $Failed, $Failed, {l}]],
+    True,
+      res = Catch[minSumSearch[r, 20000], "budget"];
+      If[res === $Aborted, With[{l = minSumILP[r, kmax]}, If[l === $Failed, $Failed, {l}]], res]]]
+
+Options[SuperparticularRepresentation] = {Method -> "Signed", "All" -> False, "Solver" -> Automatic, "CandidateBound" -> 2^17};
+
+SuperparticularRepresentation[r_?posRationalQ, OptionsPattern[]] := Module[{m = OptionValue[Method],
+    sv = OptionValue["Solver"], kmax = Floor@Log2[Max[2, OptionValue["CandidateBound"]]] - 1, lists},
+  Which[
+    m === "Signed", lists = {seedList@SuperparticularCoordinates[r]},
+    ! MemberQ[{"MinimalSum", "Shortest"}, m], Message[SuperparticularRepresentation::meth, m]; Return[$Failed],
+    ! MemberQ[{Automatic, "Search", "ILP"}, sv], Message[SuperparticularRepresentation::solver, sv]; Return[$Failed],
+    r < 1, Message[SuperparticularRepresentation::lt1, m]; Return[$Failed],
+    r == 1, lists = {{}},
+    m === "MinimalSum", lists = minSumLists[r, sv, TrueQ@OptionValue["All"], kmax],
+    m === "Shortest", lists = shortestLists[r]];
+  If[lists === $Failed, Message[SuperparticularRepresentation::ilp, r]; Return[$Failed]];
+  If[TrueQ@OptionValue["All"], lists, First[lists]]]
+
+(* ---------- Cantor products and square roots ---------- *)
+
+CantorProductExpansion[x_?(NumericQ[#] && # > 1 &), k_Integer?Positive] := Module[{xx = x, a},
+  Table[a = Floor[1/(xx - 1)] + 1; xx = xx a/(a + 1); a, k]]
+
+(* exact integer square root: numeric guess with enough digits, then exact correction *)
+intSqrt[n_Integer?NonNegative] := Module[{s = Floor[Sqrt[N[n, IntegerLength[n] + 20]]]},
+  While[s^2 > n, s--]; While[(s + 1)^2 <= n, s++]; s]
+
+chebyshevProductBracket[x_, k_] := Module[{q = x, p = 1},
+  Do[p = p (1 + 1/q); q = 2 q^2 - 1, k];
+  {p, p (q + 1)/(q - 1)}]
+
+SuperparticularSqrt[{x_?(posRationalQ[#] && # > 1 &), y_?posRationalQ}, k_Integer?Positive] :=
+  Interval[(x - 1)/y chebyshevProductBracket[x, k]]
+
+Options[SuperparticularSqrt] = {"Start" -> Automatic};
+
+SuperparticularSqrt[r_?posRationalQ, k_Integer?Positive, OptionsPattern[]] := Module[{s = OptionValue["Start"], x},
+  Which[
+    s =!= Automatic && ! posRationalQ[s], Message[SuperparticularSqrt::start, s]; $Failed,
+    r == 1, Interval[{1, 1}],
+    r < 1, 1/SuperparticularSqrt[1/r, k, "Start" -> If[s === Automatic, Automatic, 1/s]],
+    True,
+      If[s === Automatic, s = intSqrt[Numerator[r] Denominator[r]]/Denominator[r]];
+      If[s^2 > r, s = r/s];
+      If[s^2 == r, Interval[{s, s}],
+        x = (r + s^2)/(r - s^2);
+        Interval[s chebyshevProductBracket[x, k]]]]]
+
+End[];
+EndPackage[];

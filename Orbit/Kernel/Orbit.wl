@@ -33,6 +33,7 @@ Get["Orbit`PellChebyshevSolve`"];
 (* PellFactorBase requires PARI/GP — load manually: Get["Orbit`PellFactorBase`"] *)
 Get["Orbit`SuccessorOrbit`"];
 Get["Orbit`WindingMatrix`"];
+Get["Orbit`SuperparticularProducts`"];
 (* RiemannSiegelZExternal requires a built ../zeta/build/zetacalc binary — *)
 (* load manually: Get["Orbit`RiemannSiegelZExternal`"] *)
 (* ZetaZeroLocate additionally requires a built ../zzz/build/zzz binary — *)
