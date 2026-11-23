@@ -24,7 +24,7 @@ The partial products increase to the limit, with relative error ≈ q^{N+1}(1 + 
 **Jan's case x = 3/2:** q = φ^{−2}, U_n(3/2) = F_{2n+2} (3, 8, 21, 55, …), limit 1/(1 − φ^{−2}) = φ. The partial products
 are F_{N+2}/F_{N+1} for even N and L_{N+2}/L_{N+1} for odd N (4/3, 3/2, 11/7, 8/5, 29/18, 21/13, …): every other one is
 a continued-fraction convergent of φ, but only those below φ. Relative error 3.5·10⁻⁵, 2.3·10⁻⁹, 1.0·10⁻¹⁷ at
-N = 10, 20, 40. In Fibonacci language: ∏_{n≥2} (1 + 1/F_{2n}) = φ (very likely classical; literature not checked).
+N = 10, 20, 40. In Fibonacci language: ∏_{n≥2} (1 + 1/F_{2n}) = φ (literature: §5).
 
 ## 2. Proof ✅
 
@@ -79,3 +79,38 @@ Other "Fold" representations of the same kind, by the gate of CLAUDE.md:
   the question of which a_n can be evaluated.
 - Speculative, would need a check before pursuit: classify the integer Lucas-type sequences a_n for which ∏(1 ± 1/a_n)
   is elementary (cancellation of q-Pochhammer shifts). §2–3 suggest U_n ± 1 and few others; nothing tested beyond these.
+
+## 5. Literature, and the product as a Farey path (Jan: "ten dvojí teleskop asi známý je? … ve fibonacci jde jako součin, ale maticový 2x2?")
+
+`scripts/57_farey_chain_view.wl`, `data/57_output.txt`. Jan's form of the identity, checked for n = 0..60:
+∏_{k=1}^{2n}(1 + 1/U_k(3/2)) = F_{2n+2}/F_{2n+1}, ∏_{k=1}^{2n+1}(1 + 1/U_k(3/2)) = L_{2n+3}/L_{2n+2}.
+
+**Literature (quick search, 2026-11-23).**
+- Melham–Shannon (cited in Adegoke, Fibonacci Quarterly 55(4), 2017, arXiv 1702.08321, copy in `papers/`; Adegoke
+  derives infinite Fibonacci/Lucas products by telescoping arctanh identities at powers of 1/φ):
+  ∏_{k≥1} (F_{2k+2} + 1)/(F_{2k+2} − 1) = 3. This is exactly the quotient of our two products, φ / (φ/3).
+  So the identity class is known; whether ∏(1 + 1/F_{2n}) = φ on its own is stated there was not checked line by line.
+- Azarian (Int. Math. Forum 2021) cites ∏_{i≥1} (1 + (−1)^{i+1}/F_{i+1}²) = φ as known: the same φ, with the
+  convergents instead of Jan's chain (see below).
+- Sondow (arXiv 1106.4246), after Tachiya: ∏ (1 + 1/F_{2^n+1}) = 3/φ, the doubling-index version (Cantor-type).
+- The general-x statement with q is the standard q-series telescoping; no claim of novelty.
+
+**The 2×2 matrix and the scalar product are the same information, projected.** For fractions p/q < p′/q′,
+
+  (p′/q′)/(p/q) = 1 + (p′q − pq′)/(pq′),
+
+so a chain r₀ < r₁ < … is a Rep with integer digits a_N = p_{N−1} q_N whenever consecutive members have determinant
+p′q − pq′ = 1 (Farey neighbours). The determinant is what the 2×2 matrix of the pair (numerators, denominators) carries.
+Jan's chain 1, 4/3, 3/2, 11/7, 8/5, 29/18, … has all consecutive determinants 1 (checked to N = 40) and digits
+p_{N−1}q_N = U_N(3/2). It consists of the even convergents F_{2j+2}/F_{2j+1} of φ (those below φ) with their mediants
+L_{2j+1}/L_{2j} = (F_{2j} + F_{2j+2})/(F_{2j−1} + F_{2j+1}) inserted between them: a monotone path in the Farey graph.
+The ordinary matrix product of the continued fraction [1; 1, 1, …] gives all convergents, alternating around φ; as a
+Rep their digits are r_{N−1}/(r_N − r_{N−1}) = (−1)^{n+1} F_{n+1}² (1, −4, 9, −25, …), i.e. Cassini's determinant
+(−1)^n turns into a sign, and the product is Azarian's identity above.
+
+*Self-adversarial.* Every increasing sequence r_N is trivially a product of its own ratios; the only content is
+integrality of the digits, which is the unimodularity of consecutive pairs. The product form is not faster (error
+q^{N+1} per factor, the same rate φ^{−2} per step as the convergents). What it gives: commutativity (factors can be
+regrouped, e.g. into ⊕-sums, README §10), one-sided monotone approximation, and a closed form for every x > 1.
+Speculative, not pursued: which monotone Farey paths to a quadratic irrational give Lucas-type digits (Jan's path refines
+each edge of the lower convergent chain by one mediant; for partial quotients > 1 the semiconvergents would enter).

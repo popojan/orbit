@@ -1,0 +1,5 @@
+Jan's ident, n = 0..60: {True}
+chain: consecutive determinants: {1}
+digits r_{N-1}/(r_N - r_{N-1}) == p_{N-1} q_N == U_N: {True}
+Lucas points are mediants of the even convergents: {True}
+convergents of phi as signed Rep, digits: {1, -4, 9, -25, 64, -169, 441, -1156} == (-1)^(n+1) F_{n+1}^2: True
