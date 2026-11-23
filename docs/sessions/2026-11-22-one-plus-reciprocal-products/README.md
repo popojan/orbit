@@ -1169,3 +1169,31 @@ ILP sum means the chain needed a larger t, and the ILP list is returned. Ties by
   1001/997: ILP 2.55, Chain 0.013, Hybrid 0.60 s; 10007/9973: ILP 10.4, Chain 0.15, Hybrid 5.5 s (❌ against Chain: the ILP
   check costs more than the chain itself, even with the tight cap); 123457/98765: ILP 16.3, Chain 32.3, Hybrid 8.9 s
   (✅ faster than both). Hybrid is never far from the best and always cross-checked; the price of the check is the ILP.
+
+## 39. Structure over the Farey sequence (pre-registered before the run)
+
+Jan's plot: least-sum lists of 1 + q, q in Farey 31, padded to equal length, as 3D points; the q with lists of length ≤ 2
+lie in one coordinate plane and form lines. In the chain picture (§35) the list of 1 + m/n is the shortest path n → n + m
+with steps c → c + g (g | c), cost c/g. For m = 2 that path is n → n+1 → n+2 for every odd n: {n, n + 1}, a line.
+- **F1 🤔 (affine families).** For fixed numerator m ≤ 6 and n in a fixed class mod L_m = lcm(1, …, m) (gcd(m, n) = 1),
+  from some n₀ on the least-sum list of 1 + m/n has the same length and every element is affine in n. Test: n ≤ 220,
+  three consecutive members n, n + L, n + 2L ≥ 40 of each class; report the share of affine classes.
+- **F2 🤔 (slopes).** Then S(1 + m/n) ≈ c·n per class; report the slopes c per m (prediction: c = 1 for m = 1, 2 for m = 2,
+  3/2 for m = 3 by the paths n → n+1 → n+3 or n → n+2 → n+3, and not monotone in m).
+
+### Results of §39 (`scripts/53_farey_affine_families.wl`, `data/53_output.txt`)
+
+| m | L | classes | affine | slopes S/n per class |
+|---|---|---|---|---|
+| 1 | 1 | 1 | 1 | 1 |
+| 2 | 2 | 1 | 1 | 2 |
+| 3 | 6 | 4 | 3 | 3/2 |
+| 4 | 12 | 6 | 2 | 4/3, 5/2, 8/3, 37/12 |
+| 5 | 60 | 48 | 28 | from −5/12 to 57/20 |
+| 6 | 60 | 20 | 6 | from −1/5 to 3 |
+
+- **F1 ✅ for m ≤ 3, ❌ beyond.** m = 1: {n}; m = 2: {n, n + 1} (path n → n+1 → n+2); m = 3: e.g. n = 43: {22, 43}, the path
+  43 → 44 → 46, i.e. {(n+1)/2, n}, a line of slope 2 in the (a, b) plane. These are the lines in Jan's plot. From m = 4
+  on the cheapest path depends on the divisors of n + 1, …, n + m − 1 beyond their residues mod lcm(1..m) (a large
+  divisor of n + i allows a cheap long step), so the families break up; negative "slopes" are the signature.
+- **F2 ✅ for the predicted values** c = 1, 2, 3/2 for m = 1, 2, 3; not monotone in m (m = 4 has classes with 4/3).

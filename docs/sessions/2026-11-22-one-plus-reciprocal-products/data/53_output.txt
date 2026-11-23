@@ -1,0 +1,6 @@
+m=1 L=1: classes tested 1, affine 1, slopes {1}, example {class, list at first n}: {0, {40}}
+m=2 L=2: classes tested 1, affine 1, slopes {2}, example {class, list at first n}: {1, {41, 42}}
+m=3 L=6: classes tested 4, affine 3, slopes {3/2}, example {class, list at first n}: {1, {22, 43}}
+m=4 L=12: classes tested 6, affine 2, slopes {4/3, 5/2, 8/3, 37/12}, example {class, list at first n}: {1, {14, 105}}
+m=5 L=60: classes tested 48, affine 28, slopes {-5/12, -19/60, -1/15, 1/4, 3/4, 5/6, 5/4, 13/10, 11/6, 23/12, 2, 11/5, 37/15, 57/20}, example {class, list at first n}: {1, {31, 32, 61}}
+m=6 L=60: classes tested 20, affine 6, slopes {-1/5, 1/5, 7/12, 41/60, 14/15, 6/5, 5/4, 8/5, 7/4, 2, 9/4, 17/6, 35/12, 3}, example {class, list at first n}: {1, {31, 32, 61, 66}}
