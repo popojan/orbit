@@ -50,6 +50,8 @@ If all coordinates are >= 0 the same closed form applies; otherwise an exact bra
   \"Solver\" -> \"Chain\": shortest path over integers N t -> M t with steps c -> c + c/a (a | c, cost a), for
   t = 1..\"Expansion\" (default 12); much faster than the integer program (10007/9973 in milliseconds), exact
   only if some optimal list needs no larger expansion (t <= 3 in every case tested; no bound is proved).
+  \"Solver\" -> \"Hybrid\": the chain with t = 1 as a list and a cap, then the integer program under that cap
+  (small pool); the better result is returned, equal sums meaning the two methods agree.
 Method -> \"Shortest\": r >= 1, all a >= 1, Length[a] least (OEIS A277608 for integers), ties broken by
 the least sum.
 Ties are broken by length, then lexicographically (Wolfram's Sort order); \"All\" -> True returns every
@@ -57,7 +59,7 @@ optimal list in that order.";
 
 SuperparticularRepresentation::lt1 = "Method `1` needs r >= 1 (all factors > 1); use Method -> \"Signed\" for r < 1.";
 SuperparticularRepresentation::meth = "Unknown Method `1`; use \"Signed\", \"MinimalSum\" or \"Shortest\".";
-SuperparticularRepresentation::solver = "Unknown Solver `1`; use Automatic, \"Search\", \"ILP\" or \"Chain\".";
+SuperparticularRepresentation::solver = "Unknown Solver `1`; use Automatic, \"Search\", \"ILP\", \"Chain\" or \"Hybrid\".";
 SuperparticularRepresentation::ilp = "The integer linear program found no representation of `1` with candidates below \"CandidateBound\".";
 
 CantorProductExpansion::usage =
@@ -208,11 +210,11 @@ ilpList[e_, pool_, x_] := Module[{used = Flatten@Position[x, _?Positive], resid}
   resid = DeleteCases[Merge[{e, -Merge[(pool[[#, 2]] x[[#]]) & /@ used, Total]}, Total], 0];
   Sort@Join[Flatten[ConstantArray[pool[[#, 1]], x[[#]]] & /@ used], seedList[resid]]]
 
-minSumILP[r_, kmax_] := Module[{e = SuperparticularCoordinates[r], base, cap, negs, k0, kStop, pool, sol, best},
+minSumILP[r_, kmax_, sumCap_ : Infinity] := Module[{e = SuperparticularCoordinates[r], base, cap, negs, k0, kStop, pool, sol, best},
   base = Total@KeyValueMap[(#1 - 1) #2 &, e];
   negs = Keys@Select[e, Negative];
   (* the telescoping list m/n = Prod_{i=n}^{m-1} (i+1)/i bounds the defect *)
-  cap = With[{m = Numerator[r], n = Denominator[r]}, (n + m - 1) (m - n)/2 - base];
+  cap = Min[sumCap, With[{m = Numerator[r], n = Denominator[r]}, (n + m - 1) (m - n)/2]] - base;   (* a cap on the defect *)
   (* a factor that raises the coordinate at q has q in its Pratt tree, so a >= q *)
   k0 = Max[3, Ceiling@Log2[Max[negs] + 1]];
   (* the needed factor can be composite and far above every negative prime (64/63 = 1 + 1/63), so the pool
@@ -274,11 +276,26 @@ chainMinSum[r_, tmax_] := Module[{n = Denominator[r], m = Numerator[r], best = $
     {t, 1, tmax}];
   If[best =!= $Failed && SuperparticularProduct[best] == r, best, $Failed]]
 
+(* the chain with t = 1 gives a list and a tight cap; the ILP under that cap keeps a small pool; the better of the two by
+   (sum, length, lexicographic) is returned. Equal sums: two independent methods agree. *)
+betterList[l1_, l2_] := Which[l1 === $Failed, l2, l2 === $Failed, l1,
+  Total[l1] != Total[l2], If[Total[l1] < Total[l2], l1, l2],
+  Length[l1] != Length[l2], If[Length[l1] < Length[l2], l1, l2],
+  True, First@Sort[{l1, l2}]]
+
+hybridMinSum[r_, kmax_] := Module[{n = Denominator[r], m = Numerator[r], eInt, c1, l1, l2},
+  eInt[c_] := eInt[c] = SuperparticularCoordinates[c];
+  c1 = chainPath[n, m, 1, (n + m - 1) (m - n)/2, eInt];
+  l1 = If[c1 === $Failed, $Failed, c1[[2]]];
+  l2 = minSumILP[r, kmax, If[l1 === $Failed, Infinity, Total[l1]]];
+  With[{b = betterList[l1, l2]}, If[b =!= $Failed && SuperparticularProduct[b] == r, b, $Failed]]]
+
 minSumLists[r_, solver_, all_, kmax_, tmax_] := Module[{e = SuperparticularCoordinates[r], res},
   Which[
     AllTrue[Values[e], NonNegative], {seedList[e]},
     all || solver === "Search", minSumSearch[r],
     solver === "Chain", With[{l = chainMinSum[r, tmax]}, If[l === $Failed, $Failed, {l}]],
+    solver === "Hybrid", With[{l = hybridMinSum[r, kmax]}, If[l === $Failed, $Failed, {l}]],
     solver === "ILP", With[{l = minSumILP[r, kmax]}, If[l === $Failed, $Failed, {l}]],
     True,
       res = Catch[minSumSearch[r, 20000], "budget"];
@@ -291,7 +308,7 @@ SuperparticularRepresentation[r_?posRationalQ, OptionsPattern[]] := Module[{m = 
   Which[
     m === "Signed", lists = {seedList@SuperparticularCoordinates[r]},
     ! MemberQ[{"MinimalSum", "Shortest"}, m], Message[SuperparticularRepresentation::meth, m]; Return[$Failed],
-    ! MemberQ[{Automatic, "Search", "ILP", "Chain"}, sv], Message[SuperparticularRepresentation::solver, sv]; Return[$Failed],
+    ! MemberQ[{Automatic, "Search", "ILP", "Chain", "Hybrid"}, sv], Message[SuperparticularRepresentation::solver, sv]; Return[$Failed],
     r < 1, Message[SuperparticularRepresentation::lt1, m]; Return[$Failed],
     r == 1, lists = {{}},
     m === "MinimalSum", lists = minSumLists[r, sv, TrueQ@OptionValue["All"], kmax, OptionValue["Expansion"]],

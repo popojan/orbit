@@ -213,6 +213,20 @@ VerificationTest[
     Total@SuperparticularRepresentation[10007/9973, Method -> "MinimalSum", "Solver" -> "Chain"]}, 60, $Aborted],
   {{285, 1994}, 31395}, TestID -> "MinSum-Chain-hard-cases-fast"]
 
+(* "Hybrid": Chain with t = 1 as a cap for the ILP (session §38) *)
+VerificationTest[
+  AllTrue[ilpSample, SuperparticularRepresentation[#, Method -> "MinimalSum", "Solver" -> "Hybrid"] ===
+    SuperparticularRepresentation[#, Method -> "MinimalSum", "Solver" -> "Search"] &],
+  True, TestID -> "MinSum-Hybrid-equals-Search"]
+
+VerificationTest[
+  SuperparticularRepresentation[#, Method -> "MinimalSum", "Solver" -> "Hybrid"] & /@ {25/21, 28/25, 29/25, 83/23},
+  {{9, 14}, {15, 20}, {15, 20, 28}, {1, 3, 4, 23, 40, 82}}, TestID -> "MinSum-Hybrid-needs-ILP-when-t1-is-not-enough"]
+
+VerificationTest[
+  TimeConstrained[Total@SuperparticularRepresentation[10007/9973, Method -> "MinimalSum", "Solver" -> "Hybrid"], 30, $Aborted],
+  31395, TestID -> "MinSum-Hybrid-hard-case"]
+
 VerificationTest[SuperparticularRepresentation[20/9, Method -> "MinimalSum", "Solver" -> "Foo"], $Failed,
   {SuperparticularRepresentation::solver}, TestID -> "MinSum-solver-invalid"]
 
