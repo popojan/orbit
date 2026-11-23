@@ -189,6 +189,11 @@ VerificationTest[
     ListQ[l] && Total[l] == 31395 && SuperparticularProduct[l] == 10007/9973],
   True, TestID -> "MinSum-hard-10007/9973"]
 
+(* the needed factor can be composite and far above the largest negative prime (session §32) *)
+VerificationTest[{SuperparticularRepresentation[64/63, Method -> "MinimalSum", "Solver" -> "ILP"],
+    SuperparticularRepresentation[128/117, Method -> "MinimalSum", "Solver" -> "ILP"]},
+  {{63}, {15, 39}}, TestID -> "MinSum-ILP-pool-grows-when-infeasible"]
+
 VerificationTest[SuperparticularRepresentation[20/9, Method -> "MinimalSum", "Solver" -> "Foo"], $Failed,
   {SuperparticularRepresentation::solver}, TestID -> "MinSum-solver-invalid"]
 

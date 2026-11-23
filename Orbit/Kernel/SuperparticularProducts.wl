@@ -212,10 +212,13 @@ minSumILP[r_, kmax_] := Module[{e = SuperparticularCoordinates[r], base, cap, ne
   cap = With[{m = Numerator[r], n = Denominator[r]}, (n + m - 1) (m - n)/2 - base];
   (* a factor that raises the coordinate at q has q in its Pratt tree, so a >= q *)
   k0 = Max[3, Ceiling@Log2[Max[negs] + 1]];
-  If[k0 > kmax, Return[$Failed]];
-  pool = candidatesUpTo[k0, cap];
-  If[! AllTrue[negs, Function[q, AnyTrue[pool[[All, 2]], Lookup[#, q, 0] < 0 &]]], Return[$Failed]];
-  sol = ilpStage[e, pool];
+  (* the needed factor can be composite and far above every negative prime (64/63 = 1 + 1/63), so the pool
+     grows range by range until the program is feasible *)
+  sol = $Failed;
+  While[sol === $Failed && k0 <= kmax,
+    pool = candidatesUpTo[k0, cap];
+    If[AllTrue[negs, Function[q, AnyTrue[pool[[All, 2]], Lookup[#, q, 0] < 0 &]]], sol = ilpStage[e, pool]];
+    If[sol === $Failed, k0++]];
   If[sol === $Failed, Return[$Failed]];
   (* grow the pool until the least defect of the next range exceeds the defect found *)
   kStop = k0;
