@@ -21,9 +21,10 @@
 5. ⊕-square root: √((x+1)/(x−1)) = ∏ (1 + 1/T_{2^k}(x)), a free Dedekind bracket; equal to Newton on Pell powers; the egypt sqrt series passes through it at 2^K − 1. Without Pell, start ⌊√(mn)⌋/n gives the same quality (digits/denominator 2.0). Greedy Cantor of √D locks into Pell iff the finite Cantor expansion of (x_n−1)/y_n ends with b² ≤ x_n (607/607); rare for large solutions. PARI quadunit is 20–30× faster than our best explicit method.
 6. Least sum for hard rationals: integer linear program (least defect, then least length): 1001/997 → {285, 1994}, 10007/9973 → sum 31395, 123457/98765 → sum 144169.
 7. Price of division (§31–35): ✅ PROVEN the least-sum lists of 2^m/p (p odd prime) are {p} ∪ lists of 2^{m−j}/u with p + 1 = 2^j u — a p + 1 chain dual to the Pratt tree; price P(p)/p ∈ [1.33, 2.91] for p < 1000. Peeling negative coordinates (odd primes only; 3/2 cannot repair a negative 2-coordinate) gives the least sum for 576/646. Least sum = shortest path N·t → M·t over integers with steps c → c + c/a (a | c, cost a): exact for all 646 with t ≤ 12, t = 1 for 643; 10007/9973 in 0.00 s against 32 s for the ILP; no proven bound on t.
+8. ⊕-closure of seed sets (`oplus-closure-density.md`, pre-registered): finitely many seeds never put an element in every [n, n+1] (count O((ln X)^r)); any seeds tending to 0 do, so no minimal set; prime-only integer seeds: all p − 1 but one, minimal. For {1, 1/2, 1/3} the closure is a unimodular cone in 2^a 3^b (count ≈ 4.29 (ln X)², confirmed), first empty interval [40, 41]. For {1, 1/a} the first empty interval is governed by ‖ln 2/ln(1 + 1/a)‖ (three-distance gaps), ≈ a ln a only on average.
 
 ### Verification
-Scripts `scripts/00–50` (Wolfram, Python), outputs in `data/`. Paclet module `SuperparticularProducts` (representations with Method/Solver options, coordinates, address, Cantor products, `SuperparticularSqrt` with "Start"): 63 tests.
+Scripts `scripts/00–55` (Wolfram, Python), outputs in `data/`. Paclet module `SuperparticularProducts` (representations with Method/Solver options, coordinates, address, Cantor products, `SuperparticularSqrt` with "Start"): 63 tests.
 
 ### Open
 Infinitely many tie atoms? Candidate bound for the ILP and expansion bound for the chain are empirical; proof of the chain rule beyond 2^m/p; what decides greedy lock-in without knowing (x₁, y₁).
