@@ -1,0 +1,4 @@
+rationals 646; stuck at 2 under peeling: 66, chain optimum (t <= 12) for 66
+E2 all: chain optimum for 646/646; E3 t = 1 suffices for 643; least t needed: {1: 643, 2: 1, 3: 2}
+misses: []
+128/117: (54, [15, 39], 1)

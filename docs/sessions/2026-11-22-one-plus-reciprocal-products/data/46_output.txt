@@ -1,0 +1,4 @@
+Farey 30: 278 fractions; D = 0 exactly for prime-only: True (prime-only 29)
+K8 prime denominators n: max_m D vs price P(n): {{2, 0, 0}, {3, 4, 4}, {5, 11, 11}, {7, 19, 14}, {11, 27, 27}, {13, 38, 33}, {17, 38, 38}, {19, 51, 47}, {23, 75, 61}, {29, 79, 79}}
+   equality in 6 of 10; max D above price in 4
+composite denominators, max D: <|1 -> 0, 4 -> 0, 6 -> 4, 8 -> 5, 9 -> 8, 10 -> 11, 12 -> 4, 14 -> 19, 15 -> 20, 16 -> 5, 18 -> 8, 20 -> 15, 21 -> 24, 22 -> 41, 24 -> 18, 25 -> 54, 26 -> 38, 27 -> 28, 28 -> 19, 30 -> 11|>

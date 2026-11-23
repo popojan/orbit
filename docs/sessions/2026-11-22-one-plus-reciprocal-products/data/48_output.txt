@@ -1,0 +1,4 @@
+rationals 646; valid list whenever it ends: True; stuck at a negative 2-coordinate: 66
+G3 seed peeling attains the least sum: 576/646; excess distribution <|0 -> 576, 2 -> 4, Infinity -> 66|>
+   128/117: peel $Failed vs least {15, 39}
+   worst cases {r, least, peel}: {{44/21, {1, 21}, {3, 4, 7, 10}}, {46/21, {1, 21, 22}, {3, 4, 7, 10, 22}}, {47/21, {1, 21, 22, 46}, {3, 4, 7, 10, 22, 46}}, {55/21, {1, 4, 21}, {3, 4, 4, 7, 10}}}

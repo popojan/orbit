@@ -958,3 +958,150 @@ e − Σ c(a) x_a ≥ 0, so the negative coordinates can be fixed by cheaper fac
 Jan: "ušetřila by ta faktorizace něco alespoň pro velká celá čísla, nebo tam je původní algoritmus beztak rychlý?"
 For integers the least-sum algorithm *is* this factorisation, recursively (factor N, then every p − 1); its cost is
 the factorisation of the Pratt tree, dominated by p − 1 for the largest primes. `MinSumRep[10^20 + 7]` took 0.3 ms.
+
+## 31. A "repair kit" for the denominator (pre-registered before the run)
+
+Jan's tables `SuperparticularRepresentation[k + 31/61, …]`, k = 1..10: every least-sum list contains {31, 61}
+and the defect is 157 in all ten (sum = f(r) + 157); the rest is the Pratt tree of 61k + 31 minus some ones.
+(62/61)(32/31) = 64/61 = 2⁶/61: the denominator is paid by a fixed kit for six twos of the numerator.
+- **K5 🤔.** For a prime p, m = ⌈log₂ p⌉ and N coprime to p whose Pratt multiset R(N) has at least m ones:
+  MinSum(N/p) = MinSum(2^m/p) ∪ (R(N) minus m ones); in particular the defect of N/p is the defect of 2^m/p,
+  independent of N. Test: p ∈ {3, 5, 13, 37, 47, 59, 61, 97}, N ≤ 150 with N > p, Solver "ILP".
+
+### Results of §31 (`scripts/44_denominator_kit.wl`, `data/44_output.txt`)
+
+**K5 ❌ as stated.** The kit MinSum(2^m/p) is exact only for some numerators: p = 3: 39/98, 5: 10/113, 13: 85/121,
+37: 5/50, 47: 18/49, 59: 2/50, 61: 44/50, 97: 3/3. The defect depends on the numerator: it is lower (down to 0)
+when the Pratt tree of N supplies part of what the denominator needs (p = 61: defects 91, 139, 142, 146, 157;
+91 = d(61) alone, when 31 is already in R(N)).
+**✅ What holds (proof):** if R(N) has at least m ones, N/2^m is prime-only (defect 0), and the union of the
+kit with its list is a representation, so defect(N/p) ≤ defect(2^m/p) — the kit is the worst case. In Jan's
+table k + 31/61, k = 1..10, no numerator helped, so all ten sat at the worst case 157.
+Observed kits: 3 → {3}, 5 → {3, 5}, 13 → {7, 13}, 37 → {3, 5, 19, 37}, 47 → {3, 47}, 59 → {15, 59}, 61 → {31, 61},
+97 → {7, 7, 97}; each telescopes through p + 1: 61 → 62 = 2·31 → 32; 37 → 38 = 2·19 → 20 = 4·5 → 6 = 2·3 → 4;
+97 → 98 = 2·7² → 8, 8; 59 → 60 = 4·15 → 16 (15 used whole). A "p + 1 chain", dual to the Pratt tree's p − 1.
+Not yet tested as a rule (speculative: the kit is {p} ∪ MinSum(2^{m−j}/u) with p + 1 = 2^j u).
+
+## 32. Price of division: kits, the price of a prime, the defect landscape (pre-registered before the runs)
+
+Jan: "ano, pojď na ty zajímavější otázky, v pořadí, které sis zvolil". Notation: D(r) = least sum − f(r) ≥ 0
+(the defect), m(p) = ⌈log₂ p⌉, kit(p) = MinSum(2^m/p), price P(p) = D(2^m/p).
+- **K6 🤔 (p + 1 chain).** For primes p with p + 1 = 2^j u (u odd): kit(p) = {p} ∪ MinSum(2^{m−j}/u) (empty if u = 1),
+  i.e. the first repair step is always the factor (p+1)/p. Test: primes 3 ≤ p < 1000, Solver "ILP".
+  *Falsify:* a kit without p, or with p but a different rest.
+- **K7 🤔 (price).** P(p) ≥ d(p) = p − f(p+1) + f(p) (the factor a = p alone), and P(p)/p stays in a bounded band
+  (prediction: between 1 and 4 for p < 1000), with a recursion P(p) = d(p) + D(2^{m−j}/u) if K6 holds.
+- **K8 🤔 (landscape).** Over the Farey sequence of order 30 (r = 1 + q): D(r) = 0 exactly for the prime-only
+  fractions (proved, check only), and max D over fractions with denominator n is the price structure of the
+  largest prime of n: max_m D(m/n) ≥ P(P⁺(n)) for prime n (prediction: equality for prime n).
+
+### Results of §32 (`scripts/45_kit_chain.wl`, `scripts/46_defect_landscape.wl`; `data/45_*`, `data/46_*`)
+
+- **Module bug found by K6 and fixed (test first):** the ILP pool started at the dyadic range above the largest
+  negative prime and gave up when infeasible, but the needed factor can be composite and far above it
+  (64/63 = 1 + 1/63, 128/117 = (16/15)(40/39)); the pool now grows until feasible. New test
+  `MinSum-ILP-pool-grows-when-infeasible`; module 63/63. The first K6 run (12 "misses") was this artefact.
+- **K6 ✅ (numerical, 167/167 primes 3 ≤ p < 1000):** kit(p) = {p} ∪ MinSum(2^{m−j}/u), p + 1 = 2^j u — the repair of
+  1/p always starts with the factor (p+1)/p and continues on the odd part of p + 1. No proof.
+- **K7 ✅:** P(p) ≥ d(p) for all; P(p)/p ∈ [1.33, 2.91], median 2.28 (band 1–4 predicted); P(p) = d(p) only for 4
+  primes; largest ratios 719 ({3, 15, 719}), 73 ({3, 5, 19, 37, 73}), 59, 359; smallest 3, 7, 769, 991. With K6:
+  P(p) = d(p) + D(2^{m−j}/u).
+- **K8 partly:** Farey 30 (278 fractions): D = 0 exactly for the 29 prime-only ones ✅. For prime denominators n
+  the largest defect equals the price P(n) for 6 of 10 (2, 3, 5, 11, 17, 29) and exceeds it for 7 (19 > 14),
+  13 (38 > 33), 19 (51 > 47), 23 (75 > 61) ❌: numerators in (n, 2n] can lack the m twos the kit needs, and the
+  repair costs more. Composite denominators carry smaller maxima (12 → 4, 16 → 5, 30 → 11) except prime powers
+  and large prime factors (25 → 54, 22 → 41).
+
+## 33. Proof of K6, and denominator peeling (proof first; G1–G2 pre-registered before the run)
+
+**✅ Theorem (K6).** p odd prime, m = ⌈log₂ p⌉, p + 1 = 2^j u (u odd). The least-sum lists of 2^m/p are exactly
+{p} ∪ L with L a least-sum list of r′ = 2^m/(p+1) = 2^{m−j}/u.
+*Proof.* (1) v_p(2^m/p) = −1, so p divides ∏ a over any list: some a = tp, t ≥ 1. (2) If t = 1 the rest represents
+r′, and in an optimum it is optimal. (3) Chain bound: u₀ = u, u_{i+1} = odd part of u_i + 1, stop at 1. Each step
+lowers ⌈log₂⌉ by exactly v₂(u_i + 1) (u_i odd ≥ 3 is not a power of two), so the product telescopes to
+2^{⌈log₂ u⌉}/u = 2^{m−j}/u = r′: the chain is a list for r′. From u₀ ≤ (p+1)/2 and u_{i+1} ≤ (u_i + 1)/2,
+u_i ≤ (p+1)/2^{i+1} + 1 − 2^{−i}, and with at most log₂ p steps S(r′) < p + log₂ p. (4) t = 2: the rest represents
+R = 2^{m+1}/(2p+1); 2p + 1 is odd, so it divides the product of the remaining a, and by AM-GM their sum is at least
+min_k k(2p+1)^{1/k} = e ln(2p+1) > log₂ p; total 2p + S(R) > p + S(r′). (5) t ≥ 3: tp ≥ 3p > p + (p + log₂ p)
+> p + S(r′). So every list without the factor p is strictly worse. ∎
+Corollary: the price recursion P(p) = d(p) + D(2^{m−j}/u) of §32 holds for every odd prime. (r′ itself need not
+follow the chain when u is composite: 128/117 → {15, 39}, not {117, 59, 15}.)
+
+**Peeling (Jan: "nešlo by to pak nějak využít ke zrychlení té nezáporné reprezentace? třeba s faktorizací p+1 i p−1?").**
+Algorithm: while r has a prime p in its denominator (lowest terms), take the largest such p, emit p, set
+r ← r·p/(p+1); when the denominator is 1, the rest is the integer's Pratt tree. Numerators follow p − 1, denominators
+p + 1. The proof above does not cover general numerators (they can offer a cheaper repair, §31).
+- **G1 🤔.** For every prime p dividing the denominator of r, the least-sum list of r contains p.
+  Prediction: false in some cases.
+- **G2 🤔.** Peeling gives the least sum (it fails outright when r drops below 1, e.g. 5/4 → 5/6 → …; found while writing the test, counted as a failure). Prediction: false in some cases; measure the share and the excess.
+Test set: Farey order 30 (r = 1 + q) and the 455 rationals of §12, against Solver "ILP".
+
+### Results of §33 (`scripts/47_peeling.wl`, `data/47_output.txt`; 646 rationals)
+
+- **G1 ❌.** Every denominator prime in the least-sum list for 427/646. First failures 31/30 ({30}), 29/28, 28/27, …:
+  a single composite factor a covers several denominator primes at once and is cheaper than one factor per prime.
+- **G2 ❌ as an algorithm.** Prime-by-prime peeling drops below 1 and fails for 570/646 (5/4 → 5/6 → …). In the 76
+  cases where it completes it gives the least sum every time (76/76, excess 0) — observed, not proved; it could
+  serve as a cheap upper bound (and hence a small candidate pool) for the ILP.
+- Reading: the theorem K6 is specific to 2^m/p, where the numerator offers nothing; with a general numerator and
+  composite denominators the cheapest repairs are composite factors whose a + 1 meets the numerator, which is
+  what the ILP finds. Integers need no speed-up (the Pratt tree is the factorisation itself).
+
+## 34. Correction: peeling must work on negative coordinates, not on denominator primes (G3 pre-registered)
+
+Jan: "nepřehlédli jsme něco? jak může odlupování selhat ve světle důkazu? … je to kvůli tomuto [u složené]?"
+Partly. The theorem covers only 2^m/p. §33 applied its step outside that range in two ways:
+1. **Wrong basis (my implementation).** It peeled primes of the classical denominator. The obstruction is a negative
+   coordinate in the seed basis: 31/30 has coordinates e(31) − e(30) = {31: 1}, no negative one, so it is the seed
+   {30} and needs no peeling; twos in a denominator are usually paid by the ones of the numerator's Pratt tree
+   (23/16). The 570 "falls below 1" of §33 are mostly this artefact; §33's G1/G2 verdicts stand for the classical
+   version only.
+2. **Composite u (Jan's point).** The theorem's step uses that p is prime (p | ∏ a forces a multiple of p); for
+   composite u its prime factors can be spread over several factors (128/117 → {15, 39}).
+
+**Seed-basis peeling:** while some coordinate is negative, take the largest prime p with e_p < 0, emit p, r ← r·p/(p+1)
+(i.e. e ← e + e(p) − e(p+1)); at the end emit the seeds of the nonnegative coordinates.
+- **Claimed (proof), wrong at p = 2, corrected:** for odd p a step raises e_p by one and can lower only coordinates at
+  primes of the tree of p + 1, all ≤ (p+1)/2 < p, so the odd part terminates. For p = 2 the factor 3/2 changes the
+  coordinates by e(2) − e(3) = {3: −1}: e_2 stays, and the first run looped 2 ↔ 3 (25/22, found during the run, killed).
+  A negative 2-coordinate needs a composite factor with c(a)_2 < 0 (e.g. 9/8: {3: 2, 2: −1}); peeling now works on odd
+  primes only and counts a remaining negative e_2 as a failure.
+- **G3 🤔.** It gives the least sum on the 646 rationals of §33. Prediction: not always (128/117 is a candidate failure,
+  optimum {15, 39} has no 13); measure the share and the excess.
+
+### Results of §34 (`scripts/48_seed_peeling.wl`, `data/48_output.txt`; 646 rationals)
+
+- **G3 mostly.** Seed-basis peeling gives the least sum for 576/646 (89 %; classical peeling of §33: 76/646). Excess 2 in
+  4 cases, all with denominator 21 = 3·7 (44/21: least {1, 21}, peeling {3, 4, 7, 10}): one composite factor (22/21)
+  beats the two prime steps. Stuck at a negative 2-coordinate in 66 cases (e.g. 128/117 → least {15, 39}), which
+  peeling cannot repair by construction. Valid list whenever it ends (product checked).
+- Use: a cheap exact-or-upper-bound step. Where it ends it gives an upper bound U for the ILP (tight in 576/580 of those
+  cases), hence a small candidate pool; where it sticks at 2 the ILP is needed anyway. Not yet wired into the module.
+
+## 35. Expansion of the fraction: least sum as a shortest path over integers (pre-registered before the run)
+
+Jan: "ani když zlomek chytře rozšířím? co se stane, když solver s odlupováním pustíš na nevykrácený zlomek? skončí
+algoritmus stejně?" — Yes, the same: coordinates depend only on the value (v_p of numerator minus denominator; Wolfram
+reduces 384/351 to 128/117 on input). But expansion in another sense works: a list a₁, …, a_k for M/N (lowest terms)
+is a chain of integers Nt = c₀ → c₁ → … → c_k = Mt with c_{i+1} = c_i (a+1)/a, a | c_i, cost a, where t = ∏ a / N is an
+integer (∏ a = N·g, ∏ (a+1) = M·g). Example 128/117: 117 → 120 → 128 = (40/39)(16/15). So least sum = min over t of the
+shortest path from Nt to Mt in the graph c → c + g (g | c), cost c/g; twos are just divisibility of the intermediate
+numbers, there is no "negative 2-coordinate".
+- **E1 ✅ (proof above):** every list gives such a chain and every chain gives a list (telescoping).
+- **E2 🤔.** min over t ≤ 12 of the shortest path equals the least sum for all 66 rationals where seed peeling got
+  stuck (§34), and for all 646. Prediction: holds for most; some need t > 12.
+- **E3 🤔.** t = 1 already suffices for a majority. Test with Dijkstra (Python), against the SciPy ILP (§27).
+
+### Results of §35 (`scripts/49_divisor_chain_paths.py`, `scripts/50_chain_hard_cases.py`, `data/49_*`, `data/50_*`)
+
+- **E2 ✅** min over t ≤ 12 of the shortest chain = least sum for all 646 rationals (SciPy ILP as reference), including
+  all 66 where seed peeling got stuck at a negative 2-coordinate.
+- **E3 ✅** t = 1 suffices for 643/646; 25/21 needs t = 2 (t = 1: {7, 24}, sum 31; t = 2: {9, 14}, sum 23), 28/25 and 29/25
+  need t = 3 ({13, 25} → {15, 20}; {13, 25, 28} → {15, 20, 28}).
+- **Speed** (Dijkstra in Python, t ≤ 3, against the SciPy ILP): 1001/997 0.00 s (t = 2) vs 0.14 s; 10007/9973 0.00 s (t = 3)
+  vs 32.5 s; 123457/98765 2.8 s (t = 1) vs 32.1 s; 83/23 0.00 s vs 6.5 s. Same least sums everywhere.
+- Caveat: exactness needs t up to the expansion of an optimal list, and no bound on that is proved (the ILP's candidate
+  bound is empirical too); the two methods agree on all 651 cases tested, which makes them a mutual check.
+- Reading: Jan's "smart expansion" is exactly right in the integer picture: the 2-coordinate problem of peeling is
+  divisibility of intermediate integers, and the chain c → c + c/a is the telescoping step of the Egyptian-fraction
+  algorithms.

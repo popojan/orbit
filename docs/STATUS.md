@@ -11,7 +11,7 @@
 ## November 22–23, 2026: products of (1 + 1/a) — least sum = Pratt tree, basis {p/(p−1)}, ⊕-square root = Cantor/Chebyshev, least sum by ILP
 
 ### Status
-✅ PROVEN (popcount theorem; least sum of integers = Pratt tree, unique; prime-only criterion for rationals; {p/(p−1)} and {(p+1)/p} are bases of ℚ>0; ⊕-square root = Cantor product with T_{2^k} denominators; lock-in criterion for greedy Cantor of √D) + ❌ FALSIFIED (primality channel, uniqueness of least sum for rationals, union law beyond prime-only factors, greedy Cantor as a Pell method) + 🔬 NUMERICALLY VERIFIED (ties reduce to three atoms for sum ≤ 45). Partly pre-registered (README marks each section). Session `sessions/2026-11-22-one-plus-reciprocal-products/` (README §1–30), notes `one-plus-reciprocal-notes.pdf`. Jan's `rep[a] = ∏(1+1/aᵢ) − 1`.
+✅ PROVEN (popcount theorem; least sum of integers = Pratt tree, unique; prime-only criterion for rationals; {p/(p−1)} and {(p+1)/p} are bases of ℚ>0; ⊕-square root = Cantor product with T_{2^k} denominators; lock-in criterion for greedy Cantor of √D) + ❌ FALSIFIED (primality channel, uniqueness of least sum for rationals, union law beyond prime-only factors, greedy Cantor as a Pell method) + 🔬 NUMERICALLY VERIFIED (ties reduce to three atoms for sum ≤ 45). Partly pre-registered (README marks each section). Session `sessions/2026-11-22-one-plus-reciprocal-products/` (README §1–35), notes `one-plus-reciprocal-notes.pdf`. Jan's `rep[a] = ∏(1+1/aᵢ) − 1`.
 
 ### Summary
 1. Least number of factors (a+1)/a with product N is OEIS A277608; ℓ(N) = ⌈log₂ N⌉ ⟺ popcount(N) ≤ 2. Primality does not show in ℓ(p+1) beyond p + 1 mod small primes.
@@ -20,12 +20,13 @@
 4. Signed representation: every rational q > −1 uniquely over {p − 1} ∪ {−p}; address T(q) = ∏ p^{e_p} is an automorphism of ℚ>0; denser than numerator/denominator on average.
 5. ⊕-square root: √((x+1)/(x−1)) = ∏ (1 + 1/T_{2^k}(x)), a free Dedekind bracket; equal to Newton on Pell powers; the egypt sqrt series passes through it at 2^K − 1. Without Pell, start ⌊√(mn)⌋/n gives the same quality (digits/denominator 2.0). Greedy Cantor of √D locks into Pell iff the finite Cantor expansion of (x_n−1)/y_n ends with b² ≤ x_n (607/607); rare for large solutions. PARI quadunit is 20–30× faster than our best explicit method.
 6. Least sum for hard rationals: integer linear program (least defect, then least length): 1001/997 → {285, 1994}, 10007/9973 → sum 31395, 123457/98765 → sum 144169.
+7. Price of division (§31–35): ✅ PROVEN the least-sum lists of 2^m/p (p odd prime) are {p} ∪ lists of 2^{m−j}/u with p + 1 = 2^j u — a p + 1 chain dual to the Pratt tree; price P(p)/p ∈ [1.33, 2.91] for p < 1000. Peeling negative coordinates (odd primes only; 3/2 cannot repair a negative 2-coordinate) gives the least sum for 576/646. Least sum = shortest path N·t → M·t over integers with steps c → c + c/a (a | c, cost a): exact for all 646 with t ≤ 12, t = 1 for 643; 10007/9973 in 0.00 s against 32 s for the ILP; no proven bound on t.
 
 ### Verification
-Scripts `scripts/00–43` (Wolfram, Python), outputs in `data/`. Paclet module `SuperparticularProducts` (representations with Method/Solver options, coordinates, address, Cantor products, `SuperparticularSqrt` with "Start"): 62 tests, `make test` 646/646.
+Scripts `scripts/00–50` (Wolfram, Python), outputs in `data/`. Paclet module `SuperparticularProducts` (representations with Method/Solver options, coordinates, address, Cantor products, `SuperparticularSqrt` with "Start"): 63 tests.
 
 ### Open
-Infinitely many tie atoms? Candidate bound for the ILP is empirical; what decides greedy lock-in without knowing (x₁, y₁).
+Infinitely many tie atoms? Candidate bound for the ILP and expansion bound for the chain are empirical; proof of the chain rule beyond 2^m/p; what decides greedy lock-in without knowing (x₁, y₁).
 
 ---
 

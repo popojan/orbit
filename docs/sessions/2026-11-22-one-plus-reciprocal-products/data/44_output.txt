@@ -1,0 +1,8 @@
+p=3 m=2 kit MinSum[2^m/p] = {3} (defect 4); N tested 98, prediction exact in 39, defects seen {0, 4}, first miss N=7
+p=5 m=3 kit MinSum[2^m/p] = {3, 5} (defect 11); N tested 113, prediction exact in 10, defects seen {0, 7, 11}, first miss N=11
+p=13 m=4 kit MinSum[2^m/p] = {7, 13} (defect 33); N tested 121, prediction exact in 85, defects seen {0, 19, 33}, first miss N=28
+p=37 m=6 kit MinSum[2^m/p] = {3, 5, 19, 37} (defect 102); N tested 50, prediction exact in 5, defects seen {0, 91, 98, 102}, first miss N=80
+p=47 m=6 kit MinSum[2^m/p] = {3, 47} (defect 131); N tested 49, prediction exact in 18, defects seen {127, 131}, first miss N=96
+p=59 m=6 kit MinSum[2^m/p] = {15, 59} (defect 167); N tested 50, prediction exact in 2, defects seen {147, 151, 154, 158, 162, 167}, first miss N=80
+p=61 m=6 kit MinSum[2^m/p] = {31, 61} (defect 157); N tested 50, prediction exact in 44, defects seen {91, 139, 142, 146, 157}, first miss N=82
+p=97 m=7 kit MinSum[2^m/p] = {7, 7, 97} (defect 208); N tested 3, prediction exact in 3, defects seen {208}

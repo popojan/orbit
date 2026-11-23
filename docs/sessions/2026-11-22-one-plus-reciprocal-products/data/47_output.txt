@@ -1,0 +1,5 @@
+peeling fell below 1 for 570 rationals
+rationals: 646; peeling product check: True
+G1 every denominator prime is in the least-sum list: 427/646; first failures {31/30, 29/28, 28/27, 27/26, 26/25, 25/24}
+G2 peeling attains the least sum: 76/646; excess when not: Short[{}]
+   examples: {}
