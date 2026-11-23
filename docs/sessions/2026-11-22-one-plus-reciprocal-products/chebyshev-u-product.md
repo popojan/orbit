@@ -134,3 +134,40 @@ each edge of the lower convergent chain by one mediant; for partial quotients > 
   The partial products do carry U_{N+1}/T_{N+1} at the half angle, but computing P_N already costs N factors U_1 … U_N,
   while U_n(x) itself costs O(log n) by doubling (2×2 matrix powers) or the closed form in q. Knowing φ, (1 + √7)/2 or 2
   at a few points does not shorten that; the identity runs one way usefully: from Chebyshev to the limit.
+
+## 7. Square roots from the U-product: Jan's `sqrtc` (Jan: "nezískali bychom z limity pro obecné x nástroj pro dedekindův řez libovolné odmocniny i bez řešení pell? … myslím, že tahle sqrtc je jediná racionalizace odmocniny, která nevyužívá pell a je monotónní odspodu, nebo snad alternuje")
+
+```wolfram
+Lim[x_, m_] := {Product[1 + 1/ChebyshevU[k, x], {k, 1, m}], (1 + Sqrt[(x + 1)/(x - 1)])/2}
+sqrtc[n_, m_] := 2 First@Lim[(n + 1)/(n - 1), m] - 1
+```
+
+`scripts/59_sqrtc_rapidity.wl`, `data/59_output.txt`. Proofs from §1 first; the script checks them.
+
+- **✅ It works, for every rational n > 1, without Pell.** x = (n+1)/(n−1) gives (x+1)/(x−1) = n, and §1 gives
+  2P_m − 1 = (1+q)(1 − q^{m+1})/((1−q)(1 + q^{m+1})) with (1+q)/(1−q) = √n, i.e.
+
+  sqrtc[n, m] = √n · tanh((m+1) u),  u = artanh(1/√n),  q = e^{−2u} = (√n − 1)/(√n + 1).
+
+  Equivalently, with (1 + √n)^M = A + B√n: sqrtc[n, M−1] = A/B for odd M, nB/A for even M (n = 2: 1, 4/3, 7/5, 24/17,
+  41/29, 140/99, …).
+- **✅ Monotone from below, never alternating** (tanh increases; checked for 7 values of n, m ≤ 30). It alternates
+  only with a start above √n: √n = s·√(n/s²) with s > √n gives n/s² < 1, x < −1, q < 0 (√2 from s = 3/2: signs −, +, −, …).
+- **✅ One factor = one step of a ladder.** r ↦ n(r + 1)/(r + n) from r = 1 (Theon of Smyrna's side-and-diagonal ladder
+  for √2, generalised, with the terms above √n replaced by n/r so that all stay below).
+- **✅ The values form a one-parameter group: addition of rapidities.** r_M = √n tanh(M u), and
+  r_{a+b} = n(r_a + r_b)/(n + r_a r_b), the relativistic velocity-addition law with √n in the role of the speed of light.
+  Doubling is n/Newton(r) (the lower Newton partner); tripling is Halley r(r² + 3n)/(3r² + n). The doubling subsequence
+  m = 2^K − 1 is exactly the lower end of `SuperparticularSqrt[n, K, "Start" -> 1]` (README §14–18), i.e. the egypt/Cantor
+  square root is this U-product sampled at 2^K − 1. Computing r_M is binary powering of (1 + √n)^M in ℤ[√n].
+- **Rate.** Linear: −log₁₀ q digits per factor, 0.77 (n = 2), 0.25 (13), 0.11 (61), 0.027 (1000), 0.00087 (10⁶), because
+  q → 1 like 1 − 2/√n. With a start p/q ≈ √n from below (n′ = n q²/p², √n = (p/q)√n′) the rapidity grows:
+  `IntegerSqrt` start gives 1.04 (13), 1.26 (61), 2.0 (1000), 6.6 (10⁶ + 1) digits per factor. Still linear; doubling
+  (Newton / `SuperparticularSqrt`) gives quadratic convergence from the same start, which is what §20 already does.
+- **❌ "the only rationalisation without Pell that is monotone from below".** Not so: `SuperparticularSqrt` with any start
+  (README §18, §20) is Pell-free and its lower ends increase monotonically; so does n/(Newton iterate) from any start,
+  and the continued-fraction convergents of √n need no Pell solution either (they alternate). What is specific to the
+  U-product: steps of size one in rapidity (every M, not only 2^K), so it hits every member of the ladder.
+- *Self-adversarial / novelty.* The tanh multiplication formulas as Newton (×2) and Halley (×3) iterations for √n, the
+  ladder r ↦ (r + n)/(r + 1), and the velocity-addition form are all classical. New is only the reading of the U-product
+  as the "+1 rapidity" step and of the Cantor/egypt product as its 2^K subsequence.

@@ -1,0 +1,12 @@
+sqrtc == closed form, m <= 30: {True}
+== Sqrt[n] Tanh[(m+1) ArcTanh[1/Sqrt[n]]] (FullSimplify, n = 2, 13; m <= 6): {True}
+strictly increasing and below Sqrt[n]: {True}
+one factor = one step r -> n(r+1)/(r+n) from r = 1: {True}
+n = 2: {1, 4/3, 7/5, 24/17, 41/29, 140/99, 239/169, 816/577}
+addition law r_{a+b} = n(r_a+r_b)/(n+r_a r_b): {True}
+doubling = n / Newton(r): {True}, tripling = Halley r(r^2+3n)/(3r^2+n): {True}
+m = 2^K - 1 equals lower end of SuperparticularSqrt[n, K, Start -> 1]: {True}
+start 3/2 for Sqrt[2] (above): signs of value - Sqrt[2]: {-1, 1, -1, 1, -1, 1, -1, 1, -1, 1}
+start 1 for Sqrt[2] (below): signs: {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1}
+digits per factor, start 1, n = 2, 13, 61, 1000, 10^6: {0.7655513706757261567`4., 0.2473819976381500908`4., 0.1118251819528372916`4., 0.0274763559900940139`4., 0.000868589253336332`4.}
+start IntegerSqrt: n = 13 (3), 61 (7), 1000 (31), 10^6+1 (1000): digits per factor {1.0377581448975348458`4., 1.2619435140676511644`4., 2.0024000323444993629`4., 6.6020602084751219122`4.}
