@@ -1,0 +1,7 @@
+H1: Hybrid = ILP = Chain (sums) on 250: True
+H2 Jan's table, ILP: 0.214 s
+H2 Jan's table, Chain: 2.3770000000000002 s
+H2 Jan's table, Hybrid: 0.316 s
+H2 1001/997: {ILP -> 2.5500000000000003, Chain -> 0.013000000000000001, Hybrid -> 0.597}
+H2 10007/9973: {ILP -> 10.43, Chain -> 0.148, Hybrid -> 5.534}
+H2 123457/98765: {ILP -> 16.296, Chain -> 32.289, Hybrid -> 8.861}

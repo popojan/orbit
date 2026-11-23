@@ -1150,3 +1150,22 @@ S = f(r) + Σ d(a) ≥ f(r) + Σ_q (q−1)(−e_q)⁺ = Σ_q (q−1) e_q⁺. ∎
   tree. With the cheap direct bound first and memoised integer coordinates (f⁺(Mt/c) = Σ (q−1) max(e_q(Mt) − e_q(c), 0)),
   34 s against 237 s (6.9×). Still slower than the ILP there (16 s) because all twelve expansions t are searched;
   1001/997 0.01 s, 10007/9973 0.10 s.
+
+## 38. Hybrid of the chain and the ILP (pre-registered before the implementation)
+
+Jan: "Timing@Table[… k + 31/61 …, "Solver" -> "ILP"] je v souhrnu výrazně rychlejší než Chain, nějaká hybrid methoda by k
+mání nebyla?" Measured per k (k = 1..10): ILP 18–69 ms, Chain with Expansion 12: 52–457 ms, Chain with t = 1 alone:
+2–27 ms, all equal sums. The cost of Chain is the loop over twelve expansions, not the search for t = 1.
+Hybrid: (1) Chain with t = 1 gives a list and a tight cap C₁; (2) the ILP with that cap, so its pool keeps only factors
+with d(a) ≤ C₁ − f(r) instead of the loose telescoping bound; (3) equal sums = two independent methods agree; a smaller
+ILP sum means the chain needed a larger t, and the ILP list is returned. Ties by (sum, length, lexicographic).
+- **H1 🤔.** Hybrid = ILP = Chain (sums) on 250 rationals.
+- **H2 🤔.** Faster than Chain on Jan's table (sum of times), and faster than both alone on 10007/9973 and 123457/98765.
+
+### Results of §38 (`scripts/52_hybrid_benchmark.wl`, `data/52_output.txt`)
+
+- **H1 ✅** Hybrid = ILP = Chain (sums) on 250 rationals. Module tests first (3 new), 70/70.
+- **H2 partly.** Jan's table k + 31/61 (sum of ten): ILP 0.21 s, Chain 2.38 s, Hybrid 0.32 s (faster than Chain ✅, not than ILP).
+  1001/997: ILP 2.55, Chain 0.013, Hybrid 0.60 s; 10007/9973: ILP 10.4, Chain 0.15, Hybrid 5.5 s (❌ against Chain: the ILP
+  check costs more than the chain itself, even with the tight cap); 123457/98765: ILP 16.3, Chain 32.3, Hybrid 8.9 s
+  (✅ faster than both). Hybrid is never far from the best and always cross-checked; the price of the check is the ILP.
