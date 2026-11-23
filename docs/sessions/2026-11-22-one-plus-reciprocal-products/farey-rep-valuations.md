@@ -51,4 +51,22 @@ are not integers (P(4)/P(3) = 35/3).
 
 ## 3. Results
 
-*(empty until the run)*
+`scripts/61_farey_integrality.py` → `data/61_output.txt` (its n = 10 and n = 30 valuations agree with script 60);
+post hoc `scripts/62_farey_nonintegral.wl` (direct check with Jan's code) and `scripts/63_farey_nonintegral_list.py`
+→ `data/62_output.txt`, `data/63_output.txt`.
+
+- **H1 ❌.** P(n) is an integer for n ≤ 274, but Denominator[P(275)] = 29, directly from Jan's `Rep` and
+  `FareySequence` (P(274) has denominator 1); the formula gives v₂₉(P(275)) = −1 as well. Up to 3000, 2136 values of n are
+  non-integral: 5 % of [1, 500], 50 % of [501, 1000], 84 % and 89 % of the next two blocks of 500, and 99–100 % of
+  [2001, 3000]. The most negative valuation is v₈₃(P(2946)) = −24. Integrality is a small-n effect.
+- **Where the denominators sit (post hoc).** Only primes 29 ≤ p ≤ 199 occur for n ≤ 3000, always with p/n between 0.027 and
+  0.106. Small primes (p ≤ 23) never: v_p(P(n)) gets many carry terms and stays positive in this range.
+  *Heuristic, not tested:* for p > √(2n), v_p = W(n, p) = Σ_{j mod p ≥ p/2} M(⌊n/j⌋). The j > n/2 give +1 each,
+  while the j just below p see M on (n/p, 2n/p], which is negative for most arguments of size about 10–40. Mid-size
+  primes balance the two.
+- **H2 ❌.** W(40, 3) = −1 (first failure; W(400, 3) = −5, and n ≤ 2000 reaches W(1840, 127) = −15). So the per-m
+  inequality fails long before integrality, and the injection idea is dead; for n < 275 the higher powers p^i
+  compensate.
+
+**Answer to Jan.** v_p(P(n)) = Σ_{j≤n} M(⌊n/j⌋) κ_p(j), with κ_p(j) the number of carries in j + j in base p; P(n) =
+∏ C(2j, j)^{M(⌊n/j⌋)}. It is not always an integer: first exception n = 275 (29 in the denominator).

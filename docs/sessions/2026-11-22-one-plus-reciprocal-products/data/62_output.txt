@@ -1,0 +1,2 @@
+Denominator P(274) = 1, Denominator P(275) = {{29, 1}}
+v_29(P(275)) by the formula: -1

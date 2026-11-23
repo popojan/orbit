@@ -1,0 +1,6 @@
+check n=10: {2: 5, 3: 2, 5: 1, 7: 1, 11: 5, 13: 4, 17: 2, 19: 1}
+check n=30: {2: 21, 3: 14, 5: 10, 7: 7, 11: 2, 13: 2, 17: 4, 19: 4, 23: 7, 29: 13, 31: 15, 37: 12, 41: 10, 43: 9, 47: 7, 53: 4, 59: 1}
+H1 n <= 3000: first negative valuation: (275, 29, -1); minimum over all (n, p) of changed v_p: (-24, 83, 2946)
+H2 n <= 400: first negative W: (40, 3, -1); minimum (W, m, n): (-5, 3, 400)
+W(400, m) for m = 2..20: [1, -5, 8, 6, 13, 6, 7, 4, 18, 3, 19, 9, 19, 20, 14, 7, 24, 10, 24]
+H2 extended (not pre-registered) n <= 2000: first negative W: (40, 3, -1); minimum (W, m, n): (-15, 127, 1840)
