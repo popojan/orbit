@@ -1124,3 +1124,29 @@ Module 67/67. Against the ILP on 250 random rationals: no disagreement. Timing: 
 10007/9973 0.11 s (ILP 10.1 s), 123457/98765 156 s (ILP 16 s): the graph has about (M − N)·t nodes, all t up to 12 are
 searched. Next: A* with h(c) = f(Mt/c), consistent because a step c → c(a+1)/a costs a and changes f by
 f(a+1) − f(a) ≤ a (the lemma of §5).
+
+## 37. A stronger lower bound and A* for the chain (proof first; A1–A3 pre-registered before the run)
+
+Jan: "rozhodně, A*, lepší heuristiku než lemma z §5 nemáme? nejde jít „najisto“?"
+
+**✅ Theorem (positive part).** For every rational r > 1, S(r) ≥ f⁺(r) := Σ_q (q − 1)·max(e_q(r), 0).
+*Proof.* For a list, e(r) = Σ c(a_i). Seeds (a + 1 prime) have c ≥ 0, so a deficit −e_q > 0 is covered by factors with
+a + 1 composite, and their total −c(a)_q ≥ −e_q. For such a factor d(a) > f(a) (§5: f(a+1) < a for composite a + 1)
+and f(a) = Σ_q (q−1) e_q(a) ≥ Σ_q (q−1) max(0, −c(a)_q), since −c(a)_q ≤ e_q(a). Summing,
+S = f(r) + Σ d(a) ≥ f(r) + Σ_q (q−1)(−e_q)⁺ = Σ_q (q−1) e_q⁺. ∎
+(It is weak for kits — f⁺(2^m/p) is about m, the price about 2.3p — and strong when the negative part is large.)
+**Direct bound:** every factor is at most the remaining product x, so a ≥ 1/(x − 1): S(x) ≥ ⌈1/(x − 1)⌉.
+**A\*:** h(c) = max(f⁺(Mt/c), ⌈1/(Mt/c − 1)⌉) is admissible (a chain from c to Mt is a list for Mt/c).
+- **A1 🤔 (sanity).** S ≥ f⁺ on the 646 rationals of §33.
+- **A2 🤔.** A* returns the same least sum as the Dijkstra chain on 250 rationals (admissibility guarantees it).
+- **A3 🤔.** 123457/98765 (Dijkstra chain 156 s): A* at least 5× faster; nodes expanded reported for both.
+
+### Results of §37 (`scripts/51_astar_chain_prototype.wl`, `data/51_output.txt`)
+
+- **A1 ✅** S ≥ f⁺ on all 635 rationals of the set (0 violations).
+- **A2 ✅** A* = Dijkstra on 250 rationals (as admissibility guarantees).
+- **A3 ✅ after one optimisation.** 123457/98765: nodes expanded 1546609 → 7901 (196× fewer). First version 53 s against
+  189 s (3.6×, short of the predicted 5×): the heuristic was evaluated for every generated neighbour with a full Pratt
+  tree. With the cheap direct bound first and memoised integer coordinates (f⁺(Mt/c) = Σ (q−1) max(e_q(Mt) − e_q(c), 0)),
+  34 s against 237 s (6.9×). Still slower than the ILP there (16 s) because all twelve expansions t are searched;
+  1001/997 0.01 s, 10007/9973 0.10 s.

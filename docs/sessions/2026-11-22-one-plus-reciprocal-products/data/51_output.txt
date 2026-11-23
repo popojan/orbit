@@ -1,0 +1,5 @@
+A1: rationals 635, S < f+ in 0 (must be 0)
+A2: A* = Dijkstra on 250: True
+A3 1001/997: Dijkstra 0. s, expanded 41 | A* 0.01 s, expanded 39 | sums 2279 2279
+A3 10007/9973: Dijkstra 0.11 s, expanded 1626 | A* 0.1 s, expanded 152 | sums 31395 31395
+A3 123457/98765: Dijkstra 236.67000000000002 s, expanded 1546609 | A* 34.33 s, expanded 7901 | sums 144169 144169
