@@ -45,4 +45,28 @@ Test set: all r₁ ≤ r₂ from {m/n : 1 < m/n ≤ 2, n ≤ 12, reduced}; refer
 
 ## 3. Results
 
-*(empty until the run)*
+`scripts/65_merge_descent.wl` → `data/65_output.txt`; post hoc `scripts/66_merge_failures_lns.wl` → `data/66_output.txt`.
+46 rationals, 1081 pairs; no merge result ever fell below the reference (consistency check).
+
+- **Union.** Already optimal for 681/1081 pairs. All 66 prime-only pairs are among them (remark of §2); of the 1015 pairs
+  with a negative coordinate, 400 have a non-optimal union.
+- **H1 ✅.** Exhaustive pair merging reaches the least sum for 1038/1081 (96.0 %), and for 357 of the 400 pairs where
+  merging is needed. Not exact: 43 failures, mean excess 3.2. Jan's 11/7 · 13/11 is a success.
+- **H2 ❌.** Subset merges never do better than pair merges here (1038 as well): every subset merge that occurred splits
+  into pair merges, as {4, 10, 11} → {4, 5} → {2}.
+- **H3 ❌.** Greedy (largest saving first) reaches the same 1038 and is never worse than the exhaustive search; merge order
+  did not matter on this set.
+- **Why it fails (post hoc).** The missing move is an *exchange*, not a merge: 10/9 · 3/2 = 5/3, union {2, 9} (sum 11),
+  optimum {3, 4} (sum 7), same length. Factors most often involved: 11/7 (12), 10/9 (11), 11/9 (10), 9/7 (7). A local
+  search that replaces a subset by its own least-sum list (exact solver on the sub-product, greedy to a fixed point)
+  reaches 1055/1081 with subsets of size 2 and 1067/1081 with size ≤ 3: better, still not exact, and no longer free.
+- **Certificate.** The lower bound f⁺ (README §37) equals the merge result for 195 of 1081 pairs (the optimum equals f⁺
+  for 196). 843 merge results are optimal but cannot be certified this way. So f⁺ cannot decide when to fall back to A*.
+- **Cost.** Reference solver for the 723 rationals involved: 7.8 s; all merge variants on all 1081 pairs: 0.05 s. The
+  merge needs the factor lists, which here are part of the 7.8 s.
+
+**Verdict.** Merging is a cheap local heuristic: about 100× faster once the factor lists are known, and right 96 % of the
+time on this set. It is not what A* does: A* searches all chains and is exact, and every merge is a shortcut it
+already contains. To make merging exact you would need a certificate of optimality, and f⁺ is too weak in 80 % of
+cases. Possible use: a fast upper bound (incumbent) for the chain A* or the ILP. *Speculative, would need a check:*
+whether that incumbent speeds up the Hybrid solver on the hard cases of §38.

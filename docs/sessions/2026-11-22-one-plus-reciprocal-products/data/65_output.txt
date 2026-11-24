@@ -1,0 +1,19 @@
+rationals: 46, pairs: 1081
+union already optimal: 681 of 1081
+H1 pair-merge exhaustive reaches opt: 1038 (0.9602220166512488437`3.)
+H1 among pairs whose union is not optimal: 357 of 400
+H2 subset-merge reaches opt: 1038; subset better than pair: 0
+H3 greedy worse than exhaustive pair: 0; greedy reaches opt: 1038
+any result below opt (bug check): 0
+prime-only pairs: 66, their union optimal: 66; pairs with a negative coordinate: 1015, union not optimal among them: 400
+first subset-merge failures {r1, r2, union list, merged, opt list}: 
+{10/9, 3/2, {2, 9}, {2, 9}, {3, 4}}
+{10/9, 11/7, {4, 7, 9, 10}, {4, 7, 9, 10}, {3, 4, 21}}
+{10/9, 19/12, {2, 9, 18}, {2, 9, 18}, {3, 4, 18}}
+{10/9, 13/8, {2, 9, 12}, {2, 9, 12}, {3, 4, 12}}
+{10/9, 18/11, {2, 9, 11}, {2, 9, 11}, {3, 4, 11}}
+{10/9, 12/7, {2, 7, 9}, {2, 7, 9}, {3, 4, 7}}
+{10/9, 19/11, {2, 9, 11, 18}, {2, 9, 11, 18}, {3, 4, 11, 18}}
+{10/9, 7/4, {2, 6, 9}, {2, 6, 9}, {3, 4, 6}}
+mean excess of subset merge over opt on failures: 3.2093023255813953
+timing: reference solver for all 723 rationals 7.751574 s; all merge variants (memoised) 0.049955 s
