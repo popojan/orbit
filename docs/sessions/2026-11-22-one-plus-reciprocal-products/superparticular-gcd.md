@@ -42,7 +42,9 @@ is an automorphism of ℚ>0 (T(2), T(3), T(5), T(7), T(13) = 2, 6, 20, 84, 312).
 ## 2. The decomposition
 
 - **Hermite form depends on the vertex order** (changes under a random permutation, both versions); only the lattice
-  invariants (rank, |det|, Smith form) are properties of the graph. Jan's set-version adjacency matrix has rank 9 of 14.
+  invariants (rank, |det|, Smith form) are properties of the graph. Jan's set-version adjacency matrix: rank 9 of 14,
+  Smith diagonal 1, 1, 1, 1, 1, 3, 6, 6, 60, 0, …; multiset version: rank 14, Smith diagonal 1 (×8), 2, 2, 2, 2, 24,
+  473050969560. (A first run printed the wrong part of `SmithDecomposition`; corrected and re-run.)
 - **Zero diagonal breaks the structure.** An adjacency matrix is not a meet matrix. With the diagonal filled (G_ii = i) and
   a set S closed downwards under ≼, the classical meet-matrix theorem (Smith 1876 for ordinary gcd, det[gcd(i, j)] =
   ∏ φ(i); Lindström and Wilf for posets) gives G = Zᵀ diag(g) Z, Z = zeta matrix of ≼ on S, g = Möbius inversion of
@@ -63,4 +65,28 @@ is an automorphism of ℚ>0 (T(2), T(3), T(5), T(7), T(13) = 2, 6, 20, 84, 312).
 
 ## 4. Results
 
-*(empty until the run)*
+`data/68_output.txt`.
+
+- **H1 ✅ (numerically), and proved.** No failure for 41 ≤ n ≤ 2000 (the down-sets are small: |D(n)| = 15, 28, 32 for
+  n = 100, 1000, 2000).
+
+**Theorem ✅.** For every n ≥ 1, Σ_{d ≼ n} d/rad(d) = n. Hence the Möbius inversion of n ↦ n on (ℕ, ≼) is
+g(n) = n/rad(n), and for every down-set S of ≼ (e.g. S = {1, …, N}), det[gcd_≼(i, j)]_{i,j∈S} = ∏_{n∈S} n/rad(n);
+for S = {1..N} this is N!/∏_{n≤N} rad(n). (Compare Smith: Σ_{d|n} φ(d) = n, det[gcd(i, j)] = ∏ φ(n); the factor
+1 − 1/p of φ is replaced by 1/p.)
+
+*Proof.* Induction on n; D(1) = {1}. Let P be the largest prime factor of n, n = P^k m with P ∤ m. Every prime in the
+Pratt tree of n is ≤ P, and P occurs only as a direct factor (it cannot sit in the tree of a smaller prime), so
+e_P(n) = k. For d ≼ n the same holds for d: a prime q > P in the tree of d would need e_q(n) ≥ 1. So d = P^j d′ with
+P ∤ d′, 0 ≤ j ≤ k, and e(d′) ≤ e(n) − j e(P) = (k − j)δ_P + e((P−1)^{k−j} m), with e_P(d′) = 0; i.e.
+d′ ≼ n_j := (P−1)^{k−j} m. Conversely every such P^j d′ is ≼ n. Hence
+
+  D(n) = ⊔_{j=0}^{k} P^j · D(n_j),
+
+with n_j < n. Since d/rad(d) = P^{j−1} · d′/rad(d′) for j ≥ 1, the induction hypothesis gives
+Σ_{d≼n} d/rad(d) = n₀ + Σ_{j=1}^{k} P^{j−1} n_j = m[(P−1)^k + Σ_{j=1}^{k} P^{j−1}(P−1)^{k−j}] = m P^k = n,
+by a^k − b^k = (a − b) Σ a^{j−1} b^{k−j} with a − b = 1. The meet-matrix statement is the classical factorisation
+G = Zᵀ diag(g) Z on a down-set (§2). ∎
+
+The prime case of the proof idea in §3 is k = 1, m = 1: D(p) = D(p − 1) ∪ {p}. Novelty not checked (no search for the
+order T(d) | T(n) or its meet matrices).

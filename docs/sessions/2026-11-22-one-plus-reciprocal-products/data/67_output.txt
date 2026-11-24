@@ -9,8 +9,8 @@ Intersection is a set operation: {1, 2} vs multiset {1, 1, 2}
     dropped pairs (set gcd not integral): {{{5, 11}, 5/2}, {{5, 23}, 5/2}, {{5, 31}, 5/2}, {{5, 41}, 5/2}, {{7, 29}, 7/2}, {{7, 43}, 7/2}, {{11, 23}, 11/4}, {{11, 31}, 5/2}, {{11, 41}, 5/2}, {{23, 31}, 5/2}, {{23, 41}, 5/2}, {{29, 43}, 7/2}, {{31, 41}, 5/2}}
 (4) q <=_ours p <=> q in Pratt tree of p (primes < 200): {True}
 (5) lcm (max of multisets) need not be an integer: 3, 5 -> 15/2
-(6) gcdSet: HNF changes under vertex permutation: True; rank 9, Smith diagonal {-11, 1, 1, -25, -3, -208, 192, 84, 0, 1, 0, 0, 1, 1} (same after permutation: False)
-(6) gcdMulti: HNF changes under vertex permutation: True; rank 14, Smith diagonal {-131197693579, 1, 1, 1, 1, 1, 0, 0, 2, 2, 78408834211, 1, -164149042919, 1} (same after permutation: False)
+(6) gcdSet: HNF changes under vertex permutation: True; rank 9, Smith diagonal {1, 1, 1, 1, 1, 3, 6, 6, 60, 0, 0, 0, 0, 0} (same after permutation: True)
+(6) gcdMulti: HNF changes under vertex permutation: True; rank 14, Smith diagonal {1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 24, 473050969560} (same after permutation: True)
 (7) N = 40: down-set True; G == Z^T diag(g) Z: True; det G == prod g: True
     g(1..40) = {1, 1, 1, 2, 1, 1, 1, 4, 3, 1, 1, 2, 1, 1, 1, 8, 1, 3, 1, 2, 1, 1, 1, 4, 5, 1, 9, 2, 1, 1, 1, 16, 1, 1, 1, 6, 1, 1, 1, 4}
 (7) N = 100: down-set True; G == Z^T diag(g) Z: True; det G == prod g: True

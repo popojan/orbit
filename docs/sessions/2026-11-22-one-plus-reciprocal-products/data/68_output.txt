@@ -1,0 +1,2 @@
+H1 failures in 41..2000: {}
+sizes of the down-sets D(n) for n = 100, 1000, 2000: {15, 28, 32}
