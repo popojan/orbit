@@ -1,0 +1,9 @@
+fast == slow, primes <= 400, n <= 200: {True}
+fareyRepFactorInteger == FactorInteger[P[n]] (sorted), n = 2..80: {True}
+fareyRepClosed == P, n <= 80: {True}
+P(419): denominator {{29, 3}}, v_29 by formula -3
+timing fareyRepFactorInteger[10^4]: 6.391645 s; min {{281, -66}}
+timing fareyRepFactorInteger[10^5]: 162.212891 s; min {{83, -741}}
+integral at n = 10^4, 10^5? False False
+prime n <= 3000 with P(n) non-integral: 283 of 430; first 10: {419, 421, 449, 479, 541, 571, 587, 593, 599, 601}
+prime n <= 3000 with P(n) integral, largest 5: {1723, 1733, 1759, 1949, 1951}

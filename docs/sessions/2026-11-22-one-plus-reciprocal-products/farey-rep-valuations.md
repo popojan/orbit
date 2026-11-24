@@ -70,3 +70,30 @@ post hoc `scripts/62_farey_nonintegral.wl` (direct check with Jan's code) and `s
 
 **Answer to Jan.** v_p(P(n)) = Σ_{j≤n} M(⌊n/j⌋) κ_p(j), with κ_p(j) the number of carries in j + j in base p; P(n) =
 ∏ C(2j, j)^{M(⌊n/j⌋)}. It is not always an integer: first exception n = 275 (29 in the denominator).
+
+## 4. Prime n; the valuation as a Wolfram function (Jan: "myslel jsem … pro *prvočíselný* argument … dáš mi prosím ten uzavřený tvar pro valuaci jako wolfram funkci?")
+
+`scripts/64_valuation_function.wl`, `data/64_output.txt`. Not pre-registered: the question was decided by the
+non-integral list of §3 (419 and 421 are in it) before any new computation; the script only confirms it.
+
+- **❌ Integral for prime n.** P(419) has denominator 29³ (directly from Jan's code; formula v₂₉ = −3). All primes n < 419
+  give integers. Up to 3000, 283 of the 430 primes give non-integral P(n): 419, 421, 449, 479, 541, …; the last prime with
+  integral P(n) is 1951. Being prime gives no protection; nothing in the formula singles out prime n (the steps P(k)/P(k−1)
+  for prime k are C(2k, k)/2, but the product runs over all k ≤ n).
+- **Function** (fast form: M(⌊n/j⌋) is constant on O(√n) blocks of j; Σ_{j≤x} κ_p(j) = Σ_i (⌊x/m⌋⌊m/2⌋ +
+  max(0, x mod m − ⌈m/2⌉ + 1)), m = p^i, from κ_p(j) = Σ_i [j mod p^i ≥ p^i/2]):
+
+```wolfram
+mertensTable[n_] := Accumulate[MoebiusMu[Range[n]]];
+carrySum[p_, x_] := Module[{s = 0, m = p},
+  While[m <= 2 x, s += Quotient[x, m] Quotient[m, 2] + Max[0, Mod[x, m] - Ceiling[m/2] + 1]; m *= p]; s];
+fareyRepValuation[p_?PrimeQ, n_Integer?Positive, M_: Automatic] := Module[{m = If[M === Automatic, mertensTable[n], M],
+    j = 1, q, j2, s = 0},
+  While[j <= n, q = Quotient[n, j]; j2 = Quotient[n, q]; s += m[[q]] (carrySum[p, j2] - carrySum[p, j - 1]); j = j2 + 1]; s];
+fareyRepFactorInteger[n_Integer?Positive] := With[{m = mertensTable[n]},
+  Select[{#, fareyRepValuation[#, n, m]} & /@ Prime[Range[PrimePi[2 n]]], #[[2]] != 0 &]];
+```
+
+  Checks: equals the direct sum Σ_j M(⌊n/j⌋) κ_p(j) (primes ≤ 2n, n ≤ 200), equals `FactorInteger[P[n]]` for n ≤ 80,
+  `Product[Binomial[2j, j]^M(⌊n/j⌋)]` equals P(n) for n ≤ 80. Timing: n = 10⁴ in 6.4 s (min v₂₈₁ = −66),
+  n = 10⁵ in 162 s (min v₈₃ = −741), against ~1 min for n = 10⁴ with the direct sum.
