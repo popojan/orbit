@@ -619,3 +619,21 @@ at least 1 at every T₂ step (odd n: phase 1 raises v, phase 2 lowers J with mi
   depth ≤ 2L + 1 is automatic and digits ≤ H³ still hold) has mean depth within 10 % of T_h (b = 8 … 40, same samples
   as §6h).
 
+**Results** (`scripts/97_potential_hybrid.py`, `data/97_output.txt`):
+- **P1 ✅.** Along all T_h orbits of reduced m/n ∈ (1, 2), n ≤ 300: 3023 of 113 513 steps (2.7 %) do not lower Ψ; first
+  20/11 → 15/11 (Ψ 5 → 5: the numerator move by 5 lands on an odd numerator). So the T₂ potential does not prove the
+  T_h bound directly.
+- **P2 ✅, better than predicted.** Mean depth of T_h* against T_h: 4.14/4.21, 7.26/7.29, 10.26/10.44, 12.76/13.03,
+  14.89/15.46 for b = 8 … 40 (ratio 0.96–0.995); max 8, 12, 17, 21, 24. Restricting to Ψ-decreasing steps costs nothing
+  and even helps slightly.
+- **✅ T_h* has the bound.** depth ≤ 2⌊log₂(m − n)⌋ + 1 (every step lowers Ψ by at least 1, Ψ ≤ 2L + 1) and digits ≤ H³
+  (height descent), observed depth ≈ 0.37 b. It needs the divisors of m and n (factoring), like T_h; it is a
+  constrained greedy, less natural than T_h or T₂.
+- The bound for plain T_h stays open (🔬, ≤ b + 2 for n ≤ 1000); with T_h* it matters less.
+
+| canonical descent | depth bound | observed depth | digits | cost |
+|---|---|---|---|---|
+| T₂ | ≤ 2⌊log₂ e⌋ + 1 ✅ | ≈ 0.86 b, ≈ 2.2 ℓ at 12 bits | < m ✅ | v₂ + gcd |
+| T_h | open (🔬 ≤ b + 2, n ≤ 1000) | ≈ 0.39 b, ≈ 1.4 ℓ at 12 bits | ≤ H³ ✅ | factoring |
+| T_h* | ≤ 2⌊log₂ e⌋ + 1 ✅ | ≈ 0.37 b | ≤ H³ ✅ | factoring |
+

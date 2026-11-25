@@ -1,0 +1,6 @@
+P1: T_h steps 113513, with Psi not dropping: 3023 (2.7%), first (20, 11, 15, 11, 5, 5)
+b= 8  T_h mean= 4.21 max=9  T_h* mean= 4.14 max=8  ratio=0.985
+b=16  T_h mean= 7.29 max=12  T_h* mean= 7.26 max=12  ratio=0.995
+b=24  T_h mean=10.44 max=17  T_h* mean=10.26 max=17  ratio=0.982
+b=32  T_h mean=13.03 max=23  T_h* mean=12.76 max=21  ratio=0.979
+b=40  T_h mean=15.46 max=24  T_h* mean=14.89 max=24  ratio=0.964
