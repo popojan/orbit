@@ -338,3 +338,37 @@ x_{k′}/x_k = 1 + (k′ − k)/((P + kp)(Q + k′q)), superparticular iff (k′
   superparticular) for under 20 % of runs; integer-like runs (p = 1, q = 0) always succeed. If so, binary compression
   is not a general fix.
 
+**Results** (`scripts/86_run_compression.py`, `data/86_output.txt`; runs with c ≥ 4 from 400 random r per b):
+
+| b | runs | H admissible | L admissible |
+|---|---|---|---|
+| 16 | 339 | 19.5 % | 25.1 % |
+| 32 | 696 | 17.5 % | 21.8 % |
+
+- **R1 mixed.** H under 20 % as predicted; L slightly above (25 %, 22 %), so the threshold is missed for L. Either way
+  binary compression fails for most runs.
+- **❌ my side claim "integer-like runs always succeed".** Integer runs 1/1 → N/1: H succeeds for 0 and L for 8 of
+  1996 N. The working integer chain (1 → 2 → 4 → 6 → 7) doubles first and is not the bit schedule of c = N − 1; I
+  conflated the two. (No integer-like runs occur in (1, 2) anyway.)
+- **Post hoc: the right analogue of doubling.** The step δ = P + kp always divides (P + kp)(Q + k′q), and it maps
+  y_k = P + kp to (1 + p) y_k: geometric growth inside every run, base 1 + p (doubling for integers, p = 1). A down
+  phase with steps P(1 + p)^i (each added at most p times) stays admissible, but it reaches only remainders divisible by
+  P; others need the second factor Q + k′q or unit steps. Open whether a deterministic schedule exists that is
+  polynomial for every run and whose compressed lists are still parsed uniquely.
+
+### 6g. Where §6 stands
+
+| rule | unique | exists for all r | digits | length |
+|---|---|---|---|---|
+| threshold (any window) = Cantor | ✅ | ✅ | superpolynomial (🔬) | ~0.3 b |
+| ⊕-Engel (divisibility chain) | — | ❌ | — | — |
+| Jan's Pratt chain a_k ≼ a_{k+1} | ❌ | — | — | — |
+| binary rule | ❌ (multiplier t) | ✅ | ≤ m² | O(b) |
+| Euclidean window 3 | ❌ | ❌ | — | — |
+| alternating products | ✅ (greedy) | ✅ | superpolynomial (squares, proved) | ~0.3 b |
+| Stern–Brocot chain (state-local) | ✅ | ✅ | ≤ mn | Σ alternate partial quotients (median ~ b log b, worst unary) |
+
+The Stern–Brocot chain is the first canonical form with polynomial digits; its only defect is the unary length of
+long runs, exactly the defect of the Stern–Brocot word against the continued fraction. The open question is now
+concrete: compress runs (base 1 + p doubling inside a run) without losing uniqueness.
+
