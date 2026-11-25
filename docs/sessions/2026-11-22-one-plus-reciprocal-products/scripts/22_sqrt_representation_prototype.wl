@@ -7,16 +7,16 @@ PacletDirectoryLoad[FileNameJoin[{DirectoryName[$InputFileName], "..", "..", "..
 Needs["Orbit`"];
 sqrtRep[r_, digits_] := Module[{e = SuperparticularCoordinates[r], m, n, s, d0, x, y, c, kk, qs},
   If[AllTrue[Values[e], EvenQ],
-    Return[<|"Exact" -> True, "List" -> SuperparticularRepresentation[FromSuperparticularCoordinates[e/2]]|>]];
+    Return[<|"Exact" -> True, "List" -> SuperparticularRepresentation[FromSuperparticularCoordinates[e/2], Method -> "Signed"]|>]];
   {m, n} = {Numerator[r], Denominator[r]};
   s = Times @@ (#1^Quotient[#2, 2] & @@@ FactorInteger[m n]); d0 = m n/s^2;     (* sqrt(r) = (s/n) sqrt(d0) *)
   {x, y} = PellSolve[d0];
   c = s (x - 1)/(n y);
   kk = Max[1, Ceiling[Log2[digits/N[Log10[x + y Sqrt[d0]]]]]];
   qs = NestList[2 #^2 - 1 &, x, kk - 1];
-  <|"Exact" -> False, "Prefactor" -> c, "PrefactorList" -> SuperparticularRepresentation[c],
+  <|"Exact" -> False, "Prefactor" -> c, "PrefactorList" -> SuperparticularRepresentation[c, Method -> "Signed"],
     "CantorFactors" -> qs, "Factors" -> kk, "Pell" -> {d0, x, y},
-    "List" -> Sort@Join[SuperparticularRepresentation[c], qs]|>];
+    "List" -> Sort@Join[SuperparticularRepresentation[c, Method -> "Signed"], qs]|>];
 Do[With[{res = AbsoluteTiming[sqrtRep[r, 50]]},
   Print["r = ", r, "  (", Round[1000 res[[1]], 0.1], " ms)"];
   If[res[[2, "Exact"]], Print["   exact: ", res[[2, "List"]], "  check: ", SuperparticularProduct[res[[2, "List"]]]^2 == r],

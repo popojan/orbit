@@ -809,7 +809,10 @@ b-bit n per row, time per rational, 60 s limit per method and row.
 - ParityDescent has length ≈ 0.40 b, 2.4–2.5× shorter than TwoAdic, at milliseconds up to 1024 bits.
 - Signed and HeightDescent stop being usable at 256 and 128 bits respectively (factoring).
 - Note for a default: r < 1 needs no factoring either, since 1/(1 + 1/a) = 1 + 1/(−(a + 1)); the list of 1/r mapped by
-  a ↦ −(a + 1) represents r with negative digits (not yet implemented).
+  a ↦ −(a + 1) represents r with negative digits.
+- **Decision (Jan, 2026-11-25):** `Method -> "TwoAdic"` is the default of `SuperparticularRepresentation`, for every
+  r > 0 (r < 1 by the map above; all digits negative). "Signed" stays available; tests and `scripts/22_*.wl` that relied
+  on the old default now name `Method -> "Signed"`.
 
 ## 14. Towards real numbers: which representation nests? (Jan: "zobecnit na libovolná reálná čísla (z konvergentů …), který zápis bude vhodnější?")
 

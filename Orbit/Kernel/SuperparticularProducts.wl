@@ -36,7 +36,7 @@ FromSuperparticularAddress::usage =
 SuperparticularRepresentation::usage =
 "SuperparticularRepresentation[r] returns a sorted list a with SuperparticularProduct[a] == r.
 
-Method -> \"Signed\" (default): any rational r > 0. The unique list over {p-1} (seed p/(p-1)) and {-p}
+Method -> \"Signed\": any rational r > 0. The unique list over {p-1} (seed p/(p-1)) and {-p}
 (its inverse) that never contains both p-1 and -p; from SuperparticularCoordinates, no search.
 Method -> \"MinimalSum\": r >= 1, all a >= 1, Total[a] least. For integers this is the Pratt tree of r
 (factor, replace each prime p by p-1, continue with p-1): unique, every a+1 prime, length A064097.
@@ -54,10 +54,12 @@ If all coordinates are >= 0 the same closed form applies; otherwise an exact bra
   (small pool); the better result is returned, equal sums meaning the two methods agree.
 Method -> \"Shortest\": r >= 1, all a >= 1, Length[a] least (OEIS A277608 for integers), ties broken by
 the least sum.
-Method -> \"TwoAdic\": r >= 1, a canonical list without search or factoring (2-adic numerator descent): for
+Method -> \"TwoAdic\" (default): any rational r > 0, a canonical list without search or factoring (2-adic numerator
+descent): for
 r = m/n, subtract d = 2^Min[v2(m), Floor[Log2[m - n]]] from the numerator (digit (m - d)/d), reduce, repeat.
 Each rational has one such list; the list of the next state is the rest of the list; Length <= 2 Floor[Log2[m - n]] + 1
-and every digit < m (proved; session 2026-11-22, representation-landscape.md section 6k).
+and every digit < m (proved; session 2026-11-22, representation-landscape.md section 6k). For r < 1 the list of 1/r
+is mapped by a -> -(a + 1), since 1/(1 + 1/a) = 1 + 1/(-(a + 1)): all digits negative.
 Method -> \"HeightDescent\": r >= 1, canonical list by height descent: each step goes to the predecessor
 r a/(a+1) >= 1 of least height Max[numerator, denominator] (ties: least a); the candidates come from the
 divisors of numerator and denominator, so each step factors them. \"Constrained\" -> True (default): only
@@ -351,19 +353,19 @@ parityStep[r_] := Module[{m = Numerator[r], n = Denominator[r], e, amin, lbm, lb
 parityDescentList[r_] := Module[{x = r, st},
   Sort@First[Reap[While[x != 1, st = parityStep[x]; Sow[st[[1]]]; x = st[[2]]]][[2]], {}]]
 
-Options[SuperparticularRepresentation] = {Method -> "Signed", "All" -> False, "Solver" -> Automatic, "CandidateBound" -> 2^17, "Expansion" -> 12, "Constrained" -> True};
+Options[SuperparticularRepresentation] = {Method -> "TwoAdic", "All" -> False, "Solver" -> Automatic, "CandidateBound" -> 2^17, "Expansion" -> 12, "Constrained" -> True};
 
 SuperparticularRepresentation[r_?posRationalQ, OptionsPattern[]] := Module[{m = OptionValue[Method],
     sv = OptionValue["Solver"], kmax = Floor@Log2[Max[2, OptionValue["CandidateBound"]]] - 1, lists},
   Which[
     m === "Signed", lists = {seedList@SuperparticularCoordinates[r]},
+    m === "TwoAdic", lists = {If[r < 1, Sort[-(twoAdicList[1/r] + 1)], twoAdicList[r]]},
     ! MemberQ[{"MinimalSum", "Shortest", "TwoAdic", "HeightDescent", "ParityDescent"}, m], Message[SuperparticularRepresentation::meth, m]; Return[$Failed],
     ! MemberQ[{Automatic, "Search", "ILP", "Chain", "Hybrid"}, sv], Message[SuperparticularRepresentation::solver, sv]; Return[$Failed],
     r < 1, Message[SuperparticularRepresentation::lt1, m]; Return[$Failed],
     r == 1, lists = {{}},
     m === "MinimalSum", lists = minSumLists[r, sv, TrueQ@OptionValue["All"], kmax, OptionValue["Expansion"]],
     m === "Shortest", lists = shortestLists[r],
-    m === "TwoAdic", lists = {twoAdicList[r]},
     m === "HeightDescent", lists = {heightDescentList[r, TrueQ@OptionValue["Constrained"]]},
     m === "ParityDescent", lists = {parityDescentList[r]}];
   If[lists === $Failed, Message[SuperparticularRepresentation::ilp, r]; Return[$Failed]];

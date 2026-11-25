@@ -98,23 +98,23 @@ VerificationTest[
 (* SuperparticularRepresentation, "Signed"      *)
 (* ============================================ *)
 
-VerificationTest[SuperparticularRepresentation[1], {}, TestID -> "Signed-identity-empty"]
+VerificationTest[SuperparticularRepresentation[1, Method -> "Signed"], {}, TestID -> "Signed-identity-empty"]
 
-VerificationTest[SuperparticularRepresentation[1/2], {-2}, TestID -> "Signed-1/2"]
+VerificationTest[SuperparticularRepresentation[1/2, Method -> "Signed"], {-2}, TestID -> "Signed-1/2"]
 
-VerificationTest[SuperparticularRepresentation[20/9], {-3, -3, 1, 1, 4}, TestID -> "Signed-20/9"]
+VerificationTest[SuperparticularRepresentation[20/9, Method -> "Signed"], {-3, -3, 1, 1, 4}, TestID -> "Signed-20/9"]
 
 VerificationTest[
-  AllTrue[randomRationals, SuperparticularProduct[SuperparticularRepresentation[#]] == # &],
+  AllTrue[randomRationals, SuperparticularProduct[SuperparticularRepresentation[#, Method -> "Signed"]] == # &],
   True, TestID -> "Signed-roundtrip"]
 
 VerificationTest[
-  NoneTrue[randomRationals, With[{s = SuperparticularRepresentation[#]},
+  NoneTrue[randomRationals, With[{s = SuperparticularRepresentation[#, Method -> "Signed"]},
     IntersectingQ[Select[s, Positive] + 1, -Select[s, Negative]]] &],
   True, TestID -> "Signed-never-seed-and-inverse"]
 
 VerificationTest[
-  AllTrue[Range[2, 300], SuperparticularRepresentation[#] ===
+  AllTrue[Range[2, 300], SuperparticularRepresentation[#, Method -> "Signed"] ===
     SuperparticularRepresentation[#, Method -> "MinimalSum"] &],
   True, TestID -> "Signed-equals-MinimalSum-on-integers"]
 
@@ -294,8 +294,19 @@ VerificationTest[
     SuperparticularProduct[l] == r && Length[l] <= 2 (BitLength[Numerator[r] - Denominator[r]] - 1) + 1]],
   True, TestID -> "TwoAdic-200-bit"]
 
-VerificationTest[SuperparticularRepresentation[1/2, Method -> "TwoAdic"], $Failed,
-  {SuperparticularRepresentation::lt1}, TestID -> "TwoAdic-rejects-below-one"]
+(* r < 1: the list of 1/r with a -> -(a + 1), since 1/(1 + 1/a) = 1 + 1/(-(a + 1)) *)
+VerificationTest[SuperparticularRepresentation[10/13, Method -> "TwoAdic"], {-13, -6}, TestID -> "TwoAdic-10/13"]
+
+VerificationTest[SuperparticularRepresentation[1/2, Method -> "TwoAdic"], {-2}, TestID -> "TwoAdic-1/2"]
+
+VerificationTest[
+  AllTrue[randomRationals, With[{l = SuperparticularRepresentation[#, Method -> "TwoAdic"]},
+    SuperparticularProduct[l] == # && If[# < 1, AllTrue[l, Negative], AllTrue[l, Positive]]] &],
+  True, TestID -> "TwoAdic-all-positive-rationals"]
+
+(* default Method is "TwoAdic" *)
+VerificationTest[{SuperparticularRepresentation[13/10], SuperparticularRepresentation[10/13]}, {{5, 12}, {-13, -6}},
+  TestID -> "Default-is-TwoAdic"]
 
 (* ============================================ *)
 (* "HeightDescent" (expected values from the session's Python scripts 87, 97, after the CRT fix) *)
