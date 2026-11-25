@@ -172,3 +172,40 @@ choice), and would hint at a group whose orbits have sizes d/rad(d); no computat
 "position of the last zero digit". For n = 2^k this is exactly Gauss: D(2^k) = {1, 2, …, 2^k}, d/rad(d) = φ(d), classes on
 ℤ/8 = unit orbits {0}, {4}, {2, 6}, {1, 3, 5, 7}. Not in general (n = 3: unit orbits 1, 2 vs classes 1, 1, 1), and the
 choice moves to the primitive roots.
+
+## 6. Is there a group whose orbits are the classes? (Jan, 2026-11-25: "can we show no such group exists or find one?")
+
+**State:** §6a–b written before `scripts/70_orbit_groups.wl` was run.
+
+### 6a. Making the question meaningful, and two proofs
+
+- **Trivial existence ✅.** Every partition of a finite set is the orbit partition of ∏_classes Sym(class). So "a group"
+  always exists; the question only has content for a *natural* action, as in Gauss's (ℤ/n)^× acting on ℤ/n by
+  multiplication. Two natural models: (F) the ideals of the Pratt forest with the forest automorphisms Aut(F(n)) and
+  their subgroups; (A) ℤ/n with affine maps x ↦ ax + b (a a unit), in particular unit groups.
+  A group H realises the theorem if its orbits have sizes {d/rad(d) : d ∈ D(n)} (as a multiset; the labels d can then
+  be attached by size).
+- **✅ (A) fails for every prime n = p ≥ 5.** 4 ≼ p for p ≥ 5 (p − 1 = 4, or p − 1 = 2m with m > 1 odd, whose tree contains
+  another 2, so e₂(p) ≥ 2), so the class of 4 has size 2 and H is not trivial. A non-identity affine map of ℤ/p has at most
+  one fixed point, so a non-trivial H has at most one orbit of size 1. But 1, 2 and p are in D(p) with d/rad(d) = 1: three
+  classes of size 1. Contradiction.
+- **✅ (F) fails for n = 8 with every subgroup of Aut(F(8)):** H-orbits lie inside Aut-orbits, whose sizes are 1, 3, 3, 1,
+  but the class of 8 has size 4.
+- **✅ (A) works for n = 2^k** (H = all units; D(2^k) = {2^j}, d/rad(d) = φ(d)) and for n = 1, 2, 3 (all classes of size 1,
+  H trivial). **(F) works for n = 5**: the forest is 5 with two leaves 2 below it; swapping the leaves gives orbits
+  1, 2, 1, 1 = sizes of the classes of 1, 2, 4, 5 in some order.
+
+So neither model gives a uniform, Gauss-like explanation. What remains is to map out where each model works.
+
+### 6b. Pre-registered computations
+
+- **M1 🤔** (A), unit subgroups only (multiplication by H ≤ (ℤ/n)^×, all subgroups): the classes are realised for
+  n ≤ 100 exactly when n ∈ {1, 2, 3, 4, 8, 16, 32, 64}. (Reason for the guess: all classes have size 1 only for
+  n ≤ 3, since e₂(n) ≥ 2 puts 4 into D(n); unit orbits on the layer gcd(x, n) = e all have one size.)
+- **F1 🤔** (F): Aut(F(n)) itself realises the classes for some n ≤ 64 (at least 5); for every multiple of 8 not even a
+  subgroup can (a class is larger than every Aut-orbit, or the class sizes cannot be grouped into the Aut-orbits). The
+  run reports three sets: Aut works; provably no subgroup; undecided (would need a subgroup search).
+
+### 6c. Results
+
+*(empty until the run)*
