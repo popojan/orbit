@@ -589,3 +589,20 @@ statement itself was not searched).
   Data: all reduced m/n ∈ (1, 2) with n ≤ 64, and 100 random m/n with b-bit n for b = 6, 8, 10, 12 (30 s limit per ℓ,
   timeouts counted and dropped).
 
+**Results** (`scripts/96_vs_shortest_samples.py`, `96_vs_shortest_ell.wl`, `96_vs_shortest_summary.py`;
+`data/96_*.csv`, `data/96_output.txt`; 4 timeouts at b = 12 dropped):
+
+| sample | mean ℓ | mean T_h | mean T₂ | T₂ / ℓ | T_h / ℓ | T_h ≤ T₂ | T_h = ℓ | max T₂ − ℓ |
+|---|---|---|---|---|---|---|---|---|
+| all n ≤ 64 (1259) | 2.77 | 3.18 | 3.79 | 1.37 | 1.15 | 98 % | 67 % | 5 |
+| b = 6 | 2.94 | 3.49 | 4.06 | 1.38 | 1.19 | 96 % | 62 % | 4 |
+| b = 8 | 3.23 | 4.07 | 5.71 | 1.77 | 1.26 | 98 % | 47 % | 7 |
+| b = 10 | 3.75 | 5.14 | 7.51 | 2.00 | 1.37 | 96 % | 24 % | 9 |
+| b = 12 | 4.04 | 5.81 | 8.83 | 2.19 | 1.44 | 95 % | 19 % | 9 |
+
+- **S1 ✅** (95–98 %).
+- **S2 ✅.** Per extra bit, ℓ grows by about 0.18, T_h by 0.39, T₂ by 0.79 (b = 6 → 12), so T₂ / ℓ rises from 1.38 to
+  2.19. The range is too short to tell whether ℓ grows linearly with a small slope or more slowly. Dropping the 4
+  timeouts biases ℓ slightly downwards at b = 12.
+- Reading: the canonical forms pay a factor that grows with b; T_h stays within 1.5 ℓ here, T₂ within about 2.2 ℓ.
+

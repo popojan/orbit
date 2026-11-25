@@ -1,0 +1,5 @@
+all64  n=1259  mean ell=2.77  T_h=3.18  T2=3.79  T2/ell=1.37  T_h/ell=1.15  T_h<=T2: 98%  T_h==ell: 67%  max(T2-ell)=5
+b6     n= 100  mean ell=2.94  T_h=3.49  T2=4.06  T2/ell=1.38  T_h/ell=1.19  T_h<=T2: 96%  T_h==ell: 62%  max(T2-ell)=4
+b8     n= 100  mean ell=3.23  T_h=4.07  T2=5.71  T2/ell=1.77  T_h/ell=1.26  T_h<=T2: 98%  T_h==ell: 47%  max(T2-ell)=7
+b10    n= 100  mean ell=3.75  T_h=5.14  T2=7.51  T2/ell=2.00  T_h/ell=1.37  T_h<=T2: 96%  T_h==ell: 24%  max(T2-ell)=9
+b12    n=  96  mean ell=4.04  T_h=5.81  T2=8.83  T2/ell=2.19  T_h/ell=1.44  T_h<=T2: 95%  T_h==ell: 19%  max(T2-ell)=9
