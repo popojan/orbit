@@ -742,3 +742,25 @@ Novelty not checked.
   m ∈ (n, 4n) so r > 2 occurs too, at every step of every orbit: even state ⟹ H(T_h(r)) ≤ H/2; odd state ⟹ T_h(r) has an even
   numerator or denominator; depth ≤ 2 log₂ H. Expect no violation.
 
+## 12. Without factoring (Jan: "nenašel by se algoritmus, který by fungoval bez ní? … semiprimes by mohly posloužit jako minimální příklad")
+
+- **T₂ never factors**, for primes and composites alike; that is why prime rows of T2Digits look binary (§ chat
+  2026-11-25: digits are ⌊N/2^{b_i}⌋ − 1 over the set bits, then ⌊log₂ N⌋ ones).
+- **✅ Exact T_h is as hard as finding the least prime factor.** For an odd composite integer N every predecessor
+  N a/(a+1) has height N a/g with g = gcd(N, a + 1), minimised by the least prime p | N (g = p, a = p − 1), so
+  T_h(N) = N(p − 1)/p (checked for N ≤ 3000, §6h) and p = N/(N − T_h(N)). For a semiprime N = pq, T_h(N) = (p − 1)q
+  hands over the factor. Any procedure that computes T_h factors such N.
+- **✅ The parity bound needs no factoring.** §11 uses only that the chosen predecessor is at least as low as the two
+  parity candidates (m − 1)/n and m/(n + 1), each one gcd. So every descent T_par = least height over a cheap
+  candidate set containing them is canonical (a tree), has digits ≤ H³ and depth ≤ 2 log₂ H, with no factoring.
+
+**Cheap candidate set** (gcd and extended Euclid only): the parity pair (a = m − 1, a = n), the T₂ step, the
+Stern–Brocot left parent, the numerator and denominator lowbit moves m → m − 2^{v₂(m)} (if ≤ e) and
+n → n + 2^{v₂(n)}, and the Cantor greedy a_min.
+
+**Pre-registered (before `scripts/99_cheap_descent.py`):**
+- **F1 (implementation check)** depth(T_par) ≤ 2 log₂ H on the samples below; products reproduce r.
+- **F2 🤔** Mean depth of T_par is at most 1.5× that of T_h for b = 8 … 40 (same samples as §6h), and above T_h (it
+  sees fewer divisors).
+- **F3 🤔** At b = 12, mean T_par / ℓ is between T_h / ℓ (1.07) and T₂ / ℓ (2.19), reusing the §8 ℓ values.
+
