@@ -1,0 +1,7 @@
+b=16:  Signed 0.26 ms, len 10.6  |  TwoAdic 0.11 ms, len 12.8  |  ParityDescent 0.48 ms, len 6.7  |  HeightDescent 11.37 ms, len 5.
+b=32:  Signed 0.39 ms, len 21.1  |  TwoAdic 0.19 ms, len 27.8  |  ParityDescent 0.93 ms, len 13.6  |  HeightDescent 37.68 ms, len 7.9
+b=64:  Signed 1.6 ms, len 32.1  |  TwoAdic 0.37 ms, len 58.8  |  ParityDescent 1.59 ms, len 23.7  |  HeightDescent 365.02 ms, len 11.
+b=128:  Signed 52.42 ms, len 60.4  |  TwoAdic 0.97 ms, len 122.6  |  ParityDescent 3.74 ms, len 52.5  |  HeightDescent timeout(60s)
+b=256:  Signed timeout(60s)  |  TwoAdic 2.73 ms, len 247.8  |  ParityDescent 8.49 ms, len 99.  |  HeightDescent timeout(60s)
+b=512:  Signed timeout(60s)  |  TwoAdic 6.27 ms, len 502.1  |  ParityDescent 17.19 ms, len 200.6  |  HeightDescent timeout(60s)
+b=1024:  Signed timeout(60s)  |  TwoAdic 15.67 ms, len 1011.5  |  ParityDescent 39.28 ms, len 410.7  |  HeightDescent timeout(60s)

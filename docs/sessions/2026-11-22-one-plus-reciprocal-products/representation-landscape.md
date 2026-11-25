@@ -787,3 +787,27 @@ n → n + 2^{v₂(n)}, and the Cantor greedy a_min.
   the extra shortening of T_h comes from the divisors of m and n, in line with the semiprime reduction above. Whether
   some other cheap candidate closes the gap is open; by the reduction it cannot reproduce T_h exactly.
 
+## 13. Paclet methods: speed and length (Jan: "cesta B")
+
+`Method -> "ParityDescent"` = T_par of §12 (commit cd9b4e9, 8 tests matched against `scripts/99_cheap_descent.py`,
+make test 680/680). Benchmark `scripts/100_method_benchmark.wl`, `data/100_output.txt`: 20 random m/n ∈ (1, 2) with
+b-bit n per row, time per rational, 60 s limit per method and row.
+
+| b | Signed | TwoAdic | ParityDescent | HeightDescent (unconstrained) |
+|---|---|---|---|---|
+| 16 | 0.26 ms, 10.6 | 0.11 ms, 12.8 | 0.48 ms, 6.7 | 11.4 ms, 5.0 |
+| 32 | 0.39 ms, 21.1 | 0.19 ms, 27.8 | 0.93 ms, 13.6 | 37.7 ms, 7.9 |
+| 64 | 1.6 ms, 32.1 | 0.37 ms, 58.8 | 1.6 ms, 23.7 | 365 ms, 11.0 |
+| 128 | 52 ms, 60.4 | 0.97 ms, 122.6 | 3.7 ms, 52.5 | timeout |
+| 256 | timeout | 2.7 ms, 247.8 | 8.5 ms, 99.0 | timeout |
+| 512 | timeout | 6.3 ms, 502.1 | 17.2 ms, 200.6 | timeout |
+| 1024 | timeout | 15.7 ms, 1011.5 | 39.3 ms, 410.7 | timeout |
+
+(entries: time per rational, mean length; "Signed" counts signed digits)
+
+- TwoAdic is the fastest everywhere (2.5–4× faster than ParityDescent), with length ≈ b.
+- ParityDescent has length ≈ 0.40 b, 2.4–2.5× shorter than TwoAdic, at milliseconds up to 1024 bits.
+- Signed and HeightDescent stop being usable at 256 and 128 bits respectively (factoring).
+- Note for a default: r < 1 needs no factoring either, since 1/(1 + 1/a) = 1 + 1/(−(a + 1)); the list of 1/r mapped by
+  a ↦ −(a + 1) represents r with negative digits (not yet implemented).
+
