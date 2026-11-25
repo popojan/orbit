@@ -5,6 +5,8 @@ OTHER possible representation that would do the same, e.g. with better propertie
 silou, nejde-li selhání ukázat hned symbolicky", and on the Pratt basis: "neplatí vyšší cenu než klasická prvočísla,
 ale dokáže i 'prvočísla faktorizovat'… jaká je tedy reálná nevýhoda?"
 
+**Notes:** OpTeX summary of this file in `one-plus-reciprocal-notes-3.tex` (part III, 4 pp).
+
 **State:** §1–4 are proofs plus one brute-force check (`scripts/75_oplus_engel.py`, run after the proof of §3).
 §5 C1 was pre-registered (commit 3348d84) before its script was written.
 

@@ -1,0 +1,271 @@
+% one-plus-reciprocal-notes-3.tex -- products of (1+1/a), part III (OpTeX, Unicode math).
+% Compile from this directory:  for i in 1 2 3; do optex one-plus-reciprocal-notes-3.tex; done
+% Session record: representation-landscape.md (sections 1--15); checks: scripts/75 ... scripts/101 in this folder.
+
+\loadmath{[texgyrepagella-math]}
+\fontfam[Equity]
+\margins/1 a4 (2.4,2.4,2.4,2.4)cm
+\typosize[10.5/13]
+\emergencystretch=2em
+\raggedbottom
+\hyperlinks \Blue \Blue
+\def\Blue{\setrgbcolor{0 0 .55}}
+\def\DarkGrey{\setrgbcolor{.35 .35 .35}}
+
+\let\_plaintable=\table
+\def\table#1#2{{\setff{+tnum}\rm\_plaintable{#1}{#2}}}
+
+\def\tfrac#1#2{{\textstyle{#1\over#2}}}
+\def\Rep{\mathop{\rm Rep}}
+\def\op{\oplus}
+\def\pr{\preccurlyeq}
+\def\Q{{\bbchar Q}}
+\def\Z{{\bbchar Z}}
+\def\Ht{\mathop{\rm H}}
+\def\lb{\mathop{\rm log_2}}
+
+\def\prop{\medskip\bgroup\it \numberedpar A{Proposition}}
+\def\endprop{\par\egroup\medskip}
+\def\rem{\medskip\bgroup \numberedpar A{Remark}}
+\def\endrem{\par\egroup\medskip}
+\def\proof{\smallskip\noindent{\it Proof.}\ }
+\def\endproof{\ \hfill$\square$\par\medskip}
+\def\status#1{{\DarkGrey[#1]}}
+
+\def\_thednum{(\_the\_secnum.\_the\_dnum)}
+
+\tit Products of $1+1/a$, part III
+
+\centerline{\it What a canonical representation must pay, and three descents that pay it}
+\medskip
+\centerline{Notes for the orbit project, 25 November 2026}
+\bigskip
+
+\noindent
+Part~I and II studied least-sum lists: $\prod(1+1/a_i)=r$ with $\sum a_i$ least. They are canonical only up to ties
+and need factoring and a search. Jan asked whether another representation does the same job with better properties.
+These notes record the answer: what no representation can have (Section~\ref[nogo]), which candidates fail
+(Sections~\ref[engel]--\ref[local]), and three canonical forms that work, with proved bounds (Sections~\ref[descent]--\ref[th]),
+measured against each other and the optimum (Section~\ref[measure]). Throughout $r=m/n>1$ is in lowest terms,
+$e=m-n$ is the {\it excess}, $\Ht(r)=\max(m,n)$ the height, $b$ the bit length. Labels: \status{proved},
+\status{numerical}, \status{falsified}, \status{conjecture}; hypotheses were committed before the runs that tested
+them. The full record, with every number and script, is {\tt representation-landscape.md}.
+
+\sec[nogo] No positive representation is unique or multiplicative
+
+\label[atomless]
+\prop
+Let $G\subset\Q_{>1}$ be any set whose finite products (no division) give every rational $>1$. Then no element has a
+unique factorisation over $G$, every element has factorisations of every large enough length, and there is no map
+$\rho$ from $\Q_{>1}$ to multisets over $G$ with $\prod\rho(r)=r$ and $\rho(rs)=\rho(r)\uplus\rho(s)$.
+\status{proved}
+\endprop
+
+\proof For $g\in G$ and large $N$, $g=(1+1/N)\cdot gN/(N+1)$ with both factors $>1$, each a product over $G$; iterate.
+A multiplicative $\rho$ would give $|\rho(g)|\ge k$ for every $k$, writing $g$ as a product of $k$ factors $>1$.\endproof
+
+The reason is that $\Q_{>1}$ has no atoms: there are always elements next to 1, and they are exactly the ratios $1+1/N$.
+So uniqueness has to be paid for, in one of four currencies; positive, multiplicative and finite: any two, never all three.
+
+\medskip
+\noindent\table{p{0.27\hsize}p{0.10\hsize}p{0.13\hsize}p{0.16\hsize}p{0.19\hsize}}{
+system & unique & multiplicative & no factoring & cost \crl
+primes $\{p\}$, signed exponents & yes & yes & no & signs \cr
+Pratt basis $\{p/(p-1)\}$ & yes & yes & no ($p-1$ too) & signs \cr
+Cantor, $a_{k+1}\ge a_k^2$ & yes & no & yes & order; huge digits \cr
+least length / least sum & up to ties & no & no & optimisation \cr
+Stern--Brocot word in $L,R$ & yes (free) & no & yes & non-commutativity \cr}
+\medskip
+
+The Pratt basis is the same lattice as the primes after a unitriangular change; its price is computational. The
+coordinate of a prime $p$ needs the factorisation of $p-1$ (a Lucas--Pratt certificate): for $p=2qr+1$ with $q,r$ of 25
+digits it took 3.2\,s against 0.23\,ms for {\tt PrimeQ} \status{numerical}. It carries no information beyond the prime
+exponents; it makes Euler's $\varphi$ linear, as $\{(p+1)/p\}$ makes Dedekind's $\psi$ linear.
+
+\sec[engel] Divisibility chains do not work
+
+Since $x\op y=(1+x)(1+y)-1$, a product $\prod(1+1/a_i)$ is a $\op$-sum of unit fractions, and Egyptian-fraction
+algorithms can be transported. The greedy becomes Cantor's product. The Engel expansion becomes
+$r=\prod(1+1/d_k)$ with $d_1\mid d_2\mid\cdots$, which is the {\it Engel product expansion} of A.~and J.~Knopfmacher
+(Monatsh.\ Math.\ 104, 1987), an infinite expansion there.
+
+\label[engellemma]
+\prop
+If $r=m/n\in(1,2)$ is a finite product $\prod_{k\le K}(1+1/d_k)$ with $d_1\mid\cdots\mid d_K$, then $v_q(n)\ge K$ for every
+prime $q\mid d_1$. In particular, if $n$ is squarefree then $r=1+1/n$. \status{proved}
+\endprop
+
+\proof $d_1\ge2$; a prime $q\mid d_1$ divides every $d_k$ and hence no $d_k+1$, so nothing cancels it. \endproof
+
+All 650\,727 chains with $d_k\le3000$ reach only 462 of the 12\,232 reduced fractions in $(1,2]$ with denominator $\le200$.
+The structural reason: the Engel step $x'=ax-1$ uses that multiplication distributes over $+$; it does not distribute
+over $\op$.
+
+\sec[local] Local rules
+
+Small lists exist trivially: for $m/n$ pick $t\le m$ with a power $2^s\in[nt,mt]$; go up from $nt$ to $2^s$ adding the
+lowest set bit and down from $mt$ clearing it. This gives $O(\log m)$ factors, each $\le m^2$. Any deterministic algorithm
+also makes the list canonical by fiat. What makes continued fractions, Engel and Cantor expansions canonical is a
+{\it local} rule, checked on a fixed window of consecutive digits without knowing $r$ (a window of $w$ digits is a
+window of 2 on $(w-1)$-tuples, so $w$ is immaterial).
+
+\label[threshold]
+\prop [(threshold rules are Cantor's rule)]
+If a rule $a_{k+1}\ge f(a_{k-w+2},\dots,a_k)$ gives each rational at most one list, then $f(\dots,b)\ge b^2$.
+\status{proved}
+\endprop
+
+\proof $1+1/a=(1+1/(a+1))(1+1/(a(a+2)))$. If $a$ is admissible as a last digit, so is $a+1$, and $[\dots,a]$,
+$[\dots,a+1,a^2+2a]$ have the same product unless $f(\dots,a+1)>(a+1)^2-1$.\endproof
+
+So such a rule gives Cantor's greedy expansion or nothing, and Cantor's digits are superpolynomial in $b$: median bits of
+the largest digit 13, 55, 110, 602, 1682 for $b=8,16,20,32,40$, and the longest expansion for an $h$-bit numerator has
+$K=h-1$ factors ($h=5,\dots,12$) \status{numerical}. Non-threshold rules must kill every relation
+$(1+1/x)(1+1/y)=1+1/a$, i.e.\ $(x-a)(y-a)=a(a+1)$, one for each divisor of $a(a+1)$, and must not be a sub-rule of Cantor's.
+Approximation-type rules (greedy, alternating signs) square the digits: after $1+1/a$ the remainder lies within
+$1/(a+1)^2$ of 1 \status{proved for alternating products}. Five tested rules failed: Jan's Pratt chain $a_k\pr a_{k+1}$
+($2=[1]=[2,3]$), digit alphabets, the binary rule above (one list for each odd multiplier $t$), a Euclidean window of
+three ($[a]=[2a,2a+1]$), and alternating products (squaring).
+
+\sec[descent] Canonical forms as descent maps
+
+The way out is locality in the {\it partial products} instead of the digits. Call a canonical form {\it hereditary} if
+the list of $r$ is one digit plus the list of a predecessor, as a convergent is a prefix of a continued fraction.
+
+\label[descmap]
+\prop
+Hereditary canonical forms are exactly the maps $T\colon\Q_{>1}\to\Q_{\ge1}$ with $r/T(r)$ superparticular whose
+iterates reach 1; the lists are the orbits, so existence and uniqueness are automatic (the orbits form a tree). If
+$\Ht(T(r))<\Ht(r)$ always, every digit is at most about $\Ht^3$. \status{proved}
+\endprop
+
+\proof For the digit bound: with $r'=T(r)<r$, $r-r'\ge1/(nn')$ and $a=r'/(r-r')\le r'nn'$.\endproof
+
+The left parent in the Stern--Brocot tree is one such $T$: Farey neighbours $p/q<p'/q'$ have ratio $1+1/(pq')$, a fact
+known in tuning theory (Erv Wilson). It gives digits $\le mn$ but length $c_0+c_2+c_4+\cdots$ in the partial quotients of
+$m/n$, unary in the worst case ($N$ gives the telescope). From the end of a Stern--Brocot run, a jump back by $\delta$ steps
+is one superparticular step iff $\delta\mid mn$: run compression needs the divisors of $mn$.
+
+\sec[twoadic] The 2-adic descent $T_2$
+
+\label[t2]
+\prop
+Let $J=\lfloor\lb e\rfloor$, $v=v_2(m)$, $d=2^{\min(v,J)}$ and $T_2(m/n)=(m-d)/n$ in lowest terms. Then $r/T_2(r)=1+d/(m-d)$
+is superparticular with digit $(m-d)/d<m$, and the orbit reaches 1 in at most $2\lfloor\lb(m-n)\rfloor+1$ steps.
+No factoring: one $v_2$ and one gcd per step. \status{proved}
+\endprop
+
+\proof Odd $n$: reductions are by odd $g$, so $v_2$ of the numerator is kept. While $v<J$ a step raises $v$ by at least 1
+($v_2(m-2^v)\ge v+1$) and $J$ does not grow: at most $L=\lfloor\lb e\rfloor$ such steps. Once $v\ge J$ the step subtracts
+$2^J$, so $J$ drops, and the new numerator has $v_2\ge J>J'$; from then on every step lowers $J$: at most $L+1$ steps.
+Even $n$: $m$ is odd, $d=1$, the reduction is even and $e'\le(e-1)/2$; once the denominator is odd it stays odd.\endproof
+
+Example 563/283 ($e=280$): the steps are $d=1,2,16,32$ (raising $v_2$ of the numerator) and then $128,64,32,4,1$ (stripping
+the top bit of the remaining excess); $1+2+16+32+128+64+32+4+1=280$, not the binary digits $256+16+8$. The divisibility
+constraint is what makes this more than a binary expansion. The bound is attained 999 times among the 304\,191 reduced
+fractions in $(1,2)$ with $n\le1000$; typical length is $0.86b$ \status{numerical}.
+
+\label[t2rules]
+\rem
+{\it Rules for computing.} With $R$ the list of $T_2$: $R[1/r]=-R[r]-1$ (the case $r<1$ is defined this way, since
+$1/(1+1/a)=1+1/(-(a+1))$); $R[(a+1)/a]=\{a\}$; $R[2^k]=\{1^k\}$; $R[2N]=R[N]\cup\{1\}$, $R[2N+1]=R[N]\cup\{1,2N\}$, so for
+integers the digits are $\lfloor N/2^{b}\rfloor-1$ over the set bits below the top one, then $\lfloor\lb N\rfloor$ ones,
+and the length is $\lfloor\lb N\rfloor+{\rm popcount}(N)-1$; $R[m/2^k]=R[(m-1)/2^k]\cup\{m-1\}$ for odd $m$. There is no
+rule for products: $R[r]\cup R[s]$ is never $R[rs]$ in 250 random pairs, as Proposition~\ref[atomless] demands.
+\endrem
+
+\label[reals]
+\rem
+{\it Real numbers.} Along the binary truncations $\lfloor x2^k\rfloor/2^k$ of a real $x>1$ the lists of $T_2$ are nested,
+so $x=\lfloor x\rfloor\cdot\prod_{j\ge1,\ x_j=1}\bigl(1+1/(2\lfloor x2^{j-1}\rfloor)\bigr)$, one factor per 1-bit $x_j$, after the list $R[\lfloor x\rfloor]$ of the integer part.
+This is only the telescoped binary expansion. Along continued-fraction convergents only the Stern--Brocot chain nests.
+\endrem
+
+\sec[th] Height descent: a parity bound, and why it factors
+
+Let $T_h(r)$ be the predecessor $ra/(a+1)\ge1$ of least height (ties: least $a$). The candidates
+$a\equiv-1\pmod{g_1}$, $a\equiv0\pmod{g_2}$ with $g_1\mid m$, $g_2\mid n$ (least such $a\ge\lceil n/e\rceil$) are complete for
+the least height.
+
+\label[parity]
+\prop
+{\rm (A)} If $m$ or $n$ is even, $\Ht(T_h(r))\le\Ht(r)/2$. {\rm (B)} If $m$ and $n$ are odd, every predecessor $\ne1$ has an
+even numerator or denominator. Hence $T_h$ reaches 1 in at most $2\lb\Ht(r)$ steps. \status{proved}
+\endprop
+
+\proof (A) Even $m$: $m/(n+1)$ is a predecessor and $\gcd(m,n+1)\ge2$; even $n$: $(m-1)/n$ is one and $\gcd(m-1,n)\ge2$.
+(B) $\gcd(ma,n(a+1))=\gcd(m,a+1)\gcd(a,n)$ is odd, so the 2 in $a$ or $a+1$ survives. With
+$\Phi=2\lb\Ht+[m,n\hbox{ odd}]$ every step lowers $\Phi$ by at least 1, and $\Phi\ge2$ off 1.\endproof
+
+The proof only uses the two parity candidates, which need one gcd each. So every least-height descent over a cheap
+candidate set containing them has the same bound without factoring; the paclet's {\tt ParityDescent} uses the parity
+pair, the $T_2$ step, the Stern--Brocot parent and two lowest-bit moves. Exact $T_h$ cannot avoid factoring: for an odd
+composite $N$, $T_h(N)=N(p-1)/p$ with $p$ the least prime factor, so $T_h(pq)=(p-1)q$ hands over $p$ \status{proved}.
+A variant $T_h^*$ (least height among the steps that lower $\Psi=2J+1-\min(v,J)$, the potential of the proof above)
+inherits the bound $2\lfloor\lb e\rfloor+1$ and has the same lengths as $T_h$ to within 1\,\%.
+
+\sec[measure] Measurements
+
+Least length $\ell$ (exact search, about 12 bits) against the canonical forms, means over all $n\le64$ and over 100 random
+fractions with $b$-bit denominator:
+
+\medskip
+\noindent\table{lccccc}{
+sample & $\ell$ & $T_h$ & {\tt ParityDescent} & $T_2$ & $T_h=\ell$ \crl
+$n\le64$ & 2.77 & 2.86 & 3.05 & 3.79 & 92\,\% \cr
+$b=8$ & 3.23 & 3.42 & 3.78 & 5.71 & 82\,\% \cr
+$b=12$ & 4.04 & 4.34 & 5.29 & 8.83 & 76\,\% \cr}
+\medskip
+
+\noindent Time per fraction in the paclet (mean length after the comma); 20 random fractions per row, limit 60\,s:
+
+\medskip
+\noindent\table{p{0.06\hsize}p{0.19\hsize}p{0.19\hsize}p{0.21\hsize}p{0.21\hsize}}{
+$b$ & {\tt Signed} & {\tt TwoAdic} & {\tt ParityDescent} & {\tt HeightDescent} \crl
+16 & 0.26\,ms, 10.6 & 0.11\,ms, 12.8 & 0.48\,ms, 6.7 & 11\,ms, 5.0 \cr
+64 & 1.6\,ms, 32.1 & 0.37\,ms, 58.8 & 1.6\,ms, 23.7 & 365\,ms, 11.0 \cr
+256 & timeout & 2.7\,ms, 247.8 & 8.5\,ms, 99.0 & timeout \cr
+1024 & timeout & 15.7\,ms, 1011.5 & 39\,ms, 410.7 & timeout \cr}
+\medskip
+
+$T_h$ is within 7\,\% of the optimum at 12 bits and its depth grows more slowly than $b$ ($0.44b$ at $b=8$, $0.21b$ at
+$b=40$), but it factors at every step. {\tt TwoAdic} is the default of {\tt SuperparticularRepresentation}: fastest, all
+bounds proved, digits $<m$, denominators of the partial products dividing $n$, and the only one of the three that
+extends to real numbers.
+
+\label[erratum]
+\rem
+{\it Erratum during the session.} The first Python implementation of $T_h$ had a sign error in the Chinese remainder step
+($a\equiv-2$ instead of $0\pmod{g_2}$). It produced valid but longer lists and an apparent ``creep'' along fixed prime
+denominators, which was analysed at length before the paclet port exposed the bug; that analysis is withdrawn. The
+numbers here are from the corrected code, which agrees with the paclet on 60 test fractions.
+\endrem
+
+\sec Literature
+
+Known and rediscovered: Farey neighbours as superparticular steps (Wilson; Narushima, {\it Microtonality and the Tuning
+Systems of Erv Wilson}, 2017); the Engel product expansion (Knopfmacher \& Knopfmacher 1987; A.~Knopfmacher 1993;
+Melham, JIS 12, 2009); integer counts A277608 and divisor chains A117497; for Egyptian fractions the ``binary
+algorithm'' with at most $2\lb q$ terms and denominators $<q^2$ (K.~Gong's survey, 1992) and the short-and-small
+algorithms of Bleicher--Erdős, Yokota and Tenenbaum--Yokota. Not found in about 21 searches: $O(\log)$ products for
+non-integer rationals, $T_2$ and its bound, the descent-map framing, the parity bound, the factoring reduction. Novelty
+was not checked beyond that.
+
+\sec Open
+
+\begitems
+* A cheap candidate set that closes the gap to $T_h$ (by the factoring reduction it cannot reproduce $T_h$ exactly).
+* The true growth of $\ell$ and of $T_h$: both look sublinear in $b$ on the tested range.
+* A canonical form multiplicative up to a bounded correction, as a weak substitute for Proposition~\ref[atomless].
+\enditems
+
+\sec Verification
+
+Scripts in {\tt scripts/}, outputs in {\tt data/}: 75 divisibility chains; 76 Pratt cost; 77 binary construction; 78--80
+Cantor growth and records; 81 binary rule; 82--86 Stern--Brocot chain, Euclidean rule, alternating products, run
+compression; 87--93 height descent (corrected), 94--95 $T_2$ and its bound; 96 against $\ell$; 97 the potential and
+$T_h^*$; 98 parity lemmas (no violation for $n\le500$ and 2000 fractions of 64 bits; the 128-bit run ran out of memory);
+99 {\tt ParityDescent}; 100 benchmark; 101 real numbers. Wolfram Language with the {\tt Orbit} paclet
+({\tt SuperparticularProducts}, methods {\tt TwoAdic}, {\tt HeightDescent}, {\tt ParityDescent}); Python 3.
+
+\bye
