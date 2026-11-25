@@ -1,7 +1,7 @@
-exhaustive n<=300: max depth/bits(m) = 1.17 (59, 31, 7)
-worst one-step height ratio: 0.998 (593, 297, 592, 297)
-worst two-step height ratio: 0.995 (563, 283, 562, 283, 560, 283)
-2-1/N: (e, depth, bits) = [(10, 5, 12), (20, 10, 22), (30, 15, 32), (40, 18, 42)]
+exhaustive n<=300: max depth/bits(m) = 1.0 (13, 7, 4)
+worst one-step height ratio: 0.996 (541, 271, 539, 270)
+worst two-step height ratio: 0.496 (421, 211, 419, 210, 209, 105)
+2-1/N: (e, depth, bits) = [(10, 7, 12), (20, 8, 22), (30, 8, 32), (40, 15, 42)]
 1+2/N (N odd): (e, depth, bits) = [(10, 2, 11), (20, 2, 21), (30, 2, 31), (40, 2, 41)]
-(N+1)/N * 3/2-ish (3N+3)/(2N+1): (e, depth, bits) = [(10, 5, 11), (20, 10, 22), (30, 10, 32), (40, 20, 41)]
-F_{k+1}/F_k: max depth/bits over k<60 = 0.70
+(N+1)/N * 3/2-ish (3N+3)/(2N+1): (e, depth, bits) = [(10, 2, 11), (20, 2, 22), (30, 2, 32), (40, 2, 41)]
+F_{k+1}/F_k: max depth/bits over k<60 = 0.67

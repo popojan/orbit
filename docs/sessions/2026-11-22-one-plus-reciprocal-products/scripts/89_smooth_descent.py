@@ -20,7 +20,7 @@ def T_B(m, n):
     pp, qq = left_parent(m, n); best = ((max(pp, qq), pp * n), pp, qq, pp * n)
     for g1 in smooth_divisors(m):
         for g2 in smooth_divisors(n):
-            M = g1 * g2; a0 = ((-pow(g1, -1, g2) % g2) * g1 - 1 if g2 > 1 else g1 - 1) % M
+            M = g1 * g2; a0 = (pow(g1, -1, g2) * g1 - 1 if g2 > 1 else g1 - 1) % M
             a = a0 + M * max(0, -(-(amin - a0) // M))
             if a == 0: a = M
             num, den = m * a, n * (a + 1); g = gcd(num, den); num //= g; den //= g

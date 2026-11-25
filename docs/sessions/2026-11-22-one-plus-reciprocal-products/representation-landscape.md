@@ -399,6 +399,8 @@ concrete: compress runs (base 1 + p doubling inside a run) without losing unique
 - **T2 🤔** On the same samples the maximum depth of T_h is far below the maximum Stern–Brocot length (the heavy tail
   of long runs disappears).
 
+> ⚠️ **Superseded by §10 (erratum).** The numbers in this block come from a T_h implementation with a CRT sign bug (candidates with denominator cancellation were wrong). Hypotheses and proofs stand; measured values and the creep analysis are corrected in §10.
+
 **Results** (`scripts/87_height_descent.py`, `data/87_output.txt`; post hoc `scripts/88_height_descent_adversarial.py`,
 `data/88_output.txt`):
 
@@ -431,6 +433,8 @@ concrete: compress runs (base 1 + p doubling inside a run) without losing unique
   is the candidate g₁ = m, g₂ = n), so that no factoring is needed: mean depth at most 2× that of T_h and every sample
   within 3b, same samples. *Falsify:* either bound broken at some b ≤ 40.
 
+> ⚠️ **Superseded by §10 (erratum).** The numbers in this block come from a T_h implementation with a CRT sign bug (candidates with denominator cancellation were wrong). Hypotheses and proofs stand; measured values and the creep analysis are corrected in §10.
+
 **Results** (`scripts/89_smooth_descent.py`, `data/89_output.txt`; post hoc `scripts/90_smooth_bound_scan.py`,
 `data/90_output.txt`):
 - **C1 ✅.** Mean depth of the 100-smooth variant T_B: 4.4, 7.9, 11.8, 15.8, 20.5 (mean/b ≈ 0.5, constant), 1.03–1.33×
@@ -450,6 +454,8 @@ concrete: compress runs (base 1 + p doubling inside a run) without losing unique
 
 ### 6i. Where §6 stands now
 
+> ⚠️ **Superseded by §10 (erratum).** The numbers in this block come from a T_h implementation with a CRT sign bug (candidates with denominator cancellation were wrong). Hypotheses and proofs stand; measured values and the creep analysis are corrected in §10.
+
 | canonical form (descent map T) | digits | length | cost |
 |---|---|---|---|
 | Cantor (greedy first factor) | superpolynomial (🔬) | ~0.3 b | none |
@@ -464,6 +470,8 @@ length, i.e. does every cheap descent map have a heavy tail? The jump lemma sugg
 divisors of mn, but that is not a proof.
 
 ### 6j. Anatomy of the creep, and a worst-case test (Jan: "ano, pojď na to")
+
+> ⚠️ **Superseded by §10 (erratum).** The numbers in this block come from a T_h implementation with a CRT sign bug (candidates with denominator cancellation were wrong). Hypotheses and proofs stand; measured values and the creep analysis are corrected in §10.
 
 **Anatomy** (`scripts/91_creep_anatomy.py`, `data/91_output.txt`). The moves of T_h are combinations of two pure
 moves: numerator m → m − d with d | m (ratio m/(m − d) superparticular iff d | m), and denominator n → n + d′ with
@@ -484,6 +492,8 @@ cannot capture that, so the worst case is tested before looking for Φ.
   *Falsify:* the maximum grows with k (e.g. 1.2 → 1.4 → 1.6).
 - **W2 🤔** The deepest orbits are numerator creeps (fixed prime denominator), as in the anatomy above.
 
+> ⚠️ **Superseded by §10 (erratum).** The numbers in this block come from a T_h implementation with a CRT sign bug (candidates with denominator cancellation were wrong). Hypotheses and proofs stand; measured values and the creep analysis are corrected in §10.
+
 **Results** (`scripts/92_worst_case_prime_denominator.py`, `data/92_output.txt`):
 
 | k | max depth / bits(m), three primes n ≈ 2^k | depth of the worst orbit |
@@ -495,6 +505,8 @@ cannot capture that, so the worst case is tested before looking for Φ.
 - **W1 ✅.** The worst case is about one step per bit and does not grow from k = 12 to 20. Whatever the
   divisor-in-interval density does, it does not show up in this range.
 - **W2 ✅.** In every worst orbit all steps but the last keep the prime denominator fixed.
+
+> ⚠️ **Superseded by §10 (erratum).** The numbers in this block come from a T_h implementation with a CRT sign bug (candidates with denominator cancellation were wrong). Hypotheses and proofs stand; measured values and the creep analysis are corrected in §10.
 
 **Exhaustive (post hoc,** `scripts/93_exhaustive_depth.py`, `data/93_output.txt`**):** all 304 191 reduced m/n ∈ (1, 2)
 with n ≤ 1000: depth(T_h) ≤ bits(m) + 2, equality in 4 cases (first 719/401, depth 12). 🔬 conjecture:
@@ -589,6 +601,8 @@ statement itself was not searched).
   Data: all reduced m/n ∈ (1, 2) with n ≤ 64, and 100 random m/n with b-bit n for b = 6, 8, 10, 12 (30 s limit per ℓ,
   timeouts counted and dropped).
 
+> ⚠️ **Superseded by §10 (erratum).** The numbers in this block come from a T_h implementation with a CRT sign bug (candidates with denominator cancellation were wrong). Hypotheses and proofs stand; measured values and the creep analysis are corrected in §10.
+
 **Results** (`scripts/96_vs_shortest_samples.py`, `96_vs_shortest_ell.wl`, `96_vs_shortest_summary.py`;
 `data/96_*.csv`, `data/96_output.txt`; 4 timeouts at b = 12 dropped):
 
@@ -619,6 +633,8 @@ at least 1 at every T₂ step (odd n: phase 1 raises v, phase 2 lowers J with mi
   depth ≤ 2L + 1 is automatic and digits ≤ H³ still hold) has mean depth within 10 % of T_h (b = 8 … 40, same samples
   as §6h).
 
+> ⚠️ **Superseded by §10 (erratum).** The numbers in this block come from a T_h implementation with a CRT sign bug (candidates with denominator cancellation were wrong). Hypotheses and proofs stand; measured values and the creep analysis are corrected in §10.
+
 **Results** (`scripts/97_potential_hybrid.py`, `data/97_output.txt`):
 - **P1 ✅.** Along all T_h orbits of reduced m/n ∈ (1, 2), n ≤ 300: 3023 of 113 513 steps (2.7 %) do not lower Ψ; first
   20/11 → 15/11 (Ψ 5 → 5: the numerator move by 5 lands on an odd numerator). So the T₂ potential does not prove the
@@ -636,4 +652,60 @@ at least 1 at every T₂ step (odd n: phase 1 raises v, phase 2 lowers J with mi
 | T₂ | ≤ 2⌊log₂ e⌋ + 1 ✅ | ≈ 0.86 b, ≈ 2.2 ℓ at 12 bits | < m ✅ | v₂ + gcd |
 | T_h | open (🔬 ≤ b + 2, n ≤ 1000) | ≈ 0.39 b, ≈ 1.4 ℓ at 12 bits | ≤ H³ ✅ | factoring |
 | T_h* | ≤ 2⌊log₂ e⌋ + 1 ✅ | ≈ 0.37 b | ≤ H³ ✅ | factoring |
+
+## 10. Erratum: CRT sign bug in T_h (found 2026-11-25 while porting T_h to the paclet)
+
+**The bug.** The Python candidates for T_h (`scripts/87_height_descent.py`, copied into 89 and 97) were meant to be
+a ≡ −1 (mod g₁), a ≡ 0 (mod g₂) for g₁ | m, g₂ | n, but the line `(-pow(g1, -1, g2) % g2) * g1 - 1` gives
+a ≡ −2 (mod g₂). Every candidate was still a valid predecessor (any a ≥ a_min is), so all orbits were correct
+superparticular representations and every height-descent bound (digits ≤ H³) holds; but the predecessors with
+cancellation in the denominator were missing, so "T_h" was a weaker greedy. Found because the Wolfram port
+(`Method -> "HeightDescent"`, commit 70cef27) chose 563/283 → 187/94 where Python chose 562/283. Fixed with
+`pow(g1, -1, g2) * g1 - 1` plus an assertion; the fixed Python agrees with the paclet on 60 test rationals; all
+dependent scripts were rerun (outputs overwritten in `data/87–93, 96, 97`). T₂ (§6k), its theorem, and the T_h* bound
+are unaffected.
+
+**Corrected results.**
+
+| b | 8 | 16 | 24 | 32 | 40 |
+|---|---|---|---|---|---|
+| T_h depth, mean | 3.5 | 5.0 | 6.7 | 7.7 | 8.4 |
+| T_h depth, max | 7 | 8 | 10 | 12 | 12 |
+| mean depth / b | 0.44 | 0.31 | 0.28 | 0.24 | 0.21 |
+| largest digit, bits (max) | 16 | 31 | 46 | 64 | 79 |
+| T_B (B = 100), mean / max | 3.9 / 7 | 7.2 / 12 | 10.6 / 16 | 13.8 / 24 | 17.3 / 29 |
+
+- **T1 ✅, T2 ✅** (§6h). Mean depth / b now *falls* (0.44 → 0.21): growth is sublinear in this range. Digits reach
+  about 2b bits (≈ H², not ≈ H as first stated), inside the proven H³.
+- **Adversarial (88).** Exhaustive n ≤ 300: max depth / bits(m) = 1.0 (13/7, depth 4). Worst one-step height ratio
+  0.996 (541/271 → 539/270), but worst **two-step** ratio 0.496 (421/211 → 419/210 → 209/105): over n ≤ 300, two
+  steps always at least halve the height. If that holds in general, depth(T_h) ≤ 2 log₂ H + 1 follows at once.
+  2 − 1/N with N ≈ 2^e: depth 7, 8, 8, 15 (e = 10 … 40). Integer results unchanged (n = 1 has no g₂ > 1).
+- **C1 ❌** (§6h): T_B / T_h = 1.11, 1.45, 1.58, 1.80, 2.06, so the pre-registered "at most 2×" fails at b = 40;
+  every sample is still within 3b. Smooth scan (90): B = 100 maxima 7, 12, 16, 24, 29 ≈ 0.7 b, so "the maximum grows
+  faster than b" is **retracted**; small B still brings back long tails (B = 1: 1374, B = 2: 134, B = 3: 138).
+- **Creep anatomy (§6j) 🔙 retracted.** With the correct candidates, the first step is a pure numerator move in 4 of
+  12 231 cases (not 5111); the 81 creeping first steps (height ratio > 0.9) are all mixed moves. 563/283 now runs
+  563/283 → 187/94 → 85/47 → 34/19 → 16/9 → 4/3 → 1 (excess 280, 93, 38, 15, 7, 1, 0). The "divisor in an interval"
+  worry was about an artefact of the bug.
+- **W1 ✅** (§6j): max depth / bits(m) = 0.77, 0.71, 0.79 (k = 12), 0.65 ×3 (k = 16), 0.62, 0.57, 0.57 (k = 20),
+  falling with k. **W2 ❌**: the worst orbits keep the denominator fixed in no step.
+- **Exhaustive n ≤ 1000 (93):** depth(T_h) ≤ bits(m) for all 304 191 rationals, equality twice (13/7 first).
+  🔬 conjecture: depth(T_h) ≤ b.
+- **§8 against ℓ:** T_h / ℓ = 1.03, 1.05, 1.06, 1.06, 1.07 (all n ≤ 64, b = 6, 8, 10, 12) and T_h = ℓ in 92, 86, 82, 79,
+  76 % of cases; T_h ≤ T₂ in 98–100 %. S1 ✅, S2 ✅ (the T₂ numbers are unchanged). T_h is close to optimal here.
+- **§9:** P1 ✅ (Ψ fails to drop on 1348 of 94 995 T_h steps, 1.4 %, first 13/7 → 11/6, Ψ 5 → 5); P2 ✅, but T_h* and
+  T_h now have the same depth to within 1 % (ratio 0.991–0.999): the earlier "T_h* is 1–4 % shorter" was an artefact.
+  T_h*'s only advantage is the proved bound.
+
+**Corrected summary of the canonical descents.**
+
+| descent | depth bound | observed depth | vs ℓ at 12 bits | digits | cost |
+|---|---|---|---|---|---|
+| T₂ | ≤ 2⌊log₂ e⌋ + 1 ✅ | ≈ 0.86 b | ≈ 2.2 ℓ | < m ✅ | v₂ + gcd |
+| T_h | open; 🔬 ≤ bits(m) for n ≤ 1000, two steps halve H for n ≤ 300 | 0.44 b → 0.21 b (b = 8 → 40) | ≈ 1.07 ℓ | ≤ H³ ✅, ≈ H² observed | factoring |
+| T_h* | ≤ 2⌊log₂ e⌋ + 1 ✅ | = T_h within 1 % | — | ≤ H³ ✅ | factoring |
+
+**Next.** The two-step halving (H(T_h²(r)) ≤ H(r)/2 for n ≤ 300) is the natural lemma for a T_h bound; it should be
+pre-registered on a larger range before any proof attempt.
 

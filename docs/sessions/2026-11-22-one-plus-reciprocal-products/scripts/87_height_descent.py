@@ -38,10 +38,11 @@ def T_h(m, n):
     amin = -(-n // (m - n)); best = None
     for g1 in divisors(m):
         for g2 in divisors(n):
-            M = g1 * g2; a0 = (-pow(g1, -1, g2) % g2) * g1 - 1 if g2 > 1 else g1 - 1   # a = -1 mod g1, 0 mod g2
+            M = g1 * g2; a0 = pow(g1, -1, g2) * g1 - 1 if g2 > 1 else g1 - 1   # a = -1 mod g1, 0 mod g2
             a0 %= M
             a = a0 + M * max(0, -(-(amin - a0) // M))
             if a == 0: a = M
+            assert a % g1 == g1 - 1 and a % g2 == 0   # a = -1 mod g1, 0 mod g2
             num, den = m * a, n * (a + 1); g = gcd(num, den); num //= g; den //= g
             key = (max(num, den), a)
             if num >= den and (best is None or key < best[0]): best = (key, num, den, a)
