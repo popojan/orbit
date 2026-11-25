@@ -742,6 +742,12 @@ Novelty not checked.
   m ∈ (n, 4n) so r > 2 occurs too, at every step of every orbit: even state ⟹ H(T_h(r)) ≤ H/2; odd state ⟹ T_h(r) has an even
   numerator or denominator; depth ≤ 2 log₂ H. Expect no violation.
 
+**Results** (`scripts/98_parity_lemmas.py`, `scripts/98_parity_lemmas_b128.wl`, `data/98_output.txt`):
+- **Q1 ✅ where run.** Exhaustive n ≤ 500 (76 115 rationals): no violation of A, B or the depth bound; max depth /
+  log₂ H = 1.08. b = 64, 2000 random r with m < 4n: no violation; max depth / log₂ H = 0.26.
+- **b = 128 not completed:** the paclet run hit the 8 GiB memory cap ("No more memory available") before printing; no
+  result, to be rerun with fewer samples or more memory.
+
 ## 12. Without factoring (Jan: "nenašel by se algoritmus, který by fungoval bez ní? … semiprimes by mohly posloužit jako minimální příklad")
 
 - **T₂ never factors**, for primes and composites alike; that is why prime rows of T2Digits look binary (§ chat

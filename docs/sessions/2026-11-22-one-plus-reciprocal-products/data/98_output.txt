@@ -1,0 +1,6 @@
+exhaustive n<=500: 76115 rationals, orbits with a violation: 0, first None, max depth/log2 H = 1.08
+b=64, 2000 random (m < 4n): orbits with a violation: 0, max depth/log2 H = 0.26
+
+No more memory available.
+Mathematica kernel has shut down.
+Try quitting other applications and then retry.
