@@ -286,3 +286,34 @@ conditions on that pair: P1 j′ < j, P2 j′ ≤ j, P3 j′ = j − 1, P4 j′ 
   a condition on the fractional part of log₂ n t, which no fixed window of digits sees. Binary rule: considered and
   rejected as a canonical form (it remains a cheap polynomial representation, §6a).
 
+### 6f. Three more candidates (Jan, 2026-11-25: "postupuj autonomně"; pre-registered before scripts 83–85)
+
+**F. Stern–Brocot chain (new idea).** If p/q < p′/q′ are Farey neighbours (p′q − pq′ = 1), their ratio is
+p′q/(pq′) = 1 + 1/(pq′), a superparticular ratio. So a chain of Farey neighbours gives a superparticular product, and
+the chain of **left Stern–Brocot ancestors** of r = m/n (from 1/1 up to m/n, each the left parent of the next) is
+canonical: digits a_i = p_i q_{i+1}.
+- ✅ Every r > 1 has exactly one such chain (left parents are unique), digits ≤ mn (p_i ≤ m, q_{i+1} ≤ n): canonical,
+  no factoring, no optimisation, polynomial digits.
+- 🔬 Length = c₀ + c₂ + c₄ + … − [the CF [c₀; c₁, …] has odd length] (`scripts/82_stern_brocot_chain.py`,
+  `data/82_output.txt`, 5000 random r, 0 failures; the parity term was found after a first check failed). So length is
+  half the Stern–Brocot word: unary in the partial quotients. Integers are the worst case: N = [1, 2, …, N−1], the
+  telescope. Examples: 5/3 = [2, 9] (same as Cantor), 13/10 = [4, 35, 90].
+- Locality: the rule is a window-2 condition on the **partial products** x_i (x_i is the left parent of x_{i+1}), not on
+  the digits. That is a third kind of locality, between digit windows and algorithms; recorded as such.
+- **F1 🤔** For random m/n ∈ (1, 2) with b-bit n (b = 8 … 40, 300 samples), the mean length grows faster than b
+  (sum of partial quotients is typically ~ b², heuristic), and the maximum over the sample is far above b. Falsify:
+  mean length ≤ 2b at b = 40.
+
+**E. Euclidean window-3 rule.** a_{k+1} ≡ a_{k−1} (mod a_k), a_{k+1} > a_k, with virtual a₋₁ = 0, a₀ = 1 (so a₂ ≡ 1
+(mod a₁)): digits shaped like CF denominators.
+- **E1 🤔** Uniqueness or existence fails among reduced m/n ∈ (1, 2) with n ≤ 30 (all admissible lists with digits
+  ≤ 3000). Reason: nothing in the rule matches the relations of §6d to holes.
+
+**A. Alternating products** r = ∏ (1 + (−1)^{k+1}/a_k): at a + step take the largest a with 1 + 1/a ≥ r, at a − step
+the largest b with 1 − 1/b ≤ r.
+- ✅ Termination: the excess follows u′ = v mod u (Euclid), strictly decreasing.
+- ✅ Squaring: r ∈ (1 + 1/(a+1), 1 + 1/a] gives r/(1 + 1/a) ∈ (1 − 1/(a+1)², 1], so b ≥ (a+1)²; symmetrically the next
+  a ≥ b² − 1. This makes the height-inflation heuristic of §6d a theorem for this rule.
+- **A1 🤔** Digit bits grow superpolynomially as for Cantor: median bits of the largest digit at b = 20 at least 50, and
+  doubling b multiplies them by more than 4 (b = 8 → 16 → 32).
+
