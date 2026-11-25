@@ -1,0 +1,6 @@
+exhaustive n<=1000: 304191 rationals, violations of 2L+1: 0, attained: 999
+b=64: 2000 random, no violation; max depth/(2L+1) = 0.66
+b=128: 2000 random, no violation; max depth/(2L+1) = 0.60
+b=256: 2000 random, no violation; max depth/(2L+1) = 0.56
+b=400: 2000 random, no violation; max depth/(2L+1) = 0.55
+adversarial family max depth/(2L+1): 0.67

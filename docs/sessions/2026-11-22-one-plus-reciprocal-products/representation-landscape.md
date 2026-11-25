@@ -456,7 +456,8 @@ concrete: compress runs (base 1 + p doubling inside a run) without losing unique
 | alternating greedy | superpolynomial (squares, ✅) | ~0.3 b | none |
 | Stern–Brocot left parent | ≤ mn (✅) | Σ alternate partial quotients, worst unary | extended Euclid |
 | smooth height descent T_B (B = 100) | ≤ H³ (✅) | ~0.5 b, tail growing (🔬) | trial division by primes ≤ B |
-| **height-greedy descent T_h** | **≤ H³ (✅), ≈ H observed** | **≈ 0.4 b, max 0.6 b (🔬)** | factoring m, n at each step |
+| height-greedy descent T_h | ≤ H³ (✅), ≈ H observed | ≈ 0.4 b, ≤ b + 2 for n ≤ 1000 (🔬) | factoring m, n at each step |
+| **2-adic numerator descent T₂ (§6k)** | **< m (✅)** | **≤ 2 log₂(m − n) + 1 (✅), ≈ 0.86 b observed** | **one v₂ and one gcd per step** |
 
 Open: (i) prove depth(T_h) = O(b) (amortised; single steps can creep); (ii) is factoring necessary for polynomial
 length, i.e. does every cheap descent map have a heavy tail? The jump lemma suggests the run lengths force the
@@ -495,7 +496,7 @@ cannot capture that, so the worst case is tested before looking for Φ.
   divisor-in-interval density does, it does not show up in this range.
 - **W2 ✅.** In every worst orbit all steps but the last keep the prime denominator fixed.
 
-**Exhaustive (post hoc,** `scripts/93_exhaustive_depth.py`, `data/93_output.txt`**):** all 304 207 reduced m/n ∈ (1, 2)
+**Exhaustive (post hoc,** `scripts/93_exhaustive_depth.py`, `data/93_output.txt`**):** all 304 191 reduced m/n ∈ (1, 2)
 with n ≤ 1000: depth(T_h) ≤ bits(m) + 2, equality in 4 cases (first 719/401, depth 12). 🔬 conjecture:
 depth(T_h) ≤ b + O(1).
 
@@ -519,4 +520,27 @@ L, L − 1, …, 0 gives the bound. ∎
   m/n ∈ (1, 2) with n ≤ 300 and 200 random r per b ∈ {8, 16, 24, 32, 40}.
 - **D2 🤔** Typical depth is far below the bound and far above T_h: mean depth between b and b²/4 at b = 40, and the
   worst sample within a factor 3 of the bound only for small b.
+
+**Results** (`scripts/94_two_adic_descent.py`, `data/94_output.txt`; `scripts/95_two_adic_linear_bound.py`,
+`data/95_output.txt`):
+- **D1 ✅.** No violation for n ≤ 300 or the random samples; products reproduce r; digits < m.
+- **D2 ❌.** Mean depth 5.7, 12.5, 20.2, 27.7, 34.5 for b = 8 … 40, i.e. 0.71–0.87 b, **below** b, and the worst sample
+  is 0.07 of the quadratic bound at b = 40. The quadratic bound was loose; the reason gives a linear one:
+
+**✅ Theorem (linear bound).** depth(T₂(m/n)) ≤ 2⌊log₂(m − n)⌋ + 1.
+*Proof.* Odd n: every reduction g divides n, so it is odd and does not change v₂ of the numerator. While v < J each
+step raises v by at least 1 (v₂(m − 2^v) ≥ v + 1) and J does not grow: at most L such steps. Once v ≥ J, a step
+subtracts 2^J, so J drops, and the new numerator has v₂ ≥ J > J′: from then on every step drops J, at most L + 1
+steps. Even n: m is odd, so v = 0, d = 1 and g is even, hence e′ ≤ (e − 1)/2 and J drops; denominators only lose
+factors, so once odd they stay odd and the odd case applies to the remaining levels. Total ≤ 2L + 1. ∎
+- Check: all 304 191 reduced m/n ∈ (1, 2) with n ≤ 1000, no violation, bound attained 999 times; 2000 random r for
+  each b = 64, 128, 256, 400, no violation, max depth / (2L + 1) = 0.66 → 0.55; an adversarial family
+  (n = 2^k · odd, excess 2^j − 1) reaches 0.67.
+
+**What this settles.** T₂ is a hereditary canonical form (a descent map, so one list per rational) with length
+≤ 2 log₂(m − n) + 1, digits < m, and cost one v₂ and one gcd per step: polynomial in both, provably, without
+factoring. It is the binary rule of §6a done right: walking down from m towards n instead of through a power of two
+removes the multiplier t. That every rational has O(log) superparticular factors is presumably folklore; the
+canonical descent framing and the bound are what is recorded here. Locality is state-local (window 2 on partial
+products: x_i = T₂(x_{i+1})), not a window on digits.
 

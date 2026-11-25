@@ -1,0 +1,6 @@
+D1 exhaustive n<=300: violations: 0   max depth/bound: 1.0 (3, 2, 1, 0)
+b= 8  T2 depth mean=   5.7 max=  12  mean/b=0.71  b^2/4=16  max depth/bound=1.00  | T_h mean=  4.2
+b=16  T2 depth mean=  12.5 max=  21  mean/b=0.78  b^2/4=64  max depth/bound=0.22  | T_h mean=  7.3
+b=24  T2 depth mean=  20.2 max=  30  mean/b=0.84  b^2/4=144  max depth/bound=0.12  | T_h mean= 10.4
+b=32  T2 depth mean=  27.7 max=  38  mean/b=0.87  b^2/4=256  max depth/bound=0.08  | T_h mean= 13.0
+b=40  T2 depth mean=  34.5 max=  49  mean/b=0.86  b^2/4=400  max depth/bound=0.07  | T_h mean= 15.5
