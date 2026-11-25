@@ -260,6 +260,43 @@ VerificationTest[SuperparticularRepresentation[33, Method -> "Shortest"], {1, 1,
 VerificationTest[Length@SuperparticularRepresentation[569, Method -> "Shortest"], 11,
   TestID -> "Shortest-569-exact-bound"]
 
+(* ============================================ *)
+(* "TwoAdic"                                    *)
+(* ============================================ *)
+
+twoAdicRationals = Select[randomRationals, # > 1 &];
+
+VerificationTest[SuperparticularRepresentation[13/10, Method -> "TwoAdic"], {5, 12},
+  TestID -> "TwoAdic-13/10"]
+
+VerificationTest[SuperparticularRepresentation[7, Method -> "TwoAdic"], {1, 1, 2, 6},
+  TestID -> "TwoAdic-7"]
+
+VerificationTest[SuperparticularRepresentation[1, Method -> "TwoAdic"], {}, TestID -> "TwoAdic-one"]
+
+VerificationTest[
+  AllTrue[twoAdicRationals, SuperparticularProduct[SuperparticularRepresentation[#, Method -> "TwoAdic"]] == # &],
+  True, TestID -> "TwoAdic-roundtrip"]
+
+(* depth <= 2 floor(log2(m - n)) + 1, digits < m *)
+VerificationTest[
+  AllTrue[twoAdicRationals, With[{l = SuperparticularRepresentation[#, Method -> "TwoAdic"],
+      m = Numerator[#], n = Denominator[#]}, Length[l] <= 2 (BitLength[m - n] - 1) + 1 && Max[l] < m] &],
+  True, TestID -> "TwoAdic-length-and-digit-bounds"]
+
+(* hereditary: the first descent step of 563/283 is 563 -> 562, digit 562 *)
+VerificationTest[
+  Sort@Append[SuperparticularRepresentation[562/283, Method -> "TwoAdic"], 562],
+  SuperparticularRepresentation[563/283, Method -> "TwoAdic"], TestID -> "TwoAdic-hereditary"]
+
+VerificationTest[
+  With[{r = (2^200 + 1)/(2^199 + 3)}, With[{l = SuperparticularRepresentation[r, Method -> "TwoAdic"]},
+    SuperparticularProduct[l] == r && Length[l] <= 2 (BitLength[Numerator[r] - Denominator[r]] - 1) + 1]],
+  True, TestID -> "TwoAdic-200-bit"]
+
+VerificationTest[SuperparticularRepresentation[1/2, Method -> "TwoAdic"], $Failed,
+  {SuperparticularRepresentation::lt1}, TestID -> "TwoAdic-rejects-below-one"]
+
 VerificationTest[SuperparticularRepresentation[22/7, Method -> "Shortest"], {1, 2, 21},
   TestID -> "Shortest-22/7"]
 

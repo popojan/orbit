@@ -54,11 +54,15 @@ If all coordinates are >= 0 the same closed form applies; otherwise an exact bra
   (small pool); the better result is returned, equal sums meaning the two methods agree.
 Method -> \"Shortest\": r >= 1, all a >= 1, Length[a] least (OEIS A277608 for integers), ties broken by
 the least sum.
+Method -> \"TwoAdic\": r >= 1, a canonical list without search or factoring (2-adic numerator descent): for
+r = m/n, subtract d = 2^Min[v2(m), Floor[Log2[m - n]]] from the numerator (digit (m - d)/d), reduce, repeat.
+Each rational has one such list; the list of the next state is the rest of the list; Length <= 2 Floor[Log2[m - n]] + 1
+and every digit < m (proved; session 2026-11-22, representation-landscape.md section 6k).
 Ties are broken by length, then lexicographically (Wolfram's Sort order); \"All\" -> True returns every
 optimal list in that order.";
 
 SuperparticularRepresentation::lt1 = "Method `1` needs r >= 1 (all factors > 1); use Method -> \"Signed\" for r < 1.";
-SuperparticularRepresentation::meth = "Unknown Method `1`; use \"Signed\", \"MinimalSum\" or \"Shortest\".";
+SuperparticularRepresentation::meth = "Unknown Method `1`; use \"Signed\", \"MinimalSum\", \"Shortest\" or \"TwoAdic\".";
 SuperparticularRepresentation::solver = "Unknown Solver `1`; use Automatic, \"Search\", \"ILP\", \"Chain\" or \"Hybrid\".";
 SuperparticularRepresentation::ilp = "The integer linear program found no representation of `1` with candidates below \"CandidateBound\".";
 
@@ -299,18 +303,25 @@ minSumLists[r_, solver_, all_, kmax_, tmax_] := Module[{e = SuperparticularCoord
     solver === "ILP", With[{l = minSumILP[r, kmax]}, If[l === $Failed, $Failed, {l}]],
     True, With[{l = hybridMinSum[r, kmax]}, If[l === $Failed, $Failed, {l}]]]]
 
+(* 2-adic numerator descent: d | m keeps each step superparticular, d <= m - n keeps the state >= 1 *)
+twoAdicList[r_] := Module[{m = Numerator[r], n = Denominator[r], d, g},
+  Sort@First[Reap[While[m != n,
+    d = 2^Min[IntegerExponent[m, 2], BitLength[m - n] - 1]; Sow[(m - d)/d];
+    m -= d; g = GCD[m, n]; m /= g; n /= g]][[2]], {}]]
+
 Options[SuperparticularRepresentation] = {Method -> "Signed", "All" -> False, "Solver" -> Automatic, "CandidateBound" -> 2^17, "Expansion" -> 12};
 
 SuperparticularRepresentation[r_?posRationalQ, OptionsPattern[]] := Module[{m = OptionValue[Method],
     sv = OptionValue["Solver"], kmax = Floor@Log2[Max[2, OptionValue["CandidateBound"]]] - 1, lists},
   Which[
     m === "Signed", lists = {seedList@SuperparticularCoordinates[r]},
-    ! MemberQ[{"MinimalSum", "Shortest"}, m], Message[SuperparticularRepresentation::meth, m]; Return[$Failed],
+    ! MemberQ[{"MinimalSum", "Shortest", "TwoAdic"}, m], Message[SuperparticularRepresentation::meth, m]; Return[$Failed],
     ! MemberQ[{Automatic, "Search", "ILP", "Chain", "Hybrid"}, sv], Message[SuperparticularRepresentation::solver, sv]; Return[$Failed],
     r < 1, Message[SuperparticularRepresentation::lt1, m]; Return[$Failed],
     r == 1, lists = {{}},
     m === "MinimalSum", lists = minSumLists[r, sv, TrueQ@OptionValue["All"], kmax, OptionValue["Expansion"]],
-    m === "Shortest", lists = shortestLists[r]];
+    m === "Shortest", lists = shortestLists[r],
+    m === "TwoAdic", lists = {twoAdicList[r]}];
   If[lists === $Failed, Message[SuperparticularRepresentation::ilp, r]; Return[$Failed]];
   If[TrueQ@OptionValue["All"], lists, First[lists]]]
 
