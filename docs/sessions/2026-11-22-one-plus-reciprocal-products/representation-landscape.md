@@ -187,3 +187,24 @@ polynomial in b = bits of r only if K = O(log b).
   once a digit exceeds 2²⁴ bits.
 - **G2 (follow-up, only if G1 holds) 🤔** An explicit family with K ≥ c·b, to turn G1 into a proof.
 
+**Results** (`scripts/78_cantor_growth.py`, `data/78_output.txt`; b = 24–40 post hoc, same script with other b):
+
+| b | 4 | 8 | 12 | 16 | 20 | 24* | 28* | 32* | 40* |
+|---|---|---|---|---|---|---|---|---|---|
+| median K | 1 | 2 | 4 | 5 | 6 | 7 | 7 | 8 | 9 |
+| mean K | 1.41 | 2.54 | 3.75 | 4.77 | 5.69 | 6.65 | 7.25 | 8.18 | 9.50 |
+| median bits of largest digit | 4 | 13 | 27 | 55 | 110 | 220 | 344 | 602 | 1682 |
+| max bits of largest digit | 7 | 43 | 140 | 547 | 2476 | 8123 | 4357 | 22206 | 44315 |
+
+(* post hoc; nothing censored.)
+
+- **G1 ✅ on the pre-registered range.** Median K/b = 0.25–0.33 for b ≤ 20; the median at b = 20 is 3× the median at
+  b = 8 (falsification threshold 1.5×).
+- **Post hoc: K grows sublinearly.** K/b drifts down to 0.23 at b = 40; between b = 20 and 40 mean K grows by 1.67×
+  (linear would be 2×, logarithmic 1.23×). Something like b/log b or b^{3/4} fits; the range cannot tell.
+- **The digits are what matters, and they are superpolynomial (🔬).** Doubling b multiplies the median digit bits by
+  4.2 (8 → 16), 11 (16 → 32), 15 (20 → 40): the local exponent d in bits ~ b^d rises 2.1 → 3.5 → 3.9, as for
+  exponential growth (about 2^{b/5}), and unlike any fixed polynomial.
+- **Verdict.** Threshold rules with any window are numerically dead: their only candidate (Cantor, §6b) needs digits with
+  superpolynomially many bits for typical rationals. A proof needs G2 (an explicit family with K ≫ log b).
+

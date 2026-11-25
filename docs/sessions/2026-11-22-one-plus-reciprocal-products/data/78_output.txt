@@ -1,0 +1,9 @@
+b= 4  K median=  1.0 mean= 1.41 max=  3  K/b median=0.25  largest-digit bits median=4 max=7  censored=0
+b= 8  K median=  2.0 mean= 2.54 max=  5  K/b median=0.25  largest-digit bits median=13 max=43  censored=0
+b=12  K median=  4.0 mean= 3.75 max=  6  K/b median=0.33  largest-digit bits median=27 max=140  censored=0
+b=16  K median=  5.0 mean= 4.77 max=  9  K/b median=0.31  largest-digit bits median=55 max=547  censored=0
+b=20  K median=  6.0 mean= 5.69 max= 10  K/b median=0.30  largest-digit bits median=110 max=2476  censored=0
+b=24  K median=  7.0 mean= 6.65 max= 12  K/b median=0.29  largest-digit bits median=220 max=8123  censored=0
+b=28  K median=  7.0 mean= 7.25 max= 11  K/b median=0.25  largest-digit bits median=344 max=4357  censored=0
+b=32  K median=  8.0 mean= 8.18 max= 14  K/b median=0.25  largest-digit bits median=602 max=22206  censored=0
+b=40  K median=  9.0 mean= 9.50 max= 15  K/b median=0.23  largest-digit bits median=1682 max=44315  censored=0
