@@ -709,3 +709,35 @@ are unaffected.
 **Next.** The two-step halving (H(T_h²(r)) ≤ H(r)/2 for n ≤ 300) is the natural lemma for a T_h bound; it should be
 pre-registered on a larger range before any proof attempt.
 
+## 11. A bound for T_h itself: parity (proof first; check pre-registered before `scripts/98_parity_lemmas.py`)
+
+**✅ Lemma A (even state halves).** Let r = m/n > 1 be reduced. If m is even, the predecessor m/(n+1) (a = n) has
+height ≤ m/2; if n is even, the predecessor (m − 1)/n (a = m − 1) has height ≤ (m − 1)/2. Hence H(T_h(r)) ≤ H(r)/2.
+*Proof.* Both are predecessors: r/(m/(n+1)) = (n+1)/n and r/((m−1)/n) = m/(m − 1) are superparticular, and both
+values are ≥ 1 since m ≥ n + 1. Even m: n is odd, so g = gcd(m, n+1) ≥ 2 and the reduced height is
+max(m, n+1)/g ≤ m/2 (or the value is 1 if m = n + 1). Even n: m is odd, so g = gcd(m − 1, n) ≥ 2 and the height is
+(m − 1)/g. T_h picks the least height among all predecessors (its candidate set is complete for the least height,
+§6h), so it does at least as well. ∎
+
+**✅ Lemma B (odd state turns even).** If m and n are both odd, every predecessor r a/(a+1) ≠ 1 has an even numerator
+or an even denominator in lowest terms.
+*Proof.* gcd(ma, n(a+1)) = gcd(m, a+1) · gcd(a, n) because gcd(m, n) = gcd(a, a+1) = 1; both factors divide odd
+numbers, so the reduction is by an odd number, and the factor 2 of whichever of a, a+1 is even survives. ∎
+
+**✅ Theorem.** depth(T_h(r)) ≤ 2 log₂ H(r) for every r = m/n > 1, H = max(m, n).
+*Proof.* Φ(r) = 2 log₂ H + [m, n both odd] for r ≠ 1. From an even state the height at least halves (A): Φ drops by
+at least 2 − 1 = 1. From an odd state the height drops and the new state is even (B): Φ drops by at least 1. Every
+state ≠ 1 has Φ ≥ 2, so after k steps with r_k ≠ 1, k ≤ Φ(r) − 2, and one more step reaches 1:
+depth ≤ Φ(r) − 1 ≤ 2 log₂ H. ∎
+
+So plain T_h has a proved polynomial bound after all: depth ≤ 2 log₂ H, digits ≤ H³. (T_h*'s bound
+2⌊log₂(m − n)⌋ + 1 is in terms of the excess and is better for r close to 1; the two bounds are independent.) The
+argument is the integer one (odd → even → halve) carried to fractions by Lemma B. It only uses that T_h's choice is
+at least as low as the two parity candidates, so it holds for any descent that is at least as good as them in height.
+Novelty not checked.
+
+**Pre-registered check (before `scripts/98_parity_lemmas.py`):**
+- **Q1 (implementation check of A and B)** For all reduced m/n ∈ (1, 2) with n ≤ 500 and 2000 random r per b ∈
+  {64, 128} (b-bit n, m ∈ (n, 4n), so r > 2 occurs too): even state ⟹ H(T_h(r)) ≤ H/2; odd state ⟹ T_h(r) has an even
+  numerator or denominator; depth ≤ 2 log₂ H. Expect no violation.
+
