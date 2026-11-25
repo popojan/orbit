@@ -374,11 +374,20 @@ the rest is the forest of 4, with classes $3,6,12,12$. Otherwise its leaf joins 
 with classes $1,2,4,4,8,8,8,8$. Together: $1{:}1$, $2{:}1$, $3{:}1$, $4{:}2$, $6{:}1$, $8{:}4$, $12{:}2$.
 
 Two warnings. The obvious statistic, the value $\prod_{v\in I}v/(v-1)$ of an ideal, lies in $D(n)$ but has the wrong fibre
-sizes ($1,3,1,3,2,1,1$ for $n=12$). And unlike Gauss's classes, which are orbits of the unit group, the classes cannot be
-chosen invariant under the automorphisms of the forest. For $n=8$ the forest is three leaves, the orbits of
-ideals have sizes $1,3,3,1$, and the classes need $1,1,2,4$ \status{proved}. By computation there is no invariant choice for
-any multiple of 8 up to 64, nor for $9,17,25,27,41,45,49,51,54$; there is one for the other 47 values $n\le64$. That list is
-not explained.
+sizes ($1,3,1,3,2,1,1$ for $n=12$). And $\kappa$ depends on the numbering of equal copies (which of the three leaves 2 of
+$F(8)$ is ``first''), which nothing in $\bbchar Q$ fixes: $8=2\cdot2\cdot2$ has no first factor. A partition that does not
+depend on this numbering, i.e.\ is invariant under the automorphisms of the forest, would be canonical, like Gauss's
+classes, which are orbits of the unit group and involve no choice. It does not exist for $n=8$: the forest is three
+leaves, the orbits of ideals have sizes $1,3,3,1$, and the classes need $1,1,2,4$ \status{proved}. By computation there is
+none for any multiple of 8 up to 64, nor for $9,17,25,27,41,45,49,51,54$; there is one for the other 47 values $n\le64$.
+That list is not explained.
+
+In an arithmetic model the copies are distinguished. Write $\bbchar Z/n$ with $p$-adic digits, and identify a nonzero digit
+mod $p$ with an element of $\bbchar Z/(p-1)$ by a discrete logarithm. Then the copies of a prime are digit positions, and
+$\kappa$ reads ``the position of the last zero digit''. For $n=2^k$ this is canonical and is Gauss: $D(2^k)=\{1,2,\dots,2^k\}$,
+$d/\rad(d)=\varphi(d)$, and the classes on $\bbchar Z/8$ are the unit orbits $\{0\},\{4\},\{2,6\},\{1,3,5,7\}$. In general it is
+not Gauss ($n=3$: unit orbits of sizes 1, 2 against classes 1, 1, 1), and the choice moves from the numbering of copies to
+the choice of primitive roots. No group whose orbits are the classes is known.
 
 \sec Verification
 

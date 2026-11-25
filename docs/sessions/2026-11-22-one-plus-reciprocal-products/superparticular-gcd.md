@@ -162,3 +162,13 @@ memoisation, then 1 s in total). No statement was changed.
   prediction was made): 9, 17, 25, 27, 41, 45, 49, 51, 54. With one: the other 47 values of n ≤ 64. *Not explained:*
   the list is not "multiples of 8 or prime powers" (17, 41, 51 and 54 are in it, 16 + 1 = 17 has four equal leaves under
   its root, 41 − 1 = 40 = 8 · 5); the pattern is open.
+
+### 5d. Which order (Jan, 2026-11-25: "o nezávislost na jakém pořadí se jedná? pořadí v Q je jasně dané, v čem je výhoda invariantu nezávislého na pořadí?")
+
+The order is the numbering of equal copies in the Pratt forest (the three leaves 2 of F(8)), not an order on ℚ; 8 = 2·2·2
+has no first factor 2, and κ needs one. An invariant partition would be canonical, as Gauss's classes (unit orbits, no
+choice), and would hint at a group whose orbits have sizes d/rad(d); no computational use. In the arithmetic model
+(ℤ/n with p-adic digits, nonzero digits mod p ↦ ℤ/(p − 1) by a discrete log) the copies are digit positions and κ is
+"position of the last zero digit". For n = 2^k this is exactly Gauss: D(2^k) = {1, 2, …, 2^k}, d/rad(d) = φ(d), classes on
+ℤ/8 = unit orbits {0}, {4}, {2, 6}, {1, 3, 5, 7}. Not in general (n = 3: unit orbits 1, 2 vs classes 1, 1, 1), and the
+choice moves to the primitive roots.
