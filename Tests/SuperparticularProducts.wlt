@@ -297,6 +297,41 @@ VerificationTest[
 VerificationTest[SuperparticularRepresentation[1/2, Method -> "TwoAdic"], $Failed,
   {SuperparticularRepresentation::lt1}, TestID -> "TwoAdic-rejects-below-one"]
 
+(* ============================================ *)
+(* "HeightDescent" (expected values from the session's Python scripts 87, 97, after the CRT fix) *)
+(* ============================================ *)
+
+VerificationTest[SuperparticularRepresentation[7, Method -> "HeightDescent"], {1, 1, 2, 6},
+  TestID -> "HeightDescent-7"]
+
+VerificationTest[SuperparticularRepresentation[563/283, Method -> "HeightDescent"],
+  {3, 3, 10, 94, 152, 52921}, TestID -> "HeightDescent-563/283"]
+
+VerificationTest[SuperparticularRepresentation[563/283, Method -> "HeightDescent", "Constrained" -> False],
+  {3, 3, 10, 94, 152, 52921}, TestID -> "HeightDescent-unconstrained-563/283"]
+
+VerificationTest[
+  {SuperparticularRepresentation[719/401, Method -> "HeightDescent"],
+   SuperparticularRepresentation[719/401, Method -> "HeightDescent", "Constrained" -> False]},
+  {{3, 3, 140, 718, 37694}, {2, 6, 42, 1333, 267467}},
+  TestID -> "HeightDescent-719/401-both"]
+
+VerificationTest[SuperparticularRepresentation[1, Method -> "HeightDescent"], {}, TestID -> "HeightDescent-one"]
+
+VerificationTest[
+  AllTrue[twoAdicRationals, SuperparticularProduct[SuperparticularRepresentation[#, Method -> "HeightDescent"]] == # &&
+    SuperparticularProduct[SuperparticularRepresentation[#, Method -> "HeightDescent", "Constrained" -> False]] == # &],
+  True, TestID -> "HeightDescent-roundtrip"]
+
+(* constrained: depth <= 2 floor(log2(m - n)) + 1 (proved), digits <= H^3 *)
+VerificationTest[
+  AllTrue[twoAdicRationals, With[{l = SuperparticularRepresentation[#, Method -> "HeightDescent"],
+      m = Numerator[#], n = Denominator[#]}, Length[l] <= 2 (BitLength[m - n] - 1) + 1 && Max[l] <= Max[m, n]^3] &],
+  True, TestID -> "HeightDescent-bounds"]
+
+VerificationTest[SuperparticularRepresentation[1/2, Method -> "HeightDescent"], $Failed,
+  {SuperparticularRepresentation::lt1}, TestID -> "HeightDescent-rejects-below-one"]
+
 VerificationTest[SuperparticularRepresentation[22/7, Method -> "Shortest"], {1, 2, 21},
   TestID -> "Shortest-22/7"]
 

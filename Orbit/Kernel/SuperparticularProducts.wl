@@ -58,11 +58,18 @@ Method -> \"TwoAdic\": r >= 1, a canonical list without search or factoring (2-a
 r = m/n, subtract d = 2^Min[v2(m), Floor[Log2[m - n]]] from the numerator (digit (m - d)/d), reduce, repeat.
 Each rational has one such list; the list of the next state is the rest of the list; Length <= 2 Floor[Log2[m - n]] + 1
 and every digit < m (proved; session 2026-11-22, representation-landscape.md section 6k).
+Method -> \"HeightDescent\": r >= 1, canonical list by height descent: each step goes to the predecessor
+r a/(a+1) >= 1 of least height Max[numerator, denominator] (ties: least a); the candidates come from the
+divisors of numerator and denominator, so each step factors them. \"Constrained\" -> True (default): only
+predecessors that lower Psi = 2 J + 1 - Min[v2(m), J], J = Floor[Log2[m - n]], are allowed (the \"TwoAdic\" step is
+always one), which proves Length <= 2 Floor[Log2[m - n]] + 1; digits <= Max[m, n]^3. \"Constrained\" -> False: plain
+least-height descent, no proved length bound (observed <= bits + 2 for denominators <= 1000); usually a few
+percent longer. Section 9 of representation-landscape.md.
 Ties are broken by length, then lexicographically (Wolfram's Sort order); \"All\" -> True returns every
 optimal list in that order.";
 
 SuperparticularRepresentation::lt1 = "Method `1` needs r >= 1 (all factors > 1); use Method -> \"Signed\" for r < 1.";
-SuperparticularRepresentation::meth = "Unknown Method `1`; use \"Signed\", \"MinimalSum\", \"Shortest\" or \"TwoAdic\".";
+SuperparticularRepresentation::meth = "Unknown Method `1`; use \"Signed\", \"MinimalSum\", \"Shortest\", \"TwoAdic\" or \"HeightDescent\".";
 SuperparticularRepresentation::solver = "Unknown Solver `1`; use Automatic, \"Search\", \"ILP\", \"Chain\" or \"Hybrid\".";
 SuperparticularRepresentation::ilp = "The integer linear program found no representation of `1` with candidates below \"CandidateBound\".";
 
@@ -309,19 +316,37 @@ twoAdicList[r_] := Module[{m = Numerator[r], n = Denominator[r], d, g},
     d = 2^Min[IntegerExponent[m, 2], BitLength[m - n] - 1]; Sow[(m - d)/d];
     m -= d; g = GCD[m, n]; m /= g; n /= g]][[2]], {}]]
 
-Options[SuperparticularRepresentation] = {Method -> "Signed", "All" -> False, "Solver" -> Automatic, "CandidateBound" -> 2^17, "Expansion" -> 12};
+(* potential of the 2-adic descent; drops by >= 1 at every TwoAdic step *)
+twoAdicPsi[r_] := If[r == 1, 0, With[{m = Numerator[r], n = Denominator[r]},
+  With[{j = BitLength[m - n] - 1}, 2 j + 1 - Min[IntegerExponent[m, 2], j]]]]
+
+(* least-height predecessor; candidate a = -1 mod g1 | m, 0 mod g2 | n, least such a >= amin is complete *)
+heightStep[r_, constrained_] := Module[{m = Numerator[r], n = Denominator[r], amin, as, cands, d, p0},
+  amin = Ceiling[n/(m - n)];
+  as = Flatten@Outer[Function[{g1, g2}, With[{mm = g1 g2, a0 = ChineseRemainder[{-1, 0}, {g1, g2}]},
+      With[{a = a0 + mm Max[0, Ceiling[(amin - a0)/mm]]}, If[a == 0, mm, a]]]], Divisors[m], Divisors[n]];
+  If[constrained, d = 2^Min[IntegerExponent[m, 2], BitLength[m - n] - 1]; AppendTo[as, (m - d)/d]];
+  cands = Select[{#, r #/(# + 1)} & /@ DeleteDuplicates[as], #[[2]] >= 1 &];
+  If[constrained, p0 = twoAdicPsi[r]; cands = Select[cands, twoAdicPsi[#[[2]]] < p0 &]];
+  First@SortBy[cands, {Max[Numerator[#[[2]]], Denominator[#[[2]]]] &, First}]]
+
+heightDescentList[r_, constrained_] := Module[{x = r, st},
+  Sort@First[Reap[While[x != 1, st = heightStep[x, constrained]; Sow[st[[1]]]; x = st[[2]]]][[2]], {}]]
+
+Options[SuperparticularRepresentation] = {Method -> "Signed", "All" -> False, "Solver" -> Automatic, "CandidateBound" -> 2^17, "Expansion" -> 12, "Constrained" -> True};
 
 SuperparticularRepresentation[r_?posRationalQ, OptionsPattern[]] := Module[{m = OptionValue[Method],
     sv = OptionValue["Solver"], kmax = Floor@Log2[Max[2, OptionValue["CandidateBound"]]] - 1, lists},
   Which[
     m === "Signed", lists = {seedList@SuperparticularCoordinates[r]},
-    ! MemberQ[{"MinimalSum", "Shortest", "TwoAdic"}, m], Message[SuperparticularRepresentation::meth, m]; Return[$Failed],
+    ! MemberQ[{"MinimalSum", "Shortest", "TwoAdic", "HeightDescent"}, m], Message[SuperparticularRepresentation::meth, m]; Return[$Failed],
     ! MemberQ[{Automatic, "Search", "ILP", "Chain", "Hybrid"}, sv], Message[SuperparticularRepresentation::solver, sv]; Return[$Failed],
     r < 1, Message[SuperparticularRepresentation::lt1, m]; Return[$Failed],
     r == 1, lists = {{}},
     m === "MinimalSum", lists = minSumLists[r, sv, TrueQ@OptionValue["All"], kmax, OptionValue["Expansion"]],
     m === "Shortest", lists = shortestLists[r],
-    m === "TwoAdic", lists = {twoAdicList[r]}];
+    m === "TwoAdic", lists = {twoAdicList[r]},
+    m === "HeightDescent", lists = {heightDescentList[r, TrueQ@OptionValue["Constrained"]]}];
   If[lists === $Failed, Message[SuperparticularRepresentation::ilp, r]; Return[$Failed]];
   If[TrueQ@OptionValue["All"], lists, First[lists]]]
 
