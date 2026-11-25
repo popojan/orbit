@@ -426,3 +426,34 @@ concrete: compress runs (base 1 + p doubling inside a run) without losing unique
   is the candidate g₁ = m, g₂ = n), so that no factoring is needed: mean depth at most 2× that of T_h and every sample
   within 3b, same samples. *Falsify:* either bound broken at some b ≤ 40.
 
+**Results** (`scripts/89_smooth_descent.py`, `data/89_output.txt`; post hoc `scripts/90_smooth_bound_scan.py`,
+`data/90_output.txt`):
+- **C1 ✅.** Mean depth of the 100-smooth variant T_B: 4.4, 7.9, 11.8, 15.8, 20.5 (mean/b ≈ 0.5, constant), 1.03–1.33×
+  that of T_h; max 10, 14, 23, 30, 56, all within 3b.
+- **Post hoc: the tail is fragile.** Mean depth / b and max depth for smaller B:
+
+| B | b = 8 | 16 | 24 | 32 | 40 |
+|---|---|---|---|---|---|
+| 1 (left parent and a_min only) | 0.70 / 16 | 0.97 / 148 | 1.48 / 1374 | 1.08 / 150 | 1.29 / 444 |
+| 2 | 0.65 / 17 | 0.69 / 67 | 0.85 / 266 | 0.89 / 109 | 0.93 / 120 |
+| 10 | 0.60 / 12 | 0.59 / 24 | 0.61 / 54 | 0.71 / 109 | 0.77 / 268 |
+| 100 | 0.54 / 10 | 0.49 / 14 | 0.49 / 23 | 0.49 / 30 | 0.51 / 56 |
+
+  Small B brings back the Stern–Brocot tail, and even for B = 100 the maximum grows faster than b. Reading: a long run
+  can be shortcut in one step only by δ | mn (jump lemma), so the divisors of mn are what compresses runs; a fixed
+  smoothness bound misses the runs whose useful δ has a large prime. The robust version is T_h, with factoring.
+
+### 6i. Where §6 stands now
+
+| canonical form (descent map T) | digits | length | cost |
+|---|---|---|---|
+| Cantor (greedy first factor) | superpolynomial (🔬) | ~0.3 b | none |
+| alternating greedy | superpolynomial (squares, ✅) | ~0.3 b | none |
+| Stern–Brocot left parent | ≤ mn (✅) | Σ alternate partial quotients, worst unary | extended Euclid |
+| smooth height descent T_B (B = 100) | ≤ H³ (✅) | ~0.5 b, tail growing (🔬) | trial division by primes ≤ B |
+| **height-greedy descent T_h** | **≤ H³ (✅), ≈ H observed** | **≈ 0.4 b, max 0.6 b (🔬)** | factoring m, n at each step |
+
+Open: (i) prove depth(T_h) = O(b) (amortised; single steps can creep); (ii) is factoring necessary for polynomial
+length, i.e. does every cheap descent map have a heavy tail? The jump lemma suggests the run lengths force the
+divisors of mn, but that is not a proof.
+

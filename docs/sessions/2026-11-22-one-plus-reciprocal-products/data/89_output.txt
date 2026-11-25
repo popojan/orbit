@@ -1,0 +1,5 @@
+b= 8  T_h mean=  4.2 max=  9  |  T_B mean=  4.4 max= 10  ratio of means=1.03  (3b=24)
+b=16  T_h mean=  7.3 max= 12  |  T_B mean=  7.9 max= 14  ratio of means=1.09  (3b=48)
+b=24  T_h mean= 10.4 max= 17  |  T_B mean= 11.8 max= 23  ratio of means=1.13  (3b=72)
+b=32  T_h mean= 13.0 max= 23  |  T_B mean= 15.8 max= 30  ratio of means=1.21  (3b=96)
+b=40  T_h mean= 15.5 max= 24  |  T_B mean= 20.5 max= 56  ratio of means=1.33  (3b=120)
