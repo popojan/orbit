@@ -6,7 +6,7 @@ silou, nejde-li selhání ukázat hned symbolicky", and on the Pratt basis: "nep
 ale dokáže i 'prvočísla faktorizovat'… jaká je tedy reálná nevýhoda?"
 
 **State:** §1–4 are proofs plus one brute-force check (`scripts/75_oplus_engel.py`, run after the proof of §3).
-§5 C1 is pre-registered; its results are not in yet.
+§5 C1 was pre-registered (commit 3348d84) before its script was written.
 
 ---
 
@@ -121,3 +121,17 @@ What it costs:
   `FactorInteger[2qr]` (factoring a 2D-digit semiprime), while the prime-basis coordinate costs one `PrimeQ[p]`.
   Prediction: ratio ≥ 100× at D = 15 and growing with D; at D = 25 seconds or more against milliseconds.
   *Falsify:* ratio below 10× at D = 25, or not growing with D.
+
+**Results** (`data/76_output.txt`; one p per D, round trip checked):
+
+| D | digits of p | `PrimeQ[p]` | `FactorInteger[p−1]` | `SuperparticularCoordinates[p]` | ratio |
+|---|---|---|---|---|---|
+| 10 | 20 | 0.08 ms | 2.1 ms | 1.7 ms | 21× |
+| 15 | 30 | 0.11 ms | 26 ms | 27 ms | 249× |
+| 20 | 41 | 0.20 ms | 190 ms | 195 ms | 974× |
+| 25 | 50 | 0.23 ms | 3.7 s | 3.2 s | 13 813× |
+
+- **C1 ✅.** The Pratt coordinates cost exactly the factorisation of p − 1 (the rest of the tree is negligible), and
+  the ratio to the prime basis grows with D, roughly like semiprime factoring against a primality test. At a
+  cryptographic size (two 100-digit q, r) the prime-basis coordinate of p is still milliseconds and the Pratt
+  coordinate is out of reach.

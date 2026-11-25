@@ -1,0 +1,4 @@
+D=10  digits(p)=20  PrimeQ=0.00008  FactorInteger[p-1]=0.0021  Pratt=0.00165  ratio=21  roundtrip=True
+D=15  digits(p)=30  PrimeQ=0.00011  FactorInteger[p-1]=0.0257  Pratt=0.0274  ratio=249  roundtrip=True
+D=20  digits(p)=41  PrimeQ=0.0002  FactorInteger[p-1]=0.19  Pratt=0.195  ratio=974  roundtrip=True
+D=25  digits(p)=50  PrimeQ=0.000233  FactorInteger[p-1]=3.69  Pratt=3.22  ratio=13813  roundtrip=True
