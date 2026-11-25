@@ -252,3 +252,19 @@ msIntersection[a_List, b_List] := Sort[Join @@ KeyValueMap[ConstantArray, Merge[
 primeDivisors[n_] := If[n == 1, {}, First /@ FactorInteger[n]];
 phiFromR[n_] := SuperparticularProduct[msComplement[R[n], primeDivisors[n] - 1]];   (* = EulerPhi[n], checked n <= 3000 *)
 ```
+
+## 8. R(n) by totient descent? (Jan: "R[phi[n]] je vždy snazší než R[n], protože Phi[n] < n … nešel by udělat rekurzivní sestup… bude to pomalejší než náš … solver v pacletu?")
+
+R(n) = R(φ(n)) ⊎ {p − 1 : p | n} (§5a) gives a recursion of depth H(n) ≈ e₂(n). For integers the paclet uses no search
+at all (integers are prime-only, `MinimalSum` returns the Pratt tree in closed form), so the comparison is Pratt
+recursion against φ-descent. Both need the factorisations of the same numbers p − 1 over the Pratt tree; smaller is
+not easier, the cost is factoring.
+
+**Pre-registered (before `scripts/73_phi_descent.wl`):**
+- **D1 🤔** φ-descent gives the same list as the paclet (proved, implementation check, n ≤ 5000).
+- **D2 🤔** Naive descent (`EulerPhi`, then `FactorInteger` of φ(n) from scratch at each level) is never faster than the
+  paclet by more than a constant factor and is much slower (≥ 10×) on some n with large prime factors whose p − 1 are hard,
+  because it re-factors products of the p − 1. Descent that carries the factorisation (φ(n) assembled from the
+  factorisations of the p − 1) costs the same as the Pratt recursion.
+
+**Results:** *(empty until the run)*
