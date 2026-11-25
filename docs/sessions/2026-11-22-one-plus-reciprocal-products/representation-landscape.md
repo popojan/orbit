@@ -833,3 +833,29 @@ A real x > 1 gets an infinite product from a sequence of rational approximations
   quotients (π: 2, 17, 309, 310, 312, 315 factors; the 292 shows).
 - ParityDescent and HeightDescent are greedy on height and nest along neither sequence: unsuitable for reals.
 
+## 15. Literature check, round 2 (targeted at T₂; Jan: "je nyní čas na další literature check?")
+
+Nine more searches and three documents read (`papers/ukmog-2016-solutions.txt`, `papers/gong-1992-egyptian-fractions.txt`;
+abstract of arXiv:1408.4162). Questions: (a) the binary-truncation product for reals (§14); (b) O(log) superparticular
+products of rationals, the descent T₂ or its bound; (c) the parity bound of §11.
+
+- **Closest known relative: the Egyptian-fraction "Binary Algorithm"** (K. Gong, *Egyptian Fractions*, UC Berkeley
+  Math 196 survey, 1992, given there without attribution as the simplest practical-number method before
+  Bleicher–Erdős): for p/q < 1 take 2^{k−1} < q ≤ 2^k, write p 2^k = sq + r and expand s/2^k and r/(q 2^k) via binary
+  digits; at most 2 log₂ q terms, largest denominator < q². T₂ is the multiplicative counterpart (≤ 2 log₂(m − n) + 1
+  factors, digits < m), not a transport of it (⊕ does not distribute over scaling, §3). Same shape of bound, different
+  object.
+- **UKMOG 2016 problem 5** (the source of A277608): the official solution for the (n+1)/n part is only the telescope
+  ("Alia can obtain any positive integer except 1"); no counts, no binary method.
+- **Oppenheim expansions** (Oppenheim 1972; Galambos, Quart. J. Math. 1970, and *Representations of Real Numbers by
+  Infinite Series*, LNM 502, 1976) unify Engel, Sylvester, Lüroth series and Cantor products; not read in full. The
+  binary-truncation product of §14 is an elementary telescoping rewrite of the binary expansion (factor
+  1 + d_{j}/(2⌊x 2^{j−1}⌋), d_j the j-th bit), equivalent to it; no source found, and little to claim beyond the
+  rewrite.
+- arXiv:1408.4162 ("optimal factorizations of rational numbers") is about the t-metric Mahler measure, unrelated.
+- Thue–Morse products (Woods–Robbins, Allouche et al.) put binary digits of the index into exponents, unrelated.
+
+**Not found (two rounds, ≈ 21 searches):** O(log) superparticular products of non-integer rationals, T₂ and its bound,
+canonical descent maps, the parity bound for height descent, the factoring reduction T_h(pq) = (p − 1)q. Most likely
+places left unread: addition-chain literature for rational targets, Galambos LNM 502, the Knopfmacher papers.
+
