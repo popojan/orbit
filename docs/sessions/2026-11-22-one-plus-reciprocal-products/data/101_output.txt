@@ -1,0 +1,5 @@
+binary truncations nested:  TwoAdic True   ParityDescent False
+lower convergents nested:   TwoAdic False   ParityDescent False
+TwoAdic(dyadic x_30) = TwoAdic(3) + {2 Floor[x 2^(j-1)] : bit j = 1}: True
+first new digits: {24, 200, 6432, 12866, 25734, 51470}   product error after 30 bits: 1.215420101301238520295028842`5.*^-10
+SB left-ancestor chains of lower convergents nested: True  lengths {2, 17, 309, 310, 312, 315}

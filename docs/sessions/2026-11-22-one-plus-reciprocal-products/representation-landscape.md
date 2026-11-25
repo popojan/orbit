@@ -811,3 +811,25 @@ b-bit n per row, time per rational, 60 s limit per method and row.
 - Note for a default: r < 1 needs no factoring either, since 1/(1 + 1/a) = 1 + 1/(−(a + 1)); the list of 1/r mapped by
   a ↦ −(a + 1) represents r with negative digits (not yet implemented).
 
+## 14. Towards real numbers: which representation nests? (Jan: "zobecnit na libovolná reálná čísla (z konvergentů …), který zápis bude vhodnější?")
+
+A real x > 1 gets an infinite product from a sequence of rational approximations only if their lists are nested
+(each list contains the previous one as a multiset). Checked for x = π (`scripts/101_reals_nesting.wl`,
+`data/101_output.txt`):
+
+| approximations | TwoAdic | ParityDescent | Stern–Brocot left-ancestor chain |
+|---|---|---|---|
+| binary truncations ⌊x 2^k⌋/2^k, k ≤ 30 | nested ✅ | not nested | — |
+| lower convergents (CF) | not nested | not nested | nested ✅ |
+
+- **✅ TwoAdic on binary truncations.** For a reduced dyadic m/2^k (m odd, k ≥ 1) the T₂ step is d = 1 and lands on
+  (m − 1)/2^k, which is the previous truncation with a 1-bit; so the lists nest, and
+  x = TwoAdic(⌊x⌋) · ∏_{j ≥ 1, bit j of x = 1} (1 + 1/(2⌊x 2^{j−1}⌋)),
+  one factor per 1-bit, digits growing like x 2^j (π: 24, 200, 6432, 12866, …; error 1.2·10⁻¹⁰ after 30 bits). It is the
+  telescoping product of the binary truncations; with the integer closed form (digits ⌊N/2^b⌋ − 1) it is one binary
+  picture from integers through dyadics to reals. Dyadic x has the usual second, non-terminating expansion.
+  Novelty not checked.
+- **Convergents** nest only in the Stern–Brocot chain (Farey neighbours, §6f), with length unary in the partial
+  quotients (π: 2, 17, 309, 310, 312, 315 factors; the 292 shows).
+- ParityDescent and HeightDescent are greedy on height and nest along neither sequence: unsuitable for reals.
+
