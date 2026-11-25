@@ -208,3 +208,51 @@ polynomial in b = bits of r only if K = O(log b).
 - **Verdict.** Threshold rules with any window are numerically dead: their only candidate (Cantor, §6b) needs digits with
   superpolynomially many bits for typical rationals. A proof needs G2 (an explicit family with K ≫ log b).
 
+**G2 attempt (2026-11-25), not closed.**
+- *Records* (`scripts/79_cantor_records.py`, `data/79_output.txt`; all reduced m/n ∈ (1, 2), n ≤ 2048): the longest
+  expansion for an h-bit numerator has exactly K = h − 1 factors for h = 5…12 (13/7, 29/15, 49/25, 113/63, 163/83,
+  474/239, 614/315, 1312/673, 2454/1229), digit bits doubling (2, 3, 5, 10, 21, 42, … for 1312/673). So the worst case
+  is linear in b (🔬); the last digit then has about H bits.
+- *No regular family seen.* The excess sequences of the records look random (`scripts/80_cantor_excess.py`,
+  `data/80_output.txt`: 2454/1229 → 1225, 407, 399, 239, …). Excess decreasing by exactly 1 at each step exists only for
+  K = 2 (none for K = 3…8 with v < 10⁶). The natural families (2 − 1/n, a/(a−1) − ε) follow the squaring tail
+  ∏(1 + x^{2^j}) and give K ≈ log log H only.
+- *Why it is hard.* Continuity (a rational close to a real shares its first digits) gives only K ≳ log b. Beyond that,
+  long expansions need repeated cancellation: in s = 1/(r − 1) = N/q the step is a = ⌈s⌉, p = aq − N,
+  q′ = p / gcd(p, N(a+1)), N′ = N(a+1)/gcd(…), so the denominators shrink only if the residues p stay large.
+- *Plausible construction, unproved.* Fix q₀ and choose the first digit a₀ digit by digit in the mixed radix
+  (q₁, q₂, …): p_k depends only on a₀ mod q₁⋯q_k, so each level can pick its residue to keep q_{k+1} ≥ q_k/2. If each
+  level has a good choice, b ≈ Σ log q_k and K ≈ √(2b) ≫ log b. Proving that a good choice exists needs a bound on
+  value sets of polynomials of degree ~2^k mod q_k (Weil-type), valid only while 2^k ≪ √q_k. Status: G2 ⏸️ open;
+  "threshold rules are dead" stays 🔬.
+
+### 6d. Non-threshold local rules: what they must survive
+
+- **The relations to kill.** (1 + 1/x)(1 + 1/y) = 1 + 1/a ⟺ (x − a)(y − a) = a(a + 1), so every divisor d of a(a+1)
+  gives 1 + 1/a = (1 + 1/(a+d))(1 + 1/(a + a(a+1)/d)) (checked for a < 300). Lemma 6b uses d = 1; telescoping
+  (a → 2a, 2a+1) is d = a. A unique rule must forbid one side of each of these, and of the longer relations.
+- **Subsets of Cantor add nothing.** A rule whose admissible lists are all Cantor-admissible yields the greedy Cantor
+  expansion or nothing. A new rule must allow a_{k+1} < a_k² somewhere and kill the relations with holes, not thresholds.
+- **Height inflation (heuristic).** Dividing the remainder by (a+1)/a multiplies its denominator by up to a + 1, so a
+  digit chosen by approximating the remainder (greedy, alternating signs, any "nearest" rule) makes the next digit
+  about the square of the current one. Polynomial size needs digits chosen by divisibility (a | numerator,
+  a + 1 | denominator), as in the integer-chain picture of README §35. This is the commutative obstacle: the
+  continued-fraction step x ↦ 1/x − a does not raise the height.
+
+Examples (verdicts by hand, no runs unless stated):
+1. **Jan's Pratt rule** R(a_k) ⊆ R(a_{k+1}) (a_k ≼ a_{k+1}): not unique. 2 = [1] = [2, 3] (R(2) = {1} ⊆ R(3) = {1, 2}),
+   4/3 = [3] = [6, 7]; in general [a] = [2a, 2a+1] whenever 2a + 1 is prime (n ≼ n + 1 for n + 1 prime). The rule
+   contains all Engel chains (d | n ⟹ d ≼ n). It does not force a common factor of a_k − 1 and a_{k+1} − 1: 3 ≼ 6
+   while gcd(2, 5) = 1.
+2. **Alphabet rules** (window 1, digits from a fixed set): all digits even ⟹ every product has odd reduced numerator,
+   so 2 has no representation; and 5/4 = 7/6 · 15/14 (d = 2) with both digits even. Sparse alphabets lose existence,
+   rich ones keep relations.
+3. **Binary chain rule** (§6a read as a digit rule): odd digits with a_{i+1} = odd part of (a_i + 1), then a power of
+   2, then a_{i+1} = (a_i + 1)·2^e, e ≥ 1. Local, polynomial, divisibility-type. Not unique: 5/3 = [3, 4] = [15, 2, 24]
+   (odd multipliers t = 1 and t = 5 of the chain). Open whether a local tweak removes the multiplier.
+4. **Alternating products** r = ∏ (1 + (−1)^{k+1}/a_k), a_k increasing (Pierce-like): Lemma 6b does not apply (it
+   needs two + factors), the excess follows Euclid's u′ = v mod u, but by height inflation the digits should still
+   square (🤔).
+5. **Euclidean window-3 rule** a_{k+1} ≡ a_{k−1} (mod a_k), a_{k+1} > a_k (digits shaped like CF denominators;
+   neighbours coprime when the first two are; geometric growth): untested.
+
