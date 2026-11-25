@@ -1,0 +1,9 @@
+k=12 n=4099: max depth/bits = 0.92 at m=8188 (depth 12), steps with fixed denominator: 11
+k=12 n=4271: max depth/bits = 0.86 at m=8219 (depth 12), steps with fixed denominator: 11
+k=12 n=4999: max depth/bits = 1.00 at m=9839 (depth 14), steps with fixed denominator: 13
+k=16 n=65537: max depth/bits = 1.00 at m=130534 (depth 17), steps with fixed denominator: 16
+k=16 n=65717: max depth/bits = 1.00 at m=120329 (depth 17), steps with fixed denominator: 16
+k=16 n=65839: max depth/bits = 1.00 at m=123323 (depth 17), steps with fixed denominator: 16
+k=20 n=1048583: max depth/bits = 0.95 at m=2095190 (depth 20), steps with fixed denominator: 19
+k=20 n=1048799: max depth/bits = 0.95 at m=1884499 (depth 20), steps with fixed denominator: 19
+k=20 n=1049141: max depth/bits = 0.95 at m=2081267 (depth 20), steps with fixed denominator: 19

@@ -483,3 +483,15 @@ cannot capture that, so the worst case is tested before looking for Φ.
   *Falsify:* the maximum grows with k (e.g. 1.2 → 1.4 → 1.6).
 - **W2 🤔** The deepest orbits are numerator creeps (fixed prime denominator), as in the anatomy above.
 
+**Results** (`scripts/92_worst_case_prime_denominator.py`, `data/92_output.txt`):
+
+| k | max depth / bits(m), three primes n ≈ 2^k | depth of the worst orbit |
+|---|---|---|
+| 12 (all m) | 0.92, 0.86, 1.00 | 12, 12, 14 |
+| 16 (all m) | 1.00, 1.00, 1.00 | 17, 17, 17 |
+| 20 (50 000 m) | 0.95, 0.95, 0.95 | 20, 20, 20 |
+
+- **W1 ✅.** The worst case is about one step per bit and does not grow from k = 12 to 20. Whatever the
+  divisor-in-interval density does, it does not show up in this range.
+- **W2 ✅.** In every worst orbit all steps but the last keep the prime denominator fixed.
+
