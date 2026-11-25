@@ -1,0 +1,123 @@
+# Other finite product representations of ℚ>0: what any of them must pay
+
+**Provenance:** Jan, 2026-11-25: "they provide a finite way to decompose every rational into a product. Are there any
+OTHER possible representation that would do the same, e.g. with better properties?" Follow-up: "⊕-Engel, zatím hrubou
+silou, nejde-li selhání ukázat hned symbolicky", and on the Pratt basis: "neplatí vyšší cenu než klasická prvočísla,
+ale dokáže i 'prvočísla faktorizovat'… jaká je tedy reálná nevýhoda?"
+
+**State:** §1–4 are proofs plus one brute-force check (`scripts/75_oplus_engel.py`, run after the proof of §3).
+§5 C1 is pre-registered; its results are not in yet.
+
+---
+
+## 1. No positive generating set gives uniqueness or a homomorphism (✅ PROVEN)
+
+Let G ⊂ ℚ>1 be any set (finite or not, superparticular or not) whose finite products, without division, give every
+rational r > 1.
+
+- **Factorisations are never unique.** For g ∈ G and N large, g = (1 + 1/N) · gN/(N + 1) with both factors > 1; each is
+  a product of elements of G, so g has a factorisation of length 1 and one of length ≥ 2. Iterating, every element has
+  factorisations of every length beyond some point (infinite elasticity).
+- **No representation is compatible with multiplication.** If rep : ℚ>1 → multisets over G with ∏ rep(r) = r and
+  rep(rs) = rep(r) ⊎ rep(s), then from g = x₁⋯x_k (all xᵢ > 1, possible for every k) |rep(g)| ≥ k for all k, a
+  contradiction.
+
+The reason is that ℚ>1 has no atoms: there are always elements arbitrarily close to 1, and these witnesses are exactly
+the superparticular ratios 1 + 1/N. ℕ under · has unique factorisation because only finitely many elements lie below
+any given one, so it is the denominators that break uniqueness. The non-uniqueness of superparticular lists is
+therefore not a defect of superparticulars: every positive commutative system has it, and uniqueness must be paid for
+in one of four currencies (§2).
+
+Trilemma: **positive**, **homomorphic** (compatible with ·) and **finite** — any two, never all three.
+
+## 2. The four currencies
+
+| System | Pays with | Unique | Homomorphic | No factoring needed | Size |
+|---|---|---|---|---|---|
+| Primes {p}, exponents in ℤ | **signs** | yes | yes | no | minimal |
+| Pratt basis {p/(p−1)} (this session) | **signs** | yes | yes | no (recursively p − 1) | factors ≤ 2 |
+| Finite Cantor, a_{k+1} ≥ a_k² (README §22) | **order condition** | yes | no | **yes** | ~log log many factors, doubly exponential sizes |
+| Telescoping m/n = ∏_{i=n}^{m−1} (i+1)/i | order condition | yes (reduced m/n) | no | yes | length m − n |
+| Least length / least sum (this session) | **optimisation** | up to ties | no (§30) | no (ILP) | smallest |
+| Stern–Brocot word in L, R | **non-commutativity** | yes, free monoid | no | yes | Σ CF partial quotients |
+
+- **Signs.** ℚ>0 ≅ ℤ^(∞), so every basis gives a unique homomorphic representation; primes, {p/(p−1)} and {(p+1)/p}
+  differ by unitriangular changes of basis. What differs between bases is which functions become linear (§5), not the
+  structure.
+- **Order.** The non-strict greedy Cantor expansion terminates (the excess M − N of the remainder strictly decreases)
+  and is unique; the information goes into the size of the last factors. It is the counterpart of the
+  Fibonacci–Sylvester greedy for Egyptian fractions.
+- **Non-commutativity.** Every positive rational is a unique word in R: x ↦ x + 1 and L: x ↦ x/(x + 1) applied to 1
+  (the continued fraction read as runs). This is the only currency that gives genuine freeness together with
+  positivity; the price is composing maps instead of multiplying numbers. It ties to the CF ↔ Egypt theorem.
+- **Optimisation.** Least length (A277608) and least sum: smallest lists, at the cost of an ILP and ties
+  (atoms 20/9, 112/81, 135/52).
+
+## 3. ⊕-Engel: considered and rejected (✅ PROVEN non-existence, 🔬 brute-force check)
+
+Since x ⊕ y = (1 + x)(1 + y) − 1 (README §10), a superparticular product is a ⊕-sum of unit fractions, and the
+Egyptian-fraction algorithms can be transported. The greedy transports to Cantor. The Engel expansion
+x = 1/a₁ + 1/(a₁a₂) + … (finite and unique for rationals, no factoring) would transport to
+
+  r = ∏ (1 + 1/d_k),  d₁ | d₂ | ⋯ | d_K strictly increasing.
+
+**Lemma.** If r = m/n ∈ (1, 2) has such a representation with K factors, then v_q(n) ≥ K for every prime q | d₁.
+*Proof.* r < 2 forces d₁ ≥ 2. A prime q | d₁ divides every d_k, hence no d_k + 1, so nothing cancels it:
+v_q(n) = Σ_k v_q(d_k) ≥ K. ∎
+
+**Corollary.** A rational in (1, 2) with squarefree denominator n has a ⊕-Engel representation only if r = 1 + 1/n
+(5/3, 7/5, 11/6, 13/10 have none). The stricter Engel condition (nondecreasing d_{k+1}/d_k) is a special case, so it
+fails too.
+
+**Brute force** (`scripts/75_oplus_engel.py`, `data/75_output.txt`): all 650 727 chains with d_k ≤ 3000.
+- Lemma: 0 violations.
+- Coverage: 462 of the 12 232 rationals in (1, 2] with denominator ≤ 200 are hit (3.8 %; 200 of them are 1 + 1/n). The
+  cap d ≤ 3000 makes this a lower bound, but non-coverage for squarefree denominators holds without the cap.
+- Non-trivial hits have the predicted shape: 7/4 = 3/2 · 7/6, 15/8 = 3/2 · 5/4, 43/24 = 3/2 · 7/6 · 43/42,
+  31/25 = 6/5 · 31/30.
+- Every hit had exactly one representation; worthless since representations almost never exist.
+
+**Why.** The Engel step x′ = a·x − 1 relies on multiplication distributing over +; it does not distribute over ⊕
+(a·(x ⊕ y) ≠ ax ⊕ ay). A divisibility chain gives all factors common primes, which only pile up in the denominator. Any
+milder chain condition that still forces shared primes hits the same lemma.
+
+## 4. Is it worth searching further?
+
+- **Signs:** no new structure is possible, only a choice of which functions to linearise (§5).
+- **Non-commutativity:** Stern–Brocot is the answer and is classical.
+- **Order vs optimisation:** one well-posed question remains, speculative. Is there an admissibility rule (a condition
+  on the sorted list a₁ ≤ a₂ ≤ …) giving every rational > 1 exactly one finite list with *both* length and largest
+  factor polynomial in the bit size of r? Telescoping has polynomial factors but exponential length, Cantor has tiny
+  length but doubly exponential factors, least sum is small but needs an optimiser. Before pursuit: (i) check whether
+  a counting argument already rules it out, (ii) check the Egyptian-fraction literature for the analogous question
+  (denominators polynomial and length polynomial for a canonical algorithm).
+
+## 5. The real cost of the Pratt basis {p/(p−1)}
+
+What it gains over primes:
+- **Euler φ is linear** (superparticular-gcd.md §5a): e(φ(n)) = e(n) − Σ_{p|n} δ_p, and Shapiro's iterated-totient
+  height H(n) is read off as the number of 1's in R(n). Likewise (immediate, not claimed new) the basis {(p+1)/p}
+  linearises Dedekind's ψ(n) = n ∏_{p|n} (1 + 1/p): e(ψ(n)) = e(n) + Σ_{p|n} δ_p.
+- "Factoring primes": a prime p gets the non-trivial coordinates of its Pratt tree.
+
+What it costs:
+1. **Computation.** In the prime basis a known prime p has the coordinate e_p = 1 for free. In the Pratt basis it needs
+   the factorisation of p − 1, then of q − 1 for every q | p − 1, and so on, i.e. a Lucas–Pratt primality certificate
+   (Pratt 1975: every prime has a short certificate built from the factorisation of p − 1). Short to check, but finding
+   it means factoring p − 1, which in the worst case is as hard as factoring an arbitrary number of that size.
+   "Factoring primes" is therefore not free: it is factoring their neighbours. For typical integers the overhead over
+   `FactorInteger` is 1.0–2.7× (superparticular-gcd.md §8); the gap is unbounded on primes with hard p − 1 (C1 below).
+2. **No new information.** The change of basis is unitriangular and the Pratt tree is a deterministic function of the
+   primes: the coordinates are a reorganisation of the prime factorisation, not extra data about r.
+3. **Classical arithmetic becomes harder to read.** d | n ⟹ d ≼ n (n = d·k with k an integer, whose coordinates are
+   ≥ 0), but not conversely: 2 ≼ 3 (3 = 3/2 · 2) while 2 ∤ 3. v_p(n), rad(n), gcd and lcm are not read off directly
+   (the duality φ ↔ rad of superparticular-gcd.md §5a).
+4. **Signs remain.** The nonnegative cone is not ℚ>1: 4/3 = 2 · (3/2)⁻¹ has a negative coordinate although it is itself
+   a superparticular ratio. A positive superparticular list for fractions still needs the optimiser (price of
+   division), so the Pratt basis does not solve the positive problem; it lives in the "signs" currency.
+
+**Pre-registered (before `scripts/76_pratt_cost.wl`):**
+- **C1 🤔** For primes p = 2qr + 1 with q, r random primes of D digits, `SuperparticularCoordinates[p]` costs about
+  `FactorInteger[2qr]` (factoring a 2D-digit semiprime), while the prime-basis coordinate costs one `PrimeQ[p]`.
+  Prediction: ratio ≥ 100× at D = 15 and growing with D; at D = 25 seconds or more against milliseconds.
+  *Falsify:* ratio below 10× at D = 25, or not growing with D.
