@@ -417,6 +417,11 @@ concrete: compress runs (base 1 + p doubling inside a run) without losing unique
   Fibonacci ratios ≤ 0.70 b. But single steps can creep: 563/283 → 562/283 → 560/283 lowers the height by 1 and 2 (worst
   one-step ratio 0.998, two-step 0.995), like odd N → N − 1 for integers; the creep makes the numbers more divisible
   and big drops follow. So a proof of depth O(b) needs an amortised argument; status 🔬.
+- **✅ Integers (post hoc).** On integers T_h(N) = N/2 for even N and N(p − 1)/p for odd N with p its least prime
+  factor (N − 1 for prime N); checked for N ≤ 3000. An odd step lands on an even number, so two steps take N below
+  N/2: depth ≤ 2 log₂ N + 1 for every N (observed max 1.58 · bits(N) for N ≤ 3000). This is the amortised pattern
+  the fraction case needs: a slow step followed by a guaranteed fast one, i.e. a potential that drops by a constant
+  every step (here Φ = 2 log₂ N + [N odd]).
 - **Verdict.** T_h is a hereditary canonical form (state-local, a tree) with digits ≤ H³ proven and depth ≈ 0.4 b
   observed: it meets the goal of §6, except that computing it needs the divisors of m and n (factoring), and the
   depth bound is unproved.
