@@ -372,3 +372,30 @@ The Stern–Brocot chain is the first canonical form with polynomial digits; its
 long runs, exactly the defect of the Stern–Brocot word against the continued fraction. The open question is now
 concrete: compress runs (base 1 + p doubling inside a run) without losing uniqueness.
 
+### 6h. What is compressed, and canonical forms as descent maps (Jan: "RLE stern-brocott cesty řešením není, že, co tady přesně komprimujeme?")
+
+- **Not the path.** Run-length encoding the Stern–Brocot path is the continued fraction: a description of r, not a
+  product. What has to be compressed is the **total factor of a run**: c steps give c superparticular factors whose
+  product x_c/x₀ = 1 + c/(P z_c) (z_c = Q + cq) has numerator c and is not superparticular. Compression = writing
+  this ratio of excess c as few superparticular factors, canonically.
+- **✅ Jump lemma.** From the end x_c = m/n of the last run, the jump back to x_{c−δ} is one superparticular step iff
+  δ | mn. *Proof.* The condition is δ | y_{c−δ} z_c with y_{c−δ} = y_c − δp, so δ | y_c z_c = mn. ∎
+- **✅ Canonical forms = descent maps.** Call a canonical form hereditary if the list of r is the list of some
+  predecessor r′ plus one digit, as convergents are prefixes of a continued fraction. Such forms are exactly maps
+  T: ℚ>1 → ℚ≥1 with r/T(r) superparticular whose iterates reach 1: the lists are the T-orbits read backwards, and
+  existence and uniqueness are automatic (T defines a tree). The Stern–Brocot chain is T = left parent, Cantor is
+  T = remove the first greedy factor (hereditary on suffixes). A window-2 rule on partial products is "x_i = T(x_{i+1})".
+- **✅ Height descent gives polynomial digits.** If H(T(r)) < H(r) for all r, the length is at most H and every digit
+  is at most about H³: with r′ = T(r) < r, r − r′ ≥ 1/(n n′) and a = r′/(r − r′) ≤ r′ n n′. The left parent always
+  decreases the height (p′ < p, q′ ≤ q), so a height-decreasing predecessor always exists.
+- **Height-greedy descent T_h:** T_h(r) = the predecessor r a/(a+1) ≥ 1 of least height (tie: least a). For integers it
+  is binary-like: 7 → 6 → 3 → 2 → 1. Finding it needs the divisors of m and n (candidates a ≡ 0 mod g₂ | n,
+  a ≡ −1 mod g₁ | m), so it costs factoring.
+
+**Pre-registered (before `scripts/87_height_descent.py`):**
+- **T1 🤔** For random m/n ∈ (1, 2) with b-bit n (b = 8, 16, 24, 32, 40; 200 samples), the depth of T_h is at most
+  3b for every sample, and mean depth / b stays roughly constant (≤ 2). *Falsify:* some sample deeper than 3b, or
+  mean depth / b growing steadily.
+- **T2 🤔** On the same samples the maximum depth of T_h is far below the maximum Stern–Brocot length (the heavy tail
+  of long runs disappears).
+
