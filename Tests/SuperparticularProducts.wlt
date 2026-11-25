@@ -45,6 +45,8 @@ VerificationTest[Head@SuperparticularProduct[{0, 2}], SuperparticularProduct, Te
 
 VerificationTest[Head@SuperparticularProduct[{-1}], SuperparticularProduct, TestID -> "Product-rejects-minus-one"]
 
+VerificationTest[Head@SuperparticularProduct[{3/2, 2}], SuperparticularProduct, TestID -> "Product-rejects-factor-list"]
+
 (* ============================================ *)
 (* Coordinates in the basis p/(p-1)             *)
 (* ============================================ *)

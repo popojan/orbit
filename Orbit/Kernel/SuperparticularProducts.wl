@@ -12,6 +12,7 @@ BeginPackage["Orbit`"];
 SuperparticularProduct::usage =
 "SuperparticularProduct[{a1, ..., ak}] returns Product[1 + 1/ai], for nonzero integers ai != -1.
 A negative a = -p gives the factor (p-1)/p. SuperparticularProduct[{}] is 1.
+Non-integer entries stay unevaluated on purpose: a list of factors (a+1)/a is not a list of a's (use Times @@).
 The 'Egyptian' value of the session, rep[a], is SuperparticularProduct[a] - 1.";
 
 SuperparticularCoordinates::usage =
