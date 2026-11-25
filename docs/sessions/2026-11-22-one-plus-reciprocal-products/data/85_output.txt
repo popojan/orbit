@@ -1,0 +1,7 @@
+b= 4  K median= 2.0 mean= 2.14  largest-digit bits median=     5 max=13
+b= 8  K median= 3.0 mean= 3.38  largest-digit bits median=    14 max=66
+b=12  K median= 4.0 mean= 4.55  largest-digit bits median=    32 max=149
+b=16  K median= 5.0 mean= 5.47  largest-digit bits median=    62 max=621
+b=20  K median= 6.5 mean= 6.58  largest-digit bits median=   126 max=991
+b=24  K median= 7.0 mean= 7.55  largest-digit bits median=   274 max=3833
+b=32  K median= 9.0 mean= 9.09  largest-digit bits median=   828 max=17057

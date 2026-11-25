@@ -1,0 +1,5 @@
+b= 8  mean=   14.6  median=   8.0  max=     249  mean/b= 1.83  mean/b^2=0.229
+b=16  mean=   40.2  median=  18.0  max=     855  mean/b= 2.51  mean/b^2=0.157
+b=24  mean=   49.4  median=  29.0  max=     630  mean/b= 2.06  mean/b^2=0.086
+b=32  mean=   97.9  median=  44.0  max=    2567  mean/b= 3.06  mean/b^2=0.096
+b=40  mean=   87.7  median=  56.0  max=    1531  mean/b= 2.19  mean/b^2=0.055

@@ -317,3 +317,24 @@ the largest b with 1 − 1/b ≤ r.
 - **A1 🤔** Digit bits grow superpolynomially as for Cantor: median bits of the largest digit at b = 20 at least 50, and
   doubling b multiplies them by more than 4 (b = 8 → 16 → 32).
 
+**Results of 6f** (`scripts/83_sb_chain_length.py`, `84_euclid_rule.py`, `85_alternating.py`; `data/83–85_output.txt`):
+- **F1 ✅, weakly.** Mean length 14.6, 40.2, 49.4, 97.9, 87.7 for b = 8 … 40 (2.19 b at b = 40, criterion > 2b met by a
+  hair); the mean is driven by single large partial quotients (max 2567 at b = 32). The median grows steadily:
+  8, 18, 29, 44, 56, i.e. median/b = 1.0 → 1.4, consistent with b log b (typical sum of partial quotients). Typical
+  length near-linear, worst case unary (integers, large partial quotients).
+- **E1 ✅.** Of 277 targets only 115 are represented (digits ≤ 3000; missing 10/7, 13/7, 11/8, …) and 63 have several
+  lists: 3/2 = [2] = [4, 5], 5/3 = [2, 9] = [3, 4] = [4, 5, 9]. Structural reason: the telescope [a] = [2a, 2a+1]
+  always satisfies 2a + 1 ≡ 1 (mod 2a).
+- **A1 ✅.** Median bits of the largest digit 14, 62, 126, 828 at b = 8, 16, 20, 32 (×4.4 and ×13 per doubling);
+  K ≈ 0.3 b as for Cantor. Alternating signs do not escape squaring (proved above).
+
+**R. Compressing the runs of the Stern–Brocot chain (pre-registered before `scripts/86_run_compression.py`).**
+Inside a run the chain is x_k = (P + kp)/(Q + kq), k = 0 … c, with p/q the fixed right parent (pQ − Pq = 1). Then
+x_{k′}/x_k = 1 + (k′ − k)/((P + kp)(Q + k′q)), superparticular iff (k′ − k) | (P + kp)(Q + k′q). For integers
+(P/Q = 1/1, p/q = 1/0) this is the integer chain c → c + d, d | c, where the binary chain works with no multiplier
+(the start is fixed). Candidate canonical compression: steps = the binary digits of c, highest first (H) or lowest first
+(L), starting at k = 0.
+- **R1 🤔** For runs with c ≥ 4 in random r (b = 16, 32), the H or L compression is admissible (every step
+  superparticular) for under 20 % of runs; integer-like runs (p = 1, q = 0) always succeed. If so, binary compression
+  is not a general fix.
+
