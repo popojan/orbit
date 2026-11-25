@@ -256,3 +256,15 @@ Examples (verdicts by hand, no runs unless stated):
 5. **Euclidean window-3 rule** a_{k+1} ≡ a_{k−1} (mod a_k), a_{k+1} > a_k (digits shaped like CF denominators;
    neighbours coprime when the first two are; geometric growth): untested.
 
+### 6e. Can a local condition remove the multiplier of the binary rule? (pre-registered before `scripts/81_binary_rule_peak.py`)
+
+Binary-rule lists of r = m/n ∈ (1, 2) correspond to odd t with a power 2^s in [nt, mt] (even t repeat a list, the
+digits are invariant under doubling the chain). There are infinitely many such t. The only place in the list where
+the two phases meet is the peak: last up step 2^j (into 2^s) and first down step 2^{j′} (out of 2^s). Candidate local
+conditions on that pair: P1 j′ < j, P2 j′ ≤ j, P3 j′ = j − 1, P4 j′ > j, P5 j′ = j (vacuous when a phase is empty).
+
+- **B1 🤔** No P1–P5 leaves exactly one t for every reduced m/n ∈ (1, 2) with n ≤ 40 (odd t ≤ 4001). Expected: each
+  leaves several t for some r, or none for some r. Reason: all candidates see only the exponents at the peak, and
+  for large t these exponents take every value pattern infinitely often.
+- **B2 🤔** Distinct odd t give distinct digit lists (no accidental coincidences), same range.
+
