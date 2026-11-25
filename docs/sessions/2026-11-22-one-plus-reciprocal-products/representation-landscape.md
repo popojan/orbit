@@ -580,3 +580,12 @@ the 2-adic descent T₂ and its bound 2⌊log₂(m − n)⌋ + 1; canonical form
 the threshold lemma of §6b; the atomless no-go of §1 as stated (it is ordinary factorisation-theory reasoning; the
 statement itself was not searched).
 
+## 8. Canonical against optimal length (pre-registered before `scripts/96_vs_shortest.*`)
+
+ℓ(r) = least number of superparticular factors (paclet `Method -> "Shortest"`, exact search; feasible to about
+12 bits). Compared with the lengths of T₂ (§6k) and T_h (§6h).
+- **S1 🤔** T_h ≤ T₂ in at least 90 % of cases (T_h is a greedy on height, T₂ ignores the divisors of m and n).
+- **S2 🤔** ℓ grows more slowly in b than both canonical lengths: mean T₂ / mean ℓ is larger at b = 12 than at b = 6.
+  Data: all reduced m/n ∈ (1, 2) with n ≤ 64, and 100 random m/n with b-bit n for b = 6, 8, 10, 12 (30 s limit per ℓ,
+  timeouts counted and dropped).
+
