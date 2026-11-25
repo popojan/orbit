@@ -1,0 +1,9 @@
+T1 R(phi(n)) == R(n) minus {p-1 : p | n}, 2 <= n <= 3000: {True}
+T2 H(n) == #1's in R(n) + [n odd], 2 <= n <= 10^4: {True}
+C1 number of ideals == n, n <= 500: {True}
+C2 kappa onto D(n), fibres d/rad(d), n <= 300: {True}
+    value statistic n = 12: {{1, 1}, {2, 3}, {3, 1}, {4, 3}, {6, 2}, {8, 1}, {12, 1}}; values in D(n) for n <= 300: {True}
+    (0.861441 s)
+    C3 time 0.125214 s
+C3 n <= 64 with an automorphism-invariant classifier: {1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22, 23, 26, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 42, 43, 44, 46, 47, 50, 52, 53, 55, 57, 58, 59, 60, 61, 62, 63}
+   without: {8, 9, 16, 17, 24, 25, 27, 32, 40, 41, 45, 48, 49, 51, 54, 56, 64}; multiples of 8 all without: True

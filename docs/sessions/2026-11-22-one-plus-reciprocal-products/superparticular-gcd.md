@@ -149,4 +149,16 @@ break the symmetry by an order.
 
 ### 5c. Results
 
-*(empty until the run)*
+`data/69_output.txt`. The first run of C2 crashed on an implementation bug (`Position` found "Full" inside nested
+ideals; fixed to level 1), a second run hung on uncached address computations and a naive grouping search (fixed by
+memoisation, then 1 s in total). No statement was changed.
+
+- **T1 ✅** n ≤ 3000. **T2 ✅** n ≤ 10⁴.
+- **C1 ✅** I(n) = n for n ≤ 500. **C2 ✅** κ onto D(n), fibres d/rad(d), n ≤ 300. Together with the proof of §4
+  this is the bijective proof: n objects (the ideals of the Pratt forest), sorted by κ into classes of sizes d/rad(d).
+- **Value statistic ✅** n = 12: 1, 3, 1, 3, 2, 1, 1 ideals with values 1, 2, 3, 4, 6, 8, 12, as counted by hand; values
+  always lie in D(n) (n ≤ 300).
+- **C3 ✅** every multiple of 8 up to 64 has no automorphism-invariant classifier. Also without one (post hoc, no
+  prediction was made): 9, 17, 25, 27, 41, 45, 49, 51, 54. With one: the other 47 values of n ≤ 64. *Not explained:*
+  the list is not "multiples of 8 or prime powers" (17, 41, 51 and 54 are in it, 16 + 1 = 17 has four equal leaves under
+  its root, 41 − 1 = 40 = 8 · 5); the pattern is open.

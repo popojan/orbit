@@ -17,24 +17,24 @@ value[f_, i_] := Times @@ MapThread[If[#2 === "Full", #1[[1]], value[#1[[2]], #2
 kappa[{}, {}] = 1;
 kappa[f_, i_] := Module[{P = Max[f[[All, 1]]], pos, j, rest, restI},
   pos = Flatten@Position[f[[All, 1]], P];
-  j = Max[0, Flatten@Position[i[[pos]], "Full"]];
+  j = Max[0, Flatten@Position[i[[pos]], "Full", {1}]];
   rest = Join[Delete[f, List /@ pos], Join @@ (f[[#, 2]] & /@ pos[[j + 1 ;;]])];
   restI = Join[Delete[i, List /@ pos], Join @@ (i[[#, 2]] & /@ pos[[j + 1 ;;]])];
   P^j kappa[rest, restI]];
-T = SuperparticularAddress; Dset[n_] := Select[Range[n], Divisible[T[n], T[#]] &];
+T = SuperparticularAddress; Dset[n_] := Dset[n] = Select[Range[n], Divisible[T[n], T[#]] &];
 Print["C1 number of ideals == n, n <= 500: ", Union@Table[Length@idealsF[forest[n]] == n, {n, 1, 500}]];
 Print["C2 kappa onto D(n), fibres d/rad(d), n <= 300: ", Union@Table[With[{f = forest[n]},
      Sort[Tally[kappa[f, #] & /@ idealsF[f]]] == ({#, #/rad[#]} & /@ Dset[n])], {n, 1, 300}]];
-Print["    value statistic n = 12: ", Sort@Tally[value[forest[12], #] & /@ idealsF[forest[12]]], "; values in D(n) for n <= 300: ",
-  Union@Table[SubsetQ[Dset[n], value[forest[n], #] & /@ idealsF[forest[n]]], {n, 1, 300}]];
+tv = AbsoluteTiming[Print["    value statistic n = 12: ", Sort@Tally[value[forest[12], #] & /@ idealsF[forest[12]]], "; values in D(n) for n <= 300: ",
+  Union@Table[SubsetQ[Dset[n], value[forest[n], #] & /@ idealsF[forest[n]]], {n, 1, 300}]]][[1]]; Print["    (", tv, " s)"];
 (* C3: orbits = canonical forms; invariant classifier <=> orbits can be grouped into classes of sizes d/rad(d) *)
 canT[{p_, ch_}, "Full"] := {p, "F"}; canT[{p_, ch_}, {"Part", j_}] := {p, "P", canF[ch, j]};
 canF[f_, i_] := Sort@MapThread[canT, {f, i}]; canF[{}, {}] = {};
-feasible[sizes_, targets_] := Module[{rec},
-  rec[{}, t_] := AllTrue[t, # == 0 &];
-  rec[s_, t_] := With[{x = First[s]}, AnyTrue[DeleteDuplicates@Select[Range[Length[t]], t[[#]] >= x &],
-      rec[Rest[s], ReplacePart[t, # -> t[[#]] - x]] &]];
-  rec[Sort[sizes, Greater], targets]];
-inv = Table[With[{f = forest[n]}, {n, feasible[Values@Counts[canF[f, #] & /@ idealsF[f]], #/rad[#] & /@ Dset[n]]}], {n, 1, 64}];
+(* exact grouping of orbit sizes into classes of the target sizes; memoised on (remaining orbits, sorted residual targets) *)
+feasible[sizes_, targets_] := Module[{rec, s = Sort[sizes, Greater]},
+  rec[k_, t_] := rec[k, t] = If[k > Length[s], AllTrue[t, # == 0 &],
+     AnyTrue[DeleteDuplicates@Select[t, # >= s[[k]] &], Function[x, rec[k + 1, Sort@ReplacePart[t, FirstPosition[t, x] -> x - s[[k]]]]]]];
+  If[Total[s] != Total[targets], False, rec[1, Sort[targets]]]];
+tc = First@AbsoluteTiming[inv = Table[With[{f = forest[n]}, {n, feasible[Values@Counts[canF[f, #] & /@ idealsF[f]], #/rad[#] & /@ Dset[n]]}], {n, 1, 64}]]; Print["    C3 time ", tc, " s"];
 Print["C3 n <= 64 with an automorphism-invariant classifier: ", Select[inv, #[[2]] &][[All, 1]]];
 Print["   without: ", Select[inv, ! #[[2]] &][[All, 1]], "; multiples of 8 all without: ", AllTrue[Select[inv, Divisible[#[[1]], 8] &], ! #[[2]] &]];
