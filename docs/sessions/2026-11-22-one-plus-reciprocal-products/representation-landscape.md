@@ -606,3 +606,16 @@ statement itself was not searched).
   timeouts biases ℓ slightly downwards at b = 12.
 - Reading: the canonical forms pay a factor that grows with b; T_h stays within 1.5 ℓ here, T₂ within about 2.2 ℓ.
 
+Paclet: `SuperparticularRepresentation[r, Method -> "TwoAdic"]` (commit ce9875a, 8 tests, make test 664/664).
+
+## 9. Towards a bound for T_h: the T₂ potential (pre-registered before `scripts/97_potential_hybrid.py`)
+
+The proof of §6k is a potential argument: Ψ(r) = 2J + 1 − min(v, J) (J = ⌊log₂(m − n)⌋, v = v₂(m), Ψ(1) = 0) drops by
+at least 1 at every T₂ step (odd n: phase 1 raises v, phase 2 lowers J with min(v, J) = J; even n: J drops, so
+Ψ ≤ 2J′ + 1 ≤ 2J − 1), and Ψ ≤ 2L + 1.
+- **P1 🤔** Ψ does **not** drop at every T_h step (n ≤ 300): T_h can raise the denominator and with it the excess, and
+  it ignores v. Expected: a positive share of steps with ΔΨ ≥ 0.
+- **P2 🤔** The hybrid T_h* = least-height predecessor among those with Ψ(r′) < Ψ(r) (the T₂ step is always one, so
+  depth ≤ 2L + 1 is automatic and digits ≤ H³ still hold) has mean depth within 10 % of T_h (b = 8 … 40, same samples
+  as §6h).
+
