@@ -208,4 +208,19 @@ So neither model gives a uniform, Gauss-like explanation. What remains is to map
 
 ### 6c. Results
 
-*(empty until the run)*
+`data/70_output.txt`.
+
+- **M1 ✅** exactly {1, 2, 3, 4, 8, 16, 32, 64} for n ≤ 100: unit groups realise the classes only for powers of 2 (where
+  the theorem is Gauss's identity) and trivially for n ≤ 3.
+- **F1 ✅, stronger than predicted.** Aut(F(n)) works for n ≤ 5, and for every 6 ≤ n ≤ 64 no subgroup of Aut(F(n)) can work:
+  some class is too large to fit inside the Aut-orbits. Nothing undecided. The reason is visible at n = 6: the two
+  leaves 2 sit at different places (one under 3, one at the root), so Aut(F(6)) is trivial, all orbits have size 1, and
+  the class of 4 has size 2. Not proved for n > 64.
+- **Both models together** realise the classes only for n ∈ {1, 2, 3, 4, 5, 8, 16, 32, 64} (n ≤ 64).
+
+**Answer.** As literally stated ("a group whose orbits are the classes") the question is trivial: such a group always
+exists. In the two natural models there is none, except in degenerate cases: affine maps of ℤ/n fail for every prime
+n ≥ 5 (proved) and unit groups fail for all n ≤ 100 except powers of 2; forest automorphisms fail for n = 8 (proved) and
+for every 6 ≤ n ≤ 64 (computed). So Σ_{d≼n} d/rad(d) = n is not an orbit count in either model; its proof is recursive
+(the decomposition D(n) = ⊔ P^j D(n_j)), and the bijective version needs a choice (numbering of copies, or primitive
+roots). A third natural model is not ruled out.
