@@ -399,3 +399,30 @@ concrete: compress runs (base 1 + p doubling inside a run) without losing unique
 - **T2 🤔** On the same samples the maximum depth of T_h is far below the maximum Stern–Brocot length (the heavy tail
   of long runs disappears).
 
+**Results** (`scripts/87_height_descent.py`, `data/87_output.txt`; post hoc `scripts/88_height_descent_adversarial.py`,
+`data/88_output.txt`):
+
+| b | 8 | 16 | 24 | 32 | 40 |
+|---|---|---|---|---|---|
+| T_h depth, mean | 4.2 | 7.3 | 10.4 | 13.0 | 15.5 |
+| T_h depth, max | 9 | 12 | 17 | 23 | 24 |
+| Stern–Brocot length, max | 249 | 855 | 1374 | 1964 | 2836 |
+| largest digit, bits (max) | 12 | 21 | 28 | 37 | 43 |
+
+- **T1 ✅.** Every sample within 3b (max 0.6 b); mean depth / b = 0.53, 0.46, 0.43, 0.41, 0.39, slightly falling.
+- **T2 ✅.** The heavy tail is gone: max depth 24 against 2836 at b = 40.
+- **Digits** stay at about H (≤ b + 3 bits), well inside the proven H³.
+- **Post hoc, adversarial.** Exhaustive over all reduced m/n ∈ (1, 2) with n ≤ 300: max depth / bits(m) = 1.17
+  (59/31, depth 7). Long-run families: 2 − 1/N and (3N+3)/(2N+1) with N ≈ 2^e give depth ≈ b/2; 1 + 2/N gives 2;
+  Fibonacci ratios ≤ 0.70 b. But single steps can creep: 563/283 → 562/283 → 560/283 lowers the height by 1 and 2 (worst
+  one-step ratio 0.998, two-step 0.995), like odd N → N − 1 for integers; the creep makes the numbers more divisible
+  and big drops follow. So a proof of depth O(b) needs an amortised argument; status 🔬.
+- **Verdict.** T_h is a hereditary canonical form (state-local, a tree) with digits ≤ H³ proven and depth ≈ 0.4 b
+  observed: it meets the goal of §6, except that computing it needs the divisors of m and n (factoring), and the
+  depth bound is unproved.
+
+**Pre-registered follow-up (before `scripts/89_smooth_descent.py`):**
+- **C1 🤔** Restricting the candidates to divisors of the 100-smooth parts of m and n, plus the left parent (which
+  is the candidate g₁ = m, g₂ = n), so that no factoring is needed: mean depth at most 2× that of T_h and every sample
+  within 3b, same samples. *Falsify:* either bound broken at some b ≤ 40.
+

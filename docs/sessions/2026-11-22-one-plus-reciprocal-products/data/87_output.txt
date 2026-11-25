@@ -1,0 +1,6 @@
+T_h orbit of 7: [7] 6 3 2 1 
+b= 8  T_h depth mean=  4.2 max=  9 (3b=24)  mean/b=0.53  | SB length mean=  15.9 max=  249  | max digit bits=12 (2b=16)
+b=16  T_h depth mean=  7.3 max= 12 (3b=48)  mean/b=0.46  | SB length mean=  33.1 max=  855  | max digit bits=21 (2b=32)
+b=24  T_h depth mean= 10.4 max= 17 (3b=72)  mean/b=0.43  | SB length mean=  68.3 max= 1374  | max digit bits=28 (2b=48)
+b=32  T_h depth mean= 13.0 max= 23 (3b=96)  mean/b=0.41  | SB length mean=  88.5 max= 1964  | max digit bits=37 (2b=64)
+b=40  T_h depth mean= 15.5 max= 24 (3b=120)  mean/b=0.39  | SB length mean= 121.5 max= 2836  | max digit bits=43 (2b=80)
