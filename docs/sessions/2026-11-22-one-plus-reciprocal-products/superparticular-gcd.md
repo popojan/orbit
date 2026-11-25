@@ -94,3 +94,59 @@ G = Zᵀ diag(g) Z on a down-set (§2). ∎
 
 The prime case of the proof idea in §3 is k = 1, m = 1: D(p) = D(p − 1) ∪ {p}. Novelty not checked (no search for the
 order T(d) | T(n) or its meet matrices).
+
+## 5. A use case, and a combinatorial proof (Jan, 2026-11-25: "našel by se jeden usecase, ve kterém by reprezentace minsum byla výhodnější než klasická přes prvočinitele? … zkusil bys tenhle otevřený bod dotáhnout?")
+
+**State:** written before `scripts/69_totient_and_ideals.wl` was run (only R(φ(n)) for n = 7, 12, 15 was looked at).
+
+### 5a. Euler's totient is linear in seed coordinates (proof first)
+
+φ(n) = n ∏_{p|n} (p − 1)/p = n / ∏_{p|n} (p/(p−1)), so **e(φ(n)) = e(n) − Σ_{p|n} δ_p**: φ removes one copy of the seed
+of each prime divisor, i.e. R(φ(n)) = R(n) minus one copy of p − 1 for each prime p | n (7: {1,1,2,6} → {1,1,2};
+15: {1,1,1,2,4} → {1,1,1}). In prime coordinates φ is not linear (it needs the factorisation of every p − 1).
+
+**Consequence (Shapiro's iterated-totient theorem, recalled from memory, Amer. Math. Monthly 1943, not checked):** the
+number H(n) of iterations of φ from n to 1 is e₂(n) + [n odd, n > 1], where e₂(n) = the number of 1's in R(n).
+*Proof in these coordinates:* for even m > 1 one step lowers e₂ by exactly 1 (2 | m, and φ(m) stays even until m = 2);
+an odd n > 1 first goes to an even number without touching e₂; and m = 1 ⟺ e(m) = 0.
+
+Duality (an analogy, not a transport by T): in prime coordinates n/rad(n) is "subtract the indicator of the prime
+divisors" and φ is complicated; in seed coordinates φ is "subtract the indicator" and rad is complicated. Gauss pairs
+the prime order | with φ, the theorem of §4 pairs the seed order ≼ with n/rad(n).
+
+*Self-adversarial:* computing R(n) means factoring the whole Pratt tree, which is exactly the data an iterated totient
+needs anyway (factorisations of n, of every p − 1, …). So no computational gain: the seed representation is the natural
+coordinate system for totient dynamics (chains φ^k(n), power towers mod n), not a faster tool.
+
+- **T1 🤔** R(φ(n)) = R(n) ∖ {p − 1 : p | n} (one copy each) for 2 ≤ n ≤ 3000.
+- **T2 🤔** H(n) = (number of 1's in R(n)) + [n odd] for 2 ≤ n ≤ 10⁴.
+
+### 5b. Combinatorial proof of Σ_{d≼n} d/rad(d) = n
+
+**The n-element set (proof first).** The *Pratt forest* F(n) has one rooted tree per prime factor of n (with
+multiplicity); the tree of p has root p and the forest F(p − 1) below it. **F(n) has exactly n order ideals**
+(down-closed sets of nodes, including ∅): an ideal of the tree of p is either the whole tree or an ideal of F(p − 1),
+so I(p) = 1 + I(p − 1) = p, and I is multiplicative over the roots. Ideal ↔ antichain of its maximal nodes.
+
+**Classifier κ (from the proof of §4).** Order the copies of each tree. For an ideal I of F: if F = ∅, κ = 1. Else let P be
+the largest root label, c₁ … c_k its copies, j = the last index with c_j wholly in I (0 if none). Discard c₁ … c_j, replace
+c_{j+1} … c_k by their child forests F(P − 1) (with I restricted), keep the other roots, and set κ = P^j · κ(rest).
+The proof of §4 shows: κ maps onto D(n) and each fibre has d/rad(d) elements (the discarded prefix c₁ … c_{j−1} is free:
+P^{j−1} choices).
+
+**Why not the obvious classifier.** The value d(I) = ∏_{v∈I} label(v)/(label(v) − 1) of an ideal is always in D(n), but its
+fibres are embedding counts, not d/rad(d) (n = 12: values 1, 2, 3, 4, 6, 8, 12 with 1, 3, 1, 3, 2, 1, 1 ideals).
+**No classifier invariant under automorphisms of the forest exists for n = 8** (proof): F(8) is three leaves 2, ideals =
+subsets, orbits of sizes 1, 3, 3, 1, but the fibres must have sizes 1, 1, 2, 4 (D(8) = {1, 2, 4, 8}); 2 can only be 1 + 1,
+and then 4 cannot be made from 3, 3. So, unlike Gauss's proof (classes = orbits of the unit group), this one has to
+break the symmetry by an order.
+
+- **C1 🤔** I(n) = n for n ≤ 500 (implementation check of the proof).
+- **C2 🤔** κ is onto D(n) with fibre sizes d/rad(d) for n ≤ 300 (implementation check).
+- **C3 🤔** An automorphism-invariant classifier (fibres = unions of orbits) fails for every multiple of 8 up to 64; for
+  other n no prediction, the run reports for which n ≤ 64 one exists.
+- The value statistic for n = 12 as stated above (counted by hand, to be confirmed).
+
+### 5c. Results
+
+*(empty until the run)*
