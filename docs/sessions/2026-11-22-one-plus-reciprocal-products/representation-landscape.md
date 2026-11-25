@@ -268,3 +268,21 @@ conditions on that pair: P1 j′ < j, P2 j′ ≤ j, P3 j′ = j − 1, P4 j′ 
   for large t these exponents take every value pattern infinitely often.
 - **B2 🤔** Distinct odd t give distinct digit lists (no accidental coincidences), same range.
 
+**Results** (`scripts/81_binary_rule_peak.py`, `data/81_output.txt`; 489 rationals, odd t ≤ 4001):
+
+| condition | r with 1 admissible t | r with ≥ 3 | admissible t for 3/2 |
+|---|---|---|---|
+| P1 j′ < j | 0 | 489 | 343 |
+| P2 j′ ≤ j | 0 | 489 | 684 |
+| P3 j′ = j − 1 | 2 | 485 | 2 |
+| P4 j′ > j | 0 | 489 | 636 |
+| P5 j′ = j | 5 | 484 | 342 |
+
+- **B1 ✅.** No peak condition comes close: every one leaves hundreds of t for almost all r (a positive share of all
+  odd t ≤ 4001). Example: 3/2 = [2] = [3, 8] = [7, 4, 20] = [13, 7, 8, 18, 38] = ….
+- **B2 ✅.** 0 coincidences: distinct t give distinct lists, so the non-uniqueness is exactly the multiplier.
+- **Why (post hoc).** The digit recurrences a_{i+1} = odd(a_i + 1) and a_{i+1} = (a_i + 1)·2^e are the same for every t,
+  so a condition on exponents cannot see t. Picking one t means picking the least t with a power of 2 in [nt, mt],
+  a condition on the fractional part of log₂ n t, which no fixed window of digits sees. Binary rule: considered and
+  rejected as a canonical form (it remains a cheap polynomial representation, §6a).
+
