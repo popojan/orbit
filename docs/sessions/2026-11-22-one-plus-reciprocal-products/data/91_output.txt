@@ -1,0 +1,38 @@
+563/283:
+   563/283 -> 562/283  a=562  H ratio=0.998  num-1  excess 280->279
+   562/283 -> 560/283  a=280  H ratio=0.996  num-2  excess 279->277
+   560/283 -> 420/283  a=3  H ratio=0.750  num-140  excess 277->137
+   420/283 -> 315/283  a=3  H ratio=0.750  num-105  excess 137->32
+   315/283 -> 294/283  a=14  H ratio=0.933  num-21  excess 32->11
+   294/283 -> 287/283  a=41  H ratio=0.976  num-7  excess 11->4
+   287/283 -> 286/283  a=286  H ratio=0.997  num-1  excess 4->3
+   286/283 -> 284/283  a=142  H ratio=0.993  num-2  excess 3->1
+   284/283 -> 1/1  a=283  H ratio=0.004  mixed  excess 1->0
+59/31:
+   59/31 -> 58/31  a=58  H ratio=0.983  num-1  excess 28->27
+   58/31 -> 56/31  a=28  H ratio=0.966  num-2  excess 27->25
+   56/31 -> 42/31  a=3  H ratio=0.750  num-14  excess 25->11
+   42/31 -> 35/31  a=5  H ratio=0.833  num-7  excess 11->4
+   35/31 -> 34/31  a=34  H ratio=0.971  num-1  excess 4->3
+   34/31 -> 32/31  a=16  H ratio=0.941  num-2  excess 3->1
+   32/31 -> 1/1  a=31  H ratio=0.031  mixed  excess 1->0
+593/297:
+   593/297 -> 592/297  a=592  H ratio=0.998  num-1  excess 296->295
+   592/297 -> 64/33  a=36  H ratio=0.108  mixed  excess 295->31
+   64/33 -> 16/11  a=3  H ratio=0.250  mixed  excess 31->5
+   16/11 -> 12/11  a=3  H ratio=0.750  num-4  excess 5->1
+   12/11 -> 1/1  a=11  H ratio=0.083  mixed  excess 1->0
+1999/1001:
+   1999/1001 -> 615/308  a=7995  H ratio=0.308  mixed  excess 998->307
+   615/308 -> 41/22  a=14  H ratio=0.067  mixed  excess 307->19
+   41/22 -> 20/11  a=40  H ratio=0.488  mixed  excess 19->9
+   20/11 -> 15/11  a=3  H ratio=0.750  num-5  excess 9->4
+   15/11 -> 12/11  a=4  H ratio=0.800  num-3  excess 4->1
+   12/11 -> 1/1  a=11  H ratio=0.083  mixed  excess 1->0
+12345/9877:
+   12345/9877 -> 726/581  a=4114  H ratio=0.059  mixed  excess 2468->145
+   726/581 -> 99/83  a=21  H ratio=0.136  mixed  excess 145->16
+   99/83 -> 88/83  a=8  H ratio=0.889  num-11  excess 16->5
+   88/83 -> 84/83  a=21  H ratio=0.955  num-4  excess 5->1
+   84/83 -> 1/1  a=83  H ratio=0.012  mixed  excess 1->0
+step kinds (first step, n<=200): {'mixed': 7120, 'num': 5111}  creep (ratio>0.9): {'num': 2734, 'mixed': 1}

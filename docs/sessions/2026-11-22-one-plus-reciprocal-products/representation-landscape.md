@@ -462,3 +462,24 @@ Open: (i) prove depth(T_h) = O(b) (amortised; single steps can creep); (ii) is f
 length, i.e. does every cheap descent map have a heavy tail? The jump lemma suggests the run lengths force the
 divisors of mn, but that is not a proof.
 
+### 6j. Anatomy of the creep, and a worst-case test (Jan: "ano, pojď na to")
+
+**Anatomy** (`scripts/91_creep_anatomy.py`, `data/91_output.txt`). The moves of T_h are combinations of two pure
+moves: numerator m → m − d with d | m (ratio m/(m − d) superparticular iff d | m), and denominator n → n + d′ with
+d′ | n; both followed by reduction. When n is prime the denominator stays fixed and T_h is the integer descent
+m → m − d with the largest d | m, d ≤ e = m − n (excess), down to (n+1)/n → 1. Example 563/283: excess 280, 279, 277,
+137, 32, 11, 4, 3, 1, 0. For all reduced m/n, n ≤ 200, the first step is a pure numerator move in 5111 of 12231 cases,
+and 2734 of the 2735 creeping first steps (height ratio > 0.9) are numerator moves.
+
+So a creep is an m without a divisor just below e. How often that happens is the problem of integers with a divisor in
+an interval: recalled from memory, not checked (Ford, Annals 2008), the density of integers with a divisor in (y, 2y]
+decays like (log y)^{−δ} (log log y)^{−3/2}, δ = 1 − (1 + log log 2)/log 2 ≈ 0.086. If so, creeps lengthen slowly as
+numbers grow and depth O(b) may fail by a slowly growing factor. A potential of the integer type (2 log N + [N odd])
+cannot capture that, so the worst case is tested before looking for Φ.
+
+**Pre-registered (before `scripts/92_worst_case_prime_denominator.py`):**
+- **W1 🤔** For prime n near 2^k (k = 12, 16, 20; three primes each), the maximum over m ∈ (n, 2n) (all m for k ≤ 16,
+  50 000 random m for k = 20) of depth / bits(m) stays bounded: at most 1.5 and not increasing steadily with k.
+  *Falsify:* the maximum grows with k (e.g. 1.2 → 1.4 → 1.6).
+- **W2 🤔** The deepest orbits are numerator creeps (fixed prime denominator), as in the anatomy above.
+
