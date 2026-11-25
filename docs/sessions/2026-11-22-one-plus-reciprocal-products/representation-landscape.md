@@ -544,3 +544,39 @@ removes the multiplier t. Novelty not checked: we have not searched the literatu
 superparticular representations of rationals in general. Locality is state-local (window 2 on partial
 products: x_i = T₂(x_{i+1})), not a window on digits.
 
+## 7. Literature check (2026-11-25, Jan: "zkus to dohledat … ať víme, jestli neobjevujeme kolo")
+
+About a dozen web searches plus the pages and abstracts listed; saved copies in `papers/` (`melham-2009-engel-product-expansions.txt`,
+`wikipedia-superparticular-ratio.txt`). Not read in full: the Knopfmacher papers, Wilson's archive notes, the
+Bloom–Elsholtz survey, Campbell's paper. "Not found" below means not found in this short search, not "new".
+
+**Found, i.e. known:**
+- *Existence of decompositions.* Every ratio > 1 is a product of superparticular (epimoric) ratios via the telescope,
+  and each one splits as (2n+2)/(2n+1) · (2n+1)/(2n); both go back to Greek music theory and are stated on the
+  Xenharmonic wiki (seen through a search snippet; the page blocks text browsers).
+- *Farey neighbours (§6f F).* bc − ad = 1 ⟹ (c/d)/(a/b) = bc/(ad) superparticular is known in tuning theory: Erv
+  Wilson's 1996 notes ("Epimore Tree", "Mediant & Epimore") and Narushima, *Microtonality and the Tuning Systems of Erv
+  Wilson* (2017), Fig. 6.1, "Farey series of order 5 with superparticular intervals between each ratio"; Wilson's Scale
+  Tree is his rediscovery of the Stern–Brocot tree. The left-ancestor chain as a canonical product and its length
+  formula were not found.
+- *⊕-Engel (§3)* is the **Engel product expansion** of A. and J. Knopfmacher, Monatsh. Math. 104 (1987) 29–44:
+  A = ∏ (1 − 1/(a₁⋯a_n)) for 0 < A < 1 (with a product of 1 + 1/(a₁⋯a_n) for A > 1), a₁ ≥ 2, a_{n+1} ≥ a_n − 1,
+  unique with nondecreasing digits; infinite expansions, and rationals need not terminate (A. Knopfmacher,
+  "Rational numbers with predictable Engel product expansions", Applications of Fibonacci Numbers 5, 1993; R. S. Melham,
+  JIS 12 (2009) 09.6.4). Our lemma (v_q(n) ≥ K for finite ones) was not seen in what we read.
+- *Cantor products* (Cantor 1869) and the Knopfmacher constructions of ℝ were already in README §1; A. Knopfmacher also
+  has a "radix product" (Fibonacci Quart. 28 (1990) 290–297).
+- *Integers.* A277608 (least number of factors, Myers 2016, from UKMT MOG 2016 problem 5), A117497 (divisor addition
+  chains b → b + d, d | b; J. M. Campbell, Integers 24 (2024) A94), A014701. The bound ⌊log₂ N⌋ + popcount(N) − 1 is the
+  binary-method bound of addition chains; on integers T₂ climbs by doubling to 2^{⌊log₂ N⌋} and then adds the lower bits
+  from the top, a chain of that same length (whether this exact chain is named somewhere: not checked).
+- *Additive analogue of the goal.* For Egyptian fractions "short and small" is a known theme: Yokota (J. Number Theory 24,
+  1986) calls an algorithm *ideal* if it gives short expansions without large denominators; Tenenbaum–Yokota (J. Number
+  Theory 35, 1990) give ≤ (1 + o(1)) log N / log log N terms with denominators ≤ 4N (log N)² log log N; Bleicher–Erdős
+  (1976) started it. These are algorithms, not hereditary canonical forms.
+
+**Not found:** rationals (non-integers) as products of few superparticular ratios with an O(log) bound or least counts;
+the 2-adic descent T₂ and its bound 2⌊log₂(m − n)⌋ + 1; canonical forms as descent maps; the height-greedy descent;
+the threshold lemma of §6b; the atomless no-go of §1 as stated (it is ordinary factorisation-theory reasoning; the
+statement itself was not searched).
+
