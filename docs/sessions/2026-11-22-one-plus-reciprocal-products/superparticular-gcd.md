@@ -30,7 +30,7 @@ is an automorphism of ℚ>0 (T(2), T(3), T(5), T(7), T(13) = 2, 6, 20, 84, 312).
 - **✅ For primes, ≼ is the Pratt certificate.** q ≼ p ⟺ q occurs in the Pratt tree of p (primes < 200). In general
   d ≼ n ⟺ the certificate of d is a sub-multiset of that of n; ordinary d | n implies d ≼ n, but not conversely
   (2 ≼ 3, gcd_≼(3, 4) = 2, gcd_≼(7, 13) = 6).
-- **Jan's `Intersection` is a set operation.** `Intersection[{1,1,2,6}, {1,1,1,2,12}]` = {1, 2}, so gcd(7, 13) = 3, not 6.
+- **Jan's `Intersection` is a set operation** (Jan, 2026-11-25: the multiset intersection was intended). `Intersection[{1,1,2,6}, {1,1,1,2,12}]` = {1, 2}, so gcd(7, 13) = 3, not 6.
   The set version is gcd_set = T⁻¹(gcd(rad T m, rad T n)) = ∏ q/(q−1) over the primes common to both trees.
   **✅ Its only integer values are 1, 2, 3:** for a set Q of primes, ∏_{q∈Q} q/(q−1) ∈ ℤ needs ∏(q−1) | ∏ q (squarefree);
   two odd primes give 4 | ∏(q−1); one odd prime q needs q − 1 | 2q, so q = 3; hence Q ∈ {∅, {2}, {2, 3}}.
@@ -69,6 +69,10 @@ is an automorphism of ℚ>0 (T(2), T(3), T(5), T(7), T(13) = 2, 6, 20, 84, 312).
 
 - **H1 ✅ (numerically), and proved.** No failure for 41 ≤ n ≤ 2000 (the down-sets are small: |D(n)| = 15, 28, 32 for
   n = 100, 1000, 2000).
+
+rad(n) = product of the distinct primes dividing n (radical, squarefree kernel; rad(12) = 6, rad(8) = 2, rad(1) = 1;
+Wolfram: `Times @@ FactorInteger[n][[All, 1]]`). Example: D(12) = {1, 2, 3, 4, 6, 8, 12} (8 ≼ 12 although 8 ∤ 12, since
+12/8 = 3/2 is a seed), Σ d/rad(d) = 1 + 1 + 1 + 2 + 1 + 4 + 2 = 12.
 
 **Theorem ✅.** For every n ≥ 1, Σ_{d ≼ n} d/rad(d) = n. Hence the Möbius inversion of n ↦ n on (ℕ, ≼) is
 g(n) = n/rad(n), and for every down-set S of ≼ (e.g. S = {1, …, N}), det[gcd_≼(i, j)]_{i,j∈S} = ∏_{n∈S} n/rad(n);
