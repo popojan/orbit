@@ -1,0 +1,5 @@
+{1, 2, 3, 4, 6, 8, 12}  {1, 2, 3, 4, 6, 8, 12}
+generator == filter, n <= 2000: True
+identity, n <= 10^4: True
+n = 10^12 + 39: {0.135461, {15273, True}}
+Gauss: 12, ours: 12

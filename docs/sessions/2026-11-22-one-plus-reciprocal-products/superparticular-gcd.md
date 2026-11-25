@@ -224,3 +224,22 @@ n ≥ 5 (proved) and unit groups fail for all n ≤ 100 except powers of 2; fore
 for every 6 ≤ n ≤ 64 (computed). So Σ_{d≼n} d/rad(d) = n is not an orbit count in either model; its proof is recursive
 (the decomposition D(n) = ⊔ P^j D(n_j)), and the bijective version needs a choice (numbering of copies, or primitive
 roots). A third natural model is not ruled out.
+
+## 7. Wolfram code for d ≼ n (Jan: "jak zapsat d≼n filtr ve wolframu? pro klasickou identitu je to prostě smyčka přes Divisors[n]")
+
+`scripts/71_pratt_divisors.wl`, `data/71_output.txt`; standalone, no paclet.
+
+```wolfram
+prattAddress[1] = 1;
+prattAddress[n_] := prattAddress[n] = Times @@ ((#[[1]] prattAddress[#[[1]] - 1])^#[[2]] & /@ FactorInteger[n]);
+prattDividesQ[d_, n_] := Divisible[prattAddress[n], prattAddress[d]];        (* d ≼ n *)
+prattDivisors[1] = {1};                                                     (* analogue of Divisors *)
+prattDivisors[n_] := prattDivisors[n] = With[{P = FactorInteger[n][[-1, 1]], k = FactorInteger[n][[-1, 2]]},
+   Sort[Join @@ Table[P^j prattDivisors[(P - 1)^(k - j) n/P^k], {j, 0, k}]]];
+rad[d_] := Times @@ First /@ FactorInteger[d];
+Total[#/rad[#] & /@ prattDivisors[n]] == n                                  (* cf. Total[EulerPhi /@ Divisors[n]] == n *)
+```
+
+The generator is the decomposition D(P^k m) = ⊔_j P^j D((P−1)^{k−j} m) of the proof in §4. Checks: generator = filter
+`Select[Range[n], prattDividesQ[#, n] &]` for n ≤ 2000, identity for n ≤ 10⁴; n = 10¹² + 39 has 15273 elements ≼ n,
+computed in 0.14 s.
