@@ -1,0 +1,5 @@
+{1, 1, 1} {1, 2} {1, 1, 1}
+phiFromR == EulerPhi, n <= 3000: True
+both complements agree: True
+msIntersection(R 7, R 13) = {1, 1, 2} -> 6
+iterated: {1001, 720, 192, 64, 32, 16, 8, 4, 2, 1} vs {1001, 720, 192, 64, 32, 16, 8, 4, 2, 1}

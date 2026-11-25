@@ -243,3 +243,12 @@ Total[#/rad[#] & /@ prattDivisors[n]] == n                                  (* c
 The generator is the decomposition D(P^k m) = ⊔_j P^j D((P−1)^{k−j} m) of the proof in §4. Checks: generator = filter
 `Select[Range[n], prattDividesQ[#, n] &]` for n ≤ 2000, identity for n ≤ 10⁴; n = 10¹² + 39 has 15273 elements ≼ n,
 computed in 0.14 s.
+
+Multisets (Jan: "chybí mi multisetcomplement, abych odebral každé p−1 kde p|n ale ne všechny"); `scripts/72_multiset_phi.wl`:
+
+```wolfram
+msComplement[a_List, b_List] := Fold[DeleteCases[#1, #2, {1}, 1] &, a, b];      (* removes one copy per element of b *)
+msIntersection[a_List, b_List] := Sort[Join @@ KeyValueMap[ConstantArray, Merge[{Counts[a], Counts[b]}, If[Length[#] == 2, Min[#], 0] &]]];
+primeDivisors[n_] := If[n == 1, {}, First /@ FactorInteger[n]];
+phiFromR[n_] := SuperparticularProduct[msComplement[R[n], primeDivisors[n] - 1]];   (* = EulerPhi[n], checked n <= 3000 *)
+```
