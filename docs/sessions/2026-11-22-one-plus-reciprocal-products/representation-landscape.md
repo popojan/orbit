@@ -36,7 +36,7 @@ Trilemma: **positive**, **homomorphic** (compatible with ·) and **finite** — 
 |---|---|---|---|---|---|
 | Primes {p}, exponents in ℤ | **signs** | yes | yes | no | minimal |
 | Pratt basis {p/(p−1)} (this session) | **signs** | yes | yes | no (recursively p − 1) | factors ≤ 2 |
-| Finite Cantor, a_{k+1} ≥ a_k² (README §22) | **order condition** | yes | no | **yes** | ~log log many factors, doubly exponential sizes |
+| Finite Cantor, a_{k+1} ≥ a_k² (README §22) | **order condition** | yes | no | **yes** | digits at least square at each step; growth in bits of r: §6c |
 | Telescoping m/n = ∏_{i=n}^{m−1} (i+1)/i | order condition | yes (reduced m/n) | no | yes | length m − n |
 | Least length / least sum (this session) | **optimisation** | up to ties | no (§30) | no (ILP) | smallest |
 | Stern–Brocot word in L, R | **non-commutativity** | yes, free monoid | no | yes | Σ CF partial quotients |
@@ -85,12 +85,9 @@ milder chain condition that still forces shared primes hits the same lemma.
 
 - **Signs:** no new structure is possible, only a choice of which functions to linearise (§5).
 - **Non-commutativity:** Stern–Brocot is the answer and is classical.
-- **Order vs optimisation:** one well-posed question remains, speculative. Is there an admissibility rule (a condition
-  on the sorted list a₁ ≤ a₂ ≤ …) giving every rational > 1 exactly one finite list with *both* length and largest
-  factor polynomial in the bit size of r? Telescoping has polynomial factors but exponential length, Cantor has tiny
-  length but doubly exponential factors, least sum is small but needs an optimiser. Before pursuit: (i) check whether
-  a counting argument already rules it out, (ii) check the Egyptian-fraction literature for the analogous question
-  (denominators polynomial and length polynomial for a canonical algorithm).
+- **Order vs optimisation:** the question first written here ("is there an admissibility rule giving every rational
+  exactly one list with length and factors polynomial in the bit size?") was ill-posed: as stated the answer is a
+  trivial yes (§6a). The meaningful version, with local rules, is §6.
 
 ## 5. The real cost of the Pratt basis {p/(p−1)}
 
@@ -135,3 +132,58 @@ What it costs:
   the ratio to the prime basis grows with D, roughly like semiprime factoring against a primality test. At a
   cryptographic size (two 100-digit q, r) the prime-basis coordinate of p is still milliseconds and the Pratt
   coordinate is out of reach.
+
+## 6. Local rules with polynomial length and factors (Jan, 2026-11-25: "jak moc lokální musí pravidlo být?")
+
+### 6a. Why the question needs locality (✅ PROVEN, 🔬 checked)
+
+- **Small lists exist.** For r = m/n > 1 choose t ≤ m such that [nt, mt] contains a power 2^s. Go up from nt to 2^s by
+  c → c + 2^{v₂(c)} (factor 1 + 1/odd(c)), and down from mt to 2^s by clearing the lowest set bit (halving at a pure
+  power of 2); read backwards, the down steps are superparticular as well. This gives O(log m) factors, each ≤ m². It is
+  a binary trick, presumably folklore (cf. the integer bound ℓ(N) ≤ ⌊log₂ N⌋ + popcount(N) − 1 of README §1).
+  `scripts/77_binary_chain.py` (`data/77_output.txt`): 20 000 random m/n up to 3·10¹², product exact, length ≤
+  1.39 · bits(m), largest factor ≤ m². Examples: 5/3 = 4/3 · 5/4; 13/10 = 31/30 · 9/8 · 19/18 · 39/38 (chain
+  30 → 32 → 36 → 38 → 39).
+- **Uniqueness by fiat.** Any deterministic algorithm defines a "rule" (admissible = what the algorithm outputs), so
+  with any rule allowed the question is trivially positive.
+
+What makes continued fractions, Engel and Cantor canonical is that the rule is **local**: a condition on a window of
+w consecutive digits (plus conditions at the two ends), checkable without knowing r. Any fixed w is acceptable: a
+w-window rule is a 2-window rule on (w−1)-tuples (higher-block presentation), so pairs are not essential. A window
+growing with the list is excluded, since that readmits the algorithm-as-rule. Continued fractions show that the
+non-commutative world has such a rule with O(b) digits each ≤ H, so the question is whether a **commutative analogue
+of continued fractions** exists.
+
+Counting does not decide it: with digits that square at each step and largest digit of B bits there are about 2^{2B}
+lists, far more than the ~H² rationals of height H once B ~ log H.
+
+### 6b. Threshold rules are Cantor's rule (✅ PROVEN)
+
+Threshold class: a_{k+1} ≥ f(a_{k−w+2}, …, a_k) for some function f and fixed window w (no end conditions, or the same
+end condition for both lists below).
+
+**Lemma.** If the rule gives every rational at most one admissible finite list, then f(…, b) ≥ b² for every b ≥ 2 that
+is admissible in some context.
+*Proof.* 1 + 1/a = (1 + 1/(a+1)) · (1 + 1/(a(a+2))). Let a be admissible as the last digit after some context; a + 1
+is then admissible there too (threshold). If f(…, a+1) ≤ a² + 2a, the lists […, a] and […, a+1, a² + 2a] are both
+admissible and have the same product. So f(…, a+1) > a² + 2a = (a+1)² − 1. ∎
+
+**Consequence.** The admissible lists of such a rule are Cantor-admissible (a_{k+1} ≥ a_k²). Finite Cantor expansions
+are unique (README §22), so the representation, whenever it exists, is the greedy Cantor expansion. A threshold rule
+with any window has nothing beyond Cantor; whether Cantor is polynomial decides the whole class.
+
+### 6c. Size of the greedy Cantor expansion (pre-registered before `scripts/78_cantor_growth.py`)
+
+Greedy step on r = 1 + u/v: a = ⌈v/u⌉, new excess u′ = ua − v = (−v) mod u, new denominator v(a+1). The excess
+strictly decreases, so K ≤ u, and the digits at least square, so bits(a_K) ≥ 2^{K−1} bits(a₁). The largest digit is
+polynomial in b = bits of r only if K = O(log b).
+
+- **G1 🤔** For random r = m/n ∈ (1, 2) with b-bit m, n (b = 4, 8, 12, 16, 20; 300 samples each), the number K of
+  greedy factors grows linearly in b (median K/b roughly constant, in [0.2, 1.5]), because u′ = (−v) mod u behaves
+  like a uniform residue and u shrinks geometrically. *Falsify:* median K at b = 20 at most 1.5 × the median at b = 8
+  (flat or logarithmic growth).
+- Consequence if G1 holds: the largest digit has 2^{Θ(b)} = H^{Θ(1)} bits, exponential in the bit size, and threshold
+  rules are dead. The digit bits are recorded, not predicted separately (they follow from squaring). A run is censored
+  once a digit exceeds 2²⁴ bits.
+- **G2 (follow-up, only if G1 holds) 🤔** An explicit family with K ≥ c·b, to turn G1 into a proof.
+
