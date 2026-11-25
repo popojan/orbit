@@ -495,3 +495,28 @@ cannot capture that, so the worst case is tested before looking for Φ.
   divisor-in-interval density does, it does not show up in this range.
 - **W2 ✅.** In every worst orbit all steps but the last keep the prime denominator fixed.
 
+**Exhaustive (post hoc,** `scripts/93_exhaustive_depth.py`, `data/93_output.txt`**):** all 304 207 reduced m/n ∈ (1, 2)
+with n ≤ 1000: depth(T_h) ≤ bits(m) + 2, equality in 4 cases (first 719/401, depth 12). 🔬 conjecture:
+depth(T_h) ≤ b + O(1).
+
+### 6k. A descent with a proved polynomial bound: 2-adic numerator descent T₂ (proof first)
+
+**Definition.** For r = m/n > 1 reduced, e = m − n, J = ⌊log₂ e⌋, v = v₂(m): T₂(r) = (m − d)/n reduced, with
+d = 2^{min(v, J)}.
+
+**✅ Theorem.** T₂ is a descent map: r/T₂(r) = m/(m − d) = 1 + 1/((m − d)/d) is superparticular (d | m) and
+T₂(r) ≥ 1 (d ≤ e). Digits a = (m − d)/d < m. No factoring: only v₂ and one gcd per step. The depth is at most
+(L + 1)(L + 2)/2 with L = ⌊log₂ e⌋ ≤ b, so length O(b²) and digits < H: **a hereditary canonical form, polynomial in
+both, provably.**
+*Proof of the depth bound.* Let g = gcd(m − d, n), e′ = (e − d)/g the new excess. (i) If v ≥ J then d = 2^J and
+e − d < 2^J, so J drops. (ii) If v < J and g > 1 then e′ ≤ (e − 1)/2, so J drops. (iii) If v < J and g = 1 then
+e′ = e − d (J does not grow) and the new numerator m − 2^v has v₂ ≥ v + 1. So between two drops of J there are at most
+J steps of type (iii), and the level J = 0 (e = 1) ends in one step ((n+1)/n → 1). Summing J + 1 over the levels
+L, L − 1, …, 0 gives the bound. ∎
+
+**Pre-registered (before `scripts/94_two_adic_descent.py`):**
+- **D1 (implementation check)** Orbits of T₂ end in 1, products reproduce r, depth ≤ (L+1)(L+2)/2, for all reduced
+  m/n ∈ (1, 2) with n ≤ 300 and 200 random r per b ∈ {8, 16, 24, 32, 40}.
+- **D2 🤔** Typical depth is far below the bound and far above T_h: mean depth between b and b²/4 at b = 40, and the
+  worst sample within a factor 3 of the bound only for small b.
+
