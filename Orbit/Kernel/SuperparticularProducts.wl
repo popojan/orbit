@@ -65,11 +65,15 @@ predecessors that lower Psi = 2 J + 1 - Min[v2(m), J], J = Floor[Log2[m - n]], a
 always one), which proves Length <= 2 Floor[Log2[m - n]] + 1; digits <= Max[m, n]^3. \"Constrained\" -> False: plain
 least-height descent, no proved length bound (observed <= bits + 2 for denominators <= 1000); usually a few
 percent longer. Section 9 of representation-landscape.md.
+Method -> \"ParityDescent\": r >= 1, height descent over a few candidates that need no factoring (only GCD,
+PowerMod): the parity pair (m - 1)/n and m/(n + 1), the \"TwoAdic\" step, the Stern-Brocot left parent, the lowest-bit
+moves of numerator and denominator, and the Cantor greedy step; least height wins (ties: least a). Canonical;
+Length <= 2 Log2[Max[m, n]] (proved by parity, section 11-12 of representation-landscape.md); digits <= Max[m, n]^3.
 Ties are broken by length, then lexicographically (Wolfram's Sort order); \"All\" -> True returns every
 optimal list in that order.";
 
 SuperparticularRepresentation::lt1 = "Method `1` needs r >= 1 (all factors > 1); use Method -> \"Signed\" for r < 1.";
-SuperparticularRepresentation::meth = "Unknown Method `1`; use \"Signed\", \"MinimalSum\", \"Shortest\", \"TwoAdic\" or \"HeightDescent\".";
+SuperparticularRepresentation::meth = "Unknown Method `1`; use \"Signed\", \"MinimalSum\", \"Shortest\", \"TwoAdic\", \"HeightDescent\" or \"ParityDescent\".";
 SuperparticularRepresentation::solver = "Unknown Solver `1`; use Automatic, \"Search\", \"ILP\", \"Chain\" or \"Hybrid\".";
 SuperparticularRepresentation::ilp = "The integer linear program found no representation of `1` with candidates below \"CandidateBound\".";
 
@@ -333,20 +337,35 @@ heightStep[r_, constrained_] := Module[{m = Numerator[r], n = Denominator[r], am
 heightDescentList[r_, constrained_] := Module[{x = r, st},
   Sort@First[Reap[While[x != 1, st = heightStep[x, constrained]; Sow[st[[1]]]; x = st[[2]]]][[2]], {}]]
 
+(* least height over candidates that need no factoring; the parity pair alone proves Length <= 2 Log2[H] *)
+parityStep[r_] := Module[{m = Numerator[r], n = Denominator[r], e, amin, lbm, lbn, d, cand},
+  e = m - n; amin = Ceiling[n/e]; lbm = 2^IntegerExponent[m, 2]; lbn = 2^IntegerExponent[n, 2];
+  d = 2^Min[IntegerExponent[m, 2], BitLength[e] - 1];
+  cand = {m - 1, n, amin, (m - d)/d};
+  If[lbm <= e, AppendTo[cand, (m - lbm)/lbm]];
+  If[m >= n + lbn, AppendTo[cand, n/lbn]];
+  If[n > 1, AppendTo[cand, m PowerMod[m, -1, n] - 1]];
+  cand = Select[DeleteDuplicates[cand], # >= amin &];
+  First@SortBy[{#, r #/(# + 1)} & /@ cand, {Max[Numerator[#[[2]]], Denominator[#[[2]]]] &, First}]]
+
+parityDescentList[r_] := Module[{x = r, st},
+  Sort@First[Reap[While[x != 1, st = parityStep[x]; Sow[st[[1]]]; x = st[[2]]]][[2]], {}]]
+
 Options[SuperparticularRepresentation] = {Method -> "Signed", "All" -> False, "Solver" -> Automatic, "CandidateBound" -> 2^17, "Expansion" -> 12, "Constrained" -> True};
 
 SuperparticularRepresentation[r_?posRationalQ, OptionsPattern[]] := Module[{m = OptionValue[Method],
     sv = OptionValue["Solver"], kmax = Floor@Log2[Max[2, OptionValue["CandidateBound"]]] - 1, lists},
   Which[
     m === "Signed", lists = {seedList@SuperparticularCoordinates[r]},
-    ! MemberQ[{"MinimalSum", "Shortest", "TwoAdic", "HeightDescent"}, m], Message[SuperparticularRepresentation::meth, m]; Return[$Failed],
+    ! MemberQ[{"MinimalSum", "Shortest", "TwoAdic", "HeightDescent", "ParityDescent"}, m], Message[SuperparticularRepresentation::meth, m]; Return[$Failed],
     ! MemberQ[{Automatic, "Search", "ILP", "Chain", "Hybrid"}, sv], Message[SuperparticularRepresentation::solver, sv]; Return[$Failed],
     r < 1, Message[SuperparticularRepresentation::lt1, m]; Return[$Failed],
     r == 1, lists = {{}},
     m === "MinimalSum", lists = minSumLists[r, sv, TrueQ@OptionValue["All"], kmax, OptionValue["Expansion"]],
     m === "Shortest", lists = shortestLists[r],
     m === "TwoAdic", lists = {twoAdicList[r]},
-    m === "HeightDescent", lists = {heightDescentList[r, TrueQ@OptionValue["Constrained"]]}];
+    m === "HeightDescent", lists = {heightDescentList[r, TrueQ@OptionValue["Constrained"]]},
+    m === "ParityDescent", lists = {parityDescentList[r]}];
   If[lists === $Failed, Message[SuperparticularRepresentation::ilp, r]; Return[$Failed]];
   If[TrueQ@OptionValue["All"], lists, First[lists]]]
 

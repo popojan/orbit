@@ -332,6 +332,39 @@ VerificationTest[
 VerificationTest[SuperparticularRepresentation[1/2, Method -> "HeightDescent"], $Failed,
   {SuperparticularRepresentation::lt1}, TestID -> "HeightDescent-rejects-below-one"]
 
+(* ============================================ *)
+(* "ParityDescent" (expected values from the session's Python script 99) *)
+(* ============================================ *)
+
+VerificationTest[SuperparticularRepresentation[7, Method -> "ParityDescent"], {1, 1, 2, 6},
+  TestID -> "ParityDescent-7"]
+
+VerificationTest[SuperparticularRepresentation[563/283, Method -> "ParityDescent"],
+  {2, 4, 30, 47, 186, 52921}, TestID -> "ParityDescent-563/283"]
+
+VerificationTest[SuperparticularRepresentation[719/401, Method -> "ParityDescent"],
+  {2, 9, 19, 50, 666, 2108, 267467}, TestID -> "ParityDescent-719/401"]
+
+VerificationTest[SuperparticularRepresentation[1, Method -> "ParityDescent"], {}, TestID -> "ParityDescent-one"]
+
+VerificationTest[
+  AllTrue[twoAdicRationals, SuperparticularProduct[SuperparticularRepresentation[#, Method -> "ParityDescent"]] == # &],
+  True, TestID -> "ParityDescent-roundtrip"]
+
+(* depth <= 2 log2 H (2^Length <= H^2), digits <= H^3 *)
+VerificationTest[
+  AllTrue[twoAdicRationals, With[{l = SuperparticularRepresentation[#, Method -> "ParityDescent"],
+      h = Max[Numerator[#], Denominator[#]]}, 2^Length[l] <= h^2 && Max[l] <= h^3] &],
+  True, TestID -> "ParityDescent-bounds"]
+
+VerificationTest[
+  With[{r = (2^200 + 1)/(2^199 + 3)}, With[{l = SuperparticularRepresentation[r, Method -> "ParityDescent"]},
+    {SuperparticularProduct[l] == r, Length[l]}]],
+  {True, 94}, TestID -> "ParityDescent-200-bit"]
+
+VerificationTest[SuperparticularRepresentation[1/2, Method -> "ParityDescent"], $Failed,
+  {SuperparticularRepresentation::lt1}, TestID -> "ParityDescent-rejects-below-one"]
+
 VerificationTest[SuperparticularRepresentation[22/7, Method -> "Shortest"], {1, 2, 21},
   TestID -> "Shortest-22/7"]
 
