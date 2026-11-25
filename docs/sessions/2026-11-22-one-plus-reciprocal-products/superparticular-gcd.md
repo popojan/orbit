@@ -267,4 +267,14 @@ not easier, the cost is factoring.
   because it re-factors products of the p − 1. Descent that carries the factorisation (φ(n) assembled from the
   factorisations of the p − 1) costs the same as the Pratt recursion.
 
-**Results:** *(empty until the run)*
+**Results** (`data/73_output.txt`; post hoc `scripts/74_phi_descent_adversarial.wl`, `data/74_output.txt`):
+- **D1 ✅** both descents give R(n) for n ≤ 5000.
+- **D2 partly ❌.** Naive descent is 2.1–2.7× slower than the paclet on all four test sets (all n ≤ 10⁴, random
+  25-digit n, primes near 10³⁰, products of two 18-digit primes); carrying the factorisation brings it to 1.0–1.5×. No
+  case of ≥ 10× in the pre-registered sets. Post hoc, on purpose: n = q r with q, r tops of Cunningham chains of length L
+  (13-digit start), where the Pratt recursion factors one semiprime and then only tests primality, while naive descent
+  meets a semiprime at every level: ratio 1.7, 3.8, 5.1, 8.1 for L = 1 … 4 (all in milliseconds). The overhead grows with
+  the number of levels that carry large primes, as expected; never a gain.
+- **Fractions.** φ-descent says nothing new for rationals: prime-only rationals already have their least-sum list in
+  closed form (the coordinates), and for the others the least sum is an optimisation over negative coordinates (price
+  of division), which no homomorphism such as φ sees (4/3: coordinates 2¹(3/2)⁻¹, least sum {3}).

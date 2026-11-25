@@ -1,0 +1,4 @@
+chain length 1: n has 26 digits, paclet 0.005967 s, naive descent 0.010106 s, ratio 1.6936483995307527, same list: True
+chain length 2: n has 27 digits, paclet 0.004665 s, naive descent 0.017763 s, ratio 3.8077170418006436, same list: True
+chain length 3: n has 27 digits, paclet 0.005358 s, naive descent 0.027513 s, ratio 5.134938409854423, same list: True
+chain length 4: n has 28 digits, paclet 0.006225 s, naive descent 0.050588 s, ratio 8.126586345381527, same list: True

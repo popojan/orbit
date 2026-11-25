@@ -1,0 +1,5 @@
+D1 descNaive == R, descCarry == R, n <= 5000: True True
+D2 all n <= 10^4: paclet 1.511213 s, naive descent 3.165073 s, carrying descent 1.935171 s
+D2 random 25-digit: paclet 0.041096 s, naive descent 0.089432 s, carrying descent 0.060979 s, worst naive/paclet ratio 2.22404
+D2 primes ~10^30: paclet 0.040669 s, naive descent 0.08784 s, carrying descent 0.051426 s, worst naive/paclet ratio 2.67434
+D2 products of two 18-digit primes: paclet 0.603598 s, naive descent 1.35202 s, carrying descent 0.62669 s, worst naive/paclet ratio 2.43553
