@@ -93,7 +93,7 @@ milder chain condition that still forces shared primes hits the same lemma.
 
 What it gains over primes:
 - **Euler φ is linear** (superparticular-gcd.md §5a): e(φ(n)) = e(n) − Σ_{p|n} δ_p, and Shapiro's iterated-totient
-  height H(n) is read off as the number of 1's in R(n). Likewise (immediate, not claimed new) the basis {(p+1)/p}
+  height H(n) is read off as the number of 1's in R(n). Likewise (immediate; novelty not checked) the basis {(p+1)/p}
   linearises Dedekind's ψ(n) = n ∏_{p|n} (1 + 1/p): e(ψ(n)) = e(n) + Σ_{p|n} δ_p.
 - "Factoring primes": a prime p gets the non-trivial coordinates of its Pratt tree.
 
@@ -140,7 +140,7 @@ What it costs:
 - **Small lists exist.** For r = m/n > 1 choose t ≤ m such that [nt, mt] contains a power 2^s. Go up from nt to 2^s by
   c → c + 2^{v₂(c)} (factor 1 + 1/odd(c)), and down from mt to 2^s by clearing the lowest set bit (halving at a pure
   power of 2); read backwards, the down steps are superparticular as well. This gives O(log m) factors, each ≤ m². It is
-  a binary trick, presumably folklore (cf. the integer bound ℓ(N) ≤ ⌊log₂ N⌋ + popcount(N) − 1 of README §1).
+  a binary trick; we have not checked whether it is in the literature (the related integer bound is ℓ(N) ≤ ⌊log₂ N⌋ + popcount(N) − 1 in README §1).
   `scripts/77_binary_chain.py` (`data/77_output.txt`): 20 000 random m/n up to 3·10¹², product exact, length ≤
   1.39 · bits(m), largest factor ≤ m². Examples: 5/3 = 4/3 · 5/4; 13/10 = 31/30 · 9/8 · 19/18 · 39/38 (chain
   30 → 32 → 36 → 38 → 39).
@@ -540,7 +540,7 @@ factors, so once odd they stay odd and the odd case applies to the remaining lev
 **What this settles.** T₂ is a hereditary canonical form (a descent map, so one list per rational) with length
 ≤ 2 log₂(m − n) + 1, digits < m, and cost one v₂ and one gcd per step: polynomial in both, provably, without
 factoring. It is the binary rule of §6a done right: walking down from m towards n instead of through a power of two
-removes the multiplier t. That every rational has O(log) superparticular factors is presumably folklore; the
-canonical descent framing and the bound are what is recorded here. Locality is state-local (window 2 on partial
+removes the multiplier t. Novelty not checked: we have not searched the literature for this descent, for the bound, or for O(log)
+superparticular representations of rationals in general. Locality is state-local (window 2 on partial
 products: x_i = T₂(x_{i+1})), not a window on digits.
 
