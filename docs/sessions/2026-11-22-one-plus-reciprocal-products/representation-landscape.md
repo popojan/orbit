@@ -737,7 +737,8 @@ at least as low as the two parity candidates, so it holds for any descent that i
 Novelty not checked.
 
 **Pre-registered check (before `scripts/98_parity_lemmas.py`):**
-- **Q1 (implementation check of A and B)** For all reduced m/n ∈ (1, 2) with n ≤ 500 and 2000 random r per b ∈
-  {64, 128} (b-bit n, m ∈ (n, 4n), so r > 2 occurs too): even state ⟹ H(T_h(r)) ≤ H/2; odd state ⟹ T_h(r) has an even
+- **Q1 (implementation check of A and B)** For all reduced m/n ∈ (1, 2) with n ≤ 500, 2000 random r at b = 64
+  (Python) and 200 at b = 128 (paclet, because of factoring time; range reduced before the run), b-bit n,
+  m ∈ (n, 4n) so r > 2 occurs too, at every step of every orbit: even state ⟹ H(T_h(r)) ≤ H/2; odd state ⟹ T_h(r) has an even
   numerator or denominator; depth ≤ 2 log₂ H. Expect no violation.
 
