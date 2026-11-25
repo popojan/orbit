@@ -764,3 +764,20 @@ n → n + 2^{v₂(n)}, and the Cantor greedy a_min.
   sees fewer divisors).
 - **F3 🤔** At b = 12, mean T_par / ℓ is between T_h / ℓ (1.07) and T₂ / ℓ (2.19), reusing the §8 ℓ values.
 
+**Results** (`scripts/99_cheap_descent.py`, `data/99_output.txt`):
+
+| b | 8 | 16 | 24 | 32 | 40 |
+|---|---|---|---|---|---|
+| T_h mean / max | 3.52 / 7 | 5.00 / 8 | 6.69 / 10 | 7.67 / 12 | 8.40 / 12 |
+| T_par mean / max | 3.95 / 8 | 6.98 / 12 | 10.18 / 16 | 13.40 / 21 | 16.33 / 25 |
+| T_par / T_h | 1.12 | 1.40 | 1.52 | 1.75 | 1.94 |
+| T_par / b | 0.49 | 0.44 | 0.42 | 0.42 | 0.41 |
+
+- **F1 ✅** (bound, products, digits asserted on every orbit).
+- **F2 ❌.** The factor over T_h exceeds 1.5 from b = 24 on and keeps growing: T_par is linear (≈ 0.41 b), T_h sublinear.
+- **F3 ✅.** T_par / ℓ = 1.10, 1.11, 1.17, 1.29, 1.31 (all n ≤ 64, b = 6 … 12), between T_h / ℓ and T₂ / ℓ; T_par = ℓ in
+  78 → 31 % of cases.
+- **Reading.** Without factoring the proved bound survives and the length halves against T₂ (0.41 b against 0.86 b), but
+  the extra shortening of T_h comes from the divisors of m and n, in line with the semiprime reduction above. Whether
+  some other cheap candidate closes the gap is open; by the reduction it cannot reproduce T_h exactly.
+

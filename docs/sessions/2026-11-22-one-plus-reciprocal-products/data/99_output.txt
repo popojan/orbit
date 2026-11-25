@@ -1,0 +1,10 @@
+b= 8  T_h mean= 3.52 max=  7  T_par mean= 3.95 max=  8  ratio=1.12  T_par/b=0.49
+b=16  T_h mean= 5.00 max=  8  T_par mean= 6.98 max= 12  ratio=1.40  T_par/b=0.44
+b=24  T_h mean= 6.69 max= 10  T_par mean=10.18 max= 16  ratio=1.52  T_par/b=0.42
+b=32  T_h mean= 7.67 max= 12  T_par mean=13.40 max= 21  ratio=1.75  T_par/b=0.42
+b=40  T_h mean= 8.40 max= 12  T_par mean=16.33 max= 25  ratio=1.94  T_par/b=0.41
+all64  ell=2.77  T_par/ell=1.10  T_h/ell=1.03  T2/ell=1.37  T_par==ell: 78%
+b6     ell=2.94  T_par/ell=1.11  T_h/ell=1.05  T2/ell=1.38  T_par==ell: 74%
+b8     ell=3.23  T_par/ell=1.17  T_h/ell=1.06  T2/ell=1.77  T_par==ell: 55%
+b10    ell=3.75  T_par/ell=1.29  T_h/ell=1.06  T2/ell=2.00  T_par==ell: 31%
+b12    ell=4.04  T_par/ell=1.31  T_h/ell=1.07  T2/ell=2.19  T_par==ell: 31%
