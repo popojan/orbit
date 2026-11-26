@@ -851,8 +851,18 @@ X_j/X_i and Y_j/Y_i both prime.
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H40 | The long lines are made of Dickson rays | ≥ 50 % of the points on the top-20 lines are Dickson descendants | < 20 % | 🤔 |
+| H40 | The long lines are made of Dickson rays | ≥ 50 % of the points on the top-20 lines are Dickson descendants | < 20 % | ❌ |
 
 ### Results (probe 4)
 
-*(to be filled after the run)*
+Output `data/probe4-output.txt`. Only 7 % of the points on the 20 longest generic lines are Dickson
+descendants (two mirror lines with 8 of 20, one pair with 4 of 18, the other 16 lines none).
+
+- **H40 ❌**: the long lines are not, in general, prime rays.
+- The longest line (20 points) does contain one: it passes through (X, Y) = (1, 1) (a = 1/2) and carries
+  (7, 3), (13, 5), (19, 7), (31, 11), (37, 13), the prime pairs with p − 1 = 3(q − 1), i.e. the ray r = 1/3;
+  the rest of it are composite solutions of the same equation 3 f(X) − f(Y) = 2, e.g. (3, 10), (5, 21).
+
+**Reading.** The Bézout replacement exists and supplies the longest line, but most long lines carry
+other, non-prime structure. Lines through (1, 1) are the equations c(f(X) − 1) = f(Y) − 1; on primes,
+1/(f(p) − 1) = p − 1, so their prime solutions are exactly linear relations between p − 1 and q − 1.
