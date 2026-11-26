@@ -448,3 +448,26 @@ Cunningham chain 2, 5, 11, 23, 47 (each p' = 2p + 1); 7 and 13 are not in it. Co
 p' ≡ 1 (mod p) below 100 does not separate them (7 and 11 both have three). Candidate test: remove
 23, remove {5, 11} together, and compare with removing a prime of equal partner count outside the
 chain. Speculative.
+
+## 13. Pre-registered run 7: all subsets of {5, 7, 11, 13, 23}
+
+`scripts/run7.wl`: S = {p > 3} \ X for all 32 subsets X of {5, 7, 11, 13, 23}; N = 60 (R = 80),
+N = 100 (R = 40); readout ρ(X), Δ(X) = ρ(X) − ρ(∅). Cap rule as in section 12 (compare only if
+L0/levels ≤ 0.5 for both). All subsets of the primes 5 … N/2 would be 2^13 variants at N = 100.
+
+Competing post-hoc readings from run 6: (a) the Cunningham chain 2, 5, 11, 23, 47 carries the
+shortening; (b) the number of partners p' ≡ 1 (mod p), p' ≤ N decides (23 has one partner, 47,
+below 100; 5 has five).
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H26 | Chain: 23 matters at least as much as 7 | ρ({23}) ≥ ρ({7}) at both N | ρ({23}) < ρ({7}) − 0.03 at both N | 🤔 |
+| H27 | The chain acts as a unit: removing 5 and 11 together adds less than the sum | Δ({5, 11}) < Δ({5}) + Δ({11}) − 0.05 at both N (admissible) | Δ({5, 11}) ≥ Δ({5}) + Δ({11}) − 0.02 at both N | 🤔 |
+| H28 | Removing all five leaves no shortening | ρ({5, 7, 11, 13, 23}) ≥ 0.90 at both N (admissible) | ≤ 0.80 at both N | 🤔 |
+
+Readout without criterion: a least-squares fit of Δ(X) with main effects and pairwise interactions
+(R² of the additive part), per N.
+
+### Results (run 7)
+
+*(to be filled after the run)*
