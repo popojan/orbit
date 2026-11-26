@@ -1,0 +1,72 @@
+N=60  rho(empty)=0.65
+  X={} rho 0.65 Delta 0. levels 53 L0/levels 0.38
+  X={5} rho 0.88 Delta 0.23 levels 31 L0/levels 0.55 (not admissible)
+  X={7} rho 0.71 Delta 0.06 levels 41 L0/levels 0.41000000000000003
+  X={11} rho 0.8200000000000001 Delta 0.17 levels 43 L0/levels 0.4
+  X={13} rho 0.67 Delta 0.02 levels 50 L0/levels 0.36
+  X={23} rho 0.78 Delta 0.13 levels 49 L0/levels 0.37
+  X={5, 7} rho 0.93 Delta 0.28 levels 23 L0/levels 0.65 (not admissible)
+  X={5, 11} rho 0.88 Delta 0.22 levels 23 L0/levels 0.7000000000000001 (not admissible)
+  X={5, 13} rho 0.88 Delta 0.22 levels 29 L0/levels 0.55 (not admissible)
+  X={5, 23} rho 0.93 Delta 0.28 levels 28 L0/levels 0.54 (not admissible)
+  X={7, 11} rho 0.87 Delta 0.22 levels 31 L0/levels 0.48
+  X={7, 13} rho 0.75 Delta 0.1 levels 38 L0/levels 0.42
+  X={7, 23} rho 0.8 Delta 0.15 levels 37 L0/levels 0.41000000000000003
+  X={11, 13} rho 0.81 Delta 0.16 levels 40 L0/levels 0.4
+  X={11, 23} rho 0.88 Delta 0.22 levels 40 L0/levels 0.4
+  X={13, 23} rho 0.81 Delta 0.16 levels 46 L0/levels 0.35000000000000003
+  X={5, 7, 11} rho 0.93 Delta 0.28 levels 16 L0/levels 0.88 (not admissible)
+  X={5, 7, 13} rho 0.93 Delta 0.28 levels 21 L0/levels 0.67 (not admissible)
+  X={5, 7, 23} rho 1. Delta 0.35000000000000003 levels 20 L0/levels 0.65 (not admissible)
+  X={5, 11, 13} rho 0.87 Delta 0.22 levels 21 L0/levels 0.71 (not admissible)
+  X={5, 11, 23} rho 0.87 Delta 0.22 levels 21 L0/levels 0.71 (not admissible)
+  X={5, 13, 23} rho 0.93 Delta 0.28 levels 26 L0/levels 0.54 (not admissible)
+  X={7, 11, 13} rho 0.92 Delta 0.27 levels 28 L0/levels 0.46
+  X={7, 11, 23} rho 0.93 Delta 0.28 levels 28 L0/levels 0.5
+  X={7, 13, 23} rho 0.85 Delta 0.2 levels 34 L0/levels 0.38
+  X={11, 13, 23} rho 0.87 Delta 0.22 levels 37 L0/levels 0.41000000000000003
+  X={5, 7, 11, 13} rho 0.92 Delta 0.27 levels 14 L0/levels 0.93 (not admissible)
+  X={5, 7, 11, 23} rho 0.92 Delta 0.27 levels 14 L0/levels 0.93 (not admissible)
+  X={5, 7, 13, 23} rho 1. Delta 0.35000000000000003 levels 18 L0/levels 0.67 (not admissible)
+  X={5, 11, 13, 23} rho 0.86 Delta 0.21 levels 19 L0/levels 0.74 (not admissible)
+  X={7, 11, 13, 23} rho 1. Delta 0.35000000000000003 levels 25 L0/levels 0.48
+  X={5, 7, 11, 13, 23} rho 1. Delta 0.35000000000000003 levels 12 L0/levels 0.92 (not admissible)
+  additive fit: main effects {5 -> 0.1, 7 -> 0.07, 11 -> 0.05, 13 -> 0.02, 23 -> 0.06}  R^2 0.6950000000000001
+  pairwise fit R^2 0.979  interactions {{5, 7} -> 0., {5, 11} -> -0.17, {5, 13} -> -0.03, {5, 23} -> -0.05, {7, 11} -> 0.03, {7, 13} -> 0.04, {7, 23} -> 0.01, {11, 13} -> 0., {11, 23} -> -0.05, {13, 23} -> 0.02}
+  H26 rho(23) - rho(7) = 0.07 | H27 Delta(5,11) - Delta(5) - Delta(11) = -0.18 admissible False | H28 rho(all five) = 1. admissible False
+N=100  rho(empty)=0.7000000000000001
+  X={} rho 0.7000000000000001 Delta 0. levels 107 L0/levels 0.28
+  X={5} rho 0.93 Delta 0.23 levels 62 L0/levels 0.44
+  X={7} rho 0.77 Delta 0.07 levels 72 L0/levels 0.36
+  X={11} rho 0.8200000000000001 Delta 0.12 levels 87 L0/levels 0.32
+  X={13} rho 0.68 Delta -0.02 levels 95 L0/levels 0.29
+  X={23} rho 0.76 Delta 0.06 levels 100 L0/levels 0.29
+  X={5, 7} rho 0.92 Delta 0.22 levels 42 L0/levels 0.5700000000000001 (not admissible)
+  X={5, 11} rho 0.96 Delta 0.26 levels 47 L0/levels 0.51 (not admissible)
+  X={5, 13} rho 0.92 Delta 0.22 levels 53 L0/levels 0.47000000000000003
+  X={5, 23} rho 0.96 Delta 0.26 levels 56 L0/levels 0.45
+  X={7, 11} rho 0.88 Delta 0.18 levels 57 L0/levels 0.42
+  X={7, 13} rho 0.8 Delta 0.1 levels 64 L0/levels 0.39
+  X={7, 23} rho 0.8 Delta 0.1 levels 66 L0/levels 0.38
+  X={11, 13} rho 0.8 Delta 0.1 levels 76 L0/levels 0.33
+  X={11, 23} rho 0.85 Delta 0.15 levels 79 L0/levels 0.34
+  X={13, 23} rho 0.77 Delta 0.07 levels 89 L0/levels 0.29
+  X={5, 7, 11} rho 0.9500000000000001 Delta 0.25 levels 31 L0/levels 0.71 (not admissible)
+  X={5, 7, 13} rho 0.9500000000000001 Delta 0.25 levels 36 L0/levels 0.61 (not admissible)
+  X={5, 7, 23} rho 0.9500000000000001 Delta 0.25 levels 37 L0/levels 0.59 (not admissible)
+  X={5, 11, 13} rho 0.91 Delta 0.21 levels 40 L0/levels 0.58 (not admissible)
+  X={5, 11, 23} rho 0.92 Delta 0.22 levels 41 L0/levels 0.59 (not admissible)
+  X={5, 13, 23} rho 0.96 Delta 0.26 levels 48 L0/levels 0.48
+  X={7, 11, 13} rho 0.86 Delta 0.16 levels 50 L0/levels 0.44
+  X={7, 11, 23} rho 0.91 Delta 0.21 levels 51 L0/levels 0.45
+  X={7, 13, 23} rho 0.78 Delta 0.08 levels 59 L0/levels 0.39
+  X={11, 13, 23} rho 0.8300000000000001 Delta 0.13 levels 69 L0/levels 0.35000000000000003
+  X={5, 7, 11, 13} rho 0.9500000000000001 Delta 0.25 levels 26 L0/levels 0.81 (not admissible)
+  X={5, 7, 11, 23} rho 0.9500000000000001 Delta 0.25 levels 26 L0/levels 0.81 (not admissible)
+  X={5, 7, 13, 23} rho 0.9500000000000001 Delta 0.25 levels 32 L0/levels 0.66 (not admissible)
+  X={5, 11, 13, 23} rho 0.91 Delta 0.21 levels 35 L0/levels 0.63 (not admissible)
+  X={7, 11, 13, 23} rho 0.9 Delta 0.2 levels 45 L0/levels 0.47000000000000003
+  X={5, 7, 11, 13, 23} rho 0.9500000000000001 Delta 0.25 levels 22 L0/levels 0.91 (not admissible)
+  additive fit: main effects {5 -> 0.13, 7 -> 0.04, 11 -> 0.05, 13 -> -0.01, 23 -> 0.02}  R^2 0.8310000000000001
+  pairwise fit R^2 0.977  interactions {{5, 7} -> -0.05, {5, 11} -> -0.1, {5, 13} -> 0., {5, 23} -> -0.03, {7, 11} -> 0.01, {7, 13} -> 0.02, {7, 23} -> -0.01, {11, 13} -> -0.02, {11, 23} -> -0.02, {13, 23} -> 0.}
+  H26 rho(23) - rho(7) = -0.01 | H27 Delta(5,11) - Delta(5) - Delta(11) = -0.09 admissible False | H28 rho(all five) = 0.9500000000000001 admissible False

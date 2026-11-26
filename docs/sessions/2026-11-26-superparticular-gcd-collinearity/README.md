@@ -461,16 +461,43 @@ below 100; 5 has five).
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H26 | Chain: 23 matters at least as much as 7 | ρ({23}) ≥ ρ({7}) at both N | ρ({23}) < ρ({7}) − 0.03 at both N | 🤔 |
-| H27 | The chain acts as a unit: removing 5 and 11 together adds less than the sum | Δ({5, 11}) < Δ({5}) + Δ({11}) − 0.05 at both N (admissible) | Δ({5, 11}) ≥ Δ({5}) + Δ({11}) − 0.02 at both N | 🤔 |
-| H28 | Removing all five leaves no shortening | ρ({5, 7, 11, 13, 23}) ≥ 0.90 at both N (admissible) | ≤ 0.80 at both N | 🤔 |
+| H26 | Chain: 23 matters at least as much as 7 | ρ({23}) ≥ ρ({7}) at both N | ρ({23}) < ρ({7}) − 0.03 at both N | ⏸️ inconclusive |
+| H27 | The chain acts as a unit: removing 5 and 11 together adds less than the sum | Δ({5, 11}) < Δ({5}) + Δ({11}) − 0.05 at both N (admissible) | Δ({5, 11}) ≥ Δ({5}) + Δ({11}) − 0.02 at both N | ⏸️ not evaluable (cap rule) |
+| H28 | Removing all five leaves no shortening | ρ({5, 7, 11, 13, 23}) ≥ 0.90 at both N (admissible) | ≤ 0.80 at both N | ⏸️ not evaluable (cap rule) |
 
 Readout without criterion: a least-squares fit of Δ(X) with main effects and pairwise interactions
 (R² of the additive part), per N.
 
 ### Results (run 7)
 
-*(to be filled after the run)*
+Output `data/run7-output.txt`, evaluation `scripts/evaluate7.wl` → `data/run7-evaluation.txt`.
+
+Single removals, Δ = ρ(X) − ρ(∅) (ρ(∅) = 0.65, 0.70):
+
+| X | Δ at N = 60 | Δ at N = 100 |
+|---|---|---|
+| {5} | 0.23 (n. a.) | 0.23 |
+| {7} | 0.06 | 0.07 |
+| {11} | 0.17 | 0.12 |
+| {13} | 0.02 | −0.02 |
+| {23} | 0.13 | 0.06 |
+
+Fit of Δ over all 32 subsets: additive R² = 0.70 (N = 60), 0.83 (N = 100); with pairwise terms 0.98
+both. Main effects at N = 100: 5: 0.13, 7: 0.04, 11: 0.05, 13: −0.01, 23: 0.02. The largest
+interaction is 5 × 11 (−0.17, −0.10); 5 × 23 and 11 × 23 are −0.05/−0.03 and −0.05/−0.02.
+
+- **H26 ⏸️.** 23 matters about as much as 7 (ρ(23) − ρ(7) = +0.07, −0.01): neither the chain
+  reading (23 important) nor the partner-count reading (23 unimportant) is supported.
+- **H27, H28 ⏸️ not evaluable**: every subset containing 5 together with another prime fails the
+  cap rule at one N at least.
+- **Ceiling confound.** ρ cannot go much above 1, so Δ ≤ about 0.3; Δ({5}) = 0.23 is already near
+  the ceiling, so every interaction with 5 is subadditive whatever the mechanism. The negative
+  5 × 11 term therefore says nothing about a chain unit.
+
+**Reading.** 5 is necessary (removing it alone undoes most of the shortening); 7, 11, 23 have
+smaller, similar effects; 13 none. Neither chain membership nor partner count explains the order.
+The natural next question is sufficiency: does 5 together with the large primes restore the
+shortening (run 8)?
 
 ## 14. Notes on SuperparticularGCD / LCM (exploratory, not pre-registered)
 

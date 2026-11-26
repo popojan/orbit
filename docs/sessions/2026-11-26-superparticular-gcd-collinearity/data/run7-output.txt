@@ -1,0 +1,66 @@
+N=60 X={} levels 53 longest 13 L0 20.
+N=60 X={5} levels 31 longest 15 L0 17.
+N=60 X={7} levels 41 longest 12 L0 17.
+N=60 X={11} levels 43 longest 14 L0 17.
+N=60 X={13} levels 50 longest 12 L0 18.
+N=60 X={23} levels 49 longest 14 L0 18.
+N=60 X={5, 7} levels 23 longest 14 L0 15.
+N=60 X={5, 11} levels 23 longest 14 L0 16.
+N=60 X={5, 13} levels 29 longest 14 L0 16.
+N=60 X={5, 23} levels 28 longest 14 L0 15.
+N=60 X={7, 11} levels 31 longest 13 L0 15.
+N=60 X={7, 13} levels 38 longest 12 L0 16.
+N=60 X={7, 23} levels 37 longest 12 L0 15.
+N=60 X={11, 13} levels 40 longest 13 L0 16.
+N=60 X={11, 23} levels 40 longest 14 L0 16.
+N=60 X={13, 23} levels 46 longest 13 L0 16.
+N=60 X={5, 7, 11} levels 16 longest 13 L0 14.
+N=60 X={5, 7, 13} levels 21 longest 13 L0 14.
+N=60 X={5, 7, 23} levels 20 longest 13 L0 13.
+N=60 X={5, 11, 13} levels 21 longest 13 L0 15.
+N=60 X={5, 11, 23} levels 21 longest 13 L0 15.
+N=60 X={5, 13, 23} levels 26 longest 13 L0 14.
+N=60 X={7, 11, 13} levels 28 longest 12 L0 13.
+N=60 X={7, 11, 23} levels 28 longest 13 L0 14.
+N=60 X={7, 13, 23} levels 34 longest 11 L0 13.
+N=60 X={11, 13, 23} levels 37 longest 13 L0 15.
+N=60 X={5, 7, 11, 13} levels 14 longest 12 L0 13.
+N=60 X={5, 7, 11, 23} levels 14 longest 12 L0 13.
+N=60 X={5, 7, 13, 23} levels 18 longest 12 L0 12.
+N=60 X={5, 11, 13, 23} levels 19 longest 12 L0 14.
+N=60 X={7, 11, 13, 23} levels 25 longest 12 L0 12.
+N=60 X={5, 7, 11, 13, 23} levels 12 longest 11 L0 11.
+N=100 X={} levels 107 longest 21 L0 30.
+N=100 X={5} levels 62 longest 25 L0 27.
+N=100 X={7} levels 72 longest 20 L0 26.
+N=100 X={11} levels 87 longest 23 L0 28.
+N=100 X={13} levels 95 longest 19 L0 28.
+N=100 X={23} levels 100 longest 22 L0 29.
+N=100 X={5, 7} levels 42 longest 22 L0 24.
+N=100 X={5, 11} levels 47 longest 23 L0 24.
+N=100 X={5, 13} levels 53 longest 23 L0 25.
+N=100 X={5, 23} levels 56 longest 24 L0 25.
+N=100 X={7, 11} levels 57 longest 21 L0 24.
+N=100 X={7, 13} levels 64 longest 20 L0 25.
+N=100 X={7, 23} levels 66 longest 20 L0 25.
+N=100 X={11, 13} levels 76 longest 20 L0 25.
+N=100 X={11, 23} levels 79 longest 23 L0 27.
+N=100 X={13, 23} levels 89 longest 20 L0 26.
+N=100 X={5, 7, 11} levels 31 longest 21 L0 22.
+N=100 X={5, 7, 13} levels 36 longest 21 L0 22.
+N=100 X={5, 7, 23} levels 37 longest 21 L0 22.
+N=100 X={5, 11, 13} levels 40 longest 21 L0 23.
+N=100 X={5, 11, 23} levels 41 longest 22 L0 24.
+N=100 X={5, 13, 23} levels 48 longest 22 L0 23.
+N=100 X={7, 11, 13} levels 50 longest 19 L0 22.
+N=100 X={7, 11, 23} levels 51 longest 21 L0 23.
+N=100 X={7, 13, 23} levels 59 longest 18 L0 23.
+N=100 X={11, 13, 23} levels 69 longest 20 L0 24.
+N=100 X={5, 7, 11, 13} levels 26 longest 20 L0 21.
+N=100 X={5, 7, 11, 23} levels 26 longest 20 L0 21.
+N=100 X={5, 7, 13, 23} levels 32 longest 20 L0 21.
+N=100 X={5, 11, 13, 23} levels 35 longest 20 L0 22.
+N=100 X={7, 11, 13, 23} levels 45 longest 19 L0 21.
+N=100 X={5, 7, 11, 13, 23} levels 22 longest 19 L0 20.
+
+[exited with code 0]
