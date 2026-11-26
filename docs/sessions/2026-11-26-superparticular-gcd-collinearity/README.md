@@ -287,3 +287,29 @@ mod-2/3 residue probes (section 6) make me expect H16 to fail.
 ### Results (run 3)
 
 *(to be filled after the run)*
+
+## 10. Pre-registered run 4: the lattice-meet chart
+
+**Extension to rationals (verified: integers ≤ 200, pairs in F_15).** For integers g is homogeneous,
+g(cA, cB) = c g(A, B) (coordinates are ≥ 0 and min(e_c + u, e_c + v) = e_c + min(u, v)), so its
+unique homogeneous extension to ℚ>0 is meet(a, b) = g(Da, Db)/D, the plain coordinatewise minimum
+of the Signed coordinates (the lattice meet of ℚ>0 ≅ ⊕ℤ in the basis {p/(p−1)}; in multisets:
+positive digits intersect, negative digits unite). Then a/meet ≥ 1, so meet ≤ min(a, b), and the
+path (a, b) ↦ (a, b) − meet(a, b) on rationals is the integer path of (Da, Db) divided by D; it
+always ends at (0, b − a). No sign extension is needed. Jan's g (same-sign minimum) differs for
+rationals (a = 3/7: g = 6/7, meet = 2/7); both lines are kept.
+
+**Run 4.** Points (a, meet(a, 1 − a)), a = k/q ∈ F_N, so meet · q = g(k, q − k) and Den meet | q
+(exact counting, `lineHist`). Null C on the meet values, N = 60 (R = 100), N = 100 (R = 50), single
+kernel (`scripts/run4.wl`). Same evaluable rule as section 9 (L0 ≤ 0.75 × levels).
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H18 | The shortening of the longest generic line also holds in the meet chart | ρ ≤ 0.80 at both N | ρ ≥ 0.90 at both N | 🤔 |
+| H19 | Same shape: one block of excess (short lines), one of deficit, crossover u* ∈ [0.25, 0.40] | at both N | sign pattern not of that shape, or u* outside, at either N | 🤔 |
+
+Prior: none; the meet chart puts all points below g = 1/2 and differs from Jan's g on most rationals.
+
+### Results (run 4)
+
+*(to be filled after the run)*

@@ -77,3 +77,7 @@ lineHistG[pts_] := Module[{s = Sort@pairHash[homG[pts]], br, len, m, ty},
   (* pairs only (m = 2) are not lines of interest, as in lineTable *)
   ty = Pick[ty, UnitStep[m - 3], 1]; m = Pick[m, UnitStep[m - 3], 1];
   {Counts[Pick[m, ty, 4]], Counts[m]}];
+
+(* lattice meet: plain coordinatewise min; homogeneous, meet(a, 1 - a) q = g(k, q - k) for a = k/q *)
+gMeet[a_] := With[{ea = co[a], eb = co[1 - a]}, With[{ps = Union[Keys@ea, Keys@eb]},
+   Times @@ ((#/(# - 1))^Min[Lookup[ea, #, 0], Lookup[eb, #, 0]] & /@ ps)]];
