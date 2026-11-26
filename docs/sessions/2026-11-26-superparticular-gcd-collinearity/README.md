@@ -21,7 +21,7 @@ Points: (a, g(a)) for a in the Farey sequence F_N, 0 < a < 1. Jan's original cod
 
 ## 2. Exploratory findings so far (not pre-registered)
 
-- g(a) = g(1 − a); Denominator[g] divides Denominator[a] (checked to N = 40, assumed in the null model).
+- g(a) = g(1 − a); Denominator[g] divides Denominator[a] (checked to N = 40, assumed in the null model; later to N = 120; **fails from q = 158**, section 21 — runs 1–2 stay at N ≤ 140, runs 3 on use general homogeneous coordinates).
 - (a, g) ↦ (x, y) = (a/g, (1 − a)/g) is projective, [k : j : q] ↦ [k : q − k : j] for a = k/q, g = j/q,
   so collinearity is the same in both charts (line counts identical at N = 21, 40). A line
   g = s a + c is (s + c) x + c y = 1.
@@ -770,3 +770,61 @@ size-matched random groups (matched):
 fits the earlier findings: the coordinates that matter (p ≥ 5) depend on k through divisibility by
 partner primes p' ≡ 1 (mod p) of size 11 … N, i.e. through residues modulo large primes, which a
 small-modulus null cannot keep without fixing g almost completely. The mechanism remains open.
+
+## 21. Symbolic: the two charts as lattice polynomials, and a coprime-pair parametrisation
+
+No new experiments; each statement below was checked once against data only to try to refute it
+(`scripts/check-unification.wl`, `check-median-integrality.wl`, `check-coprime-parametrisation.wl`).
+Notation: ∧, ∨ = SuperparticularGCD / LCM (coordinatewise min / max), med = SuperparticularMedian,
+T = SuperparticularAddress, b = 1 − a, and for a = k/q also b = q − k as an integer.
+
+**Theorem 1 (both charts are lattice polynomials in (a, 1 − a, 1)).** Jan's g(a) = med(a, 1 − a, 1) and the
+meet m(a) = a ∧ (1 − a). For a = k/q, by homogeneity, g = med(k, q − k, q)/q and m = (k ∧ (q − k))/q =
+sgcd(k, q − k)/q. Consequently m ≼ g (so m ≤ g).
+*Proof.* The coordinates of 1 are 0, and median(u, v, 0) is the same-sign minimum of u and v (both
+positive: min; both negative: max, i.e. the one nearer 0; mixed or zero: 0) — exactly Jan's rule.
+Median of three ≥ min of two, coordinatewise. ∎ (Checked on F_120.)
+This withdraws my objection 6 of the gcd discussion: Jan's g is a principled lattice operation, the
+median of a, 1 − a and 1; the meet is the other natural choice.
+
+**Integrality (refuted).** med(k, q − k, q) is not always an integer: first case (65, 93, 158), 19 of the
+24338 coprime triples with q ≤ 400. Pairwise coprime triples without k + b = q fail at the same rate
+(7 of 8753 below 60, e.g. med(3, 5, 31) = 15/2), so the additive relation does not enter. Hence
+Den g | Den a fails from q = 158 (see section 2). The meet is always integral (section 11).
+
+**Theorem 2 (coprime-pair parametrisation).** The map a ↦ (X, Y) = (T(a/m), T((1 − a)/m)), m = a ∧ (1 − a),
+is a bijection from ℚ ∩ (0, 1) onto the coprime pairs of positive integers, with inverse
+a = T⁻¹X / (T⁻¹X + T⁻¹Y), and m(a) = 1/(T⁻¹X + T⁻¹Y). Example: 3/7 ↔ (3, 2); 1/2 ↔ (1, 1).
+*Proof.* x = a/m and y = b/m have coordinates e(a) − min(e(a), e(b)) and e(b) − min(e(a), e(b)): nonnegative,
+and in each coordinate one of them is 0. So X = T(x), Y = T(y) are positive integers with disjoint prime
+supports, coprime. Conversely, coprime X, Y give x = T⁻¹X, y = T⁻¹Y ≽ 1 with x ∧ y = T⁻¹(gcd(X, Y)) = 1;
+put a = x/(x + y); by homogeneity a ∧ (1 − a) = (x ∧ y)/(x + y) = 1/(x + y), so a/m = x. ∎ (Round trips
+checked on F_80 and on coprime X, Y ≤ 60.)
+With T replaced by the identity this is the classical parametrisation a = X/(X + Y) with
+gcd(a, 1 − a) = 1/(X + Y): **the meet chart is the classical coprime-pair picture read through T.**
+
+**Theorem 3 (Jan's g over the meet).** g/m = med(x, y, x + y), and T(g/m) = gcd(numerator of T(x + y), X·Y).
+*Proof.* Coordinatewise min(x_r, y_r) = 0, so median(x_r, y_r, (x + y)_r) clamps (x + y)_r to
+[0, max(x_r, y_r)]; under T, max ↔ the exponent in XY (X, Y coprime), clamping below at 0 ↔ numerator. ∎
+(Checked on F_80.) So Jan's g carries one extra, explicitly mixed term: how much of the Pratt
+structure of the *sum* x + y = 1/m is shared with the *product* XY. The meet carries no sum at all.
+
+**Collinearity, formalised.** In the (x, y) chart (projective, section 2) a line not through the
+origin is αx + βy = 1. In the meet chart its points are the coprime pairs (X, Y) with
+
+  α · T⁻¹(X) + β · T⁻¹(Y) = 1,
+
+within the Farey range (Den a ≤ N). Structured lines: β = 0 (X fixed, any coprime Y), α = 0 (Y fixed),
+α = β (T⁻¹X + T⁻¹Y fixed, i.e. m fixed). Generic lines: α, β ≠ 0, α ≠ β — a genuine linear equation in
+the T⁻¹-images. Classically (T = id) a generic line αX + βY = 1 carries a whole arithmetic progression of
+coprime solutions (Bézout), so its length grows like N. Here T⁻¹ is multiplicative and not additive,
+and the observed shortening is the statement that α T⁻¹X + β T⁻¹Y = 1 has fewer solutions than the
+same values permuted inside denominator classes. In Jan's chart the equation is
+α T⁻¹(X)/μ + β T⁻¹(Y)/μ = 1 with μ = med(x, y, x + y), which already contains the sum.
+
+**What this does and does not settle.** It removes all arbitrariness from the definitions (both
+charts are lattice polynomials) and turns the collinearity question into a precise mixed
+additive–multiplicative problem about coprime pairs: solutions of a fixed linear equation after
+applying T⁻¹ to each coordinate. It does not explain the shortening; a proof would need some
+control of how T⁻¹ moves arithmetic progressions, which I do not have. The S-unit analogy fails as
+a tool: x, y range over all of {T⁻¹X}, which is not finitely generated, so no finiteness theorem applies.
