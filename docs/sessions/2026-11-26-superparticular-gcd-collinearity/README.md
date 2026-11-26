@@ -1071,3 +1071,33 @@ expectation carry about 2/3 of it in the actual set (product-set rigidity of A �
 get. The actual's longest lines are multiplicatively natural lines (the pencil through the identity
 (1, 1) and others) with ratios above 1. Open: which lines have the highest null expectation, and whether
 the depletion factor ≈ 2/3 is stable; one replicate and one N so far.
+
+## 29. The duality, and pre-registered probe 9: singular series on the pencil
+
+**Duality (proved; reformulation).** The pencil line c through the identity (1, 1) is the graph of
+multiplication by c on Ψ = ψ(ℕ) = A − 1: its length is |Ψ ∩ cΨ| (within the Farey range), and Σ_c of the
+squared lengths is the multiplicative energy of the shifted monoid A − 1. Generic lines αx + βy = 1 count
+|A ∩ (1 − αA)/β|, an additive (λ-)energy of A. The group (ℚ>0, ·) acts on the lines by
+(α, β) ↦ (α/f(u), β/f(v)) (X ↦ uX, Y ↦ vY), not preserving lengths. The two kinds of lines behave as the
+sum–product picture suggests: pencil lines above the null expectation (probe 7), generic lines below (probe 8).
+
+**Singular series.** The prime solutions of line c are the pairs (q, cq − (c − 1)). Hardy–Littlewood: their
+count is ∝ S(c) ∫ dt/(log t · log ct) over q ≤ N/(2c) (the Farey bound), with
+S(c) ∝ ∏ (ℓ − 1)/(ℓ − 2) over odd primes ℓ | c(c − 1). E.g. S(8)/8 is small (c(c − 1) = 56 has the single odd
+prime 7), matching the weak line c = 8 of probe 7 (99 points against 154, 157 for c = 7, 9).
+
+**Probe 9** (`scripts/probe9.wl`). Data: probe 6 (N = 16000, slopes of height ≤ 30, i.e. the c with
+max(num, den) of (c + 1)/(c − 1) ≤ 30, c ≤ 60); only the five longest lines of these data had been looked at.
+Computed: line lengths L_c; the exact number P_c of prime pairs on each line in the Farey range; the
+heuristic weight w_c.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H45 | The pencil line lengths follow the local (singular-series) factors of the prime pairs, although prime pairs are a minority of the points | Spearman(L_c, P_c) ≥ 0.6 | Spearman(L_c, P_c) ≤ 0.2 | 🤔 |
+
+Secondary: Spearman(L, w), Spearman(P, w) (the heuristic against the exact prime count), and the share
+of prime pairs in the lines.
+
+### Results (probe 9)
+
+*(to be filled after the run)*
