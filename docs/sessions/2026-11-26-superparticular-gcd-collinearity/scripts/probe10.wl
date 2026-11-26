@@ -1,5 +1,5 @@
 (* Pre-registered probe 10, primary test (README section 32): the non-integer pencil lines of probe 6 (N = 16000).
-   Does the dependence of the line length on c follow the type/strata heuristic or S(c) alone?  H46-H50. *)
+   Does the dependence of the line length on c follow the type/strata heuristic or S(c) alone?  H46-H49, H61. *)
 dir = DirectoryName[$InputFileName]; data = FileNameJoin[{DirectoryName[dir], "data"}];
 tot = Get[FileNameJoin[{data, "probe6-pencil16000.m"}]];
 len[s_] := Total[Lookup[tot, Key[{s, #}], 0] & /@ {1, 2, 3}];
@@ -29,7 +29,7 @@ Print["H47  Bm = mean_l (b_l - d_l) = ", lin[vec[{5 -> 1/3, 8 -> 1/3, 11 -> 1/3,
 Print["H48  d3 = ", lin[vec[{6 -> 1}]], ", (d5 + d7)/2 = ", lin[vec[{9 -> 1/2, 12 -> 1/2}]], "   (confirmed if d3 in [-0.05, 0.13] and (d5+d7)/2 in [-0.10, 0.035]; falsified if d3 >= 0.17 or (d5+d7)/2 >= 0.06)"];
 Print["     also: (a5 + a7)/2 = ", lin[vec[{7 -> 1/2, 10 -> 1/2}]], ", a3 = ", lin[vec[{4 -> 1}]], ", (b5 + b7)/2 = ", lin[vec[{8 -> 1/2, 11 -> 1/2}]], ", b3 = ", lin[vec[{5 -> 1}]]];
 Print["H49  kappa+ = ", lin[vec[{13 -> 1}]], "   (confirmed if in [0.5, 1.5]; falsified if <= 0.2 or >= 2);  kappa- = ", lin[vec[{14 -> 1}]], " (reported only)"];
-(* H50: two fully specified predictors, trend {1, log u, log w} fitted to each *)
+(* H61: two fully specified predictors, trend {1, log u, log w} fitted to each *)
 sing[c_] := Times @@ ((# - 1)/(# - 2) & /@ Select[FactorInteger[Numerator[c] Denominator[c] (Numerator[c] - Denominator[c])][[All, 1]], # > 2 &]);
 mS = 0.29 Log[N[sing /@ cv]];
 mT = 0.21 (u3 + w3) + 0.27 (u5 + w5) + 0.16 (u7 + w7) + 0.055 d3 - 0.03 d5 - 0.02 d7 + zp + zm;
@@ -37,7 +37,7 @@ tr = Transpose[{1 + 0 uu, Log[N@uu], Log[N@ww]}];
 res[v_] := v - tr . LeastSquares[tr, v];
 rss[v_] := Total[res[v]^2];
 r0 = rss[y]; rS = rss[y - mS]; rT = rss[y - mT];
-Print["H50  RSS after the trend: none ", Round[r0, .01], ", S(c) alone ", Round[rS, .01], ", type/strata ", Round[rT, .01], ";  RSS_T/RSS_S = ", Round[rT/rS, .001], "   (confirmed if <= 0.90, falsified if >= 1)"];
+Print["H61  RSS after the trend: none ", Round[r0, .01], ", S(c) alone ", Round[rS, .01], ", type/strata ", Round[rT, .01], ";  RSS_T/RSS_S = ", Round[rT/rS, .001], "   (confirmed if <= 0.90, falsified if >= 1)"];
 Print["     share of detrended variance explained: S alone ", Round[1 - rS/r0, .001], ", type/strata ", Round[1 - rT/r0, .001],
   ";  Spearman(resid log L, resid M_S) = ", Round[SpearmanRho[res[y], res[mS]], .01], ", Spearman(resid log L, resid M_T) = ", Round[SpearmanRho[res[y], res[mT]], .01]];
 (* secondary: class means of the trend-only residuals *)

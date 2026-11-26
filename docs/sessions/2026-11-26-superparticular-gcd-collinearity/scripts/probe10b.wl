@@ -1,5 +1,5 @@
 (* Pre-registered probe 10, census (README section 32): all points of the pencil lines of slope height <= 30 at N = 6000
-   with their local data: psi(X) = Delta_X/B_X, psi(Y) = Delta_Y/B_Y, parities.  Verification of Prop. 2-4; H51-H53. *)
+   with their local data: psi(X) = Delta_X/B_X, psi(Y) = Delta_Y/B_Y, parities.  Verification of Prop. 2-4; H62-H64. *)
 dir = DirectoryName[$InputFileName]; data = FileNameJoin[{DirectoryName[dir], "data"}];
 PacletDirectoryLoad[DirectoryName[$InputFileName, 5]]; << Orbit`;
 nMax = 6000; hMax = 30;
@@ -41,11 +41,11 @@ report[set_, name_] := Do[With[{sp = cnt[l, Select[set, Divisible[u[#] - w[#], l
     Print["  ", name, " l = ", l, ": special ", sp[[3]], " points/", sp[[4]], " lines, generic ", ge[[3]], "/", ge[[4]], "; (star,star)/diag special ", Round[sp[[1]], .001], ", generic ", Round[ge[[1]], .001],
      ", cross/diag generic ", Round[ge[[2]], .001], ";  rho_l = ", If[ge[[1]] > 0, Round[sp[[1]]/ge[[1]], .001], "-"], " (P^1 count ", If[l > 3, N[(l - 2)/(l - 3), 4], "-"], ");  R_l = ", Round[(1 + sp[[1]])/(1 + ge[[1]] + ge[[2]]), .001],
      ";  t = ", Round[If[l > 3, (l - 3) ge[[2]]/ge[[1]], ge[[2]]/sp[[1]]], .01]]], {l, {3, 5, 7, 11, 13}}];
-Print["H51 (rho_5 in [1.3, 1.7] and rho_7 in [1.12, 1.40]; falsified if rho_5 outside [1.2, 1.8] or rho_7 outside [1.05, 1.5]) and"];
-Print["H52 (R_5, R_7 in [0.92, 1.03] and R_3 in [1.00, 1.12]; falsified if R_5 >= 1.06 or R_7 >= 1.05 or R_3 >= 1.15 or R_3 < 0.95):"];
+Print["H62 (rho_5 in [1.3, 1.7] and rho_7 in [1.12, 1.40]; falsified if rho_5 outside [1.2, 1.8] or rho_7 outside [1.05, 1.5]) and"];
+Print["H63 (R_5, R_7 in [0.92, 1.03] and R_3 in [1.00, 1.12]; falsified if R_5 >= 1.06 or R_7 >= 1.05 or R_3 >= 1.15 or R_3 < 0.95):"];
 report[non, "non-integer"]; report[int, "integer (in sample)"];
 share[sel_] := If[sel === {}, "-", {Length[sel], Length@Union[#c & /@ sel], Round[N@Count[sel, x_ /; x["par"] == {"o", "o"}]/Length[sel], .001]}];
-Print["H53 odd-odd share on non-integer lines with w odd, by v_2(u) (predicted 0.40, 0.38, 0.33, 0.26, 0.18; confirmed if share(v >= 3) <= 0.30 and share(0) - share(v >= 3) >= 0.08; falsified if share(v >= 3) >= share(0) - 0.03):"];
+Print["H64 odd-odd share on non-integer lines with w odd, by v_2(u) (predicted 0.40, 0.38, 0.33, 0.26, 0.18; confirmed if share(v >= 3) <= 0.30 and share(0) - share(v >= 3) >= 0.08; falsified if share(v >= 3) >= share(0) - 0.03):"];
 Do[Print["  v = ", v, ": {points, lines, share} = ", share[Select[non, OddQ[w[#]] && IntegerExponent[u[#], 2] == v &]]], {v, 0, 4}];
 Print["  v >= 3: ", share[Select[non, OddQ[w[#]] && IntegerExponent[u[#], 2] >= 3 &]]];
 Print["  reported only, w even, by v_2(w) = 1, 2, 3: ", Table[share[Select[non, IntegerExponent[w[#], 2] == v &]], {v, 1, 3}]];

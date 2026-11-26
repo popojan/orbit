@@ -1560,7 +1560,7 @@ that is not a measurement of a predicted quantity. S(c) alone predicts a_ℓ = b
 | H47 | The same for the denominator, a class never observed: Bm = mean_ℓ(b_ℓ − d_ℓ) > 0 (by the mirror symmetry of 32.3; size not derived) | Bm ≥ 0.08 | Bm ≤ 0.03 | 🤔 |
 | H48 | The factor at ℓ \| u − w is R_ℓ of 32.4 with the in-sample t: d_3 ≈ 0.055, (d_5 + d_7)/2 ≈ −0.025 | d_3 ∈ [−0.05, 0.13] and (d_5 + d_7)/2 ∈ [−0.10, 0.035] | d_3 ≥ 0.17 or (d_5 + d_7)/2 ≥ 0.06 | 🤔 |
 | H49 | The 2-adic loss has the size Φ_2 derived from the pool: κ₊ ≈ 1 (κ₋ reported only; no derivation for the denominator) | κ₊ ∈ [0.5, 1.5] | κ₊ ≤ 0.2 or κ₊ ≥ 2 | 🤔 |
-| H50 | Fully specified predictors, trend refitted to each: M_T = Σ_ℓ (a⁰_ℓ([ℓ \| u] + [ℓ \| w]) + d⁰_ℓ[ℓ \| u − w]) + log Φ_2(v_2(u)) + log Φ_2(v_2(w)), a⁰ = (0.21, 0.27, 0.16), d⁰ = (0.055, −0.03, −0.02), against M_S = 0.29 log S(u/w) | RSS_T ≤ 0.90 RSS_S | RSS_T ≥ RSS_S | 🤔 |
+| H61 | Fully specified predictors, trend refitted to each: M_T = Σ_ℓ (a⁰_ℓ([ℓ \| u] + [ℓ \| w]) + d⁰_ℓ[ℓ \| u − w]) + log Φ_2(v_2(u)) + log Φ_2(v_2(w)), a⁰ = (0.21, 0.27, 0.16), d⁰ = (0.055, −0.03, −0.02), against M_S = 0.29 log S(u/w) | RSS_T ≤ 0.90 RSS_S | RSS_T ≥ RSS_S | 🤔 |
 
 **Census** (`scripts/probe10b.wl`, one new computation: N = 6000, slopes of height ≤ 30, per point ψ(X), ψ(Y) and parities;
 raw data `data/probe10-census6000.m`). First the proved statements are checked on every point (Propositions 32.2–32.4,
@@ -1568,11 +1568,12 @@ Lemma 32.1(a)); a failure there would be an error in a proof. Hypotheses, on the
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H51 | Unit strata follow the P¹ count (A1, A2): ρ_ℓ = [(∗, ∗)/E on lines with ℓ \| u − w] / [(∗, ∗)/E on generic lines] = (ℓ − 2)/(ℓ − 3) | ρ_5 ∈ [1.3, 1.7] and ρ_7 ∈ [1.12, 1.40] | ρ_5 ∉ [1.2, 1.8] or ρ_7 ∉ [1.05, 1.5] | 🤔 |
-| H52 | The gain is cancelled by the S_0 classes: R_ℓ = (1 + (∗,∗)/E special) / (1 + (∗,∗)/E + cross/E generic) ≈ 0.97, 0.98 (ℓ = 5, 7), ≈ 1.06 (ℓ = 3) | R_5, R_7 ∈ [0.92, 1.03] and R_3 ∈ [1.00, 1.12] | R_5 ≥ 1.06 or R_7 ≥ 1.05 or R_3 ≥ 1.15 or R_3 < 0.95 | 🤔 |
-| H53 | Odd–odd depletion on lines with even u (w odd), size from the pool: shares 0.38, 0.33, 0.26, 0.18 for v_2(u) = 1, …, 4 against 0.40 at 0 | share(v ≥ 3) ≤ 0.30 and share(0) − share(v ≥ 3) ≥ 0.08 | share(v ≥ 3) ≥ share(0) − 0.03 | 🤔 |
+| H62 | Unit strata follow the P¹ count (A1, A2): ρ_ℓ = [(∗, ∗)/E on lines with ℓ \| u − w] / [(∗, ∗)/E on generic lines] = (ℓ − 2)/(ℓ − 3) | ρ_5 ∈ [1.3, 1.7] and ρ_7 ∈ [1.12, 1.40] | ρ_5 ∉ [1.2, 1.8] or ρ_7 ∉ [1.05, 1.5] | 🤔 |
+| H63 | The gain is cancelled by the S_0 classes: R_ℓ = (1 + (∗,∗)/E special) / (1 + (∗,∗)/E + cross/E generic) ≈ 0.97, 0.98 (ℓ = 5, 7), ≈ 1.06 (ℓ = 3) | R_5, R_7 ∈ [0.92, 1.03] and R_3 ∈ [1.00, 1.12] | R_5 ≥ 1.06 or R_7 ≥ 1.05 or R_3 ≥ 1.15 or R_3 < 0.95 | 🤔 |
+| H64 | Odd–odd depletion on lines with even u (w odd), size from the pool: shares 0.38, 0.33, 0.26, 0.18 for v_2(u) = 1, …, 4 against 0.40 at 0 | share(v ≥ 3) ≤ 0.30 and share(0) − share(v ≥ 3) ≥ 0.08 | share(v ≥ 3) ≥ share(0) − 0.03 | 🤔 |
 
-Between the thresholds a hypothesis is inconclusive. The integer lines of the census are printed for comparison only (in sample).
+Numbering: H50–H53 of the first pre-registration commit (3f26c44) were renamed H61–H64 before any run, because
+`lines-null-and-diamonds.md` uses H50–H60; labels only, no text or threshold changed. Between the thresholds a hypothesis is inconclusive. The integer lines of the census are printed for comparison only (in sample).
 
 ### Results (probe 10)
 
