@@ -1,6 +1,6 @@
-% sgcd-notes.tex -- the superparticular gcd, two charts of (0,1), and their collinear points (OpTeX, Unicode math).
+% sgcd-notes.tex -- the superparticular gcd, two charts of (0,1), and lines in a product set (OpTeX, Unicode math).
 % Compile from this directory:  for i in 1 2 3; do optex sgcd-notes.tex; done
-% Session record: README.md (sections 1--21); scripts and data in this folder.
+% Session record: README.md (sections 1--29); scripts and data in this folder.
 
 \loadmath{[texgyrepagella-math]}
 \fontfam[Equity]
@@ -22,6 +22,7 @@
 \def\med{\mathop{\rm med}}
 \def\sgcd{\mathop{\rm sgcd}}
 \def\Den{\mathop{\rm Den}}
+\def\lcm{\mathop{\rm lcm}}
 
 \def\prop{\medskip\bgroup\it \numberedpar A{Proposition}}
 \def\endprop{\par\egroup\medskip}
@@ -37,283 +38,235 @@
 
 \tit The superparticular gcd
 
-\centerline{\it A gcd that sees primes, two charts of the unit interval, and a collinearity puzzle}
+\centerline{\it A gcd that sees primes, two charts of the unit interval, and lines in a product set}
 \medskip
 \centerline{Notes for the orbit project, 26 November 2026}
 \bigskip
 
 \noindent
-Jan noticed that the multiset intersection of two superparticular representations behaves like a gcd that,
-unlike the ordinary one, says something about $a$ and $1-a$ even when the denominator of $a$ is prime. These notes
-make that precise. Section~\ref[setup] recalls the coordinates; Section~\ref[gcd] defines the superparticular gcd,
-lcm and median and proves their basic properties; Section~\ref[charts] shows that Jan's function and the
-lattice meet are both lattice polynomials in $(a,1-a,1)$; Section~\ref[coprime] gives a parametrisation of the
-rationals in $(0,1)$ by coprime pairs; Section~\ref[lines] states the collinearity phenomenon that started the
-session, what was ruled out, and how the parametrisation turns it into a precise problem; Section~\ref[path] covers
-Jan's subtraction path; Section~\ref[open] lists open questions. Labels: \status{proved}, \status{numerical},
-\status{falsified}; every numerical claim was pre-registered before the run that tested it, and the record with all
-numbers and scripts is {\tt README.md} in this folder.
+Jan noticed that the multiset intersection of two superparticular representations behaves like a gcd that, unlike the ordinary one,
+says something about $a$ and $1-a$ even when the denominator of $a$ is prime. Taken seriously, this leads to a lattice structure on
+$\Q_{>0}$ (Sections~\ref[setup]--\ref[lattice]), to two charts of the unit interval that are lattice polynomials and to a parametrisation of
+$\Q\cap(0,1)$ by coprime pairs (Section~\ref[charts]), and to a question about lines in a product set $A\times A$ of a multiplicative monoid,
+which is where the session started: the plot of Jan's function has fewer long collinear runs than chance would give
+(Section~\ref[lines]). Section~\ref[path] treats Jan's subtraction path and Section~\ref[open] lists what is open. Labels:
+\status{proved}, \status{numerical}; numerical claims were pre-registered before the runs that tested them, and the full record
+with all numbers and scripts is {\tt README.md}.
 
-\sec[setup] Coordinates in the basis $p/(p-1)$
+\sec[setup] Coordinates, the address and the monoid
 
-Every positive rational $r$ is uniquely a product $r=\prod_p\bigl(p/(p-1)\bigr)^{e_p(r)}$ with integers $e_p(r)$, almost all zero
-({\tt SuperparticularCoordinates}). The map $e$ is a group isomorphism from $\Q_{>0}$ to $\bigoplus_p\Z$. For a positive
-integer $n$ all $e_p(n)\ge0$, and $e_p(n)$ counts the occurrences of $p$ in the {\it Pratt tree} of $n$: factor $n$, replace
-each prime factor $q$ by $q-1$, factor again, and so on down to $1$. For example $17\to16=2^4$ gives $e(17)=\{2{:}4,17{:}1\}$,
-and $31\to30=2\cdot3\cdot5$, $3\to2$, $5\to4=2^2$ gives $e(31)=\{2{:}4,3{:}1,5{:}1,31{:}1\}$.
-
-The {\it address} $T(r)=\prod_p p^{e_p(r)}$ ({\tt SuperparticularAddress}) reads the same exponents in the prime basis. It is an
-automorphism of $\Q_{>0}$ sending $p/(p-1)$ to $p$. On integers its inverse is the completely multiplicative function
-\label[fdef]
+Every positive rational $r$ is uniquely
+\label[coords]
 $$
-  f(n)=T^{-1}(n)=\prod_{p^k\parallel n}\Bigl({p\over p-1}\Bigr)^{k},\qquad f(n)={n\over\varphi(n)}\ \hbox{for squarefree $n$.}
+  r=\prod_p\Bigl({p\over p-1}\Bigr)^{e_p(r)},\qquad e_p(r)\in\Z\ \hbox{almost all $0$},
   \eqmark
 $$
-The {\it Signed representation} of $r$ is the multiset containing $p-1$ with multiplicity $e_p(r)$ when $e_p(r)>0$ and $-p$
-with multiplicity $-e_p(r)$ when $e_p(r)<0$; its product of factors $1+1/d$ is $r$.
+and $e:\Q_{>0}\to\bigoplus_p\Z$ is a group isomorphism ({\tt SuperparticularCoordinates}). The exponents are computed from the top prime
+down: $e_p(r)=v_p(r)+\sum_{q>p}e_q(r)\,v_p(q-1)$. For an integer $n$ all $e_p(n)\ge0$ and $e_p(n)$ counts the occurrences of $p$ in the
+{\it Pratt tree} of $n$ (factor $n$, replace each prime $q$ by $q-1$, factor again, down to $1$); e.g.\ $e(31)=\{2{:}4,3{:}1,5{:}1,31{:}1\}$.
 
-\sec[gcd] Superparticular gcd, lcm and median
+The {\it address} $T(r)=\prod_p p^{e_p(r)}$ ({\tt SuperparticularAddress}) is the automorphism of $\Q_{>0}$ with $T(p/(p-1))=p$. Its inverse on
+integers is the completely multiplicative function
+\label[fdef]
+$$
+  f(n)=T^{-1}(n)=\prod_{p^k\parallel n}\Bigl({p\over p-1}\Bigr)^{k},\qquad f(n)={n\over\varphi(n)}\ \hbox{for squarefree $n$,}\qquad \psi=f-1.
+  \eqmark
+$$
+Its image $A=f(\N)=\{r:\ e(r)\ge0\}$ is a multiplicative {\it monoid} (closed under products, $1=f(1)\in A$, no inverses: $1/2\notin A$), and
+$T:A\to(\N,\cdot)$ is an isomorphism. The {\it Signed representation} of $r$ lists $p-1$ with multiplicity $e_p(r)$ when $e_p(r)>0$ and $-p$
+with multiplicity $-e_p(r)$ when $e_p(r)<0$; the product of its factors $1+1/d$ is $r$.
 
-Order $\Q_{>0}$ by $r\pr s$ if $e(r)\le e(s)$ in every coordinate, i.e. if the Signed representation of $r$ is a sub-multiset
-of that of $s$ (for integers: the Pratt tree of $r$ is contained in that of $s$). This is a lattice; meet and join are
-the coordinatewise minimum and maximum:
-$$
-  r\wedge s=\prod_p\Bigl({p\over p-1}\Bigr)^{\min(e_p(r),e_p(s))},\qquad r\vee s=\prod_p\Bigl({p\over p-1}\Bigr)^{\max(e_p(r),e_p(s))}.
-$$
-In the paclet these are {\tt SuperparticularGCD} and {\tt SuperparticularLCM}; we also write $\sgcd(r,s)=r\wedge s$.
+\sec[lattice] The superparticular lattice
+
+Order $\Q_{>0}$ by $r\pr s$ if $e(r)\le e(s)$ coordinatewise (for integers: the Pratt tree of $r$ is contained in that of $s$). Meet and join
+({\tt SuperparticularGCD}, {\tt SuperparticularLCM}) are the coordinatewise minimum and maximum; we write $\sgcd(r,s)=r\wedge s$.
 
 \label[deflation]
 \prop
-\status{proved} $\sgcd(r,s)=T^{-1}\bigl(\gcd(T r,T s)\bigr)$ and $r\vee s=T^{-1}\bigl({\rm lcm}(T r,T s)\bigr)$, where gcd and lcm of rationals
-take the minimum and maximum of prime exponents. In particular $\sgcd$ is homogeneous, $\sgcd(cr,cs)=c\,\sgcd(r,s)$, and
-$\sgcd(r,s)\,(r\vee s)=rs$.
+\status{proved} {\rm(i)} $r\wedge s=T^{-1}\gcd(Tr,Ts)$ and $r\vee s=T^{-1}\lcm(Tr,Ts)$, with gcd and lcm of rationals taken on prime exponents.
+{\rm(ii)} $(cr)\wedge(cs)=c\,(r\wedge s)$ and $(r\wedge s)(r\vee s)=rs$.
+{\rm(iii)} For positive integers $a,b$: $a\wedge b$ is an integer, $\gcd(a,b)\mid a\wedge b\le\min(a,b)$, and
+$$
+  a\wedge b=\gcd(a,b)\iff a\mid b\ \hbox{or}\ b\mid a;\qquad\hbox{otherwise}\ a\wedge b\ge2\gcd(a,b).
+$$
 \endprop
 
-\proof $T$ turns the coordinates $e_p$ into prime exponents; min and max commute with that. Homogeneity is
-$\min(u+w,v+w)=\min(u,v)+w$. \endproof
+\proof (i) and (ii): $T$ turns coordinates into prime exponents, and $\min(u+w,v+w)=\min(u,v)+w$, $\min+\max=$ sum. (iii) For an integer $n$,
+$v_p(n)=e_p(n)-\sum_{q>p}e_q(n)v_p(q-1)\ge0$; for $g=a\wedge b$ the same expression has $\min(e_p(a),e_p(b))$ in place of $e_p(n)$, and since a sum of
+minima is at most the minimum of the sums, $v_p(g)\ge0$. By (ii) $a\wedge b=\gcd(a,b)\,(a'\wedge b')$ with $a',b'$ coprime. Every $n\ge2$ has
+$e_2(n)\ge1$ ($2\mid n$, or $2\mid q-1$ for an odd prime $q\mid n$), so $a'\wedge b'\ge2$ unless $a'=1$ or $b'=1$. Finally $a/g\in A$, so $a/g\ge1$. \endproof
 
-So the lattice structure is the ordinary one transported by $T$; its interest lies elsewhere (Section~\ref[lines]). On
-integers the gcd still has arithmetic content:
-
-\label[integers]
-\prop
-\status{proved} For positive integers $a,b$: $\sgcd(a,b)$ is an integer, $\gcd(a,b)$ divides it, $1\le\sgcd(a,b)\le\min(a,b)$, and
-$$
-  \sgcd(a,b)=\gcd(a,b)\iff a\mid b\ \hbox{or}\ b\mid a.
-$$
-Otherwise $\sgcd(a,b)\ge2\gcd(a,b)$. Example: $\sgcd(17,31)=16$ (the common part of the Pratt trees is $2^4$), $\sgcd(7,30)=6$.
-\endprop
-
-\proof For an integer $n$, $v_p(n)=e_p(n)-\sum_{q>p}e_q(n)\,v_p(q-1)\ge0$. For $g=\sgcd(a,b)$ the same expression has
-$\min(e_p(a),e_p(b))$ in place of $e_p(n)$, and a sum of minima is at most the minimum of the sums; a short case check gives
-$v_p(g)\ge\min(v_p(a),v_p(b))\ge0$. By homogeneity $\sgcd(a,b)=\gcd(a,b)\,\sgcd(a',b')$ with $a',b'$ coprime. Every $n\ge2$ has
-$e_2(n)\ge1$ (either $2\mid n$ or $2\mid q-1$ for an odd prime $q\mid n$), so $\sgcd(a',b')\ge2$ unless $a'=1$ or $b'=1$. Finally
-$a/g$ has nonnegative coordinates, so $a/g\ge1$. \endproof
-
-The join is not closed on integers: $5\vee7=35/4$. The median of the lattice is the coordinatewise median,
-{\tt SuperparticularMedian}; for three arguments
+Example: $17\wedge31=16$ (common part $2^4$), $7\wedge30=6$. The join is not closed on integers: $5\vee7=35/4$. The lattice {\it median}
+({\tt SuperparticularMedian}) is the coordinatewise median; for three arguments
 \label[median]
 $$
-  \med(a,b,c)=(a\wedge b)\vee(b\wedge c)\vee(c\wedge a)={abc\over(a\wedge b\wedge c)(a\vee b\vee c)},
+  \med(a,b,c)=(a\wedge b)\vee(b\wedge c)\vee(c\wedge a)=(a\vee b)\wedge(b\vee c)\wedge(c\vee a)={abc\over(a\wedge b\wedge c)(a\vee b\vee c)},
   \eqmark
 $$
-because $\max+\min$ of three numbers is their sum minus the middle one. The identity $\sgcd(r,s)\,(r\vee s)=rs$ is
-therefore special to two arguments; for three it becomes \ref[median]. For any odd number $2k+1$ of arguments the median
-is the join of the meets of all $(k+1)$-subsets, the majority vote of the coordinates; it is not closed on integers
-($\med(3,5,15)=15/2$). With the distance $d(r,s)=\sum_p|e_p(r)-e_p(s)|$, the number of Signed factors of $r/s$, one has
-$\med(a,b,c)=b$ exactly when $b$ lies on a shortest path from $a$ to $c$.
+since $\max+\min+{\rm median}$ of three numbers is their sum. For $2k+1$ arguments it is the join of the meets of all $(k+1)$-subsets. With the
+distance $d(r,s)=\sum_p|e_p(r)-e_p(s)|$ (the number of Signed factors of $r/s$), $\med(a,b,c)=b$ exactly when $d(a,c)=d(a,b)+d(b,c)$.
 
 \sec[charts] Two charts of the unit interval
 
-For $0<a<1$ put $b=1-a$. Jan's function $g(a)$ is the product over the multiset intersection of the Signed representations
-of $a$ and $b$: in coordinates it keeps, prime by prime, the smaller of $e_p(a)$ and $e_p(b)$ in absolute value when both
-have the same sign, and $0$ otherwise. The lattice meet $m(a)=a\wedge b$ keeps the plain minimum.
+For $0<a<1$ let $b=1-a$. Jan's function $g(a)$ is the product over the intersection of the Signed representations of $a$ and $b$: prime by
+prime it keeps the smaller of $e_p(a),e_p(b)$ in absolute value when both have the same sign, and $0$ otherwise. The meet $m(a)=a\wedge b$
+keeps the plain minimum.
 
 \label[chartsthm]
 \thm
-\status{proved} $g(a)=\med(a,1-a,1)$ and $m(a)=a\wedge(1-a)$. For $a=k/q$ in lowest terms
+\status{proved} $g(a)=\med(a,1-a,1)$ and $m(a)=a\wedge(1-a)$; for $a=k/q$ in lowest terms
 $$
-  g(a)={\med(k,q-k,q)\over q},\qquad m(a)={\sgcd(k,q-k)\over q},
+  g(a)={\med(k,q-k,q)\over q},\qquad m(a)={k\wedge(q-k)\over q},\qquad m(a)\pr g(a).
 $$
-and $m(a)\pr g(a)$, so $m(a)\le g(a)$.
 \endthm
 
-\proof The coordinates of $1$ are zero, and the median of $u$, $v$, $0$ is the same-sign minimum: for $u,v>0$ it is $\min(u,v)$,
-for $u,v<0$ it is the one nearer zero, otherwise $0$. The integer forms follow from homogeneity, and a median of three is at
-least the minimum of any two. \endproof
+\proof The coordinates of $1$ vanish, and the median of $u,v,0$ is the same-sign minimum. Homogeneity gives the integer forms, and a median of
+three dominates the meet of any two. \endproof
 
-Classically $\gcd(k/q,(q-k)/q)=1/q$ carries no information; $m(a)q=\sgcd(k,q-k)$ is an integer between $1$ and $\min(k,q-k)$ and
-equals $1$ only for $k=1$ or $k=q-1$. Jan's $g(a)q$ need not be an integer: the first exception is $k=65$, $q=158$ \status{numerical:
-19 of the 24338 coprime triples with $q\le400$}; pairwise coprime triples without $k+(q-k)=q$ fail at the same rate, so the additive
-relation plays no role there.
-
-\sec[coprime] Rationals as coprime pairs
+So $q\,m(a)=k\wedge(q-k)$ is an integer between $1$ and $\min(k,q-k)$, equal to $1$ only for $k\in\{1,q-1\}$, while $\gcd(k/q,(q-k)/q)=1/q$ always.
+($q\,g(a)$ is not always an integer; the first exception is $k=65$, $q=158$.)
 
 \label[param]
 \thm
-\status{proved} With $f$ as in \ref[fdef], the map
+\status{proved} The map $(X,Y)\mapsto a=f(X)/(f(X)+f(Y))$ is a bijection from the coprime pairs of positive integers onto $\Q\cap(0,1)$, with
+inverse $X=T(a/m)$, $Y=T((1-a)/m)$, and
+\label[mxy]
 $$
-  (X,Y)\longmapsto a={f(X)\over f(X)+f(Y)}
-$$
-is a bijection from the pairs of coprime positive integers onto $\Q\cap(0,1)$. Its inverse is $X=T(a/m)$, $Y=T((1-a)/m)$ with
-$m=a\wedge(1-a)$, and
-$$
-  m(a)={1\over f(X)+f(Y)}.
-$$
-Examples: $(1,1)\mapsto1/2$, $(2,1)\mapsto2/3$, $(3,1)\mapsto3/5$, $(3,2)\mapsto3/7$.
-\endthm
-
-\proof Let $x=a/m$, $y=b/m$. Their coordinates are $e(a)-\min(e(a),e(b))$ and $e(b)-\min(e(a),e(b))$: nonnegative, and in each
-coordinate one of them is $0$. Hence $X=T(x)$ and $Y=T(y)$ are positive integers with disjoint prime supports. Conversely, for
-coprime $X,Y$ put $x=f(X)$, $y=f(Y)$; their coordinates are the exponents of $X$ and $Y$, so $x\wedge y=1$, and $a=x/(x+y)$
-satisfies $a\wedge(1-a)=(x\wedge y)/(x+y)=1/(x+y)$ by homogeneity, so $a/m=x$. \endproof
-
-With $f$ replaced by the identity this is the familiar parametrisation $a=X/(X+Y)$, in which $\gcd(a,1-a)=1/(X+Y)$. The meet chart is
-that picture read through $T$. The image $A=f(\N)$ is a multiplicative {\it monoid}: closed under products ($f(m)f(n)=f(mn)$), containing $1=f(1)$, without
-inverses ($1/2\notin A$); $T$ maps it isomorphically onto $(\N,\cdot)$. In the $(x,y)$ chart the meet chart is the product set $A\times A$ restricted to
-coprime pairs and to the Farey range. Jan's function has one more ingredient:
-
-\label[janover]
-\prop
-\status{proved} $g/m=\med(x,y,x+y)$, and $T(g/m)$ is the gcd of $X Y$ with the numerator of $T(x+y)$.
-\endprop
-
-\proof Coordinatewise $\min(x_p,y_p)=0$, so the median of $x_p$, $y_p$, $(x+y)_p$ clamps $(x+y)_p$ to $[0,\max(x_p,y_p)]$. Under $T$
-the maximum is the exponent in $XY$ and clamping at $0$ keeps the numerator. \endproof
-
-So $g$ measures how much of the Pratt structure of the {\it sum} $x+y=1/m$ is shared with the {\it product} $XY$; the meet
-contains no sum.
-
-\sec[lines] The collinearity puzzle
-
-Plot the points $(a,g(a))$, or $(a,m(a))$, for $a$ in the Farey sequence $F_N$. The map $(a,g)\mapsto(a/g,(1-a)/g)$ is projective, so
-collinearity can be read in either chart. Three kinds of lines are forced by the construction: $a/g$ fixed (through $(0,0)$), $(1-a)/g$
-fixed (through $(1,0)$), $g$ fixed (horizontal). Every other line is {\it generic}.
-
-\medskip\noindent{\it What is observed} \status{numerical, pre-registered}. Compare with null C: the same values of $g$ permuted
-among the $a$ of equal denominator. Generic lines with few points are slightly more frequent than under null C, long ones are
-rarer, and the crossover sits at a fixed fraction of the longest null line $L_0$ ($k^*/L_0=0.335\pm0.018$ for $N=60$--$140$, $L_0\approx0.26N$).
-The longest generic line has $0.68$--$0.73\,L_0$ points.
-
-\medskip\noindent{\it What it is not} \status{falsified or inconclusive}. Not an artefact of the classification, not a single-denominator
-lattice, not residues of $k$ or $q$ modulo $2$ or $3$, not a pencil of lines, not a particular kind of denominator, not a single prime
-(removing $5$ undoes most of it, but $5$ with the large primes is not enough), not residues of $k$ modulo $m\le30$. Primes above $N/2$
-cannot matter at all \status{proved}: their common coordinate depends only on $q$. Shuffling one coordinate inside the classes lengthens the
-lines in proportion to its within-class variance, also for $2$ and $3$, whose removal changes nothing; a shuffle restricted to points
-with equal coordinates at $p\ge5$ already acts like the full null. The effect is a property of the arrangement $k\mapsto g(k/q)$ as a
-whole \status{numerical}.
-
-\medskip\noindent{\it The formal problem.} In the meet chart a line not through the origin of the $(x,y)$ chart is $\alpha x+\beta y=1$, and by
-Theorem~\ref[param] its points are the coprime pairs $(X,Y)$ in the Farey range with
-\label[lineeq]
-$$
-  \alpha\,f(X)+\beta\,f(Y)=1.
+  m(a)={1\over f(X)+f(Y)},\qquad {g(a)\over m(a)}=\med(x,y,x+y),\qquad T\Bigl({g\over m}\Bigr)=\gcd\bigl(XY,\ {\rm num}\,T(x+y)\bigr),
   \eqmark
 $$
-The forced lines are $\beta=0$ ($X$ fixed), $\alpha=0$ ($Y$ fixed) and $\alpha=\beta$ ($m$ fixed). For $f={\rm id}$ a generic line
-$\alpha X+\beta Y=1$ carries a whole arithmetic progression of coprime solutions (Bézout), so its length grows like $N$. The observed
-shortening says that \ref[lineeq], with $f$ completely multiplicative and $f(p)=p/(p-1)$, has fewer coprime solutions than chance would
-give: an additive equation in the values of a multiplicative function. For Jan's chart the equation carries the extra factor of
-Proposition~\ref[janover].
+where $x=f(X)$, $y=f(Y)$. Examples: $(1,1)\mapsto1/2$, $(2,1)\mapsto2/3$, $(3,2)\mapsto3/7$.
+\endthm
 
-\medskip\noindent{\it One dimension less} \status{proved}. Since $f$ is injective, each $X$ has at most one partner on a line
-\ref[lineeq]: the length of the line is the number of $X$ in range for which $T\bigl((1-\alpha f(X))/\beta\bigr)$ is an integer coprime to $X$.
+\proof $x=a/m$ and $y=b/m$ have coordinates $e(a)-\min(e(a),e(b))$ and $e(b)-\min(e(a),e(b))$: nonnegative, and in each coordinate one of them
+vanishes. So $X=T(x)$, $Y=T(y)$ are coprime integers. Conversely, coprime $X,Y$ give $x\wedge y=1$, and $a=x/(x+y)$ has
+$a\wedge(1-a)=(x\wedge y)/(x+y)=1/(x+y)$ by homogeneity, so $a/m=x$. For $g/m$: coordinatewise $\min(x_p,y_p)=0$, so the median clamps $(x+y)_p$ to
+$[0,\max(x_p,y_p)]$; under $T$, $\max$ is the exponent in $XY$ and clamping at $0$ keeps the numerator. \endproof
 
-\label[dickson]
+For $f={\rm id}$ this is the classical $a=X/(X+Y)$ with $\gcd(a,1-a)=1/(X+Y)$: the meet chart is the classical picture read through $T$. Two
+consequences. In the coordinates $(x,y)=(a/m,(1-a)/m)$ the meet chart is the product set $A\times A$ restricted to coprime pairs and to the Farey
+range. And every point $(a,m)$ is the intersection of the ray from $(0,0)$ with slope $1/f(X)$ and the ray from $(1,0)$ with slope $-1/f(Y)$
+(the {\it ray grid}); near $a=1/2$, $m\approx1/(2f(X))$. Jan's chart differs by the factor \ref[mxy], which mixes the sum $x+y$ into the product $XY$.
+
+\sec[lines] Lines in the product set
+
+The map $(a,m)\mapsto(x,y)$ is projective, so lines are lines in both charts. The lines through $(0,0)$, through $(1,0)$ and the horizontal lines
+($x$, $y$ or $m$ fixed) are {\it forced}; all others are {\it generic}. A line not through the origin of the $(x,y)$ chart is $\alpha x+\beta y=1$; by
+Theorem~\ref[param] its points are the coprime $(X,Y)$ in range with
+\label[lineeq]
+$$
+  \alpha f(X)+\beta f(Y)=1,
+  \eqmark
+$$
+forced for $\beta=0$, $\alpha=0$ or $\alpha=\beta$. For $f={\rm id}$ a generic line carries an arithmetic progression of coprime solutions (Bézout).
+Here the equation is additive in the values of a multiplicative function.
+
+\label[reduction]
 \prop
-\status{proved} For coprime $(X_0,Y_0)$ and rational $r>0$, all points $(X_0p,Y_0q)$ with $p,q$ prime, $q-1=r(p-1)$ (and the coprimality
-conditions) lie on one line through $(f(X_0),f(Y_0))$ in the $(x,y)$ chart.
+\status{proved} {\rm(i)} On a line \ref[lineeq] each $X$ has at most one partner; the length of the line is the number of $X$ in range for which
+$T\bigl((1-\alpha f(X))/\beta\bigr)$ is an integer coprime to $X$.
+{\rm(ii)} A prime $p>N/2$ has $e_p(k/q)=v_p(k)-v_p(q)$ for every $k/q\in F_N$; so its common coordinate, in $m$ and in $g$, depends on $q$ alone and is
+invisible to any permutation inside a denominator class.
 \endprop
 
-\proof $f$ is completely multiplicative and $f(p)-1=1/(p-1)$, so $x-x_0=x_0/(p-1)$, $y-y_0=y_0/(q-1)$ and
-$(x-x_0)/(y-y_0)=(x_0/y_0)(q-1)/(p-1)$. \endproof
+\proof (i) $f$ is injective. (ii) $p\mid p'-1$ with $p'\le N$ needs $p'-1\ge2p>N$, since $p+1$ is not prime; and $p$ cannot divide both $k$ and $q-k$. \endproof
 
-This is what replaces Bézout: instead of an arithmetic progression, a line carries a prime constellation $(p,\,r(p-1)+1)$, whose
-infinitude is Dickson's conjecture (open already for $r=2$, the pairs $p$, $2p-1$) and whose expected count in range is of order
-$N/\log^2N$ (Hardy and Littlewood's heuristic), not of order $N$. The longest generic line of the meet chart at $N=100$ (20 points) passes through
-$(X,Y)=(1,1)$ and contains the prime pairs $(7,3)$, $(13,5)$, $(19,7)$, $(31,11)$, $(37,13)$ with $p-1=3(q-1)$, together with composite solutions of
-the same equation $3f(X)-f(Y)=2$ such as $(3,10)$ and $(5,21)$. But such rays are not the general rule: only 7\,\% of the points on the
-20 longest lines descend from another point of their line by prime factors \status{falsified: pre-registered threshold 50\,\%}.
+\medskip\noindent{\it Pencils.} Lines through an image point $(x_0,y_0)=(f(X_0),f(Y_0))$ are the level sets of $(f(X)-x_0)/(f(Y)-y_0)$. Since $f$
+is completely multiplicative, $f(X_0u)-x_0=x_0\psi(u)$, and $\psi(p)=1/(p-1)$:
 
-\medskip\noindent{\it The pencil through $a=1/2$.} In the meet chart $a=1/2$ is the point $(1/2,1/2)$, i.e.\ $(X,Y)=(1,1)$. The line through it and
-$(k/q,m)$ has slope $s=(q-2\sgcd(k,q-k))/(q-2k)$, an integer problem, and in the $(X,Y)$ chart it is $\psi(Y)=c\,\psi(X)$ with $\psi=f-1$,
-$c=(s+1)/(s-1)$. Writing $f(X)=A/B$ in lowest terms, $X$ has a partner on the line $c$ exactly when
+\label[rays]
+\prop
+\status{proved} For coprime $(X_0,Y_0)$ and rational $r>0$, the points $(X_0p,Y_0q)$ with $p,q$ prime and $q-1=r(p-1)$ (coprimality assumed) lie on
+one line through $(x_0,y_0)$, with $(x-x_0)/(y-y_0)=(x_0/y_0)(q-1)/(p-1)$.
+\endprop
+
+The most important pencil is the one through the identity $(1,1)$, i.e.\ through $a=1/2$, $m=1/2$. Its lines are $\psi(Y)=c\,\psi(X)$, $c>0$.
+
+\label[pencil]
+\prop
+\status{proved} For $a=k/q<1/2$ put $j=q-2k$ (the gap) and $D=k-k\wedge(q-k)$ (the Pratt defect). Then:
+{\rm(i)} the line through $(1/2,1/2)$ and $(a,m)$ has slope $s=(q-2\,k\wedge(q-k))/(q-2k)$, and $c=(s+1)/(s-1)$;
+{\rm(ii)} the line $c$ is $(c-1)\,D=j$;
+{\rm(iii)} $D/k=1-1/f(X)$, so the line $c$ contains at most one point for each $X$, namely $a=f(X)/\bigl((c+1)f(X)-(c-1)\bigr)$;
+{\rm(iv)} writing $f(X)=A_X/B_X$ in lowest terms, $X$ has a partner on the line $c$ iff $B_X\pr B_X+c(A_X-B_X)$;
+{\rm(v)} its prime points are the pairs $(X,Y)=(cq-c+1,\,q)$, at $a=p/(p+cq)$ with $p=cq-c+1$, so $q\lesssim N/(2c)$ in $F_N$.
+Generic lines of this pencil lie in one half; $a\mapsto1-a$ maps $c$ to the mirror line.
+\endprop
+
+\proof (i) $s=(m-1/2)/(a-1/2)$ with $m=k\wedge(q-k)/q$. (ii) Rearranging, $(c-1)(k-k\wedge(q-k))=q-2k$. (iii) $k\wedge(q-k)=k/x=k/f(X)$; insert into
+(ii). (iv) $\psi(Y)=c\psi(X)$ asks that $f(Y)=(B_X+c(A_X-B_X))/B_X$ lie in $A$, i.e.\ have nonnegative coordinates. (v) $\psi(q)=c\,\psi(p)$ reads
+$p-1=c(q-1)$; then $a=x/(x+y)$ simplifies to $p/(p+cq)$. \endproof
+
+\medskip\noindent{\it Two energies.} Let $\Psi=\psi(\N)=A-1$. The length of the pencil line $c$ is $|\Psi\cap c\Psi|$ (within range), and
 $$
-  B\pr B+c(A-B),
+  \sum_c|\Psi\cap c\Psi|^2=E^\times(\Psi)=\#\{(u,v,u',v')\in\Psi^4:\ uv'=u'v\},
 $$
-the Pratt tree of $B$ is contained in that of $B+c(A-B)$ \status{proved}. This affine map followed by Pratt containment is what plays the role of
-Bézout. The longest line of the pencil grows linearly, not like $N/\log^2N$: $\Lambda(N)/N=0.1105$, $0.1086$, $0.1066$ for $N=4000$, $8000$, $16000$,
-on the integer ratios $c=2,3,4,5,6$ \status{numerical, pre-registered}. This growth is generic: there are about $(3/\pi^2)N^2$ points, a line
-picks those where an integer hits an affine target, and the null's longest line grows linearly as well; only the constant ($0.7$ of the null)
-needs an explanation. In terms of the gap $j=q-2k$ and the Pratt defect $D=k-\sgcd(k,q-k)$ the pencil line $c$ is $(c-1)D=j$. A model with the
-target hit independently of $c$ would give lengths proportional to $1/(c-1)$; the measured lengths fall only from 1704 to 1283 for $c=2,\dots,6$,
-so near-maximal Pratt overlap of $k$ and $q-k$ is common.
+the multiplicative energy of the shifted monoid. For a generic slope $\lambda$, the lines $y=\lambda x+\mu$ have lengths $r(\lambda,\mu)=|A\cap(\lambda A+\mu)|$ and
+$$
+  \sum_\mu r(\lambda,\mu)^2=E_\lambda(A)=\#\{(a,b,a',b')\in A^4:\ b-b'=\lambda(a-a')\},\qquad \max_\mu r(\lambda,\mu)\le E_\lambda(A)^{1/2},
+$$
+an additive energy of $A$. The group $(\Q_{>0},\cdot)^2$ acts on the lines by $(\alpha,\beta)\mapsto(\alpha/f(u),\beta/f(v))$ ($X\mapsto uX$, $Y\mapsto vY$), but not on
+their lengths. The sum--product phenomenon (Erdős--Szemerédi; Elekes; Solymosi: a set of reals cannot have both much additive and much
+multiplicative structure) suggests that the monoid $A$ has small additive energies $E_\lambda$ while its shift $A-1$ keeps much multiplicative
+energy. A proof would have to quantify how far the Farey truncation of $A$ is from being multiplicatively closed.
 
-\medskip\noindent{\it Where the constant comes from} \status{numerical, pre-registered}. On each line one can compare the actual number of points with
-the exact expectation under null C. The pencil lines carry as many or more points than the null expects on them (ratio 0.96--2.5 for $c=2,\dots,10$,
-$N=2000$). On the null's own longest lines the actual set has only about two thirds of the expectation (median 0.67, $N=140$). So the longest
-null line and the longest actual line are different lines: the null's is a line of high expectation plus a random fluctuation; in the actual
-set those lines are depleted, and its longest lines are pencil-type lines whose expectation is lower. Depletion plus the null's fluctuation
-bonus give the ratio $0.7$.
+\medskip\noindent{\it Singular series.} For the pair $(q,\,cq-c+1)$ let $\nu_\ell=\#\{q\bmod\ell:\ \ell\mid q(cq-c+1)\}$; then $\nu_\ell=1$ when
+$\ell\mid c(c-1)$ (the root $q\equiv(c-1)/c$ is $0$ or absent) and $\nu_\ell=2$ otherwise; $c(c-1)$ is even, so $\nu_2=1$. The Hardy--Littlewood heuristic gives for the prime points of the line $c$
+\label[hl]
+$$
+  P_c(N)\approx2C_2\,S(c)\int_2^{N/(2c)}{dt\over\log t\,\log ct},\qquad S(c)=\prod_{\ell\mid c(c-1),\ \ell>2}{\ell-1\over\ell-2},\qquad C_2=\prod_{\ell>2}{\ell(\ell-2)\over(\ell-1)^2}.
+  \eqmark
+$$
+Thus $c=8$ ($c(c-1)=56$, one odd prime) is weak and $c=15$ ($15\cdot14=2\cdot3\cdot5\cdot7$) strong.
 
-\medskip\noindent{\it Two energies.} The pencil line $c$ is the graph of multiplication by $c$ on $\Psi=\psi(\N)=A-1$; its length is $|\Psi\cap c\Psi|$, and the
-sum of the squared lengths over $c$ is the multiplicative energy of the shifted monoid $A-1$. A generic line counts $|A\cap(1-\alpha A)/\beta|$, an
-additive quantity of $A$. A set with much multiplicative structure has little additive structure (the sum--product phenomenon of Erdős and
-Szemerédi, Elekes, Solymosi), which fits the depletion of generic lines and the excess on the pencil.
-
-\medskip\noindent{\it Singular series} \status{numerical, pre-registered}. The prime solutions of the line $c$ are the pairs $(q,\,cq-(c-1))$; by the
-Hardy--Littlewood heuristic their number in range is proportional to $S(c)\int dt/(\log t\log ct)$ over $q\le N/(2c)$ with
-$S(c)\propto\prod(\ell-1)/(\ell-2)$ over the odd primes $\ell\mid c(c-1)$. Prime pairs are only 5\,\% of the points of these lines, yet the line lengths follow
-the prime-pair counts (Spearman 0.88 over $c=2,\dots,59$ at $N=16000$; 0.63 after removing the common trend in $c$):
-
-\medskip
-\centerline{\table{rrrrrrrrr}{
-$c$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \crl
-line length & 1705 & 1580 & 1370 & 1287 & 1284 & 1159 & 809 & 1044 \cr
-prime pairs & 88 & 133 & 104 & 51 & 89 & 81 & 28 & 51 \cr
-}}
-\medskip
-
-\noindent The weak line $c=8$ is weak because $c(c-1)=56$ has a single odd prime. Why the composite solutions obey the same local factors is open.
-
-\medskip\noindent{\it The ray grid and the diamonds.} Every point is the intersection of the ray from $(0,0)$ with slope $1/f(X)$ and the ray from
-$(1,0)$ with slope $-1/f(Y)$. The plot of the meet chart shows diamond-shaped regions of low density; right at $a=1/2$ they are empty intervals of
-$m$ starting at $r/2$ for $r=1/f(X)=2/3$, $48/65$, $4/5$, $6/7$, $10/11$ ($N=1000$): values of $1/f$ are approached from above only by $X$ with many prime
-factors, which the Farey bound excludes. Since products of factors $1-1/p$ approximate every number in $(0,1)$, the gaps should close as $N$ grows.
+\medskip\noindent{\it What the measurements say} \status{numerical}. Against null C (the values of $g$ or $m$ permuted among the $a$ of equal denominator):
+\begitems
+* In Jan's chart the longest generic line has about $0.7$ of the null's longest, $L_0$; short lines are slightly more frequent, the crossover at $k\approx L_0/3$
+  ($N=60$--$140$).
+* Longest lines grow linearly in both: about $0.11N$ on the pencil of the meet chart ($N\le16000$), $0.26N$ for the null. Linear growth is generic
+  (about $N^2$ points, an integer hitting an affine target); only the constant needs explaining.
+* On each line compare the actual count with the exact null expectation: on the pencil lines the actual set has $1$--$2.5$ times the expectation;
+  on the null's longest lines about $2/3$. The longest lines of the two sets are different lines: the null's are high-expectation lines plus
+  a fluctuation, depleted in the actual set. Depletion and the fluctuation bonus make the $0.7$.
+* The pencil lengths follow \ref[hl] (Spearman $0.88$ over $c=2,\dots,59$, $0.63$ after removing the common trend in $c$), although prime points
+  are only $5\,\%$ of them; the prime rays of Proposition~\ref[rays] are a minority on most long lines.
+* Near $a=1/2$ the ray grid leaves empty intervals of $m$ above $r/2$, $r=1/f(X)=(p-1)/p$ for small $p$ (the diamonds of the plot): $1/f$ is approached
+  from above only through $X$ with many prime factors. Since products of $1-1/p$ approximate every number in $(0,1)$, they should close as $N\to\infty$.
+\enditems
+\noindent Ruled out on the way: residues of $k$ or $q$ modulo small numbers, single primes (removing $5$ undoes most of the shortening, but no small set of
+primes carries it alone), pencils of the null, and the kind of denominator.
 
 \sec[path] Jan's subtraction path
 
-Jan's {\tt path} iterates $(a,b)\mapsto(a-g,b-g)$ with $g$ the common part. The difference $b-a$ is invariant, so a path that reaches
-zero ends at $(0,b-a)$ and its content is the sequence of steps, $a=\sum g_i$.
+Jan's {\tt path} iterates $(a,b)\mapsto(a-g,b-g)$ with $g$ the common part; $b-a$ is invariant, so a path that reaches zero ends at $(0,b-a)$ with
+$a=\sum g_i$.
 
 \label[pathint]
 \prop
-\status{proved} For positive integers the path terminates after at most $\min(a,b)$ steps, and $L(a,1)=1$ (one step) exactly when $a+1$
-is prime. For rationals, with $g$ the meet, the path of $(a,b)$ is the integer path of $(Da,Db)$ divided by a common denominator $D$.
+\status{proved} With $g=a\wedge b$: for positive integers the path ends after at most $\min(a,b)$ steps, and it takes one step from $(a,a+1)$ iff $a+1$ is
+prime; for rationals it is the integer path of $(Da,Db)$ divided by a common denominator $D$.
 \endprop
 
-\proof Proposition~\ref[integers] gives $1\le g\le\min(a,b)$ with $g$ integral. One step means $a\pr a+1$; then $(a+1)/a=1+1/a$ is a product of
-factors $1+1/d$ with digits $d\le a$, which forces a single factor $d=a$, i.e.\ $a+1$ prime. Homogeneity gives the rational case. \endproof
+\proof Proposition~\ref[deflation] gives $1\le g\le\min(a,b)$, $g\in\Z$. One step means $a\pr a+1$, i.e.\ $1+1/a$ is a product of factors $1+1/d$ with $d\le a$:
+a single factor $d=a$, so $a+1$ is prime. Homogeneity gives the rational case. \endproof
 
-With Jan's same-sign $g$ instead of the meet the rational path often leaves $\Q_{>0}$, since $g$ can exceed $\min(a,b)$. Two more facts
-\status{numerical}: mean $L(a,1)\approx0.5\log_2a$, and $73\,\%$ of the steps are $3$-smooth.
+With Jan's same-sign $g$ the rational path often leaves $\Q_{>0}$, since $g$ can exceed $\min(a,b)$.
 
 \rem
-\status{proved} For an odd prime $v$ and primes $p,q$: $\sgcd(p,q)=v$ only if one of $p,q$ equals $v$ and $v$ lies in the Pratt tree of the
-other. (If neither is $v$, each tree reaches $v$ through some $r-1=v\cdot t$ with $t$ even, which adds a $2$, so $\sgcd\ge2v$.) This is why
-in the tally of $\sgcd$ over pairs of primes the prime values form the lower envelope: their count is the number of primes whose Pratt tree
-contains $v$, about $\pi(X)/(v-1)$ for large $v$.
+\status{proved} For an odd prime $v$ and primes $p,q$: $p\wedge q=v$ only if one of them is $v$ and $v$ lies in the Pratt tree of the other (otherwise
+both reach $v$ through some $r-1=vt$ with $t$ even, which adds a $2$, and $p\wedge q\ge2v$). So in the tally of $p\wedge q$ over pairs of primes the count of
+a prime value $v$ is the number of primes whose Pratt tree contains $v$, about $\pi(x)/(v-1)$ for large $v$: the prime values form the lower envelope.
 \endrem
 
 \sec[open] Open questions
 
 \begitems
-* Why does \ref[lineeq] have fewer solutions than chance, and is $0.7$ a constant? The shortening is robust numerically and unexplained.
-* Can the value distribution of $f$ ($n/\varphi(n)$ on squarefree $n$) predict the number of solutions of \ref[lineeq] on a line, and the
-  constant? A random model with the right value distribution has not been written down.
-* Why do the composite solutions of $\psi(Y)=c\,\psi(X)$ obey the singular-series factors of the prime pairs? Is the depletion factor $\approx2/3$ on high-expectation lines stable in $N$?
-* Do the diamonds close as $N\to\infty$, and at which rate?
-* Integrality of $\med(k,q-k,q)$ fails rarely ($0.08\,\%$ for $q\le400$): is there a description of the exceptions?
+* Why do the composite solutions of $\psi(Y)=c\,\psi(X)$ (95\,\% of the pencil points) follow the local factors $S(c)$ of the prime pairs?
+* A quantitative sum--product statement for $A\cap(\lambda A+\mu)$ with $A$ the Farey-truncated monoid, and the depletion factor $\approx2/3$: is it stable
+  in $N$?
+* Is $0.7$ a constant as $N\to\infty$?
+* Do the diamonds close, and at which rate?
+* Which coprime triples have $\med(k,q-k,q)\notin\Z$?
 \enditems
 
 \bye

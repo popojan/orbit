@@ -3,7 +3,7 @@
 **Date:** 2026-11-26
 **Status:** run complete; H1, H2, H4 ❌ falsified, H3 met only by the letter, H5 ✅ confirmed (pre-registration: commit 6541e06)
 **Paclet:** `Orbit/Kernel/SuperparticularProducts.wl` (`SuperparticularRepresentation`, `SuperparticularCoordinates`)
-**Notes:** `sgcd-notes.tex` (OpTeX, 4 pp: sgcd/lcm/median, the two charts, coprime-pair parametrisation, the collinearity puzzle, the path; compile with `for i in 1 2 3; do optex sgcd-notes.tex; done`)
+**Notes:** `sgcd-notes.tex` (OpTeX, 4 pp, rewritten top-down after section 29: coordinates, lattice, two charts and the coprime-pair parametrisation, lines in the product set A × A (reduction, pencils, energies, singular series, measurements), the path; compile with `for i in 1 2 3; do optex sgcd-notes.tex; done`)
 
 ## 1. Setup
 
