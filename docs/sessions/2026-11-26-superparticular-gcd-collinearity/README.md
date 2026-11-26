@@ -101,3 +101,32 @@ k*(N) that moves up with N (between 5 and 6 at N = 60, about 7 at N = 80, about 
 above 8 at N = 120). Candidate for a future pre-registered test: the distribution of line lengths
 relative to the longest null line (e.g. k/median longest), and whether actual/median longest
 stays near 2/3. Mechanism unknown.
+
+## 5. Pre-registered run 2: line lengths relative to the longest line
+
+Written after run 1, before run 2. Run 1's z grows with N partly because counts grow: a fixed
+relative excess gives z ∝ √count (k ≥ 4: relative excess −0.2 %, +3.7 %, +3.4 %, +5.0 %, +6.4 % for
+N = 40, 60, 80, 100, 120, while z goes +0.1 → +12.7). The relative effect is what must be explained.
+
+Data: full histograms of line lengths (generic and all) for the actual points and each null C
+replicate, N ∈ {40, 50, 60, 80, 100, 120, 140}, R = 200 (N ≤ 80) or 100; seeds now injected
+(`scripts/run2.wl`, output `data/hist-N*.m`). Notation: D_k = generic lines with ≥ k points,
+L0(N) = null median of the longest generic line, u = k/L0.
+
+Crossover k*(N): least k ≥ 3 with D_k(actual) < mean D_k(null) for every k' ≥ k at which the
+null mean is ≥ 1. Run 1 estimate (crossover between consecutive k): u* = k*/L0 ≈ 0.38, 0.31, 0.32,
+0.30, 0.31 for N = 40…100, so k*(120) ≈ 10 and k*(140) ≈ 11–12 if it scales with L0.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H6 | The crossover scales with the longest line | u*(N) ∈ [0.25, 0.40] for all seven N, and within ±0.05 of their mean for N ≥ 60 | any N outside [0.25, 0.40], or spread > ±0.05 for N ≥ 60 | 🤔 |
+| H7 | Longest actual / L0 stays near 2/3 | ratio ∈ [0.60, 0.75] for every N ∈ {60, …, 140} | ≥ 1 N outside | 🤔 |
+| H8 | The relative excess of moderate lines keeps growing | 1 − D_4(actual)/mean D_4(null) ≤ −6 % at N = 140 | > −6 % | 🤔 (speculative) |
+
+Prior expectations: H6 likely (run 1 numbers), H7 likely, H8 uncertain (the trend 3.7 %, 3.4 %, 5.0 %,
+6.4 % is not monotone). Mechanism hypotheses are deferred to a later run, after this one fixes
+what is to be explained.
+
+### Results (run 2)
+
+*(to be filled after the run)*

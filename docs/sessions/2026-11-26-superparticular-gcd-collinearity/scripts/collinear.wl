@@ -46,3 +46,7 @@ nullCMaker[pts_] := Module[{half = Select[pts, #[[1]] < 1/2 &], mid = Select[pts
   idx = GatherBy[Range@Length@half, Denominator[half[[#, 1]]] &];
   Function[Module[{gs = half[[All, 2]]}, Do[gs[[i]] = gs[[RandomSample[i]]], {i, idx}];
     Join[Transpose[{half[[All, 1]], gs}], mid, Transpose[{1 - half[[All, 1]], gs}]]]]];
+
+(* full length histograms {generic, all} as <|m -> #lines with exactly m points|> *)
+lineHist[pts_] := Module[{cod, m, M, B, ty}, {cod, m, M, B} = lineTable[pts]; ty = lineTypes[cod, M, B];
+  {Counts[Pick[m, ty, 4]], Counts[m]}];
