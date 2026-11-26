@@ -1,0 +1,12 @@
+N=60: share of a < 1/2 with a common coordinate p >= 5: 0.86
+N=100: share of a < 1/2 with a common coordinate p >= 5: 0.89
+N=60 shuffle none: rho per draw {0.71, 0.6900000000000001, 0.71, 0.67, 0.6900000000000001, 0.71} mean 0.6900000000000001 levels {152, 152, 152, 152, 152, 152}
+N=60 shuffle uncond: rho per draw {0.88, 0.76, 0.88, 0.8200000000000001, 0.8200000000000001, 1.06} mean 0.87 levels {151, 154, 145, 155, 154, 153}
+N=60 shuffle conditional: rho per draw {0.88, 0.89, 1.03, 0.76, 0.88, 0.88} mean 0.89 levels {152, 152, 152, 152, 152, 152}
+N=60 shuffle matched: rho per draw {0.81, 0.81, 0.76, 1., 0.9400000000000001, 0.85} mean 0.86 levels {151, 153, 154, 155, 151, 152}
+N=100 shuffle none: rho per draw {0.7000000000000001, 0.6900000000000001, 0.72, 0.7000000000000001, 0.7000000000000001, 0.73} mean 0.71 levels {337, 337, 337, 337, 337, 337}
+N=100 shuffle uncond: rho per draw {0.81, 0.85, 0.71, 0.7000000000000001, 0.84, 0.78} mean 0.78 levels {341, 339, 340, 348, 340, 340}
+N=100 shuffle conditional: rho per draw {0.75, 0.78, 0.79, 0.74, 0.78, 0.78} mean 0.77 levels {337, 337, 337, 337, 337, 337}
+N=100 shuffle matched: rho per draw {0.73, 0.76, 0.77, 0.85, 0.8200000000000001, 0.75} mean 0.78 levels {341, 339, 341, 350, 342, 342}
+
+[exited with code 0]

@@ -696,7 +696,7 @@ Design check (before the run): 95 % (N = 60) and 96 % (N = 100) of the points li
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H38 | 2 and 3 matter only through their dependence on the p ≥ 5 structure | Δ(conditional) ≤ 0.5 Δ(matched) at both N | Δ(conditional) ≥ 0.8 Δ(matched) at both N | 🤔 |
+| H38 | 2 and 3 matter only through their dependence on the p ≥ 5 structure | Δ(conditional) ≤ 0.5 Δ(matched) at both N | Δ(conditional) ≥ 0.8 Δ(matched) at both N | ❌ |
 
 Caveat fixed in advance: if most points have no common coordinate p ≥ 5 at all, their strata are
 large and the conditional shuffle is close to an unconditional one; the script prints that share,
@@ -705,4 +705,28 @@ explanation.
 
 ### Results (run 11)
 
-*(to be filled after the run)*
+Output `data/run11-output.txt` (6 draws). Share of a < 1/2 with some common coordinate p ≥ 5: 0.86
+(N = 60), 0.89 (N = 100), so the caveat does not apply.
+
+| shuffle of (c_2, c_3) | ρ' N = 60 | Δ | ρ' N = 100 | Δ |
+|---|---|---|---|---|
+| none | 0.69 | | 0.71 | |
+| unconditional | 0.87 | 0.18 | 0.78 | 0.07 |
+| conditional (same p ≥ 5 coordinates) | 0.89 | 0.20 | 0.77 | 0.06 |
+| size-matched random groups | 0.86 | 0.17 | 0.78 | 0.07 |
+
+- **H38 ❌.** Keeping the p ≥ 5 coordinates fixed does not protect: the conditional shuffle lengthens
+  the lines as much as the unconditional and the size-matched one.
+- The conditional shuffle keeps every class's multiset of g values exactly (levels 152, 337 in every
+  draw): swapping (c_2, c_3) between points with equal p ≥ 5 coordinates swaps their g. It is a
+  restricted null C, permuting g only among points with the same p ≥ 5 part, and already behaves like
+  the full null.
+
+**Reading.** The explanation of run 10 ("2 and 3 matter only through their dependence on p ≥ 5") is
+falsified. What survives every test so far is a property of the arrangement k ↦ g(k/q) itself:
+any random reassignment inside classes, even one restricted to points with the same p ≥ 5 part,
+lengthens the longest generic lines, by an amount growing with how much variation it moves. Removal
+experiments measure something else (a removed coordinate collapses points onto common levels).
+Candidate mechanism (speculative, testable): g depends on k through arithmetic data (valuations,
+residues) that are far from affine along progressions of k, while a random assignment can be affine
+on many points by chance; a null that keeps k mod m would then lose its advantage as m grows (run 12).
