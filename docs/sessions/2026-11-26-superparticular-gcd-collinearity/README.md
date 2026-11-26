@@ -829,3 +829,30 @@ additive–multiplicative problem about coprime pairs: solutions of a fixed line
 applying T⁻¹ to each coordinate. It does not explain the shortening; a proof would need some
 control of how T⁻¹ moves arithmetic progressions, which I do not have. The S-unit analogy fails as
 a tool: x, y range over all of {T⁻¹X}, which is not finitely generated, so no finiteness theorem applies.
+
+## 22. What replaces Bézout: Dickson rays (symbolic) and pre-registered probe 4
+
+**Reduction (proved).** f is injective, so on a line α f(X) + β f(Y) = 1 each X has at most one partner:
+the line's length is the number of X in range for which T((1 − α f(X))/β) is an integer coprime to X.
+
+**Proposition (Dickson rays, proved).** f is completely multiplicative, so f(X₀u) − f(X₀) = f(X₀)(f(u) − 1),
+and for primes f(p) − 1 = 1/(p − 1). Hence for any coprime (X₀, Y₀) and rational r > 0 all points (X₀p, Y₀q)
+with p, q prime, q − 1 = r(p − 1) (and coprimality) lie on one line through (f(X₀), f(Y₀)) in the (x, y)
+chart: (x − x₀)/(y − y₀) = (x₀/y₀)(q − 1)/(p − 1). More generally (X₀u, Y₀v) with (f(u) − 1)/(f(v) − 1) fixed.
+Classically (f = id) a line carries an arithmetic progression of solutions (Bézout), ~N points. Here the
+moves along a line are prime constellations (p, r(p − 1) + 1): their infinitude is Dickson's conjecture
+(open already for r = 2, i.e. p and 2p − 1), and the Hardy–Littlewood heuristic gives ~C N/log² N of
+them in range, sublinear. Consistent (not decisive) with longest/N = 0.25, 0.20, 0.19, 0.19, 0.175, 0.18
+for N = 40 … 140 (Jan's chart, run 2).
+
+**Probe 4** (`scripts/probe4.wl`, one run). Meet chart, N = 100, the 20 longest generic lines (≥ 6 points).
+A point (X_j, Y_j) of a line is a *Dickson descendant* if some other point (X_i, Y_i) of the same line has
+X_j/X_i and Y_j/Y_i both prime.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H40 | The long lines are made of Dickson rays | ≥ 50 % of the points on the top-20 lines are Dickson descendants | < 20 % | 🤔 |
+
+### Results (probe 4)
+
+*(to be filled after the run)*
