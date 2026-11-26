@@ -1,0 +1,20 @@
+N=80 tail m>=11: lines actual 130 null 169.23333333333332; points actual 1550 null 2181.866666666667
+  classes {oddPrime, pow2, 2*prime, oddComposite, evenOther}
+  share all points {0.391, 0.032, 0.094, 0.272, 0.212}
+  share tail actual {0.432, 0.043000000000000003, 0.108, 0.257, 0.16}  null {0.446, 0.044, 0.113, 0.245, 0.152}  z {-1., -0.2, -0.5, 0.9, 0.8}
+  hits per class actual/null {0.6900000000000001, 0.6900000000000001, 0.68, 0.74, 0.75}
+  top actual line q's: {8, 9, 17, 19, 21, 25, 28, 29, 41, 55, 59, 59, 65, 67, 79}
+N=100 tail m>=13: lines actual 122 null 185.35; points actual 1754 null 2855.4
+  classes {oddPrime, pow2, 2*prime, oddComposite, evenOther}
+  share all points {0.34, 0.021, 0.10300000000000001, 0.319, 0.218}
+  share tail actual {0.41600000000000004, 0.032, 0.125, 0.268, 0.158}  null {0.419, 0.035, 0.123, 0.267, 0.156}  z {-0.2, -0.9, 0.2, 0., 0.30000000000000004}
+  hits per class actual/null {0.61, 0.55, 0.63, 0.62, 0.63}
+  top actual line q's: {13, 17, 19, 20, 25, 37, 37, 38, 50, 53, 59, 61, 64, 67, 73, 82, 83, 88, 89}
+N=120 tail m>=16: lines actual 90 null 165.33333333333334; points actual 1576 null 3119.866666666667
+  classes {oddPrime, pow2, 2*prime, oddComposite, evenOther}
+  share all points {0.356, 0.014, 0.096, 0.307, 0.226}
+  share tail actual {0.404, 0.028, 0.11900000000000001, 0.258, 0.192}  null {0.441, 0.028, 0.116, 0.259, 0.155}  z {-2.5, -0.1, 0.2, -0.1, 3.2}
+  hits per class actual/null {0.46, 0.5, 0.52, 0.5, 0.62}
+  top actual line q's: {13, 19, 21, 29, 32, 35, 43, 44, 53, 58, 59, 61, 65, 80, 83, 93, 95, 104, 106, 109, 112}
+
+[exited with code 0]

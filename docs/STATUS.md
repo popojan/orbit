@@ -1,10 +1,29 @@
 # Mathematical Explorations - Status Tracker
 
 **Repository:** popojan/orbit
-**Last Updated:** November 23, 2026
+**Last Updated:** November 26, 2026
 
 > Some entries describe sessions whose folders are kept locally and are not part of this repository.
 > They are named in plain text, not linked; the summaries here are then the only public record of them.
+
+---
+
+## November 26, 2026: superparticular gcd of a and 1 − a — collinear points: excess of short lines, longest lines at 0.7 of chance
+
+### Status
+🔬 NUMERICALLY VERIFIED (pre-registered: crossover at L0/3 and longest generic line ≈ 0.7 L0 for N = 60–140; tail deficit uniform over kinds of denominator) + ❌ FALSIFIED (fixed-k deficit, p = 2, 3 residue obstruction, pencil, local-in-q deficit, naive L(a, d) = 1 criterion) + ✅ PROVEN (integer path terminates: g integer, 1 ≤ g ≤ min). Pre-registered (README §3, 5–8, each in its own commit). Session `sessions/2026-11-26-superparticular-gcd-collinearity/`. Jan: g as a gcd "které nyní dává smysl i pro prvočísla".
+
+### Summary
+1. g(a) = product over the multiset intersection of the Signed representations of a and 1 − a; a = g x, 1 − a = g y. (a, g) ↦ (x, y) is projective, so collinearity is the same in both; structured lines are x, y or g fixed.
+2. Generic lines against null C (g permuted among a of equal denominator): more short lines, fewer long ones. The sign changes at k*/L0 = 0.335 ± 0.018 (L0 = null median of the longest line ≈ 0.26 N), the longest actual line is 0.68–0.73 L0. Large z (up to +20) mostly reflects counts; the relative effect is 5–10 %.
+3. Not the cause: classification artefact, single lattice Z²/q, residues mod 2 or 3, pencils, the kind of denominator q (every class loses the same share of hits). Mechanism open; standing reading: multiplicative remainders against an additive line equation.
+4. Integer path a ↦ a − g(a, a + d) (Jan's `path`): terminates; L(a, 1) = 1 ⟺ a + 1 prime (restated Pratt recursion); mean L(a, 1) ≈ 0.5 log₂ a; 73 % of steps 3-smooth. Rationals: the path leaves ℚ>0 in most cases.
+
+### Verification
+`scripts/collinear.wl` (compiled pair-line codes), `run.wl`, `run2.wl`, `probe.wl`, `probe2.wl`, `intpath.wl`, evaluations in `data/`.
+
+### Open
+Mechanism of the shortened tail; whether 0.7 is a constant; stripping large-prime coordinates from g.
 
 ---
 

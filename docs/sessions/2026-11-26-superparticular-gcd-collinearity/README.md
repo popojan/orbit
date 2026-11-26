@@ -209,14 +209,29 @@ q in class C, actual vs the null replicates (z), and hits per class actual/null.
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H12 | The tail deficit is local in q: the composition of tail lines by class of q differs from the null | some class has \|z\| ≥ 3 with the same sign at all three N | every class has \|z\| < 2 at ≥ 2 of the 3 N | 🤔 |
+| H12 | The tail deficit is local in q: the composition of tail lines by class of q differs from the null | some class has \|z\| ≥ 3 with the same sign at all three N | every class has \|z\| < 2 at ≥ 2 of the 3 N | ❌ |
 
 Prior: none on which class; if H12 holds, the class with the largest negative z is the candidate
 for the mechanism (it would then need its own pre-registered test).
 
 ### Results (probe 2)
 
-*(to be filled after the run)*
+Output: `data/probe2-output.txt`.
+
+| N | tail lines actual / null | z by class (odd prime, 2^j, 2·prime, odd composite, other even) | hits actual/null by class |
+|---|---|---|---|
+| 80 | 130 / 169 | −1.0, −0.2, −0.5, +0.9, +0.8 | 0.69, 0.69, 0.68, 0.74, 0.75 |
+| 100 | 122 / 185 | −0.2, −0.9, +0.2, 0.0, +0.3 | 0.61, 0.55, 0.63, 0.62, 0.63 |
+| 120 | 90 / 165 | −2.5, −0.1, +0.2, −0.1, +3.2 | 0.46, 0.50, 0.52, 0.50, 0.62 |
+
+**H12 ❌.** The deficit of the tail is spread evenly over the kinds of denominator: every class loses
+about the same fraction of its hits (0.7, 0.6, 0.5 of the null at N = 80, 100, 120). Only N = 120
+hints at a shift (odd primes −2.5, other even +3.2), not repeated at the smaller N. Together with
+section 6 (no p = 2, 3 residue obstruction): the shortening of the long lines is not local in q at
+this resolution; the global reading (multiplicative structure of the remainders x, y against an
+additive line equation) is the one left standing, still without a mechanism. The composition of
+tail lines differs from that of all points (odd prime q over-represented) equally in actual and
+null, so that is lattice geometry, not the Signed assignment.
 
 ## 8. Integer path a ↦ a − g(a, a + d) (pre-registered, exploratory)
 
@@ -228,11 +243,20 @@ R(a) ⊆ R(dp) = R(a + d), so L = 1; also L(1, d) = 1 (R(1) = {}).
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H13 | L(a, d) = 1 ⟺ a = 1 or a = d(p − 1) with p prime | holds for all a ≤ 300, d ≤ 100 | any counterexample | 🤔 (necessity unproved) |
-| H14 | Steps are smooth: most gᵢ are 3-smooth | ≥ 50 % of all steps of the paths (a, a + 1), a ≤ 3000, are 3-smooth | < 50 % | 🤔 (one example, 999) |
+| H13 | L(a, d) = 1 ⟺ a = 1 or a = d(p − 1) with p prime | holds for all a ≤ 300, d ≤ 100 | any counterexample | ❌ |
+| H14 | Steps are smooth: most gᵢ are 3-smooth | ≥ 50 % of all steps of the paths (a, a + 1), a ≤ 3000, are 3-smooth | < 50 % | ✅ |
 
 Also (no criterion): OEIS lookup of L(a, 1), dropping the leading terms.
 
 ### Results (integer path)
 
-*(to be filled after the run)*
+- **H13 ❌.** 2101 counterexamples, all of the kind "L = 1 but not predicted"; the condition is
+  sufficient, not necessary. Example: a = 2 has L(2, d) = 1 for every d, since R(2) = {1} lies in
+  every Pratt tree (2 | p − 1). In general L(a, d) = 1 ⟺ e(a) ≤ e(a + d) coordinatewise, which is
+  just the definition; d = 1 is special because 1 + 1/a cannot split into several factors with
+  digits ≤ a, which forces a + 1 prime.
+- **H14 ✅.** Of the 15636 steps of the paths (a, a + 1), a ≤ 3000: 72.9 % are 3-smooth, 87.2 %
+  5-smooth, 91.7 % 7-smooth, 41.8 % powers of 2. The common part of two Pratt trees is mostly the
+  small-prime trunk.
+- OEIS: L(a, 1) from a = 7 (3, 2, 3, 1, 3, 1, 2, 2, 4, …) not found (2026-11-26). Novelty beyond
+  that not checked.
