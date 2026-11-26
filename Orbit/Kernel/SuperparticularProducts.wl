@@ -33,6 +33,17 @@ primes of the Pratt tree of N with multiplicity (T(33) = 2640 = 2^4 3 5 11).";
 FromSuperparticularAddress::usage =
 "FromSuperparticularAddress[t] is the inverse of SuperparticularAddress.";
 
+SuperparticularGCD::usage =
+"SuperparticularGCD[r1, r2, ...] returns the meet of positive rationals in the basis {p/(p-1)}: Product[(p/(p-1))^Min[e_p(ri)]],
+equal to FromSuperparticularAddress[GCD[SuperparticularAddress[r1], ...]] (the gcd conjugated by the automorphism T).
+It is the greatest lower bound for a <= b iff SuperparticularRepresentation[a, Method -> \"Signed\"] is a sub-multiset of that of b
+(for integers: of the Pratt tree). Homogeneous: SuperparticularGCD[c a, c b] == c SuperparticularGCD[a, b], and <= Min[a, b].
+For integers it is an integer, a multiple of GCD[a, b], and equal to it iff one divides the other: SuperparticularGCD[17, 31] = 16.";
+
+SuperparticularLCM::usage =
+"SuperparticularLCM[r1, r2, ...] returns the join Product[(p/(p-1))^Max[e_p(ri)]] = FromSuperparticularAddress[LCM[...]];
+SuperparticularGCD[a, b] SuperparticularLCM[a, b] == a b. Not closed on integers: SuperparticularLCM[5, 7] = 35/4.";
+
 SuperparticularRepresentation::usage =
 "SuperparticularRepresentation[r] returns a sorted list a with SuperparticularProduct[a] == r.
 
@@ -130,6 +141,13 @@ SuperparticularAddress[r_?posRationalQ] := Times @@ KeyValueMap[#1^#2 &, Superpa
 
 FromSuperparticularAddress[t_?posRationalQ] := FromSuperparticularCoordinates[
   Association@Join[Rule @@@ primeExponents[Numerator[t]], (#1 -> -#2) & @@@ primeExponents[Denominator[t]]]]
+
+(* meet and join of coordinates; direct on coordinates, no detour through T and refactoring *)
+coordinateLattice[f_, rs_List] := With[{cs = SuperparticularCoordinates /@ rs}, With[{ps = Union @@ (Keys /@ cs)},
+  FromSuperparticularCoordinates[AssociationThread[ps, f @@@ Transpose[Lookup[#, ps, 0] & /@ cs]]]]]
+
+SuperparticularGCD[rs__?posRationalQ] := coordinateLattice[Min, {rs}]
+SuperparticularLCM[rs__?posRationalQ] := coordinateLattice[Max, {rs}]
 
 (* ---------- representations ---------- *)
 

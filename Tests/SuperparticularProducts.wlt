@@ -95,6 +95,50 @@ VerificationTest[
   True, TestID -> "Address-roundtrip-both-ways"]
 
 (* ============================================ *)
+(* gcd and lcm in the basis p/(p-1): the lattice meet and join of coordinates *)
+(* ============================================ *)
+
+ratPairs = Partition[randomRationals, 2];
+
+VerificationTest[{SuperparticularGCD[17, 31], SuperparticularGCD[7, 30], SuperparticularLCM[5, 7]}, {16, 6, 35/4},
+  TestID -> "SGCD-values"]
+
+(* anchored to the built-ins: T conjugates GCD and LCM (GCD/LCM of rationals = min/max of exponents) *)
+VerificationTest[
+  AllTrue[ratPairs, SuperparticularGCD @@ # == FromSuperparticularAddress[GCD @@ (SuperparticularAddress /@ #)] &&
+    SuperparticularLCM @@ # == FromSuperparticularAddress[LCM @@ (SuperparticularAddress /@ #)] &],
+  True, TestID -> "SGCD-SLCM-address-conjugate"]
+
+VerificationTest[AllTrue[ratPairs, SuperparticularGCD @@ # SuperparticularLCM @@ # == Times @@ # &],
+  True, TestID -> "SGCD-times-SLCM"]
+
+VerificationTest[
+  AllTrue[Transpose[{ratPairs, Take[randomRationals, Length@ratPairs]}],
+    SuperparticularGCD @@ (#[[2]] #[[1]]) == #[[2]] SuperparticularGCD @@ #[[1]] &],
+  True, TestID -> "SGCD-homogeneous"]
+
+VerificationTest[AllTrue[ratPairs, SuperparticularGCD @@ # <= Min[#] && SuperparticularLCM @@ # >= Max[#] &],
+  True, TestID -> "SGCD-below-min-SLCM-above-max"]
+
+VerificationTest[
+  AllTrue[Partition[Take[randomRationals, 120], 3],
+    SuperparticularGCD @@ # == SuperparticularGCD[SuperparticularGCD[#[[1]], #[[2]]], #[[3]]] &&
+    SuperparticularLCM @@ # == SuperparticularLCM[#[[1]], SuperparticularLCM[#[[2]], #[[3]]]] &],
+  True, TestID -> "SGCD-SLCM-multiarg-associative"]
+
+VerificationTest[{SuperparticularGCD[5/7], SuperparticularLCM[5/7], SuperparticularGCD[1, 9]}, {5/7, 5/7, 1},
+  TestID -> "SGCD-single-and-one"]
+
+(* integers: gcd divides sgcd, sgcd is an integer, sgcd == gcd iff one divides the other *)
+VerificationTest[
+  AllTrue[Tuples[Range[60], 2], With[{g = SuperparticularGCD @@ #}, IntegerQ[g] && Divisible[g, GCD @@ #] &&
+    (g == GCD @@ #) === (Divisible[#[[2]], #[[1]]] || Divisible[#[[1]], #[[2]]])] &],
+  True, TestID -> "SGCD-integers-divisibility-criterion"]
+
+VerificationTest[{Head@SuperparticularGCD[0, 3], Head@SuperparticularLCM[-2, 3]}, {SuperparticularGCD, SuperparticularLCM},
+  TestID -> "SGCD-nonpositive-unevaluated"]
+
+(* ============================================ *)
 (* SuperparticularRepresentation, "Signed"      *)
 (* ============================================ *)
 
