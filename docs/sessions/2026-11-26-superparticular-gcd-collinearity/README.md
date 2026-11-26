@@ -999,3 +999,27 @@ so small N leaves a gap above each (p − 1)/p. Away from the axis (0.01 ≤ |a 
 0.01 remains: the diamonds of the figure are regions of low density, empty only near their tips. Since
 products of factors 1 − 1/p over suitable primes approximate any number in (0, 1), the gaps should close as
 N grows (not checked). Kept in view as an open thread.
+
+## 27. The Pratt defect and pre-registered probe 7
+
+**Defect (proved).** sgcd(k, b) = k/f(X) (x = a/m of Theorem 2), so D/k = 1 − 1/f(X): the relative defect
+takes values in the countable set {1 − 1/f(X)} = {0, 1/2, 1/3, 1/5, 3/4, 2/3, 1/7, …} (X = 1, 2, 3, 5, 4, 6, 7, …).
+On the pencil line c, (c − 1)D = j gives a = 1/(2 + (c − 1)(1 − 1/f(X))): each X yields at most one point on
+each pencil line, which is why every X occurred once (section 23).
+
+**Probe 7** (`scripts/probe7.wl`, N = 2000, exact, no sampling). For each pencil line c = 2 … 10 compare
+the actual count with the exact expectation under null C (values of sgcd permuted among the k < q/2 of
+each class): E = Σ_q Σ_k n_q(t(k))/n_q, t(k) = k − (q − 2k)/(c − 1), n_q(v) = #{k′ : sgcd(k′, q − k′) = v}.
+Both counts include the vertex a = 1/2.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H43 | The shortening acts on the long lines themselves: they carry fewer points than the null expects on the same line | actual/E ≤ 0.85 for all of c = 2 … 6 | actual/E ≥ 0.95 for all of c = 2 … 6 | 🤔 |
+
+If H43 fails, the 0.7 of the longest lines is an extreme-value effect: the null's longest lines would be
+other lines, made long by fluctuations over many lines. Prior: no preference.
+Also reported: the distribution of D/k (shares of the values 1 − 1/f(X)).
+
+### Results (probe 7)
+
+*(to be filled after the run)*
