@@ -912,3 +912,20 @@ Output `data/probe5-output.txt`, raw snapshots `data/probe5-pencil.m`. Sanity Λ
   j varies (1, 3, 7, 9, 13, 19, …); e.g. j = 1 gives the primes p with (p + 1)/2 prime (then
   R(p − 1) ⊆ R(p + 1)), again a constellation, but many offsets j contribute.
 - The forced line s = 1 (R(k) ⊆ R(q − k)) grows roughly quadratically: 84056 points at N = 4000.
+
+## 24. Pre-registered probe 6: the pencil to N = 16000
+
+`scripts/probe6.wl`: as probe 5, N = 16000 (≈ 39 million points), 4 kernels, snapshots N = 4000, 8000,
+16000. Restriction fixed in advance (memory): only slopes s with numerator and denominator ≤ 30 are
+counted; the winners so far were 2 and 3. Sanity: the restricted Λ(4000) must equal 442.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H42 | The longest pencil line grows linearly | Λ(16000)/16000 ≥ 0.9 · Λ(4000)/4000 | Λ(16000)/16000 ≤ 0.75 · Λ(4000)/4000 | 🤔 |
+
+Prior: probe 5's last doubling kept Λ/N at 0.111 → 0.1105; prime rays alone predict a factor ≈ 0.69
+from 4000 to 16000.
+
+### Results (probe 6)
+
+*(to be filled after the run)*
