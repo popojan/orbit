@@ -1,0 +1,12 @@
+p>N/8 N=60 levels 23 evaluable True | longest 14 L0 15. rho 0.93 | k* 7 u* 0.47000000000000003 | pattern ---+---------.
+p>N/6 N=60 levels 23 evaluable True | longest 14 L0 15. rho 0.93 | k* 7 u* 0.47000000000000003 | pattern ---+---------.
+p>N/4 N=60 levels 14 evaluable False | longest 12 L0 13. rho 0.92 | k* 11 u* 0.85 | pattern ---++--+---.
+p>N/3 N=60 levels 12 evaluable False | longest 10 L0 11. rho 0.91 | k* 9 u* 0.8200000000000001 | pattern ---+-+---.
+p>N/2 N=60 levels 8 evaluable False | longest 8 L0 8. rho 1. | k* Missing[] u* - | pattern ======
+p>N/8 N=100 levels 31 evaluable True | longest 21 L0 22. rho 0.9500000000000001 | k* 16 u* 0.73 | pattern -----+------+-------.
+p>N/6 N=100 levels 26 evaluable False | longest 20 L0 21. rho 0.9500000000000001 | k* 16 u* 0.76 | pattern -----+--+-+-+------.
+p>N/4 N=100 levels 20 evaluable False | longest 17 L0 18. rho 0.9400000000000001 | k* 16 u* 0.89 | pattern ----+---+--++---.
+p>N/3 N=100 levels 16 evaluable False | longest 15 L0 15. rho 1. | k* 13 u* 0.87 | pattern --+---+--+----
+p>N/2 N=100 levels 11 evaluable False | longest 11 L0 11. rho 1. | k* Missing[] u* - | pattern =========
+H20 N=60: actual == every replicate: True
+H20 N=100: actual == every replicate: True

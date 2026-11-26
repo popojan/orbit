@@ -1,0 +1,12 @@
+N=60 p>N/8: levels 23 longest actual 14 null median 15.
+N=60 p>N/6: levels 23 longest actual 14 null median 15.
+N=60 p>N/4: levels 14 longest actual 12 null median 13.
+N=60 p>N/3: levels 12 longest actual 10 null median 11.
+N=60 p>N/2: levels 8 longest actual 8 null median 8.
+N=100 p>N/8: levels 31 longest actual 21 null median 22.
+N=100 p>N/6: levels 26 longest actual 20 null median 21.
+N=100 p>N/4: levels 20 longest actual 17 null median 18.
+N=100 p>N/3: levels 16 longest actual 15 null median 15.
+N=100 p>N/2: levels 11 longest actual 11 null median 11.
+
+[exited with code 0]

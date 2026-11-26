@@ -371,12 +371,37 @@ N = 60 (R = 100), N = 100 (R = 50); readout ρ, evaluable rule as in section 9.
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H20 | Lemma check: c = 1/2 leaves actual and null identical | ρ = 1 and identical histograms (actual = every replicate) at both N | any difference | 🤔 (proved; checks the code) |
-| H21 | Primes above N/8 still carry the shortening | c = 1/8: ρ ≤ 0.80 at both N (if evaluable) | ρ ≥ 0.90 at both N | 🤔 |
-| H22 | It is gone by N/3 (only the 2p + 1 layer is left there) | c = 1/3: ρ ≥ 0.90 at both N, or not evaluable for lack of levels | ρ ≤ 0.80 at both N | 🤔 (speculative) |
+| H20 | Lemma check: c = 1/2 leaves actual and null identical | ρ = 1 and identical histograms (actual = every replicate) at both N | any difference | ✅ |
+| H21 | Primes above N/8 still carry the shortening | c = 1/8: ρ ≤ 0.80 at both N (if evaluable) | ρ ≥ 0.90 at both N | ❌ |
+| H22 | It is gone by N/3 (only the 2p + 1 layer is left there) | c = 1/3: ρ ≥ 0.90 at both N, or not evaluable for lack of levels | ρ ≤ 0.80 at both N | ✅ only through "not evaluable" |
 
 Readout without criterion: the largest c with ρ ≤ 0.80 at both N (the scale of the carrying primes).
 
 ### Results (run 5)
 
-*(to be filled after the run)*
+Output `data/run5-output.txt`, evaluation `scripts/evaluate5.wl` → `data/run5-evaluation.txt`.
+
+| c (S = {p > cN}) | primes kept, N = 60 / 100 | levels | ρ N = 60 | ρ N = 100 |
+|---|---|---|---|---|
+| 1/8 | ≥ 11 / ≥ 13 | 23 / 31 | 0.93 | 0.95 |
+| 1/6 | ≥ 11 / ≥ 17 | 23 / 26 | 0.93 | 0.95 (not evaluable) |
+| 1/4 | ≥ 17 / ≥ 29 | 14 / 20 | 0.92 (n. e.) | 0.94 (n. e.) |
+| 1/3 | ≥ 23 / ≥ 37 | 12 / 16 | 0.91 (n. e.) | 1.00 (n. e.) |
+| 1/2 | ≥ 31 / ≥ 53 | 8 / 11 | 1.00 | 1.00 |
+
+- **H20 ✅.** At c = 1/2 the actual histogram equals every null replicate, at both N (lemma and code agree).
+- **H21 ❌.** Primes above N/8 alone give ρ = 0.93, 0.95: almost no shortening.
+- **H22 ✅ only through the clause "not evaluable"** (12 and 16 levels): uninformative.
+- Readout: no c with ρ ≤ 0.80.
+
+**Combined with run 3.** S = {p > 3}: ρ = 0.68 (full effect); S = {p ≤ 7}: 1.00, 0.90 (none);
+S = {p ≤ 13}: 0.82, 0.77 (partial); S = {p > N/8}: 0.93, 0.95 (almost none). Neither the band
+5 ≤ p ≤ 13 nor the primes above N/8 carry the shortening alone; together (p > 3) they carry all of
+it. The effect is not additive over primes: it comes from the combination, plausibly the chains
+p | p' − 1 linking 5, 7, 11, 13 to the larger primes p' ≡ 1 (mod p) of the range — this is the
+"global" reading made concrete, not yet tested.
+
+**Caveat.** With few levels the length of a generic line is capped; at c = 1/8 L0 is 0.65–0.71 of
+the level count (inside the pre-set rule, but close), so part of ρ ≈ 0.93 may be the cap. Run 3's
+p ≤ 7 (L0/levels ≈ 0.15–0.18, ρ = 1.00, 0.90) shows that few-level variants can be unshortened
+without the cap, so the cap is not the whole story.
