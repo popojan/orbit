@@ -24,8 +24,10 @@
 ### Verification
 `scripts/collinear.wl` (compiled pair-line codes), `run.wl`, `run2.wl`, `probe.wl`, `probe2.wl`, `intpath.wl`, evaluations in `data/`.
 
+7. Lines in the product set (README §22–29): a line is α f(X) + β f(Y) = 1 (f = T⁻¹, completely multiplicative, n/φ(n) on squarefree n); prime rays (X₀p, Y₀q), q − 1 = r(p − 1), replace Bézout but carry a minority; the pencil through a = 1/2 is (c − 1)D = j with the Pratt defect D/k = 1 − 1/f(X); linear growth of the longest lines is generic (the null too); the 0.7 = depletion (≈ 2/3 of the null expectation on the null's longest lines, product set A × A, sum–product) plus the null's fluctuation bonus; pencil lengths follow the prime-pair singular series S(c) = ∏_{odd ℓ | c(c−1)} (ℓ−1)/(ℓ−2) (Spearman 0.88, detrended 0.63) though prime points are 5 %. Paclet: SuperparticularGCD / LCM / Median. Literature (§30): T on integers = OEIS A309243; Pratt trees studied (Pratt, Ford–Konyagin–Luca); basis/lattice/charts not found; assessment: mostly a coherent reformulation, new is the interplay; notes `sgcd-notes.tex`.
+
 ### Open
-Mechanism of the shortened tail (large-prime Pratt structure); whether 0.7 is a constant; the meet chart at more N.
+Why the composite solutions of ψ(Y) = c ψ(X) inherit S(c); a quantitative sum–product statement for the Farey-truncated monoid and the depletion factor ≈ 2/3; whether 0.7 is a constant; the diamonds as N → ∞. Left for later sessions.
 
 ---
 
