@@ -1573,7 +1573,8 @@ Lemma 32.1(a)); a failure there would be an error in a proof. Hypotheses, on the
 | H64 | Odd–odd depletion on lines with even u (w odd), size from the pool: shares 0.38, 0.33, 0.26, 0.18 for v_2(u) = 1, …, 4 against 0.40 at 0 | share(v ≥ 3) ≤ 0.30 and share(0) − share(v ≥ 3) ≥ 0.08 | share(v ≥ 3) ≥ share(0) − 0.03 | ⏸️ inconclusive (0.317; difference 0.124) |
 
 Numbering: H50–H53 of the first pre-registration commit (3f26c44) were renamed H61–H64 before any run, because
-`lines-null-and-diamonds.md` uses H50–H60; labels only, no text or threshold changed. Between the thresholds a hypothesis is inconclusive. The integer lines of the census are printed for comparison only (in sample).
+`lines-null-and-diamonds.md` uses H50–H60; labels only, no text or threshold changed. Between the thresholds a hypothesis
+is inconclusive. The integer lines of the census are printed for comparison only (in sample).
 
 ### Results (probe 10)
 
