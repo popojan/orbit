@@ -405,3 +405,23 @@ p | p' − 1 linking 5, 7, 11, 13 to the larger primes p' ≡ 1 (mod p) of the r
 the level count (inside the pre-set rule, but close), so part of ρ ≈ 0.93 may be the cap. Run 3's
 p ≤ 7 (L0/levels ≈ 0.15–0.18, ρ = 1.00, 0.90) shows that few-level variants can be unshortened
 without the cap, so the cap is not the whole story.
+
+## 12. Pre-registered run 6: removing single primes from {p > 3}
+
+`scripts/run6.wl`: S ∈ {p > 3} (control), {p > 3} \ {p0} for p0 = 5, 7, 11, 13, and {p > 13}
+(all four removed); N = 60 (R = 100), N = 100 (R = 50); readout ρ. Cap rule: ρ of two variants is
+compared only if L0/levels ≤ 0.5 for both (the removals keep ≈ 50–100 levels, far from the cap).
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H25 | Control: {p > 3} reproduces run 3 | ρ ∈ [0.60, 0.75] at both N | otherwise | 🤔 |
+| H23 | One prime's chains carry it | for some p0: ρ ≥ 0.85 at both N, while the other three removals stay ≤ 0.75 | no p0 reaches 0.85 at both N | 🤔 |
+| H24 | Distributed: no single prime is essential | all four removals ρ ≤ 0.78 at both N | some removal ρ ≥ 0.85 at both N | 🤔 |
+
+Prior: H24 more likely (2 and 3 divide most p − 1 yet carry nothing, so frequency in p − 1 alone
+does not decide); if H23 holds, 5 is my guess. {p > 13} is the cumulative check (expected ≈ run 5's
+p > N/8, i.e. ρ ≈ 0.9).
+
+### Results (run 6)
+
+*(to be filled after the run)*
