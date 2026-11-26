@@ -1,6 +1,6 @@
 # Documentation Index
 
-**Generated:** 2026-11-23 22:09:59
+**Generated:** 2026-11-26 22:12:28
 
 ## Theorems (Master References)
 
@@ -52,16 +52,16 @@
 
 ## Recent Sessions (Last 10)
 
+- [Superparticular gcd of a and 1 − a: collinear points](sessions/2026-11-26-superparticular-gcd-collinearity/README.md) *(2026-11-26)*
+- [Other finite product representations of ℚ>0: what any of them must pay](sessions/2026-11-22-one-plus-reciprocal-products/representation-landscape.md) *(2026-11-25)*
+- [Divisibility in the superparticular representation (Jan's `gcd`)](sessions/2026-11-22-one-plus-reciprocal-products/superparticular-gcd.md) *(2026-11-25)*
+- [Least sum of a product by merging the union of least-sum lists](sessions/2026-11-22-one-plus-reciprocal-products/merge-descent.md) *(2026-11-24)*
+- [p-adic valuations of Rep over the Farey sequence](sessions/2026-11-22-one-plus-reciprocal-products/farey-rep-valuations.md) *(2026-11-24)*
+- [∏ (1 + 1/U_n(x)) = 1/(1 − q): Jan's golden-ratio limit, with proof](sessions/2026-11-22-one-plus-reciprocal-products/chebyshev-u-product.md) *(2026-11-23)*
+- [⊕-closure of a seed set: density, gaps, and the interval condition](sessions/2026-11-22-one-plus-reciprocal-products/oplus-closure-density.md) *(2026-11-23)*
 - [2026-11-22 — Products of (1 + 1/a): shortest and least-sum representations, the basis {p/(p−1)}, Cantor square roots](sessions/2026-11-22-one-plus-reciprocal-products/README.md) *(2026-11-23)*
 - [2026-11-16 — Symmetric step sets: reciprocal kernel, zero drift (direction D1)](sessions/2026-11-16-symmetric-steps-reciprocal-kernel/README.md) *(2026-11-16)*
 - [2026-11-15 — Review of the Beatty-barrier paper; the Galois group of the kernel polynomial for every slope](sessions/2026-11-15-beatty-paper-review/README.md) *(2026-11-15)*
-- [The unit-fraction walk is the lower semiconvergent path: literature, the complementary pair EF(q) ∪ EF(1−q), and a dictionary to digital straight lines for the Beatty ballot theorem](sessions/2026-09-28-one-sided-approximation-literature-dsl/README.md) *(2026-11-15)*
-- [Zeta-zero counting as a sum of smoothed ceilings](sessions/2026-07-09-zeta-count-smoothed-ceilings/README.md) *(2026-11-15)*
-- [TV Map Regularity and the C(α) Bridge: Left Jumps at Rationals](sessions/2026-06-11-tv-map-c-alpha-kinks/README.md) *(2026-11-15)*
-- [The descent limit of n/(n+1): a Sylvester analogue D^(M), and which rules have closed forms](sessions/2026-10-09-descent-limit-sylvester/README.md) *(2026-11-15)*
-- [Successor Orbit as Ellipse Projection](sessions/2026-04-04-algebraic-sine-successor/successor-ellipse-interpretation.md) *(2026-11-15)*
-- [Small numbers: what the intuition can and cannot mean](sessions/2025-12-12-vymazalova-reflections/small-numbers-conjecture.md) *(2026-11-15)*
-- [Vymazalová Reading: Reflections and Orbit Connections](sessions/2025-12-12-vymazalova-reflections/README.md) *(2026-11-15)*
 
 ## Navigation
 
