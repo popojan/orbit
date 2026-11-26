@@ -921,11 +921,45 @@ counted; the winners so far were 2 and 3. Sanity: the restricted Λ(4000) must e
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H42 | The longest pencil line grows linearly | Λ(16000)/16000 ≥ 0.9 · Λ(4000)/4000 | Λ(16000)/16000 ≤ 0.75 · Λ(4000)/4000 | 🤔 |
+| H42 | The longest pencil line grows linearly | Λ(16000)/16000 ≥ 0.9 · Λ(4000)/4000 | Λ(16000)/16000 ≤ 0.75 · Λ(4000)/4000 | ✅ (0.96) |
 
 Prior: probe 5's last doubling kept Λ/N at 0.111 → 0.1105; prime rays alone predict a factor ≈ 0.69
 from 4000 to 16000.
 
 ### Results (probe 6)
 
-*(to be filled after the run)*
+Output `data/probe6-output.txt` (307 s on 4 kernels). Sanity: restricted Λ(4000) = 442 ✓.
+
+| N | 4000 | 8000 | 16000 |
+|---|---|---|---|
+| Λ(N) | 442 | 869 | 1705 |
+| Λ/N | 0.1105 | 0.1086 | 0.1066 |
+
+- **H42 ✅**: Λ(16000)/16000 = 0.96 · Λ(4000)/4000. Linear growth, or within 2 % per doubling of it;
+  not N/log² N.
+- The five longest lines at N = 16000 have slopes 3, 2, 5/3, 3/2, 7/5 (1704, 1579, 1369, 1286, 1283 points),
+  i.e. c = (s + 1)/(s − 1) = 2, 3, 4, 5, 6: integer ratios in ψ(Y) = c ψ(X).
+
+## 25. Symbolic: offset families and the Pratt-containment reduction
+
+**Parametrisation (proved).** The pencil line with slope s is ψ(Y) = c ψ(X), c = (s + 1)/(s − 1), ψ = f − 1.
+Its prime solutions are p − 1 = c(q − 1). With b = k + j (j = q − 2k > 0) the condition reads
+sgcd(k, k + j) = k − (s − 1) j/2: the common Pratt part of two numbers at distance j falls short of k by
+(s − 1)/2 times the distance. Exploratory (N ≤ 2000): the line s = 2 has 217 points over 92 offsets j
+(largest j = 2 with 34), s = 3 has 221 points over 116 offsets (largest j = 1 with 21, the primes p with
+(p + 1)/2 prime); about a quarter of the points have an offset of their own. The lines are unions of many
+sparse families.
+
+**Reduction (proved).** Write f(X) = A/B in lowest terms. On the line c, X has a partner iff
+1 + c(A/B − 1) = (B + c(A − B))/B lies in the image of f, i.e. iff all its coordinates are ≥ 0:
+
+  B ≼ B + c(A − B)   (the Pratt tree of B is contained in that of B + c(A − B)),
+
+plus the coprimality of X with the partner Y = T((B + c(A − B))/B). For X = p prime: (p − 1) ≼ (p − 1 + c).
+So the Bézout of this setting is an affine map n ↦ n + cΔ followed by Pratt containment; linear growth of
+the line means that this containment holds for a positive proportion of the X in range.
+
+**Open.** Why it does: general containment is not of positive density (the forced line s = 1, k ≼ q − k,
+grows like N^1.4 — 1737, 4659, 12405, 32460, 84056 points for N = 250 … 4000 — so its share of the pairs falls),
+so the containment B ≼ B + c(A − B) must be special, presumably because the two numbers are close in size
+(A/B = f(X) is usually small). Not proved.

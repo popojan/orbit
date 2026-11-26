@@ -233,6 +233,17 @@ $(X,Y)=(1,1)$ and contains the prime pairs $(7,3)$, $(13,5)$, $(19,7)$, $(31,11)
 the same equation $3f(X)-f(Y)=2$ such as $(3,10)$ and $(5,21)$. But such rays are not the general rule: only 7\,\% of the points on the
 20 longest lines descend from another point of their line by prime factors \status{falsified: pre-registered threshold 50\,\%}.
 
+\medskip\noindent{\it The pencil through $a=1/2$.} In the meet chart $a=1/2$ is the point $(1/2,1/2)$, i.e.\ $(X,Y)=(1,1)$. The line through it and
+$(k/q,m)$ has slope $s=(q-2\sgcd(k,q-k))/(q-2k)$, an integer problem, and in the $(X,Y)$ chart it is $\psi(Y)=c\,\psi(X)$ with $\psi=f-1$,
+$c=(s+1)/(s-1)$. Writing $f(X)=A/B$ in lowest terms, $X$ has a partner on the line $c$ exactly when
+$$
+  B\pr B+c(A-B),
+$$
+the Pratt tree of $B$ is contained in that of $B+c(A-B)$ \status{proved}. This affine map followed by Pratt containment is what plays the role of
+Bézout. The longest line of the pencil grows linearly, not like $N/\log^2N$: $\Lambda(N)/N=0.1105$, $0.1086$, $0.1066$ for $N=4000$, $8000$, $16000$,
+on the integer ratios $c=2,3,4,5,6$ \status{numerical, pre-registered}. Why containment of this special form holds for a positive proportion of
+$X$, when general containment $k\pr q-k$ does not, is open.
+
 \sec[path] Jan's subtraction path
 
 Jan's {\tt path} iterates $(a,b)\mapsto(a-g,b-g)$ with $g$ the common part. The difference $b-a$ is invariant, so a path that reaches
@@ -263,7 +274,7 @@ contains $v$, about $\pi(X)/(v-1)$ for large $v$.
 * Why does \ref[lineeq] have fewer solutions than chance, and is $0.7$ a constant? The shortening is robust numerically and unexplained.
 * Can the value distribution of $f$ ($n/\varphi(n)$ on squarefree $n$) predict the number of solutions of \ref[lineeq] on a line, and the
   constant? A random model with the right value distribution has not been written down.
-* Prime rays (Proposition~\ref[dickson]) supply the longest line but not most long lines: what structure do the others carry?
+* Prime rays (Proposition~\ref[dickson]) supply only a minority of points; the pencil lines grow linearly through $B\pr B+c(A-B)$. Why does this containment have positive density?
 * Integrality of $\med(k,q-k,q)$ fails rarely ($0.08\,\%$ for $q\le400$): is there a description of the exceptions?
 \enditems
 
