@@ -1,0 +1,33 @@
+N = 6000: 33561 points on 277 lines (265 s)
+Prop. 2 (types, denominator formula): True
+Prop. 3 at l = 3 (balance, no (zero,zero), l | u - w, residues, size of zero stratum): True
+Prop. 3 at l = 5 (balance, no (zero,zero), l | u - w, residues, size of zero stratum): True
+Prop. 3 at l = 7 (balance, no (zero,zero), l | u - w, residues, size of zero stratum): True
+Prop. 3 at l = 11 (balance, no (zero,zero), l | u - w, residues, size of zero stratum): True
+Prop. 3 at l = 13 (balance, no (zero,zero), l | u - w, residues, size of zero stratum): True
+Prop. 4 at 2 (balance, lambda >= 0 implies even, not both, equal depth for odd/odd c): True
+non-integer lines: 21933 points on 234 lines; integer lines: 11628 points on 43 lines
+H62 (rho_5 in [1.3, 1.7] and rho_7 in [1.12, 1.40]; falsified if rho_5 outside [1.2, 1.8] or rho_7 outside [1.05, 1.5]) and
+H63 (R_5, R_7 in [0.92, 1.03] and R_3 in [1.00, 1.12]; falsified if R_5 >= 1.06 or R_7 >= 1.05 or R_3 >= 1.15 or R_3 < 0.95):
+  non-integer l = 3: special 4803 points/53 lines, generic 4685/59; (star,star)/diag special 0.192, generic 0., cross/diag generic 0.168;  rho_l = - (P^1 count -);  R_l = 1.0210000000000001;  t = 0.87
+  non-integer l = 5: special 3161 points/36 lines, generic 9886/116; (star,star)/diag special 1.2710000000000001, generic 0.8270000000000001, cross/diag generic 0.503;  rho_l = 1.537 (P^1 count 1.5`4.);  R_l = 0.975;  t = 1.22
+  non-integer l = 7: special 2481 points/27 lines, generic 13264/145; (star,star)/diag special 3.353, generic 2.706, cross/diag generic 0.9580000000000001;  rho_l = 1.239 (P^1 count 1.25`4.);  R_l = 0.933;  t = 1.42
+  non-integer l = 11: special 1729 points/19 lines, generic 16523/173; (star,star)/diag special 6.174, generic 5.867, cross/diag generic 1.131;  rho_l = 1.052 (P^1 count 1.125`4.);  R_l = 0.897;  t = 1.54
+  non-integer l = 13: special 1465 points/15 lines, generic 17779/184; (star,star)/diag special 10.72, generic 9.047, cross/diag generic 1.483;  rho_l = 1.185 (P^1 count 1.1`4.);  R_l = 1.016;  t = 1.6400000000000001
+  integer (in sample) l = 3: special 3622 points/14 lines, generic 3839/15; (star,star)/diag special 0.197, generic 0., cross/diag generic 0.125;  rho_l = - (P^1 count -);  R_l = 1.064;  t = 0.63
+  integer (in sample) l = 5: special 1941 points/8 lines, generic 7198/27; (star,star)/diag special 1.164, generic 0.8150000000000001, cross/diag generic 0.388;  rho_l = 1.428 (P^1 count 1.5`4.);  R_l = 0.982;  t = 0.9500000000000001
+  integer (in sample) l = 7: special 1333 points/6 lines, generic 8686/31; (star,star)/diag special 3.259, generic 2.573, cross/diag generic 0.8210000000000001;  rho_l = 1.2670000000000001 (P^1 count 1.25`4.);  R_l = 0.969;  t = 1.28
+  integer (in sample) l = 11: special 742 points/3 lines, generic 9910/36; (star,star)/diag special 5.235, generic 5.207, cross/diag generic 0.846;  rho_l = 1.0050000000000001 (P^1 count 1.125`4.);  R_l = 0.884;  t = 1.3
+  integer (in sample) l = 13: special 623 points/3 lines, generic 10325/37; (star,star)/diag special 9.559000000000001, generic 7.898000000000001, cross/diag generic 1.225;  rho_l = 1.21 (P^1 count 1.1`4.);  R_l = 1.043;  t = 1.55
+H64 odd-odd share on non-integer lines with w odd, by v_2(u) (predicted 0.40, 0.38, 0.33, 0.26, 0.18; confirmed if share(v >= 3) <= 0.30 and share(0) - share(v >= 3) >= 0.08; falsified if share(v >= 3) >= share(0) - 0.03):
+  v = 0: {points, lines, share} = {11815, 157, 0.441}
+  v = 1: {points, lines, share} = {2121, 16, 0.417}
+  v = 2: {points, lines, share} = {1028, 7, 0.373}
+  v = 3: {points, lines, share} = {591, 4, 0.362}
+  v = 4: {points, lines, share} = {503, 6, 0.264}
+  v >= 3: {1094, 10, 0.317}
+  reported only, w even, by v_2(w) = 1, 2, 3: {{3863, 24, 0.507}, {1490, 13, 0.537}, {522, 7, 0.441}}
+  integer lines by v_2(c) = 0..4 (in sample): {{7109, 29, 0.384}, {2526, 7, 0.382}, {1286, 4, 0.289}, {509, 2, 0.196}, {198, 1, 0.192}}
+  l = 3 exactly dividing w: {{inf, inf} -> 2103, {star, inf} -> 1078, {one, star} -> 659, {one, one} -> 608, {zero, inf} -> 569, {one, zero} -> 329};  exactly dividing u: {{inf, inf} -> 1294, {inf, star} -> 691, {star, one} -> 480, {one, one} -> 440, {inf, zero} -> 412, {zero, one} -> 221}
+  l = 5 exactly dividing w: {{one, star} -> 1655, {star, inf} -> 1208, {one, one} -> 505, {one, zero} -> 341, {zero, inf} -> 300, {inf, inf} -> 225};  exactly dividing u: {{star, one} -> 1324, {inf, star} -> 993, {one, one} -> 426, {zero, one} -> 297, {inf, zero} -> 244, {inf, inf} -> 178}
+  l = 7 exactly dividing w: {{one, star} -> 1736, {star, inf} -> 624, {one, zero} -> 239, {one, one} -> 229, {zero, inf} -> 95, {inf, inf} -> 28};  exactly dividing u: {{star, one} -> 1708, {inf, star} -> 615, {one, one} -> 302, {zero, one} -> 226, {inf, zero} -> 71, {inf, inf} -> 27}

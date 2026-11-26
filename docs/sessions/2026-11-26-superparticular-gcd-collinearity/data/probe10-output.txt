@@ -1,0 +1,30 @@
+non-integer lines: 234, with L >= 30: 234 (excluded: {})
+class sizes {l | u, l | w, l | u - w}: l = 3 {55, 67, 53}, l = 5 {38, 44, 36}, l = 7 {29, 33, 27}; v_2(u) = 1, 2, 3, 4: {16, 7, 4, 6}; v_2(w) = 1, 2, 3: {24, 13, 7}
+regression R1 (234 lines), R^2 = 0.962, residual sd = 0.11
+  1 = 7.694 +- 0.052000000000000005
+  log u = -0.457 +- 0.015
+  log w = -0.549 +- 0.012
+  a3 [3|u] = 0.128 +- 0.021
+  b3 [3|w] = 0.091 +- 0.02
+  d3 [3|u-w] = 0.047 +- 0.021
+  a5 = 0.23900000000000002 +- 0.021
+  b5 = 0.2 +- 0.021
+  d5 = 0.009000000000000001 +- 0.021
+  a7 = 0.147 +- 0.023
+  b7 = 0.183 +- 0.022
+  d7 = -0.024 +- 0.024
+  kappa+ (log Phi_2(v_2 u)) = 0.253 +- 0.131
+  kappa- (log Phi_2(v_2 w)) = 1.024 +- 0.187
+H46  A  = mean_l (a_l - d_l) = {0.161, 0.016}   (confirmed if >= 0.08, falsified if <= 0.03; S(c) alone: 0)
+H47  Bm = mean_l (b_l - d_l) = {0.147, 0.018000000000000002}   (confirmed if >= 0.08, falsified if <= 0.03)
+H48  d3 = {0.047, 0.021}, (d5 + d7)/2 = {-0.007, 0.017}   (confirmed if d3 in [-0.05, 0.13] and (d5+d7)/2 in [-0.10, 0.035]; falsified if d3 >= 0.17 or (d5+d7)/2 >= 0.06)
+     also: (a5 + a7)/2 = {0.193, 0.015}, a3 = {0.128, 0.021}, (b5 + b7)/2 = {0.191, 0.017}, b3 = {0.091, 0.02}
+H49  kappa+ = {0.253, 0.131}   (confirmed if in [0.5, 1.5]; falsified if <= 0.2 or >= 2);  kappa- = {1.024, 0.187} (reported only)
+H61  RSS after the trend: none 7.72, S(c) alone 6.12, type/strata 3.98;  RSS_T/RSS_S = 0.65   (confirmed if <= 0.90, falsified if >= 1)
+     share of detrended variance explained: S alone 0.20700000000000002, type/strata 0.485;  Spearman(resid log L, resid M_S) = 0.5, Spearman(resid log L, resid M_T) = 0.76
+  l = 3: mean residual  l|u 0.079  l|w 0.007  l|u-w -0.011  generic -0.07200000000000001
+  l = 5: mean residual  l|u 0.184  l|w 0.099  l|u-w -0.059000000000000004  generic -0.079
+  l = 7: mean residual  l|u 0.12  l|w 0.127  l|u-w -0.056  generic -0.043000000000000003
+  l = 11: mean residual  l|u 0.079  l|w 0.053  l|u-w -0.019  generic -0.014
+  l = 13: mean residual  l|u -0.024  l|w -0.024  l|u-w -0.016  generic 0.006
+  mean residual by v_2(u) = 0..4 (w odd): {0.015, 0.127, 0.109, 0.013000000000000001, -0.147};  by v_2(w) = 1..3: {-0.031, -0.154, -0.23}

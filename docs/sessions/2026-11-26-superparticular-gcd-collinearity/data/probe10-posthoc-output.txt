@@ -1,0 +1,15 @@
+v_2(c): lines, points, mean points per line, shares of {odd-odd, Y even, Y in S_inf, Y even, Y in S_zero, Y even, Y in S_one, X even}
+  -3: 7 522 74.60000000000001 {0.441, 0.159, 0., 0., 0.4}
+  -2: 13 1490 114.60000000000001 {0.537, 0.313, 0., 0., 0.15}
+  -1: 24 3863 161. {0.507, 0.40700000000000003, 0., 0., 0.08600000000000001}
+  0: 186 18924 101.7 {0.42, 0.527, 0., 0., 0.053}
+  1: 23 4647 202. {0.398, 0.562, 0.002, 0., 0.038}
+  2: 11 2314 210.4 {0.326, 0.633, 0.01, 0.003, 0.027}
+  3: 6 1100 183.3 {0.28500000000000003, 0.665, 0.023, 0.015, 0.013000000000000001}
+  4: 7 701 100.10000000000001 {0.244, 0.636, 0.056, 0.057, 0.007}
+odd-odd points of the lines with v_2(c) = 0: share with v_2(B_X) >= v + 1, v = 1..6: {0.9500000000000001, 0.85, 0.72, 0.55, 0.36, 0.2};  with v_2(B_Y) >= v + 1: {0.9500000000000001, 0.85, 0.72, 0.55, 0.36, 0.2}
+  l = 3: l || u: share of points with X in S_inf (l in B_X/B_Y) 0.678;  l || w: share with Y in S_inf (l in B_Y/B_X) 0.7010000000000001
+  l = 5: l || u: share of points with X in S_inf (l in B_X/B_Y) 0.40900000000000003;  l || w: share with Y in S_inf (l in B_Y/B_X) 0.40900000000000003
+  l = 7: l || u: share of points with X in S_inf (l in B_X/B_Y) 0.242;  l || w: share with Y in S_inf (l in B_Y/B_X) 0.253
+  l = 11: l || u: share of points with X in S_inf (l in B_X/B_Y) 0.197;  l || w: share with Y in S_inf (l in B_Y/B_X) 0.223
+  l = 13: l || u: share of points with X in S_inf (l in B_X/B_Y) 0.123;  l || w: share with Y in S_inf (l in B_Y/B_X) 0.126

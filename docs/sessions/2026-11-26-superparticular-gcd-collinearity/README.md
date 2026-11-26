@@ -1556,11 +1556,11 @@ that is not a measurement of a predicted quantity. S(c) alone predicts a_ℓ = b
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H46 | Primes dividing u lengthen the line, primes dividing u − w do not: A = mean_ℓ(a_ℓ − d_ℓ) > 0 (expected ≈ 0.17) | A ≥ 0.08 | A ≤ 0.03 | 🤔 |
-| H47 | The same for the denominator, a class never observed: Bm = mean_ℓ(b_ℓ − d_ℓ) > 0 (by the mirror symmetry of 32.3; size not derived) | Bm ≥ 0.08 | Bm ≤ 0.03 | 🤔 |
-| H48 | The factor at ℓ \| u − w is R_ℓ of 32.4 with the in-sample t: d_3 ≈ 0.055, (d_5 + d_7)/2 ≈ −0.025 | d_3 ∈ [−0.05, 0.13] and (d_5 + d_7)/2 ∈ [−0.10, 0.035] | d_3 ≥ 0.17 or (d_5 + d_7)/2 ≥ 0.06 | 🤔 |
-| H49 | The 2-adic loss has the size Φ_2 derived from the pool: κ₊ ≈ 1 (κ₋ reported only; no derivation for the denominator) | κ₊ ∈ [0.5, 1.5] | κ₊ ≤ 0.2 or κ₊ ≥ 2 | 🤔 |
-| H61 | Fully specified predictors, trend refitted to each: M_T = Σ_ℓ (a⁰_ℓ([ℓ \| u] + [ℓ \| w]) + d⁰_ℓ[ℓ \| u − w]) + log Φ_2(v_2(u)) + log Φ_2(v_2(w)), a⁰ = (0.21, 0.27, 0.16), d⁰ = (0.055, −0.03, −0.02), against M_S = 0.29 log S(u/w) | RSS_T ≤ 0.90 RSS_S | RSS_T ≥ RSS_S | 🤔 |
+| H46 | Primes dividing u lengthen the line, primes dividing u − w do not: A = mean_ℓ(a_ℓ − d_ℓ) > 0 (expected ≈ 0.17) | A ≥ 0.08 | A ≤ 0.03 | ✅ (0.161 ± 0.016) |
+| H47 | The same for the denominator, a class never observed: Bm = mean_ℓ(b_ℓ − d_ℓ) > 0 (by the mirror symmetry of 32.3; size not derived) | Bm ≥ 0.08 | Bm ≤ 0.03 | ✅ (0.147 ± 0.018) |
+| H48 | The factor at ℓ \| u − w is R_ℓ of 32.4 with the in-sample t: d_3 ≈ 0.055, (d_5 + d_7)/2 ≈ −0.025 | d_3 ∈ [−0.05, 0.13] and (d_5 + d_7)/2 ∈ [−0.10, 0.035] | d_3 ≥ 0.17 or (d_5 + d_7)/2 ≥ 0.06 | ✅ (0.047 ± 0.021; −0.007 ± 0.017) |
+| H49 | The 2-adic loss has the size Φ_2 derived from the pool: κ₊ ≈ 1 (κ₋ reported only; no derivation for the denominator) | κ₊ ∈ [0.5, 1.5] | κ₊ ≤ 0.2 or κ₊ ≥ 2 | ⏸️ inconclusive (0.25 ± 0.13) |
+| H61 | Fully specified predictors, trend refitted to each: M_T = Σ_ℓ (a⁰_ℓ([ℓ \| u] + [ℓ \| w]) + d⁰_ℓ[ℓ \| u − w]) + log Φ_2(v_2(u)) + log Φ_2(v_2(w)), a⁰ = (0.21, 0.27, 0.16), d⁰ = (0.055, −0.03, −0.02), against M_S = 0.29 log S(u/w) | RSS_T ≤ 0.90 RSS_S | RSS_T ≥ RSS_S | ✅ (0.65) |
 
 **Census** (`scripts/probe10b.wl`, one new computation: N = 6000, slopes of height ≤ 30, per point ψ(X), ψ(Y) and parities;
 raw data `data/probe10-census6000.m`). First the proved statements are checked on every point (Propositions 32.2–32.4,
@@ -1568,12 +1568,103 @@ Lemma 32.1(a)); a failure there would be an error in a proof. Hypotheses, on the
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H62 | Unit strata follow the P¹ count (A1, A2): ρ_ℓ = [(∗, ∗)/E on lines with ℓ \| u − w] / [(∗, ∗)/E on generic lines] = (ℓ − 2)/(ℓ − 3) | ρ_5 ∈ [1.3, 1.7] and ρ_7 ∈ [1.12, 1.40] | ρ_5 ∉ [1.2, 1.8] or ρ_7 ∉ [1.05, 1.5] | 🤔 |
-| H63 | The gain is cancelled by the S_0 classes: R_ℓ = (1 + (∗,∗)/E special) / (1 + (∗,∗)/E + cross/E generic) ≈ 0.97, 0.98 (ℓ = 5, 7), ≈ 1.06 (ℓ = 3) | R_5, R_7 ∈ [0.92, 1.03] and R_3 ∈ [1.00, 1.12] | R_5 ≥ 1.06 or R_7 ≥ 1.05 or R_3 ≥ 1.15 or R_3 < 0.95 | 🤔 |
-| H64 | Odd–odd depletion on lines with even u (w odd), size from the pool: shares 0.38, 0.33, 0.26, 0.18 for v_2(u) = 1, …, 4 against 0.40 at 0 | share(v ≥ 3) ≤ 0.30 and share(0) − share(v ≥ 3) ≥ 0.08 | share(v ≥ 3) ≥ share(0) − 0.03 | 🤔 |
+| H62 | Unit strata follow the P¹ count (A1, A2): ρ_ℓ = [(∗, ∗)/E on lines with ℓ \| u − w] / [(∗, ∗)/E on generic lines] = (ℓ − 2)/(ℓ − 3) | ρ_5 ∈ [1.3, 1.7] and ρ_7 ∈ [1.12, 1.40] | ρ_5 ∉ [1.2, 1.8] or ρ_7 ∉ [1.05, 1.5] | ✅ (1.54, 1.24) |
+| H63 | The gain is cancelled by the S_0 classes: R_ℓ = (1 + (∗,∗)/E special) / (1 + (∗,∗)/E + cross/E generic) ≈ 0.97, 0.98 (ℓ = 5, 7), ≈ 1.06 (ℓ = 3) | R_5, R_7 ∈ [0.92, 1.03] and R_3 ∈ [1.00, 1.12] | R_5 ≥ 1.06 or R_7 ≥ 1.05 or R_3 ≥ 1.15 or R_3 < 0.95 | ✅ (0.975, 0.933, 1.021) |
+| H64 | Odd–odd depletion on lines with even u (w odd), size from the pool: shares 0.38, 0.33, 0.26, 0.18 for v_2(u) = 1, …, 4 against 0.40 at 0 | share(v ≥ 3) ≤ 0.30 and share(0) − share(v ≥ 3) ≥ 0.08 | share(v ≥ 3) ≥ share(0) − 0.03 | ⏸️ inconclusive (0.317; difference 0.124) |
 
 Numbering: H50–H53 of the first pre-registration commit (3f26c44) were renamed H61–H64 before any run, because
 `lines-null-and-diamonds.md` uses H50–H60; labels only, no text or threshold changed. Between the thresholds a hypothesis is inconclusive. The integer lines of the census are printed for comparison only (in sample).
 
 ### Results (probe 10)
 
+Pre-registration 3f26c44, renumbering 3bc6dcb; both runs waited for a licence seat, nothing else happened in between.
+Outputs `data/probe10-output.txt` (primary, 234 lines, none excluded), `data/probe10b-output.txt` (census: 33561 points on
+277 lines at N = 6000, 265 s), raw `data/probe10-census6000.m`.
+
+**Verification.** 🔬 Propositions 32.2, 32.3 (ℓ = 3, 5, 7, 11, 13), 32.4 and Lemma 32.1(a) hold on all 33561 census points
+(integer and non-integer lines).
+
+**Primary test** (non-integer lines, N = 16000; R² = 0.962, residual sd 0.11):
+
+| ℓ | a_ℓ (ℓ \| u) | b_ℓ (ℓ \| w) | d_ℓ (ℓ \| u − w) | S(c) alone, elasticity 0.29 |
+|---|---|---|---|---|
+| 3 | 0.128 ± 0.021 | 0.091 ± 0.020 | 0.047 ± 0.021 | 0.20 |
+| 5 | 0.239 ± 0.021 | 0.200 ± 0.021 | 0.009 ± 0.021 | 0.083 |
+| 7 | 0.147 ± 0.023 | 0.183 ± 0.022 | −0.024 ± 0.024 | 0.053 |
+
+κ₊ = 0.25 ± 0.13, κ₋ = 1.02 ± 0.19; trend log u: −0.457 ± 0.015, log w: −0.549 ± 0.012.
+
+- **H46 ✅** A = 0.161 ± 0.016 and **H47 ✅** Bm = 0.147 ± 0.018: primes dividing the numerator or the denominator of c lengthen
+  the line, primes dividing u − w do not. S(c) alone predicts 0 for both.
+- **H48 ✅** d_3 = 0.047 ± 0.021, (d_5 + d_7)/2 = −0.007 ± 0.017, as R_ℓ of 32.4 predicts (0.055, −0.025) and 7 and 4 standard errors
+  below the values of S(c) with elasticity 0.29.
+- **H49 ⏸️** κ₊ = 0.25 ± 0.13, between the thresholds and close to the falsification bound 0.2: the derived size Φ_2 is not
+  confirmed for even numerators. Trend-only residuals by v_2(u) = 0, …, 4: +0.02, +0.13, +0.11, +0.01, −0.15: no loss up to v = 3.
+  For even denominators (no prediction made) −0.03, −0.15, −0.23 for v_2(w) = 1, 2, 3.
+- **H61 ✅** RSS after the trend: 7.72 (nothing), 6.12 (S(c) alone), 3.98 (types and strata); ratio 0.65. Detrended variance
+  explained 21 % against 49 %; Spearman 0.50 against 0.76. No coefficient of M_T was fitted on these lines.
+
+**Census** (non-integer lines, N = 6000):
+
+| ℓ | (∗, ∗)/E special | (∗, ∗)/E generic | cross/E generic | ρ_ℓ | P¹ count | t | R_ℓ |
+|---|---|---|---|---|---|---|---|
+| 3 | 0.192 | 0 | 0.168 | – | – | 0.87 | 1.021 |
+| 5 | 1.271 | 0.827 | 0.503 | 1.537 | 1.5 | 1.22 | 0.975 |
+| 7 | 3.353 | 2.706 | 0.958 | 1.239 | 1.25 | 1.42 | 0.933 |
+| 11 | 6.174 | 5.867 | 1.131 | 1.052 | 1.125 | 1.54 | 0.897 |
+| 13 | 10.72 | 9.047 | 1.483 | 1.185 | 1.1 | 1.64 | 1.016 |
+
+- **H62 ✅** ρ_5 = 1.54, ρ_7 = 1.24: on the unit strata the lines with ℓ | u − w have one residue class more, with the same density
+  per class (the prime-pair mechanism). ℓ = 11, 13 (not part of the criterion) scatter around the count: E is small there
+  (≈ 240 and 125 points on the special lines), so ρ and R carry errors of 6–9 %.
+- **H63 ✅** R_5 = 0.975, R_7 = 0.933, R_3 = 1.021: the gained class is cancelled by the two lost S_0 classes; t ≥ 0.87 everywhere
+  and t grows with ℓ (0.87, 1.22, 1.42, 1.54, 1.64), towards the saturated value 2.
+- **H64 ⏸️** odd–odd share 0.441, 0.417, 0.373, 0.362, 0.264 for v_2(u) = 0, …, 4 (w odd); v ≥ 3: 0.317 (above the 0.30 required),
+  difference to v = 0: 0.124. The depletion exists and is weaker than derived (0.38, 0.33, 0.26, 0.18).
+
+## 33. Reading of probe 10 (2026-11-27)
+
+**What is established.** The dependence of the pencil lengths on the arithmetic of c is not the singular series of the
+prime pairs. 🔬 (234 out-of-sample lines, N = 16000; 43 integer lines in sample) It is carried by the primes dividing u·w, with
+log-factors 0.13–0.24 that do not fall with ℓ as log((ℓ − 1)/(ℓ − 2)) does, and it is absent at the primes dividing u − w
+(ℓ = 5, 7) or small (ℓ = 3: 0.05). The correlation with S(c) (sections 29, 31.3: Spearman 0.6, "elasticity 0.3") is the
+projection of this on log S(c): both grow with the number of small primes in uw(u − w). So the question "why do composite
+solutions inherit S(c)" has the answer: they do not, except on one stratum.
+- At ℓ | u − w (✅ structure, 🔬 sizes): the Hardy–Littlewood gain is present exactly where the lead located it, on the pairs
+  with f(X), f(Y) both ℓ-adic units: one more residue class at the same density (H62). Prime pairs live only there and on
+  (∞, ∞). Composite points also use the stratum S_0 (ℓ | A_n), which a line with ℓ | u − w cannot use at all (Proposition 32.3),
+  and the two effects cancel (H63, H48) because S_0 is about as dense as half a residue class per side or denser (t ≈ 1 … 1.6).
+- At ℓ | u or ℓ | w (✅ structure, 🔬 sizes, 🤔 no derivation of the sizes): the line is a union of families according to where
+  the ℓ-part of c sits, in B_X/B_Y or in Δ_Y/Δ_X (Proposition 32.2); a generic prime offers one family. Post hoc
+  (`scripts/probe10-posthoc.wl`, `data/probe10-posthoc-output.txt`): the share of the B-family on lines with ℓ ∥ u is 0.68, 0.41,
+  0.24, 0.20, 0.12 for ℓ = 3, 5, 7, 11, 13, and on lines with ℓ ∥ w the mirrored family has 0.70, 0.41, 0.25, 0.22, 0.13; numerator
+  and denominator behave alike. Prime pairs lie in the B-family only.
+
+**What failed or stays open.**
+- The size of the 2-adic loss is not derived. Proposition 32.4 (exact, verified) says where it sits: for even u the 2-part
+  must go to B_X/B_Y and odd–odd points need α(X) ≥ v + 1. But assumption (B2) of 32.4(c) is wrong: post hoc (all census lines), the share of points
+  with Y even in S_∞ rises with v (0.53, 0.56, 0.63, 0.67, 0.64 for v = 0, …, 4) while the odd–odd share falls (0.42, 0.40, 0.33,
+  0.29, 0.24), and up to v = 3 the lines are not shorter (H49). The families (ii), (iii) of Proposition 32.4 are small (≤ 6 %
+  each at v = 4). For even w the points with Y even thin out (0.41, 0.31, 0.16 for v = −1, −2, −3; Y must be even and 2-adically
+  deeper than X) and X-even points appear (0.09, 0.15, 0.40); that κ₋ ≈ 1 is a coincidence of shape, not a confirmed derivation.
+- c = 16 (and c = 8, which section 29 attributed to S(8)): qualitatively, 16 = 2⁴ has no odd prime (no second family) and the
+  2-part cannot move to the numerators; the size −0.3 … −0.4 is not derived.
+- The archimedean factor (growth ≈ N^0.97, trend ≈ u^−0.46 w^−0.55) and the sizes a_ℓ, b_ℓ, t are measured, not derived. The
+  crude independent-pool model of 32.4(b) has the right sign only.
+- Parity types (31.3: odd–odd points scale like prime pairs): consistent with the families (the B-family contains the prime
+  pairs and decays fast in c, 32.5), not tested separately.
+- One N for the census, one for the lengths; integer and non-integer lines agree (t = 0.63, 0.95, 1.28 against 0.87, 1.22, 1.42:
+  the same order, larger on the non-integer lines).
+
+**Open directions** (each passed the gate: parameter dependence, why not known, channel).
+- *Family weights at ℓ | uw.* The share of the B-family, 0.68, 0.41, 0.24, 0.20, 0.12, is 2.7 to 1.7 times the Haar mass 1/(ℓ + 1) of
+  S_∞. It is a statement about the density of Ψ = ψ(ℕ) under B ↦ B/ℓ against Δ ↦ ℓΔ, i.e. about P(B ≼ B + Δ), measured on
+  the pool as ≈ 0.85·Δ^0.24/B. Speculative: needs the pool law at larger N and by v_ℓ(B) before any attempt at a proof.
+- *t(ℓ) → 2.* If S_0 becomes as dense as a residue class for large ℓ, R_ℓ tends to ℓ/(ℓ + 1) from below 1: lines with a large
+  prime in u − w would be slightly *shorter*. Measurable only through strata (the effect is ≤ 1/ℓ); needs larger N for ℓ ≥ 11.
+
+**Considered and rejected.**
+- Pool marginals with X–Y independence as a model of the cross strata: overestimates (0, ∗), (∗, 0) by about 1.5 (32.5).
+- Φ_2 from thinning the stock of odd X (B1, B2): B2 fails (above).
+- Reading the residual association with S(c) as a local factor of composite solutions (sections 29, 31.3): replaced by the
+  families at ℓ | uw.
