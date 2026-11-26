@@ -49,10 +49,12 @@ says something about $a$ and $1-a$ even when the denominator of $a$ is prime. Ta
 $\Q_{>0}$ (Sections~\ref[setup]--\ref[lattice]), to two charts of the unit interval that are lattice polynomials and to a parametrisation of
 $\Q\cap(0,1)$ by coprime pairs (Section~\ref[charts]), and to a question about lines in a product set $A\times A$ of a multiplicative monoid,
 which is where the session started: the plot of Jan's function has fewer long collinear runs than chance would give
-(Section~\ref[lines]). Section~\ref[path] treats Jan's subtraction path and Section~\ref[open] lists what is open. Pratt trees are Pratt's primality certificates (1975) and a studied object (Ford, Konyagin and Luca, {\it Prime chains and
-Pratt trees}); the basis $\{p/(p-1)\}$, the lattice and the charts were not found in one round of searching. Labels:
-\status{proved}, \status{numerical}; numerical claims were pre-registered before the runs that tested them, and the full record
-with all numbers and scripts is {\tt README.md}.
+(Section~\ref[lines]). Section~\ref[path] treats Jan's subtraction path and Section~\ref[open] lists what is open. The basis
+$\{p/(p-1)\}$, the order, its meet on integers and the lattice-ordered group on $\Q_{>0}$ are known (Kagey and Delanoy 2020, OEIS
+A334230, Leka 2026; Section~\ref[lit]); the comparison with the ordinary gcd, the two charts, the coprime-pair parametrisation and
+the lines were not found there. Labels: \status{proved}, \status{numerical}, \status{post hoc}. The hypotheses behind the numerical
+claims were pre-registered before the runs that tested them; readings made afterwards are marked post hoc. The full record with all
+numbers and scripts, and an adversarial review (section 31), is {\tt README.md}.
 
 \sec[setup] Coordinates, the address and the monoid
 
@@ -64,7 +66,9 @@ $$
 $$
 and $e:\Q_{>0}\to\bigoplus_p\Z$ is a group isomorphism ({\tt SuperparticularCoordinates}). The exponents are computed from the top prime
 down: $e_p(r)=v_p(r)+\sum_{q>p}e_q(r)\,v_p(q-1)$. For an integer $n$ all $e_p(n)\ge0$ and $e_p(n)$ counts the occurrences of $p$ in the
-{\it Pratt tree} of $n$ (factor $n$, replace each prime $q$ by $q-1$, factor again, down to $1$); e.g.\ $e(31)=\{2{:}4,3{:}1,5{:}1,31{:}1\}$.
+{\it Pratt tree} of $n$ (factor $n$, replace each prime $q$ by $q-1$, factor again, down to $1$), with multiplicity; e.g.\
+$e(31)=\{2{:}4,3{:}1,5{:}1,31{:}1\}$. (The Pratt tree of Ford, Konyagin and Luca uses the distinct prime factors of $q-1$; the order
+below does not depend on this choice, the counts do.)
 
 The {\it address} $T(r)=\prod_p p^{e_p(r)}$ ({\tt SuperparticularAddress}) is the automorphism of $\Q_{>0}$ with $T(p/(p-1))=p$. Its inverse on
 integers is the completely multiplicative function
@@ -93,11 +97,17 @@ $$
 \endprop
 
 \proof (i) and (ii): $T$ turns coordinates into prime exponents, and $\min(u+w,v+w)=\min(u,v)+w$, $\min+\max=$ sum. (iii) For an integer $n$,
-$v_p(n)=e_p(n)-\sum_{q>p}e_q(n)v_p(q-1)\ge0$; for $g=a\wedge b$ the same expression has $\min(e_p(a),e_p(b))$ in place of $e_p(n)$, and since a sum of
-minima is at most the minimum of the sums, $v_p(g)\ge0$. By (ii) $a\wedge b=\gcd(a,b)\,(a'\wedge b')$ with $a',b'$ coprime. Every $n\ge2$ has
-$e_2(n)\ge1$ ($2\mid n$, or $2\mid q-1$ for an odd prime $q\mid n$), so $a'\wedge b'\ge2$ unless $a'=1$ or $b'=1$. Finally $a/g\in A$, so $a/g\ge1$. \endproof
+$v_p(n)=e_p(n)-\sum_{q>p}e_q(n)v_p(q-1)\ge0$ and $e(n)\ge0$. Put $m_q=\min(e_q(a),e_q(b))$ and $w_q=v_p(q-1)\ge0$. Then
+$\sum_{q>p}m_qw_q\le\sum_{q>p}e_q(a)w_q=e_p(a)-v_p(a)\le e_p(a)$, likewise with $b$, so $\sum_{q>p}m_qw_q\le m_p$, i.e.\ $v_p(g)\ge0$ for
+$g=a\wedge b$ and every $p$: $g$ is an integer. Since $e(a/g)\ge0$, $a/g$ is a product of factors $p/(p-1)>1$, so $g\le a$, and $g\le b$.
+By (ii) $g=d\,(a'\wedge b')$ with $d=\gcd(a,b)$, $a=da'$, $b=db'$, and $a'\wedge b'$ is an integer: $d\mid g$. If $a'=1$ then
+$e(a')=0\le e(b')$ and $a'\wedge b'=1$. Otherwise note that every $n\ge2$ has $e_2(n)\ge1$ ($2\mid n$, or $e_q(n)\ge1$ and $2\mid q-1$ for an odd
+prime $q\mid n$); so $h=a'\wedge b'$ has $e_2(h)\ge1$, $h/2\in A$ and $h\ge2$. ($h$ need not be even: $3\wedge7=3$.) \endproof
 
-Example: $17\wedge31=16$ (common part $2^4$), $7\wedge30=6$. The join is not closed on integers: $5\vee7=35/4$. The lattice {\it median}
+Example: $17\wedge31=16$ (common part $2^4$), $7\wedge30=6$. The join is not closed on integers: $5\vee7=35/4$. Still $(\N,\pr)$ is a
+lattice: the integer join $a\sqcup b$ is the least $e\ge\max(e(a),e(b))$ with all $v_p\ge0$ (computed from the top prime down,
+$e'_p=\max\bigl(e_p(a),e_p(b),\sum_{q>p}e'_qv_p(q-1)\bigr)$; $5\sqcup7=35$; OEIS A334231). It is not distributive: $8\wedge(3\sqcup5)=8$ but
+$(8\wedge3)\sqcup(8\wedge5)=4$. The lattice {\it median}
 ({\tt SuperparticularMedian}) is the coordinatewise median; for three arguments
 \label[median]
 $$
@@ -164,13 +174,15 @@ Here the equation is additive in the values of a multiplicative function.
 
 \label[reduction]
 \prop
-\status{proved} {\rm(i)} On a line \ref[lineeq] each $X$ has at most one partner; the length of the line is the number of $X$ in range for which
-$T\bigl((1-\alpha f(X))/\beta\bigr)$ is an integer coprime to $X$.
-{\rm(ii)} A prime $p>N/2$ has $e_p(k/q)=v_p(k)-v_p(q)$ for every $k/q\in F_N$; so its common coordinate, in $m$ and in $g$, depends on $q$ alone and is
+\status{proved} {\rm(i)} On a line \ref[lineeq] each $X$ has at most one partner; the length of the line in $F_N$ is the number of $X$ for which
+$Y=T\bigl((1-\alpha f(X))/\beta\bigr)$ is a positive integer coprime to $X$ and the denominator of $f(X)/(f(X)+f(Y))$ is at most $N$
+(a condition on the pair; $X$ alone is unbounded).
+{\rm(ii)} An odd prime $p>N/2$ has $e_p(k/q)=v_p(k)-v_p(q)$ for every $k/q\in F_N$; so its common coordinate, in $m$ and in $g$, depends on $q$ alone and is
 invisible to any permutation inside a denominator class.
 \endprop
 
-\proof (i) $f$ is injective. (ii) $p\mid p'-1$ with $p'\le N$ needs $p'-1\ge2p>N$, since $p+1$ is not prime; and $p$ cannot divide both $k$ and $q-k$. \endproof
+\proof (i) $f$ is injective. (ii) $p\mid p'-1$ with $p'\le N$ needs $p'-1\ge2p>N$, since $p+1$ is not prime for odd $p$; and $p$ cannot divide
+both $k$ and $q-k$ ($k/q$ in lowest terms). For $p=2$, $N=3$ the statement fails: $e_2(1/3)=-1$. \endproof
 
 \medskip\noindent{\it Pencils.} Lines through an image point $(x_0,y_0)=(f(X_0),f(Y_0))$ are the level sets of $(f(X)-x_0)/(f(Y)-y_0)$. Since $f$
 is completely multiplicative, $f(X_0u)-x_0=x_0\psi(u)$, and $\psi(p)=1/(p-1)$:
@@ -185,18 +197,23 @@ The most important pencil is the one through the identity $(1,1)$, i.e.\ through
 
 \label[pencil]
 \prop
-\status{proved} For $a=k/q<1/2$ put $j=q-2k$ (the gap) and $D=k-k\wedge(q-k)$ (the Pratt defect). Then:
-{\rm(i)} the line through $(1/2,1/2)$ and $(a,m)$ has slope $s=(q-2\,k\wedge(q-k))/(q-2k)$, and $c=(s+1)/(s-1)$;
+\status{proved} For $a=k/q<1/2$ in lowest terms put $j=q-2k$ (the gap) and $D=k-k\wedge(q-k)$ (the Pratt defect). Then:
+{\rm(i)} the line through $(1/2,1/2)$ and $(a,m)$ has slope $s=(q-2\,k\wedge(q-k))/(q-2k)\ge1$, and $c=(s+1)/(s-1)=1+j/D>1$
+($D=0$, i.e.\ $X=1$, is the forced line $s=1$);
 {\rm(ii)} the line $c$ is $(c-1)\,D=j$;
 {\rm(iii)} $D/k=1-1/f(X)$, so the line $c$ contains at most one point for each $X$, namely $a=f(X)/\bigl((c+1)f(X)-(c-1)\bigr)$;
-{\rm(iv)} writing $f(X)=A_X/B_X$ in lowest terms, $X$ has a partner on the line $c$ iff $B_X\pr B_X+c(A_X-B_X)$;
-{\rm(v)} its prime points are the pairs $(X,Y)=(cq-c+1,\,q)$, at $a=p/(p+cq)$ with $p=cq-c+1$, so $q\lesssim N/(2c)$ in $F_N$.
-Generic lines of this pencil lie in one half; $a\mapsto1-a$ maps $c$ to the mirror line.
+{\rm(iv)} writing $f(X)=A_X/B_X$ in lowest terms, $X$ carries a point of the line $c$ iff $e_p(B_X)\le e_p\bigl(B_X+c(A_X-B_X)\bigr)$ for all $p$,
+with equality at every prime $p\mid X$;
+{\rm(v)} for $c=u/w$ in lowest terms its prime points are the pairs $(X,Y)=(1+ut,\,1+wt)$, at $a=wX/(wX+uY)$ with denominator
+$u+w+2uwt$, so $t\le(N-u-w)/(2uw)$ in $F_N$; for integer $c$ these are $(cq-c+1,\,q)$ at $a=p/(p+cq)$, $q\lesssim N/(2c)$.
+Generic lines of this pencil lie in one half; $a\mapsto1-a$ maps the line $c$ to the line $1/c$.
 \endprop
 
 \proof (i) $s=(m-1/2)/(a-1/2)$ with $m=k\wedge(q-k)/q$. (ii) Rearranging, $(c-1)(k-k\wedge(q-k))=q-2k$. (iii) $k\wedge(q-k)=k/x=k/f(X)$; insert into
-(ii). (iv) $\psi(Y)=c\psi(X)$ asks that $f(Y)=(B_X+c(A_X-B_X))/B_X$ lie in $A$, i.e.\ have nonnegative coordinates. (v) $\psi(q)=c\,\psi(p)$ reads
-$p-1=c(q-1)$; then $a=x/(x+y)$ simplifies to $p/(p+cq)$. \endproof
+(ii). (iv) $\psi(Y)=c\psi(X)$ asks that $f(Y)=(B_X+c(A_X-B_X))/B_X$ lie in $A$, i.e.\ have nonnegative coordinates, and $Y$ must be coprime to $X$:
+its coordinates vanish at the primes of $X$. Without the equality the solution $Y$ exists but the pair is not a point: for $c=2$, $X=2$ one gets $Y=6$,
+and $a=2/5$ has the pair $(1,3)$. Most integer solutions of $\psi(Y)=c\psi(X)$ are of this kind (for $c=2$, $X\le3000$: $155$ of $834$ are coprime).
+(v) $\psi(q)=c\,\psi(p)$ reads $w(p-1)=u(q-1)$; then $a=x/(x+y)=p(q-1)/(p(q-1)+q(p-1))$. \endproof
 
 \medskip\noindent{\it Two energies.} Let $\Psi=\psi(\N)=A-1$. The length of the pencil line $c$ is $|\Psi\cap c\Psi|$ (within range), and
 $$
@@ -256,26 +273,40 @@ With Jan's same-sign $g$ the rational path often leaves $\Q_{>0}$, since $g$ can
 \rem
 \status{proved} For an odd prime $v$ and primes $p,q$: $p\wedge q=v$ only if one of them is $v$ and $v$ lies in the Pratt tree of the other (otherwise
 both reach $v$ through some $r-1=vt$ with $t$ even, which adds a $2$, and $p\wedge q\ge2v$). So in the tally of $p\wedge q$ over pairs of primes the count of
-a prime value $v$ is the number of primes whose Pratt tree contains $v$, about $\pi(x)/(v-1)$ for large $v$: the prime values form the lower envelope.
+a prime value $v$ is the number of primes $q\le x$ whose Pratt tree contains $v$, and the prime values form the lower envelope of the tally.
+The count is at least $\pi(x;v,1)\approx\pi(x)/(v-1)$, which is its size only while $v$ is large compared with $x$; for fixed $v$ and $x\to\infty$
+it is almost all primes, since the primes whose tree misses $v$ are closed under $q\mapsto$ prime factors of $q-1$ and such sets have counting
+function $O(x^{1-c})$ (Ford, arXiv:1212.3498, abstract only). At $x=1583$: $216$ against $\pi(x;3,1)=120$ for $v=3$, and $8$ against $3$ for $v=53$.
 \endrem
 
 \sec[lit] Literature found
 
-One round of searching (26 November 2026); novelty beyond this is not established.
+Two rounds of searching (26 November 2026; the second by an independent reviewer, sources read unless marked). Known:
 \begitems
-* OEIS A309243 (R.~Sigrist, 2019): completely multiplicative with $a(p)=p\,a(p-1)$, i.e.\ $T$ on integers; it lists $a(n)\ge n$ with equality iff $n$ is a
-  power of $2$, $n\mid a(n)$, $\varphi(n)\mid a(n)$, and the same largest prime factor. It does not mention the basis $\{p/(p-1)\}$, the automorphism of
-  $\Q_{>0}$ or the lattice.
+* P.~Kagey, question 3632156 on Mathematics Stack Exchange (April 2020), with the accepted answer by E.~Delanoy: the order on $\N$ with covering
+  relations $n-n/p\lessdot n$, the multiplicatively independent $\lambda_p=p/(p-1)$, $\N$ as a subposet of the product order on the monoid they generate
+  (our $A$ and $\pr$), and that it is a lattice. (The answer takes the coordinatewise join of integers to be an integer, which fails for $5,7$; the
+  conclusion survives with the integer join of Section~\ref[lattice].)
+* OEIS A334230 (the meet, {\tt SuperparticularGCD} on integers, with $T(n,k)=m\,T(n/m,k/m)$, $m=\gcd$), A334231 (the join), A064097 ($\sum_{p}e_p(n)$),
+  A064415 ($e_2(n)$, the number of iterations of $\varphi$ to reach $1$ minus $[n$ odd$]$; the additive function of Shapiro and of
+  Erdős, Granville, Pomerance and Spiro), A329697 ($\sum_{p>2}e_p(n)$), and A309243 (R.~Sigrist, 2019): $T$ on integers, completely multiplicative
+  with $a(p)=p\,a(p-1)$.
+* O.~Leka, {\it Exploring Pratt-Trees} and {\it Pratt-Internal Tropical Geometry on the Positive Rationals} (March 2026, PDFs on the author's site):
+  the counts $e_p$, the product formula, the extension to $\Q_{>0}$, the integrality criterion, integrality of the meet of two integers,
+  $(\Q_{>0},\cdot,\pr)$ as a lattice-ordered group, homogeneity, $a\wedge b\le\min(a,b)$.
 * V.~R.~Pratt, {\it Every prime has a succinct certificate}, SIAM J.\ Comput.\ 4 (1975): the Pratt tree as a primality certificate.
-* K.~Ford, S.~Konyagin, F.~Luca, {\it Prime chains and Pratt trees}, arXiv:0904.0473: number of nodes and height of the tree.
-  K.~Ford, {\it Sieving very thin sets of primes, and Pratt trees with missing primes}. Also {\it The Lucas--Pratt primality tree} (the number
-  of distinct primes in the tree; authors not checked).
-* L.~M.~Ionescu, {\it A natural partial order on the prime numbers}, arXiv:1407.6659: an order on primes from finite-field symmetries; whether it
-  agrees with $\pr$ on primes is not checked.
-* P.~D.~T.~A.~Elliott, {\it Harmonic analysis on the positive rationals}, arXiv:1405.7130 and 1602.03263: groups generated by ratios $(an+b)/(An+B)$,
-  the nearest context found for the basis $\{p/(p-1)\}$.
-* Not in OEIS: $n\wedge(n+1)=4,4,6,4,4,4,10,8,12,\dots$ (searched without the leading terms).
+* K.~Ford, S.~Konyagin, F.~Luca, {\it Prime chains and Pratt trees}, arXiv:0904.0473: chains $p_1\prec\dots\prec p_k$ with $p_{i+1}\equiv1\pmod{p_i}$,
+  number of nodes and height of the tree (with distinct prime factors). Nothing on $\pr$ between integers.
+  K.~Ford, {\it Sieving by very thin sets of primes, and Pratt trees with missing primes}, arXiv:1212.3498 (abstract only).
+* L.~M.~Ionescu, {\it A natural partial order on the prime numbers}, arXiv:1407.6659: $q\ll p$ iff $q\mid p-1$, closed transitively. This is $\pr$
+  restricted to primes ($q$ is a node of the tree of $p$ iff $e(q)\le e(p)$). His question whether the primes form a lattice under it has the answer no:
+  $3$ and $5$ have the incomparable minimal upper bounds $31$ and $61$.
+* P.~D.~T.~A.~Elliott and J.~Kish, {\it Harmonic analysis on the positive rationals}, arXiv:1405.7130 and 1602.03263: the second determines
+  $\Q^*/\Gamma$ for $\Gamma$ generated by the ratios $(an+b)/(An+B)$ over all $n$; no basis $\{p/(p-1)\}$.
 \enditems
+\noindent Not found in these sources (6 web searches, 12 OEIS entries, 7 texts): the comparison with the gcd in Proposition~\ref[deflation](iii),
+the median chart and Theorem~\ref[chartsthm], Theorem~\ref[param], and Sections~\ref[lines]--\ref[path]. Not in OEIS: $n\wedge(n+1)=4,4,6,4,4,4,10,8,12,\dots$
+(searched without the leading terms).
 
 \sec[open] Open questions
 
