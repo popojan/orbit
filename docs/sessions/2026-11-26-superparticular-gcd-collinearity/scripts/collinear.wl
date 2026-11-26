@@ -50,3 +50,30 @@ nullCMaker[pts_] := Module[{half = Select[pts, #[[1]] < 1/2 &], mid = Select[pts
 (* full length histograms {generic, all} as <|m -> #lines with exactly m points|> *)
 lineHist[pts_] := Module[{cod, m, M, B, ty}, {cod, m, M, B} = lineTable[pts]; ty = lineTypes[cod, M, B];
   {Counts[Pick[m, ty, 4]], Counts[m]}];
+
+(* ---- variant g restricted to a set of primes; Den g need not divide Den a ---- *)
+gVar[a_, keep_] := With[{ea = co[a], eb = co[1 - a]}, Times @@ KeyValueMap[With[{u = #2, v = Lookup[eb, #1, 0]},
+    If[u v > 0 && keep[#1], (#1/(#1 - 1))^(Sign[u] Min[Abs[u], Abs[v]]), 1]] &, ea]];
+homG[pts_] := With[{d = LCM @@@ Denominator[pts]}, Transpose[{pts[[All, 1]] d, pts[[All, 2]] d, d}]];
+(* normalised cross product hashed by two moduli (2^31 - 1, a prime below 2^29), line type in the low 2 bits;
+   the single-integer code of pairCodes overflows once coordinates exceed about 700 *)
+pairHash = Compile[{{H, _Integer, 2}},
+  Module[{n = Length[H], out, t = 0, c1, c2, c3, g, s, u, v, w, h1, h2, ty, p1 = 2147483647, p2 = 536870909, k1 = 1000003, k2 = 999983},
+   out = Table[0, {n (n - 1)/2}];
+   Do[c1 = H[[i, 2]] H[[j, 3]] - H[[i, 3]] H[[j, 2]]; c2 = H[[i, 3]] H[[j, 1]] - H[[i, 1]] H[[j, 3]];
+    c3 = H[[i, 1]] H[[j, 2]] - H[[i, 2]] H[[j, 1]];
+    u = Abs[c1]; v = Abs[c2]; While[v != 0, w = Mod[u, v]; u = v; v = w];
+    v = Abs[c3]; While[v != 0, w = Mod[u, v]; u = v; v = w]; g = u;
+    s = If[c1 != 0, Sign[c1], If[c2 != 0, Sign[c2], Sign[c3]]];
+    c1 = s Quotient[c1, g]; c2 = s Quotient[c2, g]; c3 = s Quotient[c3, g];
+    ty = If[c3 == 0, 0, If[c1 + c3 == 0, 1, If[c1 == 0, 2, 3]]];
+    h1 = Mod[Mod[Mod[c1, p1] k1 + Mod[c2, p1], p1] k1 + Mod[c3, p1], p1];
+    h2 = Mod[Mod[Mod[c1, p2] k2 + Mod[c2, p2], p2] k2 + Mod[c3, p2], p2];
+    t++; out[[t]] = 4 (h1 536870912 + h2) + ty, {i, n - 1}, {j, i + 1, n}];
+   out], CompilationTarget -> "C", RuntimeOptions -> "Speed"];
+lineHistG[pts_] := Module[{s = Sort@pairHash[homG[pts]], br, len, m, ty},
+  br = Join[Flatten@SparseArray[Unitize@Differences[s]]["NonzeroPositions"], {Length@s}];
+  len = Differences@Prepend[br, 0]; m = Round[(1 + Sqrt[1. + 8 len])/2]; ty = 1 + Mod[s[[br]], 4];
+  (* pairs only (m = 2) are not lines of interest, as in lineTable *)
+  ty = Pick[ty, UnitStep[m - 3], 1]; m = Pick[m, UnitStep[m - 3], 1];
+  {Counts[Pick[m, ty, 4]], Counts[m]}];

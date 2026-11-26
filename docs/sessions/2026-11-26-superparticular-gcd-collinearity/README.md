@@ -260,3 +260,30 @@ Also (no criterion): OEIS lookup of L(a, 1), dropping the leading terms.
   small-prime trunk.
 - OEIS: L(a, 1) from a = 7 (3, 2, 3, 1, 3, 1, 2, 2, 4, …) not found (2026-11-26). Novelty beyond
   that not checked.
+
+## 9. Pre-registered run 3: which prime coordinates carry the shortening
+
+Written before running `scripts/run3.wl`. g_S keeps the same-sign minimum only at primes p in S
+(g itself: S = all). Variants S: p ≤ 2, 3, 5, 7, 13; all; p > 2; p > 3. N = 60 (R = 100) and
+N = 100 (R = 50), null C built from the same variant's values. Line counting by a hashed key
+(`pairHash`, two moduli; Den g_S need not divide Den a, so coordinates reach ~4000), checked
+equal to the exact counts of run 2 at N = 40, 60, 100. Readout ρ = longest actual / L0.
+
+**Confound, fixed in advance:** a generic line meets each horizontal level g = const at most once,
+so its length is at most the number of distinct values of g_S (levels: p ≤ 2: 3–4, p ≤ 3: 12–14,
+p ≤ 5: 26–34, …). A variant counts as *evaluable* at N only if L0 ≤ 0.75 × levels; otherwise it is
+reported, not judged.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H15 | Control: S = all reproduces run 2 | ρ ∈ [0.60, 0.75] at both N | otherwise | 🤔 |
+| H16 | Small primes suffice: the smallest evaluable P ∈ {3, 5, 7} (same P at both N) already shortens | ρ ≤ 0.80 at both N | ρ ≥ 0.90 at both N | 🤔 |
+| H17 | Small primes are necessary: dropping p ≤ 3 removes the shortening | S = {p > 3}: ρ ≥ 0.90 at both N | ρ ≤ 0.80 at both N | 🤔 |
+
+Between the thresholds a hypothesis is inconclusive. Readout without criterion: onset P*, the
+smallest P with ρ ≤ 0.80 at both N. Prior: Jan's local intuition predicts H16 and H17; the negative
+mod-2/3 residue probes (section 6) make me expect H16 to fail.
+
+### Results (run 3)
+
+*(to be filled after the run)*
