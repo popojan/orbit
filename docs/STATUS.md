@@ -11,19 +11,21 @@
 ## November 26, 2026: superparticular gcd of a and 1 − a — collinear points: excess of short lines, longest lines at 0.7 of chance
 
 ### Status
-🔬 NUMERICALLY VERIFIED (pre-registered: crossover at L0/3 and longest generic line ≈ 0.7 L0 for N = 60–140; tail deficit uniform over kinds of denominator) + ❌ FALSIFIED (fixed-k deficit, p = 2, 3 residue obstruction, pencil, local-in-q deficit, naive L(a, d) = 1 criterion) + ✅ PROVEN (integer path terminates: g integer, 1 ≤ g ≤ min). Pre-registered (README §3, 5–8, each in its own commit). Session `sessions/2026-11-26-superparticular-gcd-collinearity/`. Jan: g as a gcd "které nyní dává smysl i pro prvočísla".
+🔬 NUMERICALLY VERIFIED (pre-registered: crossover at L0/3 and longest generic line ≈ 0.7 L0 for N = 60–140; tail deficit uniform over kinds of denominator) + ❌ FALSIFIED (fixed-k deficit, p = 2, 3 residue obstruction, pencil, local-in-q deficit, naive L(a, d) = 1 criterion) + ✅ PROVEN (integer path terminates: g integer, 1 ≤ g ≤ min; homogeneous, extends to ℚ>0 as the lattice meet). Pre-registered (README §3, 5–10, each in its own commit). Session `sessions/2026-11-26-superparticular-gcd-collinearity/`. Jan: g as a gcd "které nyní dává smysl i pro prvočísla".
 
 ### Summary
 1. g(a) = product over the multiset intersection of the Signed representations of a and 1 − a; a = g x, 1 − a = g y. (a, g) ↦ (x, y) is projective, so collinearity is the same in both; structured lines are x, y or g fixed.
 2. Generic lines against null C (g permuted among a of equal denominator): more short lines, fewer long ones. The sign changes at k*/L0 = 0.335 ± 0.018 (L0 = null median of the longest line ≈ 0.26 N), the longest actual line is 0.68–0.73 L0. Large z (up to +20) mostly reflects counts; the relative effect is 5–10 %.
 3. Not the cause: classification artefact, single lattice Z²/q, residues mod 2 or 3, pencils, the kind of denominator q (every class loses the same share of hits). Mechanism open; standing reading: multiplicative remainders against an additive line equation.
+5. Which primes carry it (run 3): g restricted to p > 3 keeps the shortening fully (ρ = 0.68 at N = 60, 100, as with all primes); g restricted to p ≤ 5 or 7 shows none (ρ ≥ 0.9); p ≤ 13 partial. The effect sits in the large-prime coordinates, not in 2 and 3.
+6. Extension to rationals: g is homogeneous on integers, so its unique homogeneous extension is the lattice meet (coordinatewise min); the rational path is the integer path of (Da, Db)/D. In the meet chart (a, meet(a, 1 − a)) the shortening appears at N = 100 (ρ = 0.71), inconclusive at N = 60 (0.82).
 4. Integer path a ↦ a − g(a, a + d) (Jan's `path`): terminates; L(a, 1) = 1 ⟺ a + 1 prime (restated Pratt recursion); mean L(a, 1) ≈ 0.5 log₂ a; 73 % of steps 3-smooth. Rationals: the path leaves ℚ>0 in most cases.
 
 ### Verification
 `scripts/collinear.wl` (compiled pair-line codes), `run.wl`, `run2.wl`, `probe.wl`, `probe2.wl`, `intpath.wl`, evaluations in `data/`.
 
 ### Open
-Mechanism of the shortened tail; whether 0.7 is a constant; stripping large-prime coordinates from g.
+Mechanism of the shortened tail (large-prime Pratt structure); whether 0.7 is a constant; the meet chart at more N.
 
 ---
 

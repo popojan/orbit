@@ -276,9 +276,9 @@ reported, not judged.
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H15 | Control: S = all reproduces run 2 | ρ ∈ [0.60, 0.75] at both N | otherwise | 🤔 |
-| H16 | Small primes suffice: the smallest evaluable P ∈ {3, 5, 7} (same P at both N) already shortens | ρ ≤ 0.80 at both N | ρ ≥ 0.90 at both N | 🤔 |
-| H17 | Small primes are necessary: dropping p ≤ 3 removes the shortening | S = {p > 3}: ρ ≥ 0.90 at both N | ρ ≤ 0.80 at both N | 🤔 |
+| H15 | Control: S = all reproduces run 2 | ρ ∈ [0.60, 0.75] at both N | otherwise | ✅ |
+| H16 | Small primes suffice: the smallest evaluable P ∈ {3, 5, 7} (same P at both N) already shortens | ρ ≤ 0.80 at both N | ρ ≥ 0.90 at both N | ⏸️ inconclusive (see below) |
+| H17 | Small primes are necessary: dropping p ≤ 3 removes the shortening | S = {p > 3}: ρ ≥ 0.90 at both N | ρ ≤ 0.80 at both N | ❌ |
 
 Between the thresholds a hypothesis is inconclusive. Readout without criterion: onset P*, the
 smallest P with ρ ≤ 0.80 at both N. Prior: Jan's local intuition predicts H16 and H17; the negative
@@ -286,7 +286,33 @@ mod-2/3 residue probes (section 6) make me expect H16 to fail.
 
 ### Results (run 3)
 
-*(to be filled after the run)*
+Output `data/run3-output.txt`, evaluation `scripts/evaluate3.wl` → `data/run34-evaluation.txt`.
+
+| S | levels N = 60 / 100 | ρ at N = 60 | ρ at N = 100 | sign pattern N = 100 (k = 3, 4, …) |
+|---|---|---|---|---|
+| p ≤ 2 | 3 / 4 | 1.00 (not evaluable) | 1.00 | + |
+| p ≤ 3 | 12 / 14 | 0.80 (4/5) | 1.00 (5/5) | +++ |
+| p ≤ 5 | 26 / 34 | 1.00 | 1.14 | ++++++ |
+| p ≤ 7 | 44 / 68 | 1.00 | 0.90 | +++++--- |
+| p ≤ 13 | 68 / 135 | 0.82 | 0.77 | ++++++----- |
+| all | 152 / 337 | 0.71 | 0.73 | ++++++------… |
+| p > 2 | 113 / 239 | 0.68 | 0.68 | ++++------… |
+| p > 3 | 53 / 107 | 0.68 | 0.68 | +++++++------… |
+
+- **H15 ✅** (0.71, 0.73).
+- **H16 ⏸️ inconclusive by the criterion** (the smallest evaluable P is 3: ρ = 0.80 and 1.00, lines of
+  4–5 points). Outside the criterion the larger small-prime sets show no shortening either:
+  P = 5 gives ρ = 1.00, 1.14 and P = 7 gives 1.00, 0.90. Small primes alone do not produce it.
+- **H17 ❌.** Dropping 2 and 3 leaves the shortening intact: ρ = 0.68 at both N, the same as with
+  all primes; dropping 2 alone also gives 0.68.
+- Onset P* among {2, 3, 5, 7, 13}: none (p ≤ 13 gives 0.82, 0.77). The level count does not explain
+  this: S = {p > 3} has fewer levels than S = {p ≤ 13} at N = 60 (53 vs 68) and is shortened, the
+  other is not.
+
+**Reading.** The shortening of the long lines is carried by the coordinates of the larger primes
+(> 13 in this test), not by 2 and 3, in agreement with the negative residue probes (section 6) and
+the uniform loss over kinds of q (section 7). Jan's local intuition, read as "a few small primes",
+is not supported; what is left is the large-prime part of the Pratt structure.
 
 ## 10. Pre-registered run 4: the lattice-meet chart
 
@@ -305,11 +331,21 @@ kernel (`scripts/run4.wl`). Same evaluable rule as section 9 (L0 ≤ 0.75 × lev
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H18 | The shortening of the longest generic line also holds in the meet chart | ρ ≤ 0.80 at both N | ρ ≥ 0.90 at both N | 🤔 |
-| H19 | Same shape: one block of excess (short lines), one of deficit, crossover u* ∈ [0.25, 0.40] | at both N | sign pattern not of that shape, or u* outside, at either N | 🤔 |
+| H18 | The shortening of the longest generic line also holds in the meet chart | ρ ≤ 0.80 at both N | ρ ≥ 0.90 at both N | ⏸️ inconclusive |
+| H19 | Same shape: one block of excess (short lines), one of deficit, crossover u* ∈ [0.25, 0.40] | at both N | sign pattern not of that shape, or u* outside, at either N | ❌ (N = 60 only) |
 
 Prior: none; the meet chart puts all points below g = 1/2 and differs from Jan's g on most rationals.
 
 ### Results (run 4)
 
-*(to be filled after the run)*
+Output `data/run4-output.txt`; levels 256 (N = 60), 598 (N = 100).
+
+| N | longest / L0 | ρ | k* | u* | sign pattern (k = 3, 4, …) |
+|---|---|---|---|---|---|
+| 60 | 14 / 17 | 0.82 | 6 | 0.35 | −++−−−−… |
+| 100 | 20 / 28 | 0.71 | 10 | 0.36 | +++++++−−−… |
+
+- **H18 ⏸️ inconclusive** (0.82 just above the threshold at N = 60, 0.71 at N = 100).
+- **H19 ❌ by the criterion**, only because of the single minus at k = 3, N = 60; at N = 100 the
+  shape and u* = 0.36 match Jan's chart. Qualitatively the meet chart behaves like Jan's g at
+  N = 100; two values of N are not enough to say more.

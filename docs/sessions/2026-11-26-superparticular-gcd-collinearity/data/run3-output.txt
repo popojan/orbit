@@ -1,0 +1,18 @@
+N=60 p<=2: levels 3 longest actual 3 null median 3.
+N=60 p<=3: levels 12 longest actual 4 null median 5.
+N=60 p<=5: levels 26 longest actual 7 null median 7.
+N=60 p<=7: levels 44 longest actual 8 null median 8.
+N=60 p<=13: levels 68 longest actual 9 null median 11.
+N=60 all: levels 152 longest actual 12 null median 17.
+N=60 p>2: levels 113 longest actual 13 null median 19.
+N=60 p>3: levels 53 longest actual 13 null median 19.
+N=100 p<=2: levels 4 longest actual 3 null median 3.
+N=100 p<=3: levels 14 longest actual 5 null median 5.
+N=100 p<=5: levels 34 longest actual 8 null median 7.
+N=100 p<=7: levels 68 longest actual 9 null median 10.
+N=100 p<=13: levels 135 longest actual 10 null median 13.
+N=100 all: levels 337 longest actual 19 null median 26.
+N=100 p>2: levels 239 longest actual 19 null median 28.
+N=100 p>3: levels 107 longest actual 21 null median 31.
+
+[exited with code 0]
