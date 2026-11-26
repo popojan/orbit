@@ -5,8 +5,11 @@
 PacletDirectoryLoad[DirectoryName[$InputFileName, 5]]; << Orbit`;
 nmax = 256000; ndeep = 32000; jShallow = 60; jDeep = 2000; ps = {3, 5, 7};
 nlist = 500 2^Range[0, 9];
-cs = ConstantArray[<||>, nmax + jDeep];
-Do[With[{p = FactorInteger[m][[1, 1]]}, cs[[m]] = Merge[{cs[[m/p]], <|p -> 1|>, cs[[p - 1]]}, Total]], {m, 2, nmax + jDeep}];
+(* built through down values: element-wise assignment into a list of 258000 associations was quadratic (run killed
+   after 21 min without output; change before any result was seen) *)
+ce[1] = <||>;
+Do[With[{p = FactorInteger[m][[1, 1]]}, ce[m] = Merge[{ce[m/p], <|p -> 1|>, ce[p - 1]}, Total]], {m, 2, nmax + jDeep}];
+cs = ce /@ Range[nmax + jDeep];
 Print["coordinates agree with the paclet on n <= 300: ", AllTrue[Range[2, 300], KeySort[cs[[#]]] === KeySort[SuperparticularCoordinates[#]] &]];
 e2 = Developer`ToPackedArray[Lookup[#, 2, 0] & /@ cs];
 sg[k_, b_] := With[{c1 = cs[[k]], c2 = cs[[b]]}, Times @@ KeyValueMap[(#1/(#1 - 1))^Min[#2, Lookup[c2, #1, 0]] &, KeyIntersection[{c1, c2}][[1]]]];
