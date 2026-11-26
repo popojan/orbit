@@ -349,3 +349,34 @@ Output `data/run4-output.txt`; levels 256 (N = 60), 598 (N = 100).
 - **H19 ❌ by the criterion**, only because of the single minus at k = 3, N = 60; at N = 100 the
   shape and u* = 0.36 match Jan's chart. Qualitatively the meet chart behaves like Jan's g at
   N = 100; two values of N are not enough to say more.
+
+## 11. sgcd versus gcd; pre-registered run 5: which large primes
+
+**Theorem (integers, verified a, b ≤ 300).** gcd(a, b) divides sgcd(a, b), and sgcd(a, b) = gcd(a, b)
+⟺ a | b or b | a. Proof: by homogeneity sgcd(a, b) = gcd · sgcd(a', b') with a', b' coprime; every
+n ≥ 2 has a positive 2-coordinate (2 | n, or 2 | p − 1 for an odd prime p | n), so sgcd(a', b') ≥ 2
+unless a' = 1 or b' = 1. (Jan's guess "sgcd = gcd ⟺ gcd > 1" fails both ways: (4, 6), (1, 5).)
+Outside divisibility sgcd carries at least twice the gcd; for coprime a, b it records shared
+structure of p − 1 of different primes, e.g. sgcd(7, 30) = 6.
+
+**Lemma (primes above N/2 are inert).** For a = k/q ∈ F_N and a prime p > N/2: no p' ≤ N has
+p | p' − 1 (that needs p' − 1 ≥ 2p > N, as p + 1 is not prime), so e_p(k/q) = v_p(k) − v_p(q); p cannot
+divide both k and q − k. The common part at p, for Jan's g and for the meet alike, is
+((p − 1)/p)^{v_p(q)} when p | q and 1 otherwise: constant on each denominator class, invisible to null C.
+So the shortening must come from primes p ≤ N/2 with partners p' ≡ 1 (mod p), p' ≤ N (first layer:
+p' = 2p + 1).
+
+**Run 5** (`scripts/run5.wl`, same pipeline as run 3): S_c = {p > c N}, c ∈ {1/8, 1/6, 1/4, 1/3, 1/2},
+N = 60 (R = 100), N = 100 (R = 50); readout ρ, evaluable rule as in section 9.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H20 | Lemma check: c = 1/2 leaves actual and null identical | ρ = 1 and identical histograms (actual = every replicate) at both N | any difference | 🤔 (proved; checks the code) |
+| H21 | Primes above N/8 still carry the shortening | c = 1/8: ρ ≤ 0.80 at both N (if evaluable) | ρ ≥ 0.90 at both N | 🤔 |
+| H22 | It is gone by N/3 (only the 2p + 1 layer is left there) | c = 1/3: ρ ≥ 0.90 at both N, or not evaluable for lack of levels | ρ ≤ 0.80 at both N | 🤔 (speculative) |
+
+Readout without criterion: the largest c with ρ ≤ 0.80 at both N (the scale of the carrying primes).
+
+### Results (run 5)
+
+*(to be filled after the run)*
