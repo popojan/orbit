@@ -523,3 +523,22 @@ cheap when smooth, so they sit higher; prime powers (mostly 2^k) sit well above 
 count falls with the size of the largest prime factor of v (correlation −0.6 of the residual).
 Expected once the lemma is seen; a picture of Pratt-tree incidence. Literature on Pratt trees
 (I recall Ford–Konyagin–Luca, around 2010) not checked.
+
+## 15. Pre-registered run 8: is 5 together with the large primes sufficient?
+
+`scripts/run8.wl`: S = {p > 13} ∪ A for A ∈ {∅, {5}, {7}, {11}, {13}, {5, 7}, {5, 11}}, and the
+full S = {p > 3} as control; N = 60 (R = 80), 100 (R = 40), 140 (R = 30, three kernels for memory).
+N = 140 is added because {p > 13} alone has few levels (14, 26 at N = 60, 100) and fails the cap rule
+(L0/levels ≤ 0.5). A comparison counts only at N where both variants are admissible.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H29 | 5 with the large primes suffices | ρ({5} ∪ L) ≤ 0.80 at every admissible N, with ≥ 2 admissible N | ρ({5} ∪ L) ≥ 0.90 at ≥ 2 admissible N | 🤔 |
+| H30 | 5 is special: 7, 11 or 13 with the large primes do less | each of ρ({7} ∪ L), ρ({11} ∪ L), ρ({13} ∪ L) ≥ ρ({5} ∪ L) + 0.08 wherever both are admissible (≥ 2 N) | some of them ≤ ρ({5} ∪ L) + 0.02 at ≥ 2 such N | 🤔 |
+
+(L = {p > 13}.) Prior: run 7 makes 5 necessary; sufficiency is open. Run 5 had {p > N/8}: 0.93, 0.95
+and run 3 {p ≤ 13}: 0.82, 0.77.
+
+### Results (run 8)
+
+*(to be filled after the run)*
