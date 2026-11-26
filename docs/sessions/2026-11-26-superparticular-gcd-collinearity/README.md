@@ -140,13 +140,29 @@ favours a local obstruction.
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H9 | Local obstruction mod 2: long actual lines occupy fewer of the 3 classes (k mod 2, q mod 2) than null lines of the same length m | the actual mean is below the null mean at every m with ≥ 5 actual lines, by ≥ 0.2, at both N | no consistent difference (any such m with actual ≥ null) | 🤔 |
-| H10 | Same mod 3 (8 classes (k, q) mod 3 with (k, q) ≠ (0, 0)) | same criterion, difference ≥ 0.3 | same | 🤔 |
-| H11 | The top-20 actual lines form a pencil | most top-20 lines through one point exceeds the null's 95 % quantile at both N | not at both N | 🤔 (question, no prior) |
+| H9 | Local obstruction mod 2: long actual lines occupy fewer of the 3 classes (k mod 2, q mod 2) than null lines of the same length m | the actual mean is below the null mean at every m with ≥ 5 actual lines, by ≥ 0.2, at both N | no consistent difference (any such m with actual ≥ null) | ❌ |
+| H10 | Same mod 3 (8 classes (k, q) mod 3 with (k, q) ≠ (0, 0)) | same criterion, difference ≥ 0.3 | same | ❌ (weak tendency, see below) |
+| H11 | The top-20 actual lines form a pencil | most top-20 lines through one point exceeds the null's 95 % quantile at both N | not at both N | ❌ |
 
 Prior: Jan expects an obstruction (H9 or H10); I have no prior for H11. A mod-2 obstruction alone
 would predict about 2 of 3 classes on actual long lines.
 
 ### Results (probes)
 
-*(to be filled after the run)*
+Output: `data/probe-output.txt`.
+
+- **H9 ❌.** Mod 2 shows no obstruction: the actual mean of occupied classes is *above* the null at
+  most m (N = 80, m = 8: 2.69 vs 2.57); 3 of 3 classes is the typical case in both.
+- **H10 ❌ by the criterion, with a weak tendency.** Mod 3 the actual mean is below the null in 14 of
+  the 16 (N, m) cells, by 0 to 0.6 (largest at the longest lines, e.g. N = 80, m = 14: 4.6 vs 5.9),
+  but not by ≥ 0.3 everywhere (m = 8, 9, 12 at N = 80; m = 12, 16, 17 at N = 100). Nothing like a
+  missing class: an obstruction would remove a class outright.
+- **H11 ❌.** No pencil: at most 6 resp. 4 of the top-20 actual lines meet in one point, below the
+  null medians 8 and 7.5. The top actual lines come in mirror pairs (a → 1 − a, forced by
+  g(a) = g(1 − a)), e.g. 8a − 21g + 8 = 0 and 8a + 21g − 16 = 0 with 15 (N = 80) resp. 19 (N = 100)
+  points; several pass through (−1, 0) or (−2, 0) and their mirrors, but not more than chance.
+
+**Reading.** A local obstruction at p = 2 or 3 is not what shortens the long lines (Jan's
+favoured mechanism, tested at the two smallest primes only; larger p untested). The mod-3 tendency
+is a mild preference for fewer residue classes on the longest lines, consistent with, but not
+specific to, the "multiplicative structure suppresses long additive coincidences" reading.

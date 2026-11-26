@@ -1,0 +1,25 @@
+N=80 long lines (m>=8): actual 666, null mean 749.4666666666667
+  m=8: lines actual 308 null/rep 307.93333333333334 | mod-2 classes (of 3) mean actual 2.69 null 2.57 tally actual {{1, 26}, {2, 42}, {3, 240}} | mod-3 classes (of 8) actual 4.73 null 4.73
+  m=9: lines actual 160 null/rep 173.13333333333333 | mod-2 classes (of 3) mean actual 2.5500000000000003 null 2.61 tally actual {{1, 24}, {2, 24}, {3, 112}} | mod-3 classes (of 8) actual 4.8 null 5.03
+  m=10: lines actual 68 null/rep 98.53333333333333 | mod-2 classes (of 3) mean actual 2.56 null 2.66 tally actual {{1, 10}, {2, 10}, {3, 48}} | mod-3 classes (of 8) actual 4.8500000000000005 null 5.22
+  m=11: lines actual 66 null/rep 60.93333333333333 | mod-2 classes (of 3) mean actual 2.79 null 2.68 tally actual {{1, 6}, {2, 2}, {3, 58}} | mod-3 classes (of 8) actual 5.12 null 5.42
+  m=12: lines actual 34 null/rep 37.7 | mod-2 classes (of 3) mean actual 2.71 null 2.64 tally actual {{1, 4}, {2, 2}, {3, 28}} | mod-3 classes (of 8) actual 5.59 null 5.65
+  m=13: lines actual 12 null/rep 22.833333333333332 | mod-2 classes (of 3) mean actual 2.67 null 2.68 tally actual {{1, 2}, {3, 10}} | mod-3 classes (of 8) actual 5.33 null 5.87
+  m=14: lines actual 10 null/rep 15.466666666666667 | mod-2 classes (of 3) mean actual 3. null 2.66 tally actual {{3, 10}} | mod-3 classes (of 8) actual 4.6000000000000005 null 5.94
+  m=15: lines actual 8 null/rep 11.133333333333333 | mod-2 classes (of 3) mean actual 3. null 2.77 tally actual {{3, 8}} | mod-3 classes (of 8) actual 5.5 null 6.13
+  concurrency of top-20 lines: actual 6  null median 8.  null 95% 9
+  top actual lines {l1,l2,l3} (l1 a + l2 g + l3 = 0) and m: {{{4, -23, 8}, 15}, {{4, 23, -12}, 15}, {{8, -21, 8}, 15}, {{8, 21, -16}, 15}, {{12, -31, 12}, 15}, {{12, 31, -24}, 15}, {{24, -11, -12}, 15}, {{24, 11, -12}, 15}}
+N=100 long lines (m>=10): actual 548, null mean 641.2666666666667
+  m=10: lines actual 238 null/rep 228.86666666666667 | mod-2 classes (of 3) mean actual 2.64 null 2.63 tally actual {{1, 30}, {2, 26}, {3, 182}} | mod-3 classes (of 8) actual 4.87 null 5.21
+  m=11: lines actual 120 null/rep 135.66666666666666 | mod-2 classes (of 3) mean actual 2.72 null 2.67 tally actual {{1, 12}, {2, 10}, {3, 98}} | mod-3 classes (of 8) actual 5.13 null 5.43
+  m=12: lines actual 68 null/rep 91. | mod-2 classes (of 3) mean actual 2.68 null 2.67 tally actual {{1, 8}, {2, 6}, {3, 54}} | mod-3 classes (of 8) actual 5.41 null 5.57
+  m=13: lines actual 46 null/rep 57.06666666666667 | mod-2 classes (of 3) mean actual 2.83 null 2.68 tally actual {{1, 4}, {3, 42}} | mod-3 classes (of 8) actual 5.3500000000000005 null 5.8100000000000005
+  m=14: lines actual 22 null/rep 37.86666666666667 | mod-2 classes (of 3) mean actual 2.73 null 2.71 tally actual {{1, 2}, {2, 2}, {3, 18}} | mod-3 classes (of 8) actual 5.2700000000000005 null 5.87
+  m=15: lines actual 30 null/rep 26.066666666666666 | mod-2 classes (of 3) mean actual 2.6 null 2.67 tally actual {{1, 6}, {3, 24}} | mod-3 classes (of 8) actual 5.53 null 6.1000000000000005
+  m=16: lines actual 14 null/rep 16.333333333333332 | mod-2 classes (of 3) mean actual 2.71 null 2.63 tally actual {{1, 2}, {3, 12}} | mod-3 classes (of 8) actual 6.140000000000001 null 6.4
+  m=17: lines actual 8 null/rep 13.2 | mod-2 classes (of 3) mean actual 3. null 2.7800000000000002 tally actual {{3, 8}} | mod-3 classes (of 8) actual 6.5 null 6.3100000000000005
+  m=19: lines actual 2 null/rep 7.466666666666667 | mod-2 classes (of 3) mean actual 3. null 2.7 tally actual {{3, 2}} | mod-3 classes (of 8) actual 2. null 6.46
+  concurrency of top-20 lines: actual 4  null median 7.5  null 95% 9
+  top actual lines {l1,l2,l3} (l1 a + l2 g + l3 = 0) and m: {{{8, -21, 8}, 19}, {{8, 21, -16}, 19}, {{4, -23, 8}, 17}, {{4, -19, 8}, 17}, {{4, 19, -12}, 17}, {{4, 23, -12}, 17}, {{12, -31, 12}, 17}, {{12, 31, -24}, 17}}
+
+[exited with code 0]
