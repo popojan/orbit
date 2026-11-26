@@ -352,6 +352,8 @@ Output `data/run4-output.txt`; levels 256 (N = 60), 598 (N = 100).
 
 ## 11. sgcd versus gcd; pre-registered run 5: which large primes
 
+**Deflation (verified integers ≤ 150, F_12).** sgcd(a, b) = T⁻¹(gcd(T a, T b)) with T = `SuperparticularAddress`: the meet is the ordinary gcd conjugated by the automorphism T, the gcd of the order a ≼ b ⟺ T(a) | T(b). Its lattice properties are inherited; the join is not closed on integers (join(5, 7) = 35/4); there is no Bézout or Euclid. Jan's same-sign g is not of this form on rationals (agrees with the meet on 118 of 2116 pairs in F_12). Paclet: `SuperparticularGCD`, `SuperparticularLCM` (commit 8595613).
+
 **Theorem (integers, verified a, b ≤ 300).** gcd(a, b) divides sgcd(a, b), and sgcd(a, b) = gcd(a, b)
 ⟺ a | b or b | a. Proof: by homogeneity sgcd(a, b) = gcd · sgcd(a', b') with a', b' coprime; every
 n ≥ 2 has a positive 2-coordinate (2 | n, or 2 | p − 1 for an odd prime p | n), so sgcd(a', b') ≥ 2
@@ -414,9 +416,9 @@ compared only if L0/levels ≤ 0.5 for both (the removals keep ≈ 50–100 leve
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H25 | Control: {p > 3} reproduces run 3 | ρ ∈ [0.60, 0.75] at both N | otherwise | 🤔 |
-| H23 | One prime's chains carry it | for some p0: ρ ≥ 0.85 at both N, while the other three removals stay ≤ 0.75 | no p0 reaches 0.85 at both N | 🤔 |
-| H24 | Distributed: no single prime is essential | all four removals ρ ≤ 0.78 at both N | some removal ρ ≥ 0.85 at both N | 🤔 |
+| H25 | Control: {p > 3} reproduces run 3 | ρ ∈ [0.60, 0.75] at both N | otherwise | ✅ |
+| H23 | One prime's chains carry it | for some p0: ρ ≥ 0.85 at both N, while the other three removals stay ≤ 0.75 | no p0 reaches 0.85 at both N | ⏸️ inconclusive |
+| H24 | Distributed: no single prime is essential | all four removals ρ ≤ 0.78 at both N | some removal ρ ≥ 0.85 at both N | ❌ |
 
 Prior: H24 more likely (2 and 3 divide most p − 1 yet carry nothing, so frequency in p − 1 alone
 does not decide); if H23 holds, 5 is my guess. {p > 13} is the cumulative check (expected ≈ run 5's
@@ -424,4 +426,25 @@ p > N/8, i.e. ρ ≈ 0.9).
 
 ### Results (run 6)
 
-*(to be filled after the run)*
+Output `data/run6-output.txt`, evaluation `scripts/evaluate6.wl` → `data/run6-evaluation.txt`.
+
+| S | levels N = 60 / 100 | L0/levels | ρ N = 60 | ρ N = 100 |
+|---|---|---|---|---|
+| p > 3 | 53 / 107 | 0.36 / 0.29 | 0.68 | 0.68 |
+| p > 3 without 5 | 31 / 62 | **0.55** / 0.44 | 0.88 | **0.93** |
+| p > 3 without 7 | 41 / 72 | 0.39 / 0.36 | 0.75 | 0.77 |
+| p > 3 without 11 | 43 / 87 | 0.40 / 0.31 | 0.82 | **0.85** |
+| p > 3 without 13 | 50 / 95 | 0.36 / 0.29 | 0.67 | 0.68 |
+| p > 13 | 14 / 26 | 0.93 / 0.81 | 0.92 (n. e.) | 0.95 (n. e.) |
+
+- **H25 ✅.**
+- **H23 ⏸️.** Removing 5 alone undoes most of the shortening (0.93 at N = 100, admissible by the cap
+  rule; 0.88 at N = 60, where L0/levels = 0.55 exceeds the rule's 0.5), but the other removals do not
+  all stay ≤ 0.75 (11 gives 0.82, 0.85; 7 gives 0.75, 0.77).
+- **H24 ❌.** Not distributed evenly: 5 matters most, 11 next, 7 a little, 13 not at all.
+
+**Post-hoc (not pre-registered).** The two primes that matter, 5 and 11, are consecutive in the
+Cunningham chain 2, 5, 11, 23, 47 (each p' = 2p + 1); 7 and 13 are not in it. Counting partners
+p' ≡ 1 (mod p) below 100 does not separate them (7 and 11 both have three). Candidate test: remove
+23, remove {5, 11} together, and compare with removing a prime of equal partner count outside the
+chain. Speculative.
