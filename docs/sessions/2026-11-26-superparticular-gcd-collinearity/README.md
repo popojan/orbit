@@ -963,3 +963,39 @@ the line means that this containment holds for a positive proportion of the X in
 grows like N^1.4 — 1737, 4659, 12405, 32460, 84056 points for N = 250 … 4000 — so its share of the pairs falls),
 so the containment B ≼ B + c(A − B) must be special, presumably because the two numbers are close in size
 (A/B = f(X) is usually small). Not proved.
+
+## 26. Correction, the defect/gap form of the pencil, and the empty diamonds
+
+**Correction (my framing in sections 22–25).** Linear growth of the longest lines needs no special
+explanation. There are ≈ (3/π²) N² Farey points, a line m = s a + t picks those with the integer
+sgcd(k, q − k) equal to an affine target in k and q, and if that integer hit its target with
+probability of order 1/N, every small-height line would carry of order N points. The null shows
+the same: its longest line also grows linearly (L0 ≈ 0.26 N). The containment reduction of
+section 25 stays true, but "positive density per X" is not required, because the candidate X are far
+more numerous than N (X can be much larger than N, e.g. (63, 237820) at N = 100). What remains
+unexplained is the constant: the actual lines reach ≈ 0.7 of the null's.
+
+**Defect/gap form (proved).** For a = k/q < 1/2 let j = q − 2k = b − k (the gap) and
+D = k − sgcd(k, b) ≥ 0 (the Pratt defect). The pencil line with c = (s + 1)/(s − 1) is
+
+  (c − 1) · D = j,
+
+so the pencil sorts the points by the ratio D/j, and the integer c are the lines D | j. A model in
+which the target integer is hit with a probability that does not depend on c predicts lengths
+∝ 1/(c − 1) (the divisibility (c − 1) | j). The data refute that (N = 16000: 1704, 1579, 1369, 1286, 1283
+points for c = 2 … 6, not 1 : 1/2 : … : 1/5): small defects relative to the gap, i.e. near-maximal
+Pratt overlap of k and q − k, are common.
+
+**Ray grid (proved, a restatement of Theorem 2).** Every point of the meet chart is the intersection of
+the ray from (0, 0) with slope 1/f(X) and the ray from (1, 0) with slope −1/f(Y), for its coprime pair (X, Y);
+near a = 1/2, f(X) ≈ f(Y) and m ≈ 1/(2 f(X)).
+
+**Empty diamonds** (figure `figures/pencil-meet-chart.png`; check `scripts/check-diamonds.wl`, N = 1000).
+Truly empty intervals of m exist only right at the axis (|a − 1/2| < 0.002): lower ends m = 0.334, 0.368,
+0.401, 0.430, 0.456, i.e. r/2 for r = 1/f(X) = 2/3, 48/65, 4/5, 6/7, 10/11 (X = 3, 65, 5, 7, 11). Values of
+1/f are approached from above only through X with many prime factors (to get f(X) just below p/(p − 1)
+one needs X free of all primes ≤ p, e.g. f(7·17) = 119/96 just below 5/4), which the Farey bound excludes,
+so small N leaves a gap above each (p − 1)/p. Away from the axis (0.01 ≤ |a − 1/2| < 0.04) no gap wider than
+0.01 remains: the diamonds of the figure are regions of low density, empty only near their tips. Since
+products of factors 1 − 1/p over suitable primes approximate any number in (0, 1), the gaps should close as
+N grows (not checked). Kept in view as an open thread.
