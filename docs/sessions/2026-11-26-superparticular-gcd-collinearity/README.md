@@ -471,3 +471,28 @@ Readout without criterion: a least-squares fit of Δ(X) with main effects and pa
 ### Results (run 7)
 
 *(to be filled after the run)*
+
+## 14. Notes on SuperparticularGCD / LCM (exploratory, not pre-registered)
+
+**Median.** gcd · lcm = product holds for two arguments only (min + max = sum). For three, in each
+coordinate max + min − sum = −median, so
+
+  SuperparticularLCM[a, b, c] · SuperparticularGCD[a, b, c] / (a b c) = 1 / med(a, b, c),
+  med = ∏ (p/(p−1))^{median of e_p} = (a∧b) ∨ (b∧c) ∨ (c∧a) = (a∨b) ∧ (b∨c) ∧ (c∨a),
+
+the median of the distributive lattice (verified on 300 random rational triples). Equivalently
+lcm(a, b, c) = abc · gcd(a, b, c) / (gcd(a, b) gcd(b, c) gcd(c, a)), inclusion–exclusion, which holds for
+GCD/LCM as well. The median of integers need not be an integer: med(2, 3, 5) = 2, med(7, 17, 31) = 24,
+med(3, 5, 15) = 15/2 (coordinates of 2: 1, 2, 3; of 3: 1, 0, 1; of 5: 0, 1, 1).
+
+**Jan's plot: Tally of SuperparticularGCD over pairs of primes.** Up to Prime[512], 15 of the 17
+record minima of the count (count below that of every smaller value) are primes (exceptions 4 and
+68). Lemma (checked for v = 3 … 109): for an odd prime v, sgcd(p, q) = v only if one of p, q is v
+itself and v lies in the Pratt tree of the other; if neither is v, each tree reaches v through some
+p' − 1 = v m with m even, which adds a 2, so sgcd ≥ 2v. Hence count(v) = #{q : v in the Pratt tree of q},
+≈ π(X)/(v − 1) for large v (primes q ≡ 1 mod v; fitted slope −1.04 in log–log) and larger for small v
+(deeper chains: 461 against 256 for v = 3). Composite values need a shared subtree on both sides,
+cheap when smooth, so they sit higher; prime powers (mostly 2^k) sit well above the trend. The
+count falls with the size of the largest prime factor of v (correlation −0.6 of the residual).
+Expected once the lemma is seen; a picture of Pratt-tree incidence. Literature on Pratt trees
+(I recall Ford–Konyagin–Luca, around 2010) not checked.
