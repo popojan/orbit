@@ -1,0 +1,48 @@
+(* Collinear points of a -> (a, g(a)), g = Signed common part of a and 1 - a; line counts and null model C *)
+PacletDirectoryLoad[FileNameJoin[{DirectoryName[$InputFileName, 5]}]]; << Orbit`;
+
+co = SuperparticularCoordinates;
+(* Signed common part: same-sign minimum of the coordinates of a and 1 - a, prime by prime *)
+gC[a_] := With[{ea = co[a], eb = co[1 - a]}, Times @@ KeyValueMap[With[{u = #2, v = Lookup[eb, #1, 0]},
+    If[u v > 0, (#1/(#1 - 1))^(Sign[u] Min[Abs[u], Abs[v]]), 1]] &, ea]];
+(* a = k/q, g = j/q (Den g | Den a) gives the projective point [k : j : q] *)
+hom[pts_] := With[{q = Denominator[pts[[All, 1]]]}, Transpose[{pts[[All, 1]] q, pts[[All, 2]] q, q}]];
+
+(* normalised cross product of every pair, encoded as one machine integer *)
+pairCodes = Compile[{{H, _Integer, 2}, {M, _Integer}, {B, _Integer}},
+  Module[{n = Length[H], out, t = 0, c1, c2, c3, g, s, u, v, w},
+   out = Table[0, {n (n - 1)/2}];
+   Do[c1 = H[[i, 2]] H[[j, 3]] - H[[i, 3]] H[[j, 2]]; c2 = H[[i, 3]] H[[j, 1]] - H[[i, 1]] H[[j, 3]];
+    c3 = H[[i, 1]] H[[j, 2]] - H[[i, 2]] H[[j, 1]];
+    (* inline Euclid: GCD inside Compile calls back to the evaluator *)
+    u = Abs[c1]; v = Abs[c2]; While[v != 0, w = Mod[u, v]; u = v; v = w];
+    v = Abs[c3]; While[v != 0, w = Mod[u, v]; u = v; v = w]; g = u;
+    s = If[c1 != 0, Sign[c1], If[c2 != 0, Sign[c2], Sign[c3]]] ;
+    t++; out[[t]] = ((s Quotient[c1, g] + M) B + (s Quotient[c2, g] + M)) B + (s Quotient[c3, g] + M), {i, n - 1}, {j, i + 1, n}];
+   out], CompilationTarget -> "C", RuntimeOptions -> "Speed"];
+
+(* {codes, points per line} for lines with >= 3 points; m points <-> m(m-1)/2 pairs *)
+lineTable[pts_] := Module[{H = hom[pts], M, B, s, br, len, cod, m},
+  M = 2 Max[Abs[H]]^2 + 1; B = 2 M + 1;
+  s = Sort@pairCodes[H, M, B];
+  br = Join[Flatten@SparseArray[Unitize@Differences[s]]["NonzeroPositions"], {Length@s}];
+  len = Differences@Prepend[br, 0]; cod = s[[br]];
+  m = Round[(1 + Sqrt[1. + 8 len])/2];
+  {Pick[cod, UnitStep[m - 3], 1], Pick[m, UnitStep[m - 3], 1], M, B}];
+
+(* line l1 a + l2 g + l3 = 0; 1: through (0,0) (x fixed), 2: through (1,0) (y fixed), 3: horizontal (g fixed), 4: generic *)
+lineTypes[cod_, M_, B_] := Module[{l3 = Mod[cod, B] - M, l1 = Quotient[cod, B^2] - M},
+  1 + (1 - Unitize[l3]) 0 + Unitize[l3] (1 + (1 - Unitize[l1 + l3]) 0 + Unitize[l1 + l3] (1 + Unitize[l1]))];
+
+(* counts of lines with >= k points, k = 3..kmax: {generic, all}; and the longest generic line *)
+lineStats[pts_, kmax_] := Module[{cod, m, M, B, ty, mg},
+  {cod, m, M, B} = lineTable[pts]; ty = lineTypes[cod, M, B]; mg = Pick[m, ty, 4];
+  {Table[Count[mg, x_ /; x >= k], {k, 3, kmax}], Table[Count[m, x_ /; x >= k], {k, 3, kmax}], Max[0, mg]}];
+
+fareyPoints[n_] := {#, gC[#]} & /@ Select[FareySequence[n], 0 < # < 1 &];
+
+(* null C: permute the actual g values among the a < 1/2 of equal denominator, mirror to a > 1/2 *)
+nullCMaker[pts_] := Module[{half = Select[pts, #[[1]] < 1/2 &], mid = Select[pts, #[[1]] == 1/2 &], idx},
+  idx = GatherBy[Range@Length@half, Denominator[half[[#, 1]]] &];
+  Function[Module[{gs = half[[All, 2]]}, Do[gs[[i]] = gs[[RandomSample[i]]], {i, idx}];
+    Join[Transpose[{half[[All, 1]], gs}], mid, Transpose[{1 - half[[All, 1]], gs}]]]]];
