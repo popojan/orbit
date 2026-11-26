@@ -94,3 +94,15 @@ coordShuffleMaker[n_, P_List] := Module[{half = Select[FareySequence[n], 0 < # <
      Do[part[[i]] = part[[RandomSample[i]]], {i, idx}];
      gs = MapThread[gFromCoords[Join[KeyDrop[#1, P], #2]] &, {cs, part}];
      Join[Transpose[{half, gs}], mid, Transpose[{1 - half, gs}]]]]];
+
+(* conditional shuffle: permute the P-part only inside strata of equal remaining coordinates ("conditional"),
+   or inside random groups with the same sizes ("matched") *)
+coordStrataMaker[n_, P_List, mode_] := Module[{half = Select[FareySequence[n], 0 < # < 1/2 &], cs, cls, mid},
+  cs = commonCoords /@ half; cls = GatherBy[Range@Length@half, Denominator[half[[#]]] &];
+  mid = {{1/2, gFromCoords@commonCoords[1/2]}};
+  Function[Module[{part = KeyTake[#, P] & /@ cs, groups, gs},
+     groups = Join @@ Table[With[{st = GatherBy[c, KeySort@KeyDrop[cs[[#]], P] &]},
+        If[mode === "conditional", st, With[{perm = RandomSample[c]}, TakeList[perm, Length /@ st]]]], {c, cls}];
+     Do[part[[gr]] = part[[RandomSample[gr]]], {gr, groups}];
+     gs = MapThread[gFromCoords[Join[KeyDrop[#1, P], #2]] &, {cs, part}];
+     Join[Transpose[{half, gs}], mid, Transpose[{1 - half, gs}]]]]];

@@ -684,3 +684,25 @@ the shortening that the others produce, and arranged ones do not. A natural expl
 p' − 1), so the arranged 2-part is largely a function of the p ≥ 5 structure, while a shuffled one is
 independent noise. Testable by a conditional shuffle (run 11): permute (c_2, c_3) only among points of
 a class with the same p ≥ 5 coordinates, against a size-matched random shuffle.
+
+## 19. Pre-registered run 11: conditional shuffle of the 2- and 3-coordinates
+
+`scripts/run11.wl`: P = {2, 3}. "conditional": permute (c_2, c_3) only among points of a class whose
+other common coordinates (all p ≥ 5) are equal; "matched": permute inside random groups of the same
+sizes; "uncond": as in run 10; "none": control. 6 draws, N = 60 (R = 40), N = 100 (R = 20).
+Design check (before the run): 95 % (N = 60) and 96 % (N = 100) of the points lie in strata of size
+≥ 2, and 90 %, 93 % in strata whose (c_2, c_3) differ, so the conditional shuffle moves most points.
+Δ = ρ' − ρ'(none).
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H38 | 2 and 3 matter only through their dependence on the p ≥ 5 structure | Δ(conditional) ≤ 0.5 Δ(matched) at both N | Δ(conditional) ≥ 0.8 Δ(matched) at both N | 🤔 |
+
+Caveat fixed in advance: if most points have no common coordinate p ≥ 5 at all, their strata are
+large and the conditional shuffle is close to an unconditional one; the script prints that share,
+and a failure of H38 is then read as "not testable this way" rather than as evidence against the
+explanation.
+
+### Results (run 11)
+
+*(to be filled after the run)*
