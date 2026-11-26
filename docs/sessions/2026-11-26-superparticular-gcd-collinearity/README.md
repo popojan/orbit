@@ -606,3 +606,20 @@ Output `data/probe3-output.txt`.
 which needs partners p' ≡ 1 (mod p) in range; 5 has the most variation and the largest effect.
 Why 2 and 3, which vary as much, contribute nothing is the open point: their factors 2 and 3/2
 (steps of log g by log 2, log 3/2) may line up with the lattice instead of breaking it (speculative).
+
+## 17. Pre-registered run 9: out-of-sample test of the dose–response
+
+`scripts/run9.wl`: N = 80 (not used in the post-hoc fit), R = 60; removed sets X: ∅, the whole pool
+{5, 7, 11, 13, 17, 19, 23, 29, 31, 37} (primes 5 … N/2) and 24 random subsets (seed 20261126, fixed in
+the script); S = {p > 3} \ X. Predictor ΣV = summed within-class variance of the kept coordinates
+p ≥ 5, computed at N = 80 before the runs. Only admissible variants (L0/levels ≤ 0.5) count.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H33 | ρ falls with ΣV out of sample | Spearman(ρ, ΣV) ≤ −0.7 over ≥ 12 admissible variants | Spearman ≥ −0.3, or < 12 admissible | 🤔 |
+
+Prior: the in-sample values were −0.70 (N = 60) and −0.91 (N = 100).
+
+### Results (run 9)
+
+*(to be filled after the run)*
