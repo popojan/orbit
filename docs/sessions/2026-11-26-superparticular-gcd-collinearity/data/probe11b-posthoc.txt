@@ -1,0 +1,12 @@
+N=100 meet, null C, lines selected by >= 2 replicates: 34
+  medians: actual/E 0.6629247019585757   share of E at lattice-admissible targets 0.5182939672149287   share of E at targets above k 0.30612943024027073   hits/admissible targets 0.27941176470588236   admissible/class-value targets 0.4173594476539383   actual/E_admissible 1.3066376403934967
+  by family {lines, actual/E, admissible share of E, actual/E_admissible}: <|P -> {1, 0.67, 0.78, 0.85}, A -> {10, 0.56, 0.56, 1.01}, B -> {17, 0.75, 0.39, 1.8800000000000001}, O -> {6, 0.59, 0.72, 0.9500000000000001}|>
+  longest line against the number of rays (half): actual {20, 58}{  C {28.5, 321.55},   S {25., 136.05},   CmS {23., 245.4},   R {21., 54.85},   X {20., 58.}}
+N=120 meet, null C, lines selected by >= 2 replicates: 29
+  medians: actual/E 0.7258433386532376   share of E at lattice-admissible targets 0.46994750146646236   share of E at targets above k 0.3102437789559256   hits/admissible targets 0.3061224489795918   admissible/class-value targets 0.34558823529411764   actual/E_admissible 1.2027955842562443
+  by family {lines, actual/E, admissible share of E, actual/E_admissible}: <|P -> {1, 0.73, 0.77, 0.9400000000000001}, A -> {9, 0.54, 0.56, 0.93}, B -> {16, 0.78, 0.44, 1.95}, O -> {3, 0.75, 0.63, 1.05}|>
+  longest line against the number of rays (half): actual {23, 71}{  C {32., 438.05},   S {31., 191.3},   CmS {26.5, 346.95},   R {24., 70.25},   X {23., 71.}}
+N=140 meet, null C, lines selected by >= 2 replicates: 29
+  medians: actual/E 0.6532287536875976   share of E at lattice-admissible targets 0.42254037273335715   share of E at targets above k 0.3652206851534588   hits/admissible targets 0.41666666666666663   admissible/class-value targets 0.2795031055900621   actual/E_admissible 1.664061115315533
+  by family {lines, actual/E, admissible share of E, actual/E_admissible}: <|P -> {1, 0.81, 0.76, 1.06}, A -> {9, 0.5700000000000001, 0.53, 1.09}, B -> {19, 0.68, 0.38, 2.09}, O -> {0}|>
+  longest line against the number of rays (half): actual {26, 90}{  C {37.5, 565.2},   S {34., 247.3},   CmS {32., 463.95},   R {27., 88.2},   X {26., 90.}}

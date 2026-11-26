@@ -1,0 +1,12 @@
+N=140 meet actual: points 5999 longest generic 26 rays(a<1/2) 90
+  null C (787 s): longest generic, median 37.5 range {33, 44}  moved 0.873  above support 0.36  rays 565.2
+  null S (810 s): longest generic, median 34. range {30, 39}  moved 0.488  above support 0.  rays 247.3
+  null R (804 s): longest generic, median 27. range {25, 30}  moved 0.28800000000000003  above support 0.  rays 88.2
+  null X (748 s): longest generic, median 26. range {24, 29}  moved 0.216  above support 0.  rays 90.
+  theta = 0.5807796129012024
+  null CmS (673 s): longest generic, median 32. range {29, 36}  moved 0.49  above support 0.2  rays 463.95
+N=140 jan actual: points 5999 longest generic 25 rays(a<1/2) 510
+  null C (607 s): longest generic, median 37. range {32, 40}  moved 0.805  above support 0.93  rays 664.8
+  null R (556 s): longest generic, median 29. range {26, 36}  moved 0.665  above support 0.911  rays 509.9
+  theta = 0.8406595683866145
+  null CmR (528 s): longest generic, median 34. range {30, 38}  moved 0.671  above support 0.92  rays 653.7
