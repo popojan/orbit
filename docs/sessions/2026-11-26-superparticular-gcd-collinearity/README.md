@@ -130,3 +130,23 @@ what is to be explained.
 ### Results (run 2)
 
 *(to be filled after the run)*
+
+## 6. Pre-registered probes: local obstruction and pencils
+
+Written before running `scripts/probe.wl` (single kernel, N = 80 with 60 null C replicates and
+N = 100 with 30, generic lines with m ≥ 8 resp. 10 points). Motivation: the ratio longest actual /
+L0 ≈ 0.7 (run 1) is compatible with a constant (local density) or a slow decline; Jan's intuition
+favours a local obstruction.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H9 | Local obstruction mod 2: long actual lines occupy fewer of the 3 classes (k mod 2, q mod 2) than null lines of the same length m | the actual mean is below the null mean at every m with ≥ 5 actual lines, by ≥ 0.2, at both N | no consistent difference (any such m with actual ≥ null) | 🤔 |
+| H10 | Same mod 3 (8 classes (k, q) mod 3 with (k, q) ≠ (0, 0)) | same criterion, difference ≥ 0.3 | same | 🤔 |
+| H11 | The top-20 actual lines form a pencil | most top-20 lines through one point exceeds the null's 95 % quantile at both N | not at both N | 🤔 (question, no prior) |
+
+Prior: Jan expects an obstruction (H9 or H10); I have no prior for H11. A mod-2 obstruction alone
+would predict about 2 of 3 classes on actual long lines.
+
+### Results (probes)
+
+*(to be filled after the run)*
