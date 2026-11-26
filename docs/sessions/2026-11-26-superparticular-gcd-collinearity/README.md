@@ -542,3 +542,24 @@ and run 3 {p ≤ 13}: 0.82, 0.77.
 ### Results (run 8)
 
 *(to be filled after the run)*
+
+## 16. Pre-registered probe 3: within-class variability of the common coordinates
+
+Null C permutes g only inside a denominator class, so only how g varies with k at fixed q can
+matter; in the meet chart that part is exactly sgcd(k, q − k)/q. Probe: for each prime p, the
+same-sign common coordinate c_p(k/q) of a and 1 − a (Jan's g); V_p = class-size weighted mean of
+its variance within classes; W_p = V_p · log²(p/(p − 1)) (its weight in log g). N = 60, 100,
+p ∈ {2, …, 23}; compared with the single-removal effects Δ of run 7 at N = 100
+(5: 0.23, 11: 0.12, 7: 0.07, 23: 0.06, 13: −0.02) and with runs 3, 5 (removing 2 or 3: no effect).
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H31 | Within-class variability ranks the primes as their effect | Spearman(V, Δ) ≥ 0.9 over {5, 7, 11, 13, 23} at N = 100 (primary; W secondary) | Spearman(V, Δ) ≤ 0.3 | 🤔 |
+| H32 | Variability alone explains it, also for 2 and 3 | V_2 < V_5 and V_3 < V_5 at both N | V_2 > V_5 or V_3 > V_5 at both N | 🤔 |
+
+Prior: I expect H32 to fail (the 2- and 3-coordinates vary a lot), which would mean variability
+is necessary at most, not the explanation.
+
+### Results (probe 3)
+
+*(to be filled after the run)*
