@@ -119,9 +119,9 @@ null mean is ≥ 1. Run 1 estimate (crossover between consecutive k): u* = k*/L0
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H6 | The crossover scales with the longest line | u*(N) ∈ [0.25, 0.40] for all seven N, and within ±0.05 of their mean for N ≥ 60 | any N outside [0.25, 0.40], or spread > ±0.05 for N ≥ 60 | 🤔 |
-| H7 | Longest actual / L0 stays near 2/3 | ratio ∈ [0.60, 0.75] for every N ∈ {60, …, 140} | ≥ 1 N outside | 🤔 |
-| H8 | The relative excess of moderate lines keeps growing | 1 − D_4(actual)/mean D_4(null) ≤ −6 % at N = 140 | > −6 % | 🤔 (speculative) |
+| H6 | The crossover scales with the longest line | u*(N) ∈ [0.25, 0.40] for all seven N, and within ±0.05 of their mean for N ≥ 60 | any N outside [0.25, 0.40], or spread > ±0.05 for N ≥ 60 | ✅ |
+| H7 | Longest actual / L0 stays near 2/3 | ratio ∈ [0.60, 0.75] for every N ∈ {60, …, 140} | ≥ 1 N outside | ✅ |
+| H8 | The relative excess of moderate lines keeps growing | 1 − D_4(actual)/mean D_4(null) ≤ −6 % at N = 140 | > −6 % | ✅ |
 
 Prior expectations: H6 likely (run 1 numbers), H7 likely, H8 uncertain (the trend 3.7 %, 3.4 %, 5.0 %,
 6.4 % is not monotone). Mechanism hypotheses are deferred to a later run, after this one fixes
@@ -129,7 +129,37 @@ what is to be explained.
 
 ### Results (run 2)
 
-*(to be filled after the run)*
+Evaluation: `scripts/evaluate2.wl`, output `data/run2-evaluation.txt`.
+
+| N | points | L0 | longest actual | ratio | k* | u* = k*/L0 | 1 − D_4/null (z) |
+|---|---|---|---|---|---|---|---|
+| 40 | 489 | 12 | 10 | 0.83 | 3 | 0.25 | 0.0 % (0.0) |
+| 50 | 773 | 15 | 11 | 0.73 | 5 | 0.33 | −0.9 % (+0.5) |
+| 60 | 1101 | 17 | 12 | 0.71 | 6 | 0.35 | −3.6 % (+2.8) |
+| 80 | 1965 | 22 | 15 | 0.68 | 7 | 0.32 | −3.3 % (+4.5) |
+| 100 | 3043 | 26 | 19 | 0.73 | 9 | 0.35 | −5.0 % (+8.8) |
+| 120 | 4385 | 31 | 21 | 0.68 | 10 | 0.32 | −6.4 % (+13.0) |
+| 140 | 5959 | 36 | 25 | 0.69 | 12 | 0.33 | −7.5 % (+20.1) |
+
+- **H6 ✅.** u* ∈ [0.25, 0.40] for all N; for N ≥ 60 it is 0.335 ± 0.018. The N = 40 value 0.25
+  sits at the floor of the definition (k* = 3 is the smallest possible). The sign pattern of
+  (actual − null) over k is one block of + followed by one block of − at every N.
+- **H7 ✅.** Longest actual / L0 = 0.71, 0.68, 0.73, 0.68, 0.69 for N = 60…140.
+- **H8 ✅.** The excess at k = 4 reaches 7.5 % at N = 140 and grows with N.
+
+Relative deficit 1 − D_k(actual)/D_k(null) at k = round(u L0): at u = 0.4 it is stable
+(0.06, 0.12, 0.16, 0.18, 0.14, 0.17, 0.17), at u ≥ 0.5 it grows with N (u = 0.6: 0.45 → 0.75).
+
+**Post-hoc observations (not pre-registered).**
+- L0 grows linearly: L0/N = 0.30, 0.30, 0.28, 0.275, 0.26, 0.26, 0.26, and the actual longest line is
+  about 0.18 N. A line contains at most a bounded number of points per denominator q, so the longest
+  line length is a hit rate per denominator times N; the actual assignment reaches about 0.7 of the
+  null's hit rate on its best line. (The earlier power-law fit N^0.68 vs N^0.86 over N ≤ 120 was a
+  small-N artefact.)
+- The scale-free description is: excess of lines shorter than L0/3, deficit above, crossover at a
+  fixed fraction of the longest null line. Mechanism unknown; p = 2, 3 obstructions ruled out
+  (section 6). Next natural probe: which denominators q contribute to the best lines (hit rate by
+  q, by residue class and primality of q), actual vs null.
 
 ## 6. Pre-registered probes: local obstruction and pencils
 
