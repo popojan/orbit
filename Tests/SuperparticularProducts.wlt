@@ -138,6 +138,52 @@ VerificationTest[
 VerificationTest[{Head@SuperparticularGCD[0, 3], Head@SuperparticularLCM[-2, 3]}, {SuperparticularGCD, SuperparticularLCM},
   TestID -> "SGCD-nonpositive-unevaluated"]
 
+(* median of the distributive lattice: majority of the three coordinates *)
+ratTriples = Partition[randomRationals, 3];
+
+VerificationTest[{SuperparticularMedian[2, 3, 5], SuperparticularMedian[7, 17, 31], SuperparticularMedian[3, 5, 15]}, {2, 24, 15/2},
+  TestID -> "SMedian-values"]
+
+VerificationTest[
+  AllTrue[ratTriples, SuperparticularMedian @@ # SuperparticularGCD @@ # SuperparticularLCM @@ # == Times @@ # &],
+  True, TestID -> "SMedian-times-SGCD-times-SLCM"]
+
+VerificationTest[
+  AllTrue[ratTriples, With[{a = #[[1]], b = #[[2]], c = #[[3]]},
+    SuperparticularMedian[a, b, c] == SuperparticularLCM[SuperparticularGCD[a, b], SuperparticularGCD[b, c], SuperparticularGCD[c, a]] ==
+     SuperparticularGCD[SuperparticularLCM[a, b], SuperparticularLCM[b, c], SuperparticularLCM[c, a]]] &],
+  True, TestID -> "SMedian-lattice-forms"]
+
+(* anchored to the built-ins through T: the median of the divisibility lattice is abc/(gcd lcm) *)
+VerificationTest[
+  AllTrue[ratTriples, SuperparticularMedian @@ # ==
+     FromSuperparticularAddress[With[{t = SuperparticularAddress /@ #}, (Times @@ t)/(GCD @@ t LCM @@ t)]] &],
+  True, TestID -> "SMedian-address-conjugate"]
+
+VerificationTest[
+  AllTrue[ratTriples, With[{a = #[[1]], b = #[[2]], c = #[[3]]},
+    SuperparticularMedian[a, a, b] == a && SuperparticularMedian[a, b, c] == SuperparticularMedian[c, a, b] == SuperparticularMedian[b, c, a]] &],
+  True, TestID -> "SMedian-majority-and-symmetry"]
+
+VerificationTest[Head@SuperparticularMedian[1, 0, 2], SuperparticularMedian, TestID -> "SMedian-nonpositive-unevaluated"]
+
+VerificationTest[
+  AllTrue[Partition[Take[randomRationals, 150], 5],
+    SuperparticularMedian @@ # == SuperparticularLCM @@ (SuperparticularGCD @@@ Subsets[#, {3}]) &],
+  True, TestID -> "SMedian-five-join-of-meets"]
+
+VerificationTest[{SuperparticularMedian[7/3], Head@SuperparticularMedian[2, 3], Head@SuperparticularMedian[2, 3, 5, 7]},
+  {7/3, SuperparticularMedian, SuperparticularMedian}, TestID -> "SMedian-odd-count-only"]
+
+(* betweenness for d(a, b) = number of Signed factors of a/b: median(a, b, c) == b iff d(a, c) == d(a, b) + d(b, c);
+   b = median(a, c, r) is always between a and c *)
+sDist[a_, b_] := Length@SuperparticularRepresentation[a/b, Method -> "Signed"];
+VerificationTest[
+  AllTrue[ratTriples, With[{a = #[[1]], b = #[[2]], c = #[[3]], m = SuperparticularMedian @@ #},
+    (SuperparticularMedian[a, b, c] == b) === (sDist[a, c] == sDist[a, b] + sDist[b, c]) &&
+    sDist[a, c] == sDist[a, m] + sDist[m, c]] &],
+  True, TestID -> "SMedian-betweenness"]
+
 (* ============================================ *)
 (* SuperparticularRepresentation, "Signed"      *)
 (* ============================================ *)

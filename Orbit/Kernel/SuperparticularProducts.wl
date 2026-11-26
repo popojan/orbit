@@ -44,6 +44,13 @@ SuperparticularLCM::usage =
 "SuperparticularLCM[r1, r2, ...] returns the join Product[(p/(p-1))^Max[e_p(ri)]] = FromSuperparticularAddress[LCM[...]];
 SuperparticularGCD[a, b] SuperparticularLCM[a, b] == a b. Not closed on integers: SuperparticularLCM[5, 7] = 35/4.";
 
+SuperparticularMedian::usage =
+"SuperparticularMedian[a, b, c] returns the median of the lattice in the basis {p/(p-1)}: Product[(p/(p-1))^Median[e_p]],
+the majority vote of the three Signed coordinates; SuperparticularMedian[r1, ..., r(2k+1)] is the majority of any odd number,
+the join of the meets of all (k+1)-subsets (an even number of arguments stays unevaluated). It equals (a^b) v (b^c) v (c^a) = (a v b) ^ (b v c) ^ (c v a) with ^ = SuperparticularGCD,
+v = SuperparticularLCM, and a b c/(SuperparticularGCD[a, b, c] SuperparticularLCM[a, b, c]). b lies between a and c (on a shortest path
+of Signed factors) iff SuperparticularMedian[a, b, c] == b. Not closed on integers: SuperparticularMedian[3, 5, 15] = 15/2.";
+
 SuperparticularRepresentation::usage =
 "SuperparticularRepresentation[r] returns a sorted list a with SuperparticularProduct[a] == r.
 
@@ -148,6 +155,8 @@ coordinateLattice[f_, rs_List] := With[{cs = SuperparticularCoordinates /@ rs}, 
 
 SuperparticularGCD[rs__?posRationalQ] := coordinateLattice[Min, {rs}]
 SuperparticularLCM[rs__?posRationalQ] := coordinateLattice[Max, {rs}]
+(* odd count only: for an even count the two middle coordinates may differ and the median is not canonical *)
+SuperparticularMedian[rs__?posRationalQ] /; OddQ[Length[{rs}]] := coordinateLattice[Median[{##}] &, {rs}]
 
 (* ---------- representations ---------- *)
 
