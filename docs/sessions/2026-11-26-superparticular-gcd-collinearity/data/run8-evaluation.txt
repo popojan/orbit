@@ -1,0 +1,24 @@
+N=60 add={} levels 14 L0/levels 0.93 (not admissible) longest 12 L0 13. rho 0.92
+N=60 add={5} levels 28 L0/levels 0.46 longest 12 L0 13. rho 0.92
+N=60 add={7} levels 21 L0/levels 0.71 (not admissible) longest 13 L0 15. rho 0.87
+N=60 add={11} levels 21 L0/levels 0.67 (not admissible) longest 13 L0 14. rho 0.93
+N=60 add={13} levels 16 L0/levels 0.88 (not admissible) longest 13 L0 14. rho 0.93
+N=60 add={5, 7} levels 40 L0/levels 0.4 longest 13 L0 16. rho 0.81
+N=60 add={5, 11} levels 38 L0/levels 0.39 longest 12 L0 15. rho 0.8
+N=60 add=full levels 53 L0/levels 0.36 longest 13 L0 19. rho 0.68
+N=100 add={} levels 26 L0/levels 0.81 (not admissible) longest 20 L0 21. rho 0.9500000000000001
+N=100 add={5} levels 50 L0/levels 0.44 longest 19 L0 22. rho 0.86
+N=100 add={7} levels 40 L0/levels 0.58 (not admissible) longest 21 L0 23. rho 0.91
+N=100 add={11} levels 36 L0/levels 0.61 (not admissible) longest 21 L0 22. rho 0.9500000000000001
+N=100 add={13} levels 31 L0/levels 0.71 (not admissible) longest 21 L0 22. rho 0.9500000000000001
+N=100 add={5, 7} levels 76 L0/levels 0.33 longest 20 L0 25. rho 0.8
+N=100 add={5, 11} levels 64 L0/levels 0.39 longest 20 L0 25. rho 0.8
+N=100 add=full levels 107 L0/levels 0.29 longest 21 L0 31. rho 0.68
+N=140 add={} levels 42 L0/levels 0.73 (not admissible) longest 29 L0 30.5 rho 0.9500000000000001
+N=140 add={5} levels 81 L0/levels 0.38 longest 26 L0 31. rho 0.84
+N=140 add={7} levels 69 L0/levels 0.5 longest 30 L0 34.5 rho 0.87
+N=140 add={11} levels 64 L0/levels 0.5 longest 30 L0 32. rho 0.9400000000000001
+N=140 add={13} levels 54 L0/levels 0.59 (not admissible) longest 30 L0 32. rho 0.9400000000000001
+N=140 add={5, 7} levels 128 L0/levels 0.27 longest 30 L0 35. rho 0.86
+N=140 add={5, 11} levels 110 L0/levels 0.32 longest 30 L0 35. rho 0.86
+N=140 add=full levels 187 L0/levels 0.23 longest 31 L0 43. rho 0.72

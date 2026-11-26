@@ -1,0 +1,26 @@
+N=60 add={} levels 14 longest 12 L0 13.
+N=60 add={5} levels 28 longest 12 L0 13.
+N=60 add={7} levels 21 longest 13 L0 15.
+N=60 add={11} levels 21 longest 13 L0 14.
+N=60 add={13} levels 16 longest 13 L0 14.
+N=60 add={5, 7} levels 40 longest 13 L0 16.
+N=60 add={5, 11} levels 38 longest 12 L0 15.
+N=60 add=full levels 53 longest 13 L0 19.
+N=100 add={} levels 26 longest 20 L0 21.
+N=100 add={5} levels 50 longest 19 L0 22.
+N=100 add={7} levels 40 longest 21 L0 23.
+N=100 add={11} levels 36 longest 21 L0 22.
+N=100 add={13} levels 31 longest 21 L0 22.
+N=100 add={5, 7} levels 76 longest 20 L0 25.
+N=100 add={5, 11} levels 64 longest 20 L0 25.
+N=100 add=full levels 107 longest 21 L0 31.
+N=140 add={} levels 42 longest 29 L0 30.5
+N=140 add={5} levels 81 longest 26 L0 31.
+N=140 add={7} levels 69 longest 30 L0 34.5
+N=140 add={11} levels 64 longest 30 L0 32.
+N=140 add={13} levels 54 longest 30 L0 32.
+N=140 add={5, 7} levels 128 longest 30 L0 35.
+N=140 add={5, 11} levels 110 longest 30 L0 35.
+N=140 add=full levels 187 longest 31 L0 43.
+
+[exited with code 0]

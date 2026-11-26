@@ -533,15 +533,39 @@ N = 140 is added because {p > 13} alone has few levels (14, 26 at N = 60, 100) a
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H29 | 5 with the large primes suffices | ρ({5} ∪ L) ≤ 0.80 at every admissible N, with ≥ 2 admissible N | ρ({5} ∪ L) ≥ 0.90 at ≥ 2 admissible N | 🤔 |
-| H30 | 5 is special: 7, 11 or 13 with the large primes do less | each of ρ({7} ∪ L), ρ({11} ∪ L), ρ({13} ∪ L) ≥ ρ({5} ∪ L) + 0.08 wherever both are admissible (≥ 2 N) | some of them ≤ ρ({5} ∪ L) + 0.02 at ≥ 2 such N | 🤔 |
+| H29 | 5 with the large primes suffices | ρ({5} ∪ L) ≤ 0.80 at every admissible N, with ≥ 2 admissible N | ρ({5} ∪ L) ≥ 0.90 at ≥ 2 admissible N | ⏸️ inconclusive (partial) |
+| H30 | 5 is special: 7, 11 or 13 with the large primes do less | each of ρ({7} ∪ L), ρ({11} ∪ L), ρ({13} ∪ L) ≥ ρ({5} ∪ L) + 0.08 wherever both are admissible (≥ 2 N) | some of them ≤ ρ({5} ∪ L) + 0.02 at ≥ 2 such N | ⏸️ not evaluable (one admissible N) |
 
 (L = {p > 13}.) Prior: run 7 makes 5 necessary; sufficiency is open. Run 5 had {p > N/8}: 0.93, 0.95
 and run 3 {p ≤ 13}: 0.82, 0.77.
 
 ### Results (run 8)
 
-*(to be filled after the run)*
+Output `data/run8-output.txt`, evaluation `scripts/evaluate8.wl` → `data/run8-evaluation.txt`
+(L = {p > 13}; n. a. = not admissible).
+
+| S | ρ N = 60 | ρ N = 100 | ρ N = 140 |
+|---|---|---|---|
+| L | 0.92 (n. a.) | 0.95 (n. a.) | 0.95 (n. a.) |
+| {5} ∪ L | 0.92 | 0.86 | 0.84 |
+| {7} ∪ L | 0.87 (n. a.) | 0.91 (n. a.) | 0.87 |
+| {11} ∪ L | 0.93 (n. a.) | 0.95 (n. a.) | 0.94 |
+| {13} ∪ L | 0.93 (n. a.) | 0.95 (n. a.) | 0.94 (n. a.) |
+| {5, 7} ∪ L | 0.81 | 0.80 | 0.86 |
+| {5, 11} ∪ L | 0.80 | 0.80 | 0.86 |
+| {p > 3} | 0.68 | 0.68 | 0.72 |
+
+- **H29 ⏸️.** 5 with the large primes gives part of the shortening (0.84–0.92), not all of it.
+- **H30 ⏸️ not evaluable** (7 and 11 admissible only at N = 140, where 7: 0.87, 11: 0.94 against 5: 0.84).
+- Even {5, 7} ∪ L and {5, 11} ∪ L stay at 0.80–0.86, against 0.68–0.72 for all p > 3.
+
+**Reading.** 5 is necessary (run 7) but not sufficient, even with one more small prime: the effect
+is collective (scenario B2 of the plan). **Post-hoc dose–response (not pre-registered):** over all
+admissible variants of runs 3, 6, 7, 8 (31 at N = 60, 36 at N = 100), ρ falls with the summed
+within-class variance ΣV of the kept coordinates p ≥ 5 (V from section 16): Spearman −0.70 (N = 60),
+−0.91 (N = 100); binned means at N = 100: ρ = 0.95, 0.84, 0.78, 0.70 from the lowest to the highest
+quartile of ΣV. 2 and 3 are left out of ΣV by choice (they are known not to matter), so this needs an
+out-of-sample test (run 9).
 
 ## 16. Pre-registered probe 3: within-class variability of the common coordinates
 
