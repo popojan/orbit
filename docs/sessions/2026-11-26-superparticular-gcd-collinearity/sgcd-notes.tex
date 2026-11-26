@@ -169,7 +169,9 @@ coprime $X,Y$ put $x=f(X)$, $y=f(Y)$; their coordinates are the exponents of $X$
 satisfies $a\wedge(1-a)=(x\wedge y)/(x+y)=1/(x+y)$ by homogeneity, so $a/m=x$. \endproof
 
 With $f$ replaced by the identity this is the familiar parametrisation $a=X/(X+Y)$, in which $\gcd(a,1-a)=1/(X+Y)$. The meet chart is
-that picture read through $T$. Jan's function has one more ingredient:
+that picture read through $T$. The image $A=f(\N)$ is a multiplicative {\it monoid}: closed under products ($f(m)f(n)=f(mn)$), containing $1=f(1)$, without
+inverses ($1/2\notin A$); $T$ maps it isomorphically onto $(\N,\cdot)$. In the $(x,y)$ chart the meet chart is the product set $A\times A$ restricted to
+coprime pairs and to the Farey range. Jan's function has one more ingredient:
 
 \label[janover]
 \prop
@@ -247,6 +249,33 @@ needs an explanation. In terms of the gap $j=q-2k$ and the Pratt defect $D=k-\sg
 target hit independently of $c$ would give lengths proportional to $1/(c-1)$; the measured lengths fall only from 1704 to 1283 for $c=2,\dots,6$,
 so near-maximal Pratt overlap of $k$ and $q-k$ is common.
 
+\medskip\noindent{\it Where the constant comes from} \status{numerical, pre-registered}. On each line one can compare the actual number of points with
+the exact expectation under null C. The pencil lines carry as many or more points than the null expects on them (ratio 0.96--2.5 for $c=2,\dots,10$,
+$N=2000$). On the null's own longest lines the actual set has only about two thirds of the expectation (median 0.67, $N=140$). So the longest
+null line and the longest actual line are different lines: the null's is a line of high expectation plus a random fluctuation; in the actual
+set those lines are depleted, and its longest lines are pencil-type lines whose expectation is lower. Depletion plus the null's fluctuation
+bonus give the ratio $0.7$.
+
+\medskip\noindent{\it Two energies.} The pencil line $c$ is the graph of multiplication by $c$ on $\Psi=\psi(\N)=A-1$; its length is $|\Psi\cap c\Psi|$, and the
+sum of the squared lengths over $c$ is the multiplicative energy of the shifted monoid $A-1$. A generic line counts $|A\cap(1-\alpha A)/\beta|$, an
+additive quantity of $A$. A set with much multiplicative structure has little additive structure (the sum--product phenomenon of Erdős and
+Szemerédi, Elekes, Solymosi), which fits the depletion of generic lines and the excess on the pencil.
+
+\medskip\noindent{\it Singular series} \status{numerical, pre-registered}. The prime solutions of the line $c$ are the pairs $(q,\,cq-(c-1))$; by the
+Hardy--Littlewood heuristic their number in range is proportional to $S(c)\int dt/(\log t\log ct)$ over $q\le N/(2c)$ with
+$S(c)\propto\prod(\ell-1)/(\ell-2)$ over the odd primes $\ell\mid c(c-1)$. Prime pairs are only 5\,\% of the points of these lines, yet the line lengths follow
+the prime-pair counts (Spearman 0.88 over $c=2,\dots,59$ at $N=16000$; 0.63 after removing the common trend in $c$):
+
+\medskip
+\centerline{\table{rrrrrrrrr}{
+$c$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \crl
+line length & 1705 & 1580 & 1370 & 1287 & 1284 & 1159 & 809 & 1044 \cr
+prime pairs & 88 & 133 & 104 & 51 & 89 & 81 & 28 & 51 \cr
+}}
+\medskip
+
+\noindent The weak line $c=8$ is weak because $c(c-1)=56$ has a single odd prime. Why the composite solutions obey the same local factors is open.
+
 \medskip\noindent{\it The ray grid and the diamonds.} Every point is the intersection of the ray from $(0,0)$ with slope $1/f(X)$ and the ray from
 $(1,0)$ with slope $-1/f(Y)$. The plot of the meet chart shows diamond-shaped regions of low density; right at $a=1/2$ they are empty intervals of
 $m$ starting at $r/2$ for $r=1/f(X)=2/3$, $48/65$, $4/5$, $6/7$, $10/11$ ($N=1000$): values of $1/f$ are approached from above only by $X$ with many prime
@@ -282,7 +311,7 @@ contains $v$, about $\pi(X)/(v-1)$ for large $v$.
 * Why does \ref[lineeq] have fewer solutions than chance, and is $0.7$ a constant? The shortening is robust numerically and unexplained.
 * Can the value distribution of $f$ ($n/\varphi(n)$ on squarefree $n$) predict the number of solutions of \ref[lineeq] on a line, and the
   constant? A random model with the right value distribution has not been written down.
-* How is the Pratt defect $D=k-\sgcd(k,q-k)$ distributed given the gap $j=q-2k$? This decides the pencil lines and, compared with the null, the constant $0.7$.
+* Why do the composite solutions of $\psi(Y)=c\,\psi(X)$ obey the singular-series factors of the prime pairs? Is the depletion factor $\approx2/3$ on high-expectation lines stable in $N$?
 * Do the diamonds close as $N\to\infty$, and at which rate?
 * Integrality of $\med(k,q-k,q)$ fails rarely ($0.08\,\%$ for $q\le400$): is there a description of the exceptions?
 \enditems

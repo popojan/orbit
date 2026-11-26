@@ -1093,11 +1093,25 @@ heuristic weight w_c.
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H45 | The pencil line lengths follow the local (singular-series) factors of the prime pairs, although prime pairs are a minority of the points | Spearman(L_c, P_c) ≥ 0.6 | Spearman(L_c, P_c) ≤ 0.2 | 🤔 |
+| H45 | The pencil line lengths follow the local (singular-series) factors of the prime pairs, although prime pairs are a minority of the points | Spearman(L_c, P_c) ≥ 0.6 | Spearman(L_c, P_c) ≤ 0.2 | ✅ (0.88) |
 
 Secondary: Spearman(L, w), Spearman(P, w) (the heuristic against the exact prime count), and the share
 of prime pairs in the lines.
 
 ### Results (probe 9)
 
-*(to be filled after the run)*
+Output `data/probe9-output.txt` (43 lines c = 2 … 59).
+
+- **H45 ✅.** Spearman(L_c, P_c) = 0.88, Spearman(L_c, w_c) = 0.88; the heuristic weight matches the exact
+  prime-pair count (Spearman 0.98). Prime pairs are only 4.8 % of the points on these lines.
+- Selected values (N = 16000): c = 7, 8, 9: L = 1159, 809, 1044 and P = 81, 28, 51 — the weak line c = 8 is weak
+  for prime pairs and for the whole line.
+- **Post-hoc trend check.** Both L and P fall with c through the size bound q ≤ N/(2c). After removing a
+  common log–log trend in c, the residuals still correlate: Spearman 0.63 (residual L vs residual P, and
+  residual L vs log S(c)). Largest positive residuals of L at c = 45, 15, 55, 21 (c(c − 1) rich in odd primes),
+  largest negative at c = 16, 47, 59, 29; c = 16 (S moderate, L low) is the clear exception.
+
+**Reading.** The pencil lines, governed by the multiplicative energy of A − 1, inherit the local factors of
+the prime pairs although the prime pairs are a small minority: the composite solutions of
+ψ(Y) = c ψ(X) seem to obey the same local conditions modulo the odd primes dividing c(c − 1). A derivation of
+these local factors for the composite solutions is open.

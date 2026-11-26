@@ -15,3 +15,9 @@ Print["c, line length L_c, exact prime pairs P_c, Hardy-Littlewood weight w_c:"]
 Do[Print["  ", r[[1]], "  ", r[[2]], "  ", r[[3]], "  ", Round[r[[4]], .1]], {r, rows}];
 Print["Spearman(L, P) = ", Round[SpearmanRho[rows[[All, 2]], rows[[All, 3]]], .01], "   Spearman(L, w) = ", Round[SpearmanRho[rows[[All, 2]], rows[[All, 4]]], .01],
   "   Spearman(P, w) = ", Round[SpearmanRho[rows[[All, 3]], rows[[All, 4]]], .01], "   share of prime pairs in L: ", Round[N@Total[rows[[All, 3]]]/Total[rows[[All, 2]]], .001]];
+(* post hoc: remove the common size trend (log-log fit in c) and correlate the residuals *)
+resid[v_] := With[{x = N@Log[rows[[All, 1]]], y = N@Log[v]}, y - (Fit[Transpose[{x, y}], {1, z}, z] /. z -> x)];
+rl = resid[rows[[All, 2]]]; rp = resid[rows[[All, 3]]]; rs = N@Log[sing /@ rows[[All, 1]]];
+Print["detrended: Spearman(resid L, resid P) = ", Round[SpearmanRho[rl, rp], .01], "   Spearman(resid L, log S(c)) = ", Round[SpearmanRho[rl, rs], .01],
+  "   Pearson(resid L, log S(c)) = ", Round[Correlation[rl, rs], .01]];
+Print["largest positive / negative residuals of L (c, resid): ", Take[SortBy[Transpose[{rows[[All, 1]], Round[rl, .01]}], -Last[#] &], 4], " / ", Take[SortBy[Transpose[{rows[[All, 1]], Round[rl, .01]}], Last], 4]];
