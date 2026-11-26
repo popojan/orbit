@@ -1,0 +1,11 @@
+N = 2000: line c, actual count, exact null expectation, ratio
+  c=2  actual 222  null E 231.70000000000002  ratio 0.9580000000000001
+  c=3  actual 218  null E 196.8  ratio 1.108
+  c=4  actual 185  null E 121.2  ratio 1.5270000000000001
+  c=5  actual 178  null E 108.60000000000001  ratio 1.6400000000000001
+  c=6  actual 195  null E 99.  ratio 1.97
+  c=7  actual 154  null E 80.60000000000001  ratio 1.9100000000000001
+  c=8  actual 99  null E 67.  ratio 1.477
+  c=9  actual 157  null E 69.9  ratio 2.245
+  c=10  actual 155  null E 60.800000000000004  ratio 2.548
+D/k = 1 - 1/f(X): top values {value, share}: {{0, 0.0534}, {1/17, 0.0188}, {1/5, 0.0178}, {1/13, 0.0151}, {1/7, 0.0145}, {1/3, 0.0123}, {3/11, 0.011000000000000001}, {9/25, 0.0085}, {5/29, 0.0081}, {1/11, 0.0081}, {1/19, 0.008}, {5/9, 0.0078000000000000005}}

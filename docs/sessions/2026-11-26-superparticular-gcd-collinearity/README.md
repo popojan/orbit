@@ -1014,12 +1014,46 @@ Both counts include the vertex a = 1/2.
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H43 | The shortening acts on the long lines themselves: they carry fewer points than the null expects on the same line | actual/E ≤ 0.85 for all of c = 2 … 6 | actual/E ≥ 0.95 for all of c = 2 … 6 | 🤔 |
+| H43 | The shortening acts on the long lines themselves: they carry fewer points than the null expects on the same line | actual/E ≤ 0.85 for all of c = 2 … 6 | actual/E ≥ 0.95 for all of c = 2 … 6 | ❌ |
 
 If H43 fails, the 0.7 of the longest lines is an extreme-value effect: the null's longest lines would be
 other lines, made long by fluctuations over many lines. Prior: no preference.
 Also reported: the distribution of D/k (shares of the values 1 − 1/f(X)).
 
 ### Results (probe 7)
+
+Output `data/probe7-output.txt` (N = 2000).
+
+| c | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|
+| actual | 222 | 218 | 185 | 178 | 195 | 154 | 99 | 157 | 155 |
+| null expectation | 231.7 | 196.8 | 121.2 | 108.6 | 99.0 | 80.6 | 67.0 | 69.9 | 60.8 |
+| ratio | 0.96 | 1.11 | 1.53 | 1.64 | 1.97 | 1.91 | 1.48 | 2.25 | 2.55 |
+
+- **H43 ❌**: the pencil lines carry as many or more points than the null expects on them (up to 2.5×).
+  The 0.7 of the longest lines does not arise on these lines; the null's longest lines must be other lines.
+- D/k shares: 0 (k ≼ q − k) 5.3 %, then 1/17 1.9 %, 1/5 1.8 %, 1/13 1.5 %, 1/7 1.5 %, 1/3 1.2 %, 3/11, 9/25,
+  5/29, 1/11, 1/19, 5/9 (0.8–1.1 % each): a spread-out discrete distribution over values 1 − 1/f(X).
+
+**Reading (post-hoc).** In the (x, y) chart the actual set is a product set A × A with A = f(ℕ) a
+multiplicative monoid (Theorem 2); the null set is not. By the sum–product phenomenon (sets with
+multiplicative structure have little additive structure; Erdős–Szemerédi, Elekes) a generic line
+αx + βy = 1 should meet A × A in few points, |A ∩ (1 − αA)/β|, while lines through the identity (1, 1)
+of the monoid, ψ(Y) = c ψ(X), are multiplicatively natural and carry more. Prediction for probe 8: on
+the null's own longest lines the actual set falls below the null expectation.
+
+## 28. Pre-registered probe 8: the null's longest lines
+
+`scripts/probe8.wl`, meet chart, N = 300: draw one null C replicate, take its 20 longest generic lines,
+and on each compare the actual count with the exact null expectation E (as in probe 7, for an arbitrary
+line l₁a + l₂m + l₃ = 0: target sgcd = −(l₁k + l₃q)/l₂). For contrast the same for the actual's 20 longest.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H44 | Product-set rigidity: on the null's longest lines the actual set falls below the null expectation | median actual/E ≤ 0.8 | median actual/E ≥ 0.95 | 🤔 |
+
+Prior: suggested by probe 7 and the sum–product heuristic; not yet a derivation.
+
+### Results (probe 8)
 
 *(to be filled after the run)*
