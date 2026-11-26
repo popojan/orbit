@@ -1,0 +1,26 @@
+0. rho 1. levels 11 (n. a.)  X={5, 7, 11, 13, 17, 19, 23, 29, 31, 37}
+0. rho 1. levels 13 (n. a.)  X={5, 7, 11, 13, 19, 23, 29, 31}
+0. rho 1. levels 12 (n. a.)  X={5, 7, 11, 13, 17, 23, 29, 31, 37}
+0.004 rho 0.9400000000000001 levels 17 (n. a.)  X={5, 7, 11, 13, 19, 29}
+0.006 rho 0.93 levels 16 (n. a.)  X={5, 7, 11, 13, 17, 19, 31, 37}
+0.014 rho 0.93 levels 18 (n. a.)  X={5, 7, 11, 17, 19, 23, 31}
+0.016 rho 0.93 levels 19 (n. a.)  X={5, 7, 11, 17, 29, 31, 37}
+0.068 rho 1. levels 25 (n. a.)  X={5, 11, 17, 19, 23, 29, 31}
+0.07200000000000001 rho 1. levels 31 (n. a.)  X={5, 11, 29, 31}
+0.164 rho 1. levels 24  X={7, 11, 13, 17, 19, 23, 29, 31, 37}
+0.168 rho 0.86 levels 30  X={7, 11, 13, 17, 19, 29, 37}
+0.20700000000000002 rho 0.8300000000000001 levels 45  X={7, 13, 29, 37}
+0.209 rho 0.8 levels 48  X={7, 13, 17}
+0.217 rho 0.8 levels 51  X={7, 23, 37}
+0.23800000000000002 rho 0.86 levels 64  X={11}
+0.265 rho 0.71 levels 72  X={13}
+0.271 rho 0.8 levels 64  X={17, 19, 23, 29}
+0.273 rho 0.75 levels 76  X={23}
+0.273 rho 0.75 levels 66  X={17, 19, 23, 31, 37}
+0.275 rho 0.67 levels 66  X={17, 19, 29, 37}
+0.277 rho 0.65 levels 80  X={}
+0.277 rho 0.64 levels 78  X={17}
+0.277 rho 0.64 levels 78  X={37}
+admissible 14 of 23
+H33 Spearman(rho, sumV) = -0.91  (all variants: -0.91)
+H34 partial corr(rho, sumV | log levels) = -0.16   partial corr(rho, log levels | sumV) = -0.3   corr(sumV, log levels) = 0.96

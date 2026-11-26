@@ -1,0 +1,26 @@
+V at N=80: <|5 -> 0.164, 7 -> 0.056, 11 -> 0.039, 13 -> 0.012, 17 -> 0., 19 -> 0., 23 -> 0.004, 29 -> 0.002, 31 -> 0., 37 -> 0.|>
+X={} sumV 0.277 levels 80 longest 17 L0 26.
+X={5, 7, 11, 13, 17, 19, 23, 29, 31, 37} sumV 0. levels 11 longest 11 L0 11.
+X={13} sumV 0.265 levels 72 longest 17 L0 24.
+X={7, 11, 13, 17, 19, 23, 29, 31, 37} sumV 0.164 levels 24 longest 12 L0 12.
+X={5, 7, 11, 13, 17, 23, 29, 31, 37} sumV 0. levels 12 longest 12 L0 12.
+X={23} sumV 0.273 levels 76 longest 18 L0 24.
+X={5, 7, 11, 17, 29, 31, 37} sumV 0.016 levels 19 longest 14 L0 15.
+X={17, 19, 23, 29} sumV 0.271 levels 64 longest 16 L0 20.
+X={5, 7, 11, 13, 19, 23, 29, 31} sumV 0. levels 13 longest 13 L0 13.
+X={7, 11, 13, 17, 19, 29, 37} sumV 0.168 levels 30 longest 12 L0 14.
+X={37} sumV 0.277 levels 78 longest 16 L0 25.
+X={5, 7, 11, 13, 19, 29} sumV 0.004 levels 17 longest 15 L0 16.
+X={7, 13, 29, 37} sumV 0.20700000000000002 levels 45 longest 15 L0 18.
+X={11} sumV 0.23800000000000002 levels 64 longest 19 L0 22.
+X={5, 7, 11, 13, 17, 19, 31, 37} sumV 0.006 levels 16 longest 13 L0 14.
+X={7, 23, 37} sumV 0.217 levels 51 longest 16 L0 20.
+X={7, 13, 17} sumV 0.209 levels 48 longest 16 L0 20.
+X={17, 19, 23, 31, 37} sumV 0.273 levels 66 longest 15 L0 20.
+X={5, 7, 11, 17, 19, 23, 31} sumV 0.014 levels 18 longest 14 L0 15.
+X={5, 11, 17, 19, 23, 29, 31} sumV 0.068 levels 25 longest 15 L0 15.
+X={17, 19, 29, 37} sumV 0.275 levels 66 longest 14 L0 21.
+X={17} sumV 0.277 levels 78 longest 16 L0 25.
+X={5, 11, 29, 31} sumV 0.07200000000000001 levels 31 longest 18 L0 18.
+
+[exited with code 0]

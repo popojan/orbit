@@ -616,12 +616,24 @@ p ≥ 5, computed at N = 80 before the runs. Only admissible variants (L0/levels
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H33 | ρ falls with ΣV out of sample | Spearman(ρ, ΣV) ≤ −0.7 over ≥ 12 admissible variants | Spearman ≥ −0.3, or < 12 admissible | 🤔 |
-| H34 | ΣV is not a proxy for the level count (added while run 9 was running, before its results were read) | partial corr(ρ, ΣV \| log levels) ≤ −0.4 over the admissible variants | partial corr ≥ −0.1 | 🤔 |
+| H33 | ρ falls with ΣV out of sample | Spearman(ρ, ΣV) ≤ −0.7 over ≥ 12 admissible variants | Spearman ≥ −0.3, or < 12 admissible | ✅ |
+| H34 | ΣV is not a proxy for the level count (added while run 9 was running, before its results were read) | partial corr(ρ, ΣV \| log levels) ≤ −0.4 over the admissible variants | partial corr ≥ −0.1 | ⏸️ inconclusive (−0.16) |
 
 Prior: the in-sample values were −0.70 (N = 60) and −0.91 (N = 100).
 For H34, post hoc on runs 3, 6–8: ΣV and log levels correlate 0.85 / 0.82; partial corr(ρ, ΣV | log levels) = −0.09 (N = 60), −0.57 (N = 100); partial corr(ρ, log levels | ΣV) = −0.27, −0.19.
 
 ### Results (run 9)
 
-*(to be filled after the run)*
+Output `data/run9-output.txt`, evaluation `scripts/evaluate9.wl` → `data/run9-evaluation.txt`.
+V at N = 80: 5: 0.164, 7: 0.056, 11: 0.039, 13: 0.012, 23: 0.004, 29: 0.002, 17, 19, 31, 37: 0.
+
+- **H33 ✅.** Spearman(ρ, ΣV) = −0.91 over the 14 admissible variants (−0.91 over all 23).
+- **H34 ⏸️.** Among the admissible variants ΣV and log levels correlate 0.96, so they cannot be
+  separated (partial correlations −0.16 for ΣV, −0.30 for levels).
+- Removing primes with V = 0 changes nothing: X = {17}, {37}: ρ = 0.64 against 0.65 for X = ∅.
+  Keeping 5 alone of the pool (X = {7, …, 37}): ρ = 1.00.
+
+**Reading.** The dose–response predicts out of sample, but removal cannot tell variability from
+the number of levels: removing a coordinate lowers both. A coordinate shuffle (permute one prime's
+common coordinate inside classes, keep the rest) keeps that coordinate's distribution and roughly
+the level count and destroys only its arrangement in k — run 10.
