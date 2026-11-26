@@ -730,3 +730,24 @@ experiments measure something else (a removed coordinate collapses points onto c
 Candidate mechanism (speculative, testable): g depends on k through arithmetic data (valuations,
 residues) that are far from affine along progressions of k, while a random assignment can be affine
 on many points by chance; a null that keeps k mod m would then lose its advantage as m grows (run 12).
+
+## 20. Pre-registered run 12: does the arrangement live in the residues of k?
+
+`scripts/run12.wl`: null C_m permutes g only among a = k/q < 1/2 with equal q and equal k mod m
+(C_1 = null C); its control permutes inside random groups of the same sizes ("matched"), because any
+restriction makes the null closer to the identity. m ∈ {1, 2, 4, 6, 12, 30}; N = 60 (R = 80), 100
+(R = 40); ρ(null) = longest actual / median longest under that null.
+
+If the line avoidance comes from g depending on k through residues/valuations (far from affine
+along progressions), a null that keeps k mod m keeps part of that structure and its lines should be
+shorter than those of the size-matched null: ρ(C_m) > ρ(matched_m).
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H39 | Residues of k carry the arrangement | ρ(C_m) − ρ(matched_m) ≥ 0.08 at both N for at least two of m = 4, 6, 12 | ≤ 0.02 at both N for all of m = 4, 6, 12 | 🤔 |
+
+Prior: uncertain; Jan's local intuition (now about k, not about primes) predicts H39.
+
+### Results (run 12)
+
+*(to be filled after the run)*

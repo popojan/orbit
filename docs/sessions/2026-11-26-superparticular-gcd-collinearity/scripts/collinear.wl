@@ -106,3 +106,13 @@ coordStrataMaker[n_, P_List, mode_] := Module[{half = Select[FareySequence[n], 0
      Do[part[[gr]] = part[[RandomSample[gr]]], {gr, groups}];
      gs = MapThread[gFromCoords[Join[KeyDrop[#1, P], #2]] &, {cs, part}];
      Join[Transpose[{half, gs}], mid, Transpose[{1 - half, gs}]]]]];
+
+(* restricted null: permute g among a = k/q < 1/2 with equal q and equal k mod m ("residue"),
+   or inside random groups of the same sizes ("matched"); mirrored to 1 - a *)
+nullResidueMaker[pts_, m_, mode_] := Module[{half = Select[pts, #[[1]] < 1/2 &], mid = Select[pts, #[[1]] == 1/2 &], res, cls},
+  cls = GatherBy[Range@Length@half, Denominator[half[[#, 1]]] &];
+  res = Table[GatherBy[c, Mod[Numerator[half[[#, 1]]], m] &], {c, cls}];
+  Function[Module[{gs = half[[All, 2]], groups},
+     groups = Join @@ If[mode === "residue", res, MapThread[TakeList[RandomSample[#1], Length /@ #2] &, {cls, res}]];
+     Do[gs[[gr]] = gs[[RandomSample[gr]]], {gr, groups}];
+     Join[Transpose[{half[[All, 1]], gs}], mid, Transpose[{1 - half[[All, 1]], gs}]]]]];
