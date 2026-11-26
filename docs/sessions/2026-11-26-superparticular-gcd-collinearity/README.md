@@ -554,12 +554,31 @@ p ∈ {2, …, 23}; compared with the single-removal effects Δ of run 7 at N = 
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H31 | Within-class variability ranks the primes as their effect | Spearman(V, Δ) ≥ 0.9 over {5, 7, 11, 13, 23} at N = 100 (primary; W secondary) | Spearman(V, Δ) ≤ 0.3 | 🤔 |
-| H32 | Variability alone explains it, also for 2 and 3 | V_2 < V_5 and V_3 < V_5 at both N | V_2 > V_5 or V_3 > V_5 at both N | 🤔 |
+| H31 | Within-class variability ranks the primes as their effect | Spearman(V, Δ) ≥ 0.9 over {5, 7, 11, 13, 23} at N = 100 (primary; W secondary) | Spearman(V, Δ) ≤ 0.3 | ⏸️ inconclusive (0.8) |
+| H32 | Variability alone explains it, also for 2 and 3 | V_2 < V_5 and V_3 < V_5 at both N | V_2 > V_5 or V_3 > V_5 at both N | ❌ |
 
 Prior: I expect H32 to fail (the 2- and 3-coordinates vary a lot), which would mean variability
 is necessary at most, not the explanation.
 
 ### Results (probe 3)
 
-*(to be filled after the run)*
+Output `data/probe3-output.txt`.
+
+| p | 2 | 3 | 5 | 7 | 11 | 13 | 17 | 19 | 23 |
+|---|---|---|---|---|---|---|---|---|---|
+| V_p, N = 60 | 0.153 | 0.291 | 0.146 | 0.050 | 0.031 | 0.006 | 0 | 0 | 0.003 |
+| V_p, N = 100 | 0.162 | 0.315 | 0.175 | 0.062 | 0.048 | 0.010 | 0 | 0 | 0.005 |
+
+- **H31 ⏸️** (Spearman 0.8 for V and for W). Order by V: 5 > 7 > 11 > 13 > 23; by effect: 5 > 11 > 7 >
+  23 > 13. 5 is first in both; 13 and 23, with almost no within-class variation, have small effects.
+- **H32 ❌.** V_3 > V_5 at both N (and V_2 ≈ V_5): the 2- and 3-coordinates vary at least as much as
+  the 5-coordinate inside the classes, yet removing them changes nothing. Variability is at most
+  necessary, not the explanation.
+- 17 and 19 have V = 0 for N ≤ 100: no prime p' ≡ 1 (mod 17 or 19) below 100, so their common
+  coordinate is constant on classes (the argument of the section 11 lemma); 13 (partners 53, 79)
+  and 23 (partner 47) vary very little.
+
+**Reading.** Among p ≥ 5, a prime can matter only if its common coordinate varies inside classes,
+which needs partners p' ≡ 1 (mod p) in range; 5 has the most variation and the largest effect.
+Why 2 and 3, which vary as much, contribute nothing is the open point: their factors 2 and 3/2
+(steps of log g by log 2, log 3/2) may line up with the lattice instead of breaking it (speculative).
