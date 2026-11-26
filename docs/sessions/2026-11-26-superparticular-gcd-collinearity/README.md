@@ -1050,10 +1050,24 @@ line l₁a + l₂m + l₃ = 0: target sgcd = −(l₁k + l₃q)/l₂). For contr
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H44 | Product-set rigidity: on the null's longest lines the actual set falls below the null expectation | median actual/E ≤ 0.8 | median actual/E ≥ 0.95 | 🤔 |
+| H44 | Product-set rigidity: on the null's longest lines the actual set falls below the null expectation | median actual/E ≤ 0.8 | median actual/E ≥ 0.95 | ✅ (0.67) |
 
 Prior: suggested by probe 7 and the sum–product heuristic; not yet a derivation.
 
 ### Results (probe 8)
 
-*(to be filled after the run)*
+Output `data/probe8-output.txt` (N = 140, one null replicate, seed 808).
+
+- **H44 ✅.** On the null's 20 longest generic lines the actual set has median 0.67 (mean 0.66) of the
+  exact null expectation; extreme lines down to 0.35 (11 against 31.3).
+- On the actual's own 20 longest lines the ratio is 1.18 (median), up to 1.6: they are other lines,
+  with lower null expectation, on which the actual set exceeds it.
+- The null replicate's top lines have 37, 37, 33, 33, 32 points against expectations of about 23–31: the
+  null's maximum is its highest expectation plus a fluctuation.
+
+**Reading.** The 0.7 of the longest lines decomposes into (i) depletion: the lines with the highest null
+expectation carry about 2/3 of it in the actual set (product-set rigidity of A × A, A = f(ℕ)), and
+(ii) the null's fluctuation bonus on top of its expectation, which the deterministic actual set does not
+get. The actual's longest lines are multiplicatively natural lines (the pencil through the identity
+(1, 1) and others) with ratios above 1. Open: which lines have the highest null expectation, and whether
+the depletion factor ≈ 2/3 is stable; one replicate and one N so far.
