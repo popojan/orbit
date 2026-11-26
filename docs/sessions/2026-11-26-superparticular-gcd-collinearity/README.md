@@ -196,3 +196,24 @@ Output: `data/probe-output.txt`.
 favoured mechanism, tested at the two smallest primes only; larger p untested). The mod-3 tendency
 is a mild preference for fewer residue classes on the longest lines, consistent with, but not
 specific to, the "multiplicative structure suppresses long additive coincidences" reading.
+
+## 7. Pre-registered probe 2: which denominators feed the long lines
+
+Written before running `scripts/probe2.wl`. Run 2 suggests reading the longest line as a hit rate
+per denominator q (lines grow like N, actual ≈ 0.7 of the null). Question: is the missing 30 %
+spread evenly over denominators (a global effect) or concentrated in some kind of q (local in q,
+Jan's intuition)? Tail lines: generic lines with m ≥ ⌈L0/2⌉ (L0 from run 2: m ≥ 11, 13, 16 at
+N = 80, 100, 120; null C with 60, 40, 30 replicates). Classes of q: odd prime, power of 2,
+2 × odd prime, odd composite, other even. Statistic: share s_C of the points on tail lines with
+q in class C, actual vs the null replicates (z), and hits per class actual/null.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H12 | The tail deficit is local in q: the composition of tail lines by class of q differs from the null | some class has \|z\| ≥ 3 with the same sign at all three N | every class has \|z\| < 2 at ≥ 2 of the 3 N | 🤔 |
+
+Prior: none on which class; if H12 holds, the class with the largest negative z is the candidate
+for the mechanism (it would then need its own pre-registered test).
+
+### Results (probe 2)
+
+*(to be filled after the run)*
