@@ -1,0 +1,26 @@
+N=60 m=1 residue: longest 12 L0 17. rho 0.71
+N=60 m=1 matched: longest 12 L0 17. rho 0.71
+N=60 m=2 residue: longest 12 L0 17. rho 0.71
+N=60 m=2 matched: longest 12 L0 17. rho 0.71
+N=60 m=4 residue: longest 12 L0 16. rho 0.75
+N=60 m=4 matched: longest 12 L0 16. rho 0.75
+N=60 m=6 residue: longest 12 L0 16. rho 0.75
+N=60 m=6 matched: longest 12 L0 15. rho 0.8
+N=60 m=12 residue: longest 12 L0 14. rho 0.86
+N=60 m=12 matched: longest 12 L0 14. rho 0.86
+N=60 m=30 residue: longest 12 L0 12. rho 1.
+N=60 m=30 matched: longest 12 L0 12. rho 1.
+N=100 m=1 residue: longest 19 L0 26.5 rho 0.72
+N=100 m=1 matched: longest 19 L0 27. rho 0.7000000000000001
+N=100 m=2 residue: longest 19 L0 28. rho 0.68
+N=100 m=2 matched: longest 19 L0 27. rho 0.7000000000000001
+N=100 m=4 residue: longest 19 L0 25. rho 0.76
+N=100 m=4 matched: longest 19 L0 25. rho 0.76
+N=100 m=6 residue: longest 19 L0 25. rho 0.76
+N=100 m=6 matched: longest 19 L0 25. rho 0.76
+N=100 m=12 residue: longest 19 L0 22. rho 0.86
+N=100 m=12 matched: longest 19 L0 23. rho 0.8300000000000001
+N=100 m=30 residue: longest 19 L0 20. rho 0.9500000000000001
+N=100 m=30 matched: longest 19 L0 20. rho 0.9500000000000001
+
+[exited with code 0]

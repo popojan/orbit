@@ -744,10 +744,29 @@ shorter than those of the size-matched null: ρ(C_m) > ρ(matched_m).
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H39 | Residues of k carry the arrangement | ρ(C_m) − ρ(matched_m) ≥ 0.08 at both N for at least two of m = 4, 6, 12 | ≤ 0.02 at both N for all of m = 4, 6, 12 | 🤔 |
+| H39 | Residues of k carry the arrangement | ρ(C_m) − ρ(matched_m) ≥ 0.08 at both N for at least two of m = 4, 6, 12 | ≤ 0.02 at both N for all of m = 4, 6, 12 | ⏸️ by the letter (one cell +0.03); no effect in substance |
 
 Prior: uncertain; Jan's local intuition (now about k, not about primes) predicts H39.
 
 ### Results (run 12)
 
-*(to be filled after the run)*
+Output `data/run12-output.txt`. ρ against the null that keeps k mod m (residue) and against
+size-matched random groups (matched):
+
+| m | N = 60 residue | matched | N = 100 residue | matched |
+|---|---|---|---|---|
+| 1 | 0.71 | 0.71 | 0.72 | 0.70 |
+| 2 | 0.71 | 0.71 | 0.68 | 0.70 |
+| 4 | 0.75 | 0.75 | 0.76 | 0.76 |
+| 6 | 0.75 | 0.80 | 0.76 | 0.76 |
+| 12 | 0.86 | 0.86 | 0.86 | 0.83 |
+| 30 | 1.00 | 1.00 | 0.95 | 0.95 |
+
+- **H39 ⏸️ by the letter** (residue − matched = +0.03 at m = 12, N = 100, just above the 0.02
+  falsification bound), **no effect in substance**: the differences are 0 ± 0.05 in every cell. The
+  rise of ρ with m is entirely the shrinking of the groups (the matched control rises the same way).
+
+**Reading.** The line-avoiding arrangement is not carried by residues of k modulo small m. This
+fits the earlier findings: the coordinates that matter (p ≥ 5) depend on k through divisibility by
+partner primes p' ≡ 1 (mod p) of size 11 … N, i.e. through residues modulo large primes, which a
+small-modulus null cannot keep without fixing g almost completely. The mechanism remains open.
