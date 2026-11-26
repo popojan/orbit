@@ -1,6 +1,6 @@
 (* Pre-registered probe 8 (README section 28): actual vs exact null expectation on the null's longest lines, meet chart *)
 dir = DirectoryName[$InputFileName]; Get[FileNameJoin[{dir, "collinear.wl"}]];
-n = 300; pts = {#, gMeet[#]} & /@ Select[FareySequence[n], 0 < # < 1 &];
+n = 140; pts = {#, gMeet[#]} & /@ Select[FareySequence[n], 0 < # < 1 &];
 (* per class q: multiset of sgcd values m q *)
 nq = GroupBy[pts, Denominator[#[[1]]] &, Counts[#[[All, 2]] Denominator[#[[1, 1]]]] &];
 sz = Total /@ nq;

@@ -1044,7 +1044,7 @@ the null's own longest lines the actual set falls below the null expectation.
 
 ## 28. Pre-registered probe 8: the null's longest lines
 
-`scripts/probe8.wl`, meet chart, N = 300: draw one null C replicate, take its 20 longest generic lines,
+`scripts/probe8.wl`, meet chart, N = 140 (changed from 300 before any result: the pair table of 375 million pairs ran out of memory): draw one null C replicate, take its 20 longest generic lines,
 and on each compare the actual count with the exact null expectation E (as in probe 7, for an arbitrary
 line l₁a + l₂m + l₃ = 0: target sgcd = −(l₁k + l₃q)/l₂). For contrast the same for the actual's 20 longest.
 
