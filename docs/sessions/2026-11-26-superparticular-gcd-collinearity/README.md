@@ -1,7 +1,7 @@
 # Superparticular gcd of a and 1 − a: collinear points
 
 **Date:** 2026-11-26
-**Status:** 🤔 pre-registered (hypotheses H1–H5 below, written before the run)
+**Status:** run complete; H1, H2, H4 ❌ falsified, H3 met only by the letter, H5 ✅ confirmed (pre-registration: commit 6541e06)
 **Paclet:** `Orbit/Kernel/SuperparticularProducts.wl` (`SuperparticularRepresentation`, `SuperparticularCoordinates`)
 
 ## 1. Setup
@@ -51,11 +51,11 @@ Multiple comparisons: about 40 (N, k) cells; a single |z| ≈ 2 is not evidence.
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H1 | Deficit of long generic lines, k = 6 | z ≤ −2 and p_low ≤ 0.025 at every N ∈ {40, 50, 60, 80, 100, 120} | fails at ≥ 2 of these N | 🤔 |
-| H2 | The deficit extends to k = 7, 8 | same criterion at every N ∈ {60, 80, 100, 120} for both k | fails at ≥ 2 cells | 🤔 |
-| H3 | The relative deficit 1 − D_6/mean is a finite-size effect | it at N = 120 is below half its value at N = 40 | it does not halve | 🤔 |
-| H4 | The k = 4, 5 excess at N = 60 was noise | \|z\| < 2 at ≥ 5 of the 7 N, for k = 4 and for k = 5 | otherwise | 🤔 |
-| H5 | The longest generic line is shorter than under null C | actual < null median at every N ≥ 40 | ≥ 2 exceptions | 🤔 |
+| H1 | Deficit of long generic lines, k = 6 | z ≤ −2 and p_low ≤ 0.025 at every N ∈ {40, 50, 60, 80, 100, 120} | fails at ≥ 2 of these N | ❌ |
+| H2 | The deficit extends to k = 7, 8 | same criterion at every N ∈ {60, 80, 100, 120} for both k | fails at ≥ 2 cells | ❌ |
+| H3 | The relative deficit 1 − D_6/mean is a finite-size effect | it at N = 120 is below half its value at N = 40 | it does not halve | ⚠️ met by the letter, wrong in substance |
+| H4 | The k = 4, 5 excess at N = 60 was noise | \|z\| < 2 at ≥ 5 of the 7 N, for k = 4 and for k = 5 | otherwise | ❌ |
+| H5 | The longest generic line is shorter than under null C | actual < null median at every N ≥ 40 | ≥ 2 exceptions | ✅ |
 
 Prior expectations (from §2, not criteria): H1 likely, H2 unknown, H3 likely (relative deficit
 0.28 at N = 40, 0.08 at N = 60), H4 likely, H5 likely.
@@ -65,4 +65,39 @@ Scripts: `scripts/collinear.wl` (compiled pair-line codes, null C), `scripts/run
 
 ## 4. Results
 
-*(to be filled after the run)*
+Raw counts: `data/nullC-N030.m` … `nullC-N120.m`; evaluation: `scripts/evaluate.wl`.
+Deviation from the script as committed: `SeedRandom[1000 n + r]` did not evaluate on the subkernels
+(`n` is local to the master's `Module`), so replicates are unseeded: valid (all 200, resp. 100, distinct
+per N) but not reproducible.
+
+z of generic lines with ≥ k points, actual vs null C (p_low, p_high ≤ 1/(R+1) means outside every replicate):
+
+| N | points | R | k ≥ 3 | 4 | 5 | 6 | 7 | 8 | longest: actual / null median (min–max) |
+|---|---|---|---|---|---|---|---|---|---|
+| 30 | 277 | 200 | +0.3 | −1.2 | −0.3 | −2.9 | −2.7 | −1.1 | 8 / 10 (8–13) |
+| 40 | 489 | 200 | −0.5 | +0.1 | −1.5 | −3.9 | −3.9 | −3.0 | 10 / 12 (10–16) |
+| 50 | 773 | 200 | +0.3 | +0.5 | −1.3 | −2.4 | −3.4 | −2.8 | 11 / 15 (12–24) |
+| 60 | 1101 | 200 | +1.2 | +2.9 | +1.8 | −2.4 | −3.7 | −3.1 | 12 / 17 (14–25) |
+| 80 | 1965 | 200 | +0.8 | +4.1 | +4.9 | +0.6 | −1.5 | −3.5 | 15 / 22 (18–31) |
+| 100 | 3043 | 100 | +4.8 | +8.9 | +7.3 | +7.0 | +3.6 | +1.1 | 19 / 27 (22–33) |
+| 120 | 4385 | 100 | +9.7 | +12.7 | +11.5 | +11.0 | +8.6 | +5.1 | 21 / 32 (27–39) |
+
+The same pattern holds for all lines (types 1–4); the types 1, 2 counts match null C closely.
+
+- **H1 ❌, H2 ❌.** The deficit at fixed k = 6, 7, 8 holds for N ≤ 60 and turns into an excess
+  (z = +7 to +11 at N = 100, 120).
+- **H3 ⚠️.** The relative deficit 1 − D_6/mean goes 0.27 (N = 40) → −0.10 (N = 120), so the criterion
+  "halves" is met, but the effect does not fade: it reverses sign. Not a finite-size fade-out.
+- **H4 ❌.** The excess at k = 4, 5 is real and grows with N (k = 4: z = +2.9, +4.1, +8.9, +12.7 for
+  N = 60…120); |z| < 2 only at N ≤ 50.
+- **H5 ✅.** The longest generic line is shorter than the null median at every N ≥ 40, and from
+  N = 50 on shorter than every replicate (p_low ≤ 1/(R+1)); the ratio actual/median is
+  0.83, 0.73, 0.71, 0.68, 0.70, 0.66 for N = 40…120.
+
+**Post-hoc reading (not pre-registered).** The stable feature is the tail: compared with null C,
+the Signed assignment gives *more* lines of moderate length and *no very long ones*. A fixed k is
+"in the tail" only while the longest lines are short, so the sign of D_k changes at a crossover
+k*(N) that moves up with N (between 5 and 6 at N = 60, about 7 at N = 80, about 8 at N = 100,
+above 8 at N = 120). Candidate for a future pre-registered test: the distribution of line lengths
+relative to the longest null line (e.g. k/median longest), and whether actual/median longest
+stays near 2/3. Mechanism unknown.
