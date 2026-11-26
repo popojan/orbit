@@ -648,13 +648,39 @@ line of the shuffled set / L0 of null C applied to that set, mean over 4 draws. 
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H35 | The arrangement of the 5-coordinate matters | ρ'({5}) − ρ0 ≥ 0.10 at both N | ≤ 0.03 at both N | 🤔 |
-| H36 | The arrangement of the 2- and 3-coordinates is neutral | \|ρ'({2, 3}) − ρ0\| ≤ 0.05 at both N | ≥ 0.10 at both N | 🤔 |
-| H37 | The whole effect lives in the arrangement of p ≥ 5 | ρ'(p ≥ 5) ≥ 0.90 at both N | ≤ 0.80 at both N | 🤔 |
+| H35 | The arrangement of the 5-coordinate matters | ρ'({5}) − ρ0 ≥ 0.10 at both N | ≤ 0.03 at both N | ✅ |
+| H36 | The arrangement of the 2- and 3-coordinates is neutral | \|ρ'({2, 3}) − ρ0\| ≤ 0.05 at both N | ≥ 0.10 at both N | ❌ |
+| H37 | The whole effect lives in the arrangement of p ≥ 5 | ρ'(p ≥ 5) ≥ 0.90 at both N | ≤ 0.80 at both N | ⏸️ inconclusive (0.87, 0.86) |
 
 Prior: all three likely after runs 3–9; a failure of H36 would mean removal and shuffling disagree
 about 2 and 3.
 
 ### Results (run 10)
 
-*(to be filled after the run)*
+Output `data/run10-output.txt` (mean of 4 draws; levels stay within 10 % of the unshuffled set).
+
+| shuffled P | ρ' N = 60 | ρ' N = 100 | V_p (N = 100) |
+|---|---|---|---|
+| ∅ | 0.69 | 0.70 | |
+| {2} | 0.80 | 0.78 | 0.16 |
+| {3} | 0.85 | 0.77 | 0.32 |
+| {2, 3} | 0.88 | 0.81 | |
+| {5} | 0.86 | 0.80 | 0.18 |
+| {7} | 0.75 | 0.72 | 0.06 |
+| {11} | 0.72 | 0.75 | 0.05 |
+| all p ≥ 5 | 0.87 | 0.86 | |
+
+- **H35 ✅** (+0.17, +0.10).
+- **H36 ❌.** Shuffling 2 and 3 lengthens the lines as much as shuffling 5 (+0.19, +0.11), although
+  removing them changes nothing (run 3). Removal and shuffling disagree about 2 and 3.
+- **H37 ⏸️** (0.87, 0.86): shuffling all p ≥ 5 gives most, not all, of the null's behaviour.
+- The increase from shuffling one coordinate grows with its within-class variance V_p.
+
+**Reading (post-hoc).** Present-and-arranged-by-k (actual), absent (removal) and present-but-random
+(shuffle) are three different states. For 2 and 3 the first two give the same ρ, the third a much
+larger one: the 2- and 3-coordinates do not shorten the lines by themselves, but random ones mask
+the shortening that the others produce, and arranged ones do not. A natural explanation: the
+2-coordinate is fed by the same primes as the others (a partner p' ≡ 1 mod 5 also adds 2's through
+p' − 1), so the arranged 2-part is largely a function of the p ≥ 5 structure, while a shuffled one is
+independent noise. Testable by a conditional shuffle (run 11): permute (c_2, c_3) only among points of
+a class with the same p ≥ 5 coordinates, against a size-matched random shuffle.

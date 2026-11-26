@@ -1,0 +1,18 @@
+N=60 shuffle none: rho per draw {0.71, 0.6900000000000001, 0.71, 0.67} mean 0.6900000000000001 levels {152, 152, 152, 152}
+N=60 shuffle 2: rho per draw {0.76, 0.81, 0.88, 0.75} mean 0.8 levels {159, 162, 166, 163}
+N=60 shuffle 3: rho per draw {0.81, 0.93, 0.81, 0.85} mean 0.85 levels {164, 166, 162, 166}
+N=60 shuffle 2,3: rho per draw {0.88, 0.9400000000000001, 0.8200000000000001, 0.88} mean 0.88 levels {157, 153, 148, 157}
+N=60 shuffle 5: rho per draw {0.8200000000000001, 0.81, 0.97, 0.8200000000000001} mean 0.86 levels {150, 152, 155, 158}
+N=60 shuffle 7: rho per draw {0.76, 0.76, 0.76, 0.71} mean 0.75 levels {149, 150, 153, 153}
+N=60 shuffle 11: rho per draw {0.71, 0.71, 0.75, 0.71} mean 0.72 levels {149, 153, 152, 153}
+N=60 shuffle p>=5: rho per draw {1., 0.8200000000000001, 0.8200000000000001, 0.8200000000000001} mean 0.87 levels {152, 153, 148, 152}
+N=100 shuffle none: rho per draw {0.7000000000000001, 0.6900000000000001, 0.72, 0.7000000000000001} mean 0.7000000000000001 levels {337, 337, 337, 337}
+N=100 shuffle 2: rho per draw {0.78, 0.8, 0.76, 0.78} mean 0.78 levels {365, 359, 353, 363}
+N=100 shuffle 3: rho per draw {0.78, 0.79, 0.72, 0.78} mean 0.77 levels {381, 380, 381, 373}
+N=100 shuffle 2,3: rho per draw {0.8, 0.8200000000000001, 0.85, 0.76} mean 0.81 levels {345, 345, 336, 338}
+N=100 shuffle 5: rho per draw {0.73, 0.8200000000000001, 0.81, 0.84} mean 0.8 levels {353, 351, 344, 345}
+N=100 shuffle 7: rho per draw {0.7000000000000001, 0.7000000000000001, 0.73, 0.73} mean 0.72 levels {340, 340, 337, 333}
+N=100 shuffle 11: rho per draw {0.73, 0.75, 0.77, 0.76} mean 0.75 levels {346, 345, 345, 339}
+N=100 shuffle p>=5: rho per draw {0.85, 0.79, 0.88, 0.92} mean 0.86 levels {338, 346, 335, 345}
+
+[exited with code 0]
