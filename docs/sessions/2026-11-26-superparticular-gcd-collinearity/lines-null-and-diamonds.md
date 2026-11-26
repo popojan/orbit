@@ -311,6 +311,31 @@ forbids, and at the allowed positions the actual set is above the null frequency
    "support" (H58) are not the mechanism either. What the data support: the lines of lowest height in the (x, y)
    chart are where a level-preserving shuffle gains points, half of its gain being at lattice-forbidden positions.
 
+## 3b. Pre-registration: probe 11c (is the depletion stable in N?)
+
+Added after the results of probe 11 (commit 876a7e9), which leave the notes' question "is the factor stable in N?"
+open beyond N = 140, where all pairs cannot be enumerated. `scripts/probe11c.wl`: no pair enumeration; fixed
+lines, exact counts and exact expectations for N = 140, 200, 400, 800, 1600.
+
+- Lines: for each of (meet, C), (meet, S), (Jan, C) the 12 pooled lines of probe 11 at N = 140 with the highest
+  exact expectation (already known: their ratios at N = 140 have medians ≈ 0.65, 0.75, and for Jan's chart the
+  value of the stored data). They were selected by the null's replicates at N = 140, so N > 140 is out of sample
+  in N but not in the choice of lines; lines of larger height that become long only at larger N are not covered.
+- U(N) = median over the 12 lines of actual count/exact expectation (E_C for the two C sets, E_S for the S set).
+  Sanity: counts and expectations at N = 140 must reproduce the stored ones.
+- Also reported (descriptive): the share of E_C at lattice-admissible targets and at targets above k.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H61 | The per-line depletion on the lines of highest expectation is stable from N = 140 to N = 1600 | \|U(1600) − U(140)\| ≤ 0.10 in all three sets | U(1600) ≥ U(140) + 0.15 in at least two sets, or U(1600) ≥ 0.95 in one | 🤔 |
+
+Prior: none firm. The concentration on rays fades with N (31 % → 6 % on the heaviest ray), which would let the
+ratio drift towards 1; the share of null C values above the support was 0.36 at all three N, which would not.
+
+### Results (probe 11c)
+
+*(empty — pre-registration)*
+
 ## 4. Symbolic: the diamonds
 
 Fix an odd prime p, λ = p/(p − 1), r = 1/λ. The rays X = p (m = ra) and Y = p (m = r(1 − a)) cross at (1/2, r/2),
