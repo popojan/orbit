@@ -217,3 +217,22 @@ for the mechanism (it would then need its own pre-registered test).
 ### Results (probe 2)
 
 *(to be filled after the run)*
+
+## 8. Integer path a ↦ a − g(a, a + d) (pre-registered, exploratory)
+
+Jan's `path`: (a, b) ↦ (a − g, b − g) with g the Signed common part. For positive integers
+(proved): g is an integer, 1 ≤ g ≤ min(a, b), so the path ends at (0, b − a) after at most a steps;
+d = b − a is invariant and the information is in the steps, a = Σ gᵢ. L(a, d) = number of steps.
+Known (proved): L(a, 1) = 1 ⟺ a + 1 prime. Sufficiency in general: a = d(p − 1), p prime, gives
+R(a) ⊆ R(dp) = R(a + d), so L = 1; also L(1, d) = 1 (R(1) = {}).
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H13 | L(a, d) = 1 ⟺ a = 1 or a = d(p − 1) with p prime | holds for all a ≤ 300, d ≤ 100 | any counterexample | 🤔 (necessity unproved) |
+| H14 | Steps are smooth: most gᵢ are 3-smooth | ≥ 50 % of all steps of the paths (a, a + 1), a ≤ 3000, are 3-smooth | < 50 % | 🤔 (one example, 999) |
+
+Also (no criterion): OEIS lookup of L(a, 1), dropping the leading terms.
+
+### Results (integer path)
+
+*(to be filled after the run)*
