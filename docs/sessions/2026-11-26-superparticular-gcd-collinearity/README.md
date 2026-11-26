@@ -1143,3 +1143,244 @@ are Dickson and Hardy–Littlewood; the depletion fits the sum–product phenome
 duality of the two energies on one picture and the pencil lengths following S(c) although prime points are
 5 %. Value: exposition; a source of precise questions for additive combinatorics; the inheritance of the
 singular series by composite solutions of ψ(Y) = c ψ(X) as a research question. Both left for later sessions.
+
+## 31. Adversarial review (2026-11-26)
+
+Independent referee pass over `sgcd-notes.tex` and sections 1–30. Proofs were re-derived by hand, then attacked
+with an independent implementation of the coordinates (not the paclet; the two agree on 400 random rationals).
+Reviewer scripts are scratch files outside the repository (not archived). Nothing in the notes, scripts or data
+was changed.
+
+### 31.1 Proof audit
+
+| Statement (notes) | Verdict | Hidden assumptions, gaps |
+|---|---|---|
+| Section 1: coordinates, T, f, A | ✅ re-derived | "Pratt tree" here counts prime factors of q − 1 **with multiplicity**; the tree of Ford–Konyagin–Luca uses distinct prime factors (e_2(31) = 4 here, three nodes labelled 2 there). Say so. |
+| Prop. 2.1(i), (ii) | ✅ | hold for all positive rationals |
+| Prop. 2.1(iii) | ✅ re-derived (full proof below); no failure for a ≤ b ≤ 400 | integrality uses only that a, b are integers; e ≥ 0 is used in the dichotomy only |
+| Median identities, 2k + 1 arguments, metric characterisation | ✅ | coordinatewise facts about max, min, median; ℓ¹ betweenness |
+| Thm 3.1 | ✅ | integer forms hold for any k/q, lowest terms not needed; "q·m = 1 only for k ∈ {1, q − 1}" needs lowest terms; first non-integer med(k, q − k, q) is (65, 158) ✓ |
+| Thm 3.2 incl. T(g/m) = gcd(XY, num T(x + y)) | ✅ re-derived; F_70 and coprime X, Y ≤ 45 | none |
+| Prop. 4.1(i) | ⚠️ imprecise | "X in range" is not a condition on X: the range is Den a ≤ N for the pair, X is unbounded |
+| Prop. 4.1(ii) | ❌ as stated, ✅ for odd p | fails at N = 3, p = 2 (p + 1 = 3 is prime): e_2(1/3) = −1 ≠ 0. Needs "odd prime p > N/2" (or N ≥ 4). Needs lowest terms. |
+| Prop. 4.2 | ✅ | coprimality = p ∤ Y₀, q ∤ X₀, p ≠ q; p \| X₀ is allowed |
+| Prop. 4.3(i)–(iii) | ✅ F_150 | for a < 1/2 always s ≥ 1 and c = 1 + j/D ∈ (1, ∞]; s = 1 ⟺ D = 0 ⟺ X = 1 (forced line, c undefined); c = 1 is the vertex alone; c < 1 is the mirror half. The notes never say c > 1. |
+| Prop. 4.3(iv) | ⚠️ true only if "partner" means any integer solution Y; **not** a criterion for a point | coprimality of X and Y is missing (README section 25 has it, the notes dropped it). Counterexample: c = 2, X = 2: 1 ≼ 3 holds, Y = T(3) = 6, gcd = 2, and a = 2/5 has pair (1, 3), not on the line. Of the X ≤ 3000 with B ≼ B + c(A − B) only 155 of 834 (c = 2), 180 of 1035 (c = 3), 87 of 778 (c = 8), 177 of 1225 (c = 15), 73 of 800 (c = 16) have a coprime partner. |
+| Prop. 4.3(v) | ✅ for integer c ≥ 2 | for c = u/w the bound q ≲ N/(2c) is wrong (see corrected statement) |
+| "Generic lines lie in one half; mirror" | ✅ | a ↦ 1 − a maps the line c to the line 1/c |
+| Two energies | ❌ as stated | (a) the length of the pencil line c is **not** \|Ψ ∩ cΨ\|: that counts all solutions of ψ(Y) = cψ(X), coprime or not (factor ≈ 5–10 too many, row above); same for r(λ, μ) = \|A ∩ (λA + μ)\|. (b) 0 ∈ Ψ lies on every line, so the energy identity needs Ψ ∖ {0}. (c) Both identities are for finite product truncations U × V; the Farey range is not a product. |
+| ν_ℓ, S(c), C_2, formula (4.2) | ✅ re-derived | integer c only; the general form is below |
+| Prop. 5.1 | ✅ a ≤ 6000 | the step "factors 1 + 1/d with d ≤ a" needs: every prime with non-zero coordinate in (a + 1)/a is ≤ a + 1 |
+| Remark after 5.1 (p ∧ q = v) | ✅ primes ≤ 1583 | the asymptotic "about π(x)/(v − 1)" is wrong for fixed v (see below) |
+
+**Prop. 2.1(iii), written out.** Taking v_p of (1.1): v_p(r) = e_p(r) − Σ_{q>p} e_q(r) v_p(q − 1), and r is an
+integer iff v_p(r) ≥ 0 for all p. For an integer n, e_p(n) ≥ 0 (induction: e(n) = Σ_{p^k ∥ n} k (δ_p + e(p − 1))).
+Let a, b be positive integers, g = a ∧ b, m_q = min(e_q(a), e_q(b)), w_q = v_p(q − 1) ≥ 0.
+1. *Integrality.* m_q w_q ≤ e_q(a) w_q since w_q ≥ 0 (no sign condition on e). Summing over q > p:
+   Σ m_q w_q ≤ Σ e_q(a) w_q = e_p(a) − v_p(a) ≤ e_p(a), because v_p(a) ≥ 0. The same with b. So
+   Σ_{q>p} m_q w_q ≤ min(e_p(a), e_p(b)) = m_p, i.e. v_p(g) ≥ 0 for every p, and g ∈ ℕ.
+2. *Bound.* e(a/g) = e(a) − m ≥ 0, so a/g is a product of factors p/(p − 1) > 1: a/g ≥ 1, likewise b/g ≥ 1.
+   Hence g ≤ min(a, b) (true for all positive rationals), with g = a iff a ≼ b.
+3. *gcd divides.* Let d = gcd(a, b), a = d a′, b = d b′. By (ii) g = d (a′ ∧ b′), and a′ ∧ b′ ∈ ℕ by step 1. So d \| g.
+4. *Dichotomy.* If a′ = 1 then e(a′) = 0 ≤ e(b′) (here e ≥ 0 on integers is used), so a′ ∧ b′ = 1 and g = d;
+   likewise if b′ = 1. If a′, b′ ≥ 2: every n ≥ 2 has e_2(n) ≥ 1. Indeed e_2(n) = v_2(n) + Σ_{q>2} e_q(n) v_2(q − 1)
+   with all terms ≥ 0; if n is even the first term is ≥ 1; if n is odd take an odd prime q \| n, then
+   e_q(n) = v_q(n) + (terms ≥ 0) ≥ 1 and v_2(q − 1) ≥ 1. So h = a′ ∧ b′ has e_2(h) ≥ 1 and e(h) ≥ 0, hence
+   h/2 ∈ A and h ≥ 2. Therefore g = d ⟺ a′ = 1 or b′ = 1 ⟺ a \| b or b \| a, and otherwise g = d h with an
+   integer h ≥ 2, so g ≥ 2d. (g/d need not be even: 3 ∧ 7 = 3.) ∎
+
+**Corrected statements (for the notes).**
+- *Prop. 4.1(i).* "… the length of the line in F_N is the number of X for which Y = T((1 − αf(X))/β) is a positive
+  integer coprime to X and Den(f(X)/(f(X) + f(Y))) ≤ N."
+- *Prop. 4.1(ii).* "An odd prime p > N/2 has …".
+- *Prop. 4.3.* "For a = k/q < 1/2 in lowest terms … c = 1 + j/D > 1 (D = 0 is the forced line X = 1). …
+  (iv) X carries a point of the line c iff e_p(B_X) ≤ e_p(B_X + c(A_X − B_X)) for all p, with equality at every
+  prime p \| X (the partner Y = T(1 + cψ(X)) must be coprime to X). (v) For integer c ≥ 2 … For c = u/w in lowest
+  terms the prime points are (X, Y) = (1 + ut, 1 + wt), at a = wX/(wX + uY) with denominator u + w + 2uwt, so
+  t ≤ (N − u − w)/(2uw). … a ↦ 1 − a maps the line c to the line 1/c."
+- *Energies.* "With Ψ* = ψ(ℕ) ∖ {0} the pencil line c has at most \|Ψ* ∩ cΨ*\| + 1 points (the vertex and the
+  coprime solutions); the non-coprime solutions of ψ(Y) = cψ(X) are the majority. For finite U, V ⊂ Ψ*:
+  Σ_c \|V ∩ cU\|² = #{(u, v, u′, v′) ∈ U × V × U × V : u v′ = u′ v}."
+- *Singular series for rational c = u/w.* ν_ℓ = 1 iff ℓ \| uw(u − w), so S(u/w) = ∏_{ℓ>2, ℓ \| uw(u−w)} (ℓ − 1)/(ℓ − 2).
+- *Remark after Prop. 5.1.* "count(v) = #{q ≤ x : v ≼ q} ≥ π(x; v, 1)". Measured at x = 1583: 216 vs 120 (v = 3),
+  36 vs 20 (v = 13), 8 vs 3 (v = 53), so "about π(x)/(v − 1)" is off by a factor ≈ 2 already there. For fixed v
+  the count is π(x) − O(x^{1−c(v)}): the primes whose Pratt tree misses v are closed under q ↦ prime factors of
+  q − 1, and Ford (arXiv:1212.3498, abstract) bounds such sets by O(x^{1−c}).
+- *Join on integers.* "5 ∨ 7 = 35/4" is right in ℚ>0, but (ℕ, ≼) is still a lattice: the integer join a ⊔ b is the
+  least e ≥ max(e(a), e(b)) with all v_p ≥ 0 (the set of such e is closed under min by step 1 above), computed top
+  down by e′_p = max(E_p, Σ_{q>p} e′_q v_p(q − 1)); 5 ⊔ 7 = 35. Checked: least integer upper bound for a, b ≤ 24
+  against all n ≤ 1200; equals OEIS A334231 on its first 74 terms. (ℕ, ≼) is not distributive:
+  8 ∧ (3 ⊔ 5) = 8, (8 ∧ 3) ⊔ (8 ∧ 5) = 4.
+
+**Further remarks on the notes.**
+- "Lines are lines in both charts" (section 4) is about the (a, m) and (x, y) charts. Jan's chart (a, g) is not a
+  product set (factor μ = med(x, y, x + y)); all of section 4's theory is for the meet chart, while the 0.7 is
+  established in Jan's chart (H7, seven N) and only weakly in the meet chart (H18 inconclusive: 0.82, 0.71).
+- Bullet "0.11 N on the pencil (N ≤ 16000), 0.26 N for the null" compares the meet-chart pencil at N = 16000 with
+  the null of Jan's chart at N ≤ 140. At equal N = 100 in the meet chart: 20 against 28.
+- "Spearman 0.88 over c = 2, …, 59": the 43 lines are all c ≤ 28 and odd c ≤ 59 (height restriction of probe 6).
+- "Numerical claims were pre-registered before the runs that tested them" is too strong: the pencil ratios
+  1–2.5, the detrended 0.63, the 5 %, "removing 5 undoes most" (H23 inconclusive) and the 0.11 N / 0.26 N are
+  post-hoc readings.
+- Vertex convention is inconsistent by 1: Λ(N), L_c of probe 9 and probe 7 count a = 1/2; "1704, 1579, 1369, 1286,
+  1283" in sections 24, 26 do not.
+- "For f = id a generic line carries an arithmetic progression of coprime solutions": the coprime ones are a
+  positive-proportion subset of the progression, not a progression.
+
+**Reviewer lemma (2-adic balance on the pencil).** ✅ PROVEN. For odd n put α(n) = Σ_{p^k ∥ n} k v_2(p − 1) = −v_2(f(n)).
+If (X, Y) is a point of the line c with X, Y odd, X > 1, then α(X) = α(Y) + v_2(c). *Proof.* v_2(f(X)) < 0 = v_2(1),
+so v_2(ψ(X)) = −α(X), likewise for Y; apply v_2 to ψ(Y) = cψ(X). ∎ For prime pairs this is automatic
+(p − 1 = c(q − 1)), so the prime-pair singular series cannot see it; composite odd–odd points need α(X) ≥ 1 + v_2(c).
+
+### 31.2 Pre-registration audit
+
+Method: `git log` of the session folder; hypothesis rows tracked through every README version (no row's
+"confirmed if / falsified if" text was ever changed; the only edit of pre-registered prose is probe 8's N);
+script presence at the pre-registration commit; data mtimes against commit times (weak evidence; no data file
+predates its pre-registration commit).
+
+| Run / probe (hypotheses) | pre-reg commit | results commit | deviation |
+|---|---|---|---|
+| run 1 (H1–H5) | 6541e06 09:04:50 | f8aebd9 09:29:21 | seeds not applied on subkernels (`SeedRandom[1000 n + r]`, n local): valid, not reproducible (stated) |
+| run 2 (H6–H8) | 59bb269 09:33:07 | 67e16d4 10:26:45 | H6 ✅ rests on N = 40 with u* = 0.25 exactly on the inclusive bound and at the floor k* = 3 (censored value) |
+| probes (H9–H11) | db2ca64 10:03:36 | 01825f9 10:16:24 | none |
+| probe 2 (H12) | 7bc6cc8 10:45:44 | f7772cf 10:52:57 | none |
+| integer path (H13, H14) | cee7316 10:51:40 | f7772cf 10:52:57 | no output file archived (numbers only in the README) |
+| run 3 (H15–H17) | cb54d5b 10:58:53 | 8c1de2b 11:31:36 | seed fix 4e3d33f 22 s after pre-registration, before the run |
+| run 4 (H18, H19) | b9c9140 11:10:26 | 8c1de2b 11:31:36 | none |
+| run 5 (H20–H22) | 352e550 12:01:02 | 546129a 12:13:36 | H22 ✅ only through its escape clause (stated) |
+| run 6 (H23–H25) | cbd46a0 12:32:37 | 8ef8436 12:59:48 | H24 ❌ rests on ρ = 0.88 for the removal of 5 at N = 60, a cell outside the cap rule (L0/levels = 0.55 > 0.5); read strictly, ⏸️ |
+| run 7 (H26–H28) | ac71286 13:09:53 | c082c59 14:38:17 | `evaluate7.wl` committed only in 228e6d9 (22:08), mtime 13:10 |
+| run 8 (H29, H30) | f2231af 14:38:46 | ad2b126 16:04:17 | none |
+| probe 3 (H31, H32) | 4fa53fc 15:04:49 | 7d589b3 15:05:35 | none |
+| run 9 (H33) | 119798b 16:04:34 | d5bf6b0 17:37:35 | none |
+| run 9 (H34) | 43171c3 16:09:42 | d5bf6b0 17:37:35 | added 5 min into the run; `run9.wl` prints and saves each variant as it finishes (≈ 3.5 min each), so at most the first one or two of 26 could have been visible; "before its results were read" cannot be verified |
+| run 10 (H35–H37) | 9bb9687 17:38:19 | 64454df 18:21:36 | **H35 is not ✅ by the letter**: from `data/run10-shuffles.m` the differences are 0.166 (N = 60) and 0.0967 (N = 100) < 0.10; the README's "+0.10" is a rounded value. Correct status: ⏸️ inconclusive. H36 ❌ stands (0.188, 0.102). |
+| run 11 (H38) | 33d6506 18:22:14 | a110f8e 18:54:16 | none |
+| run 12 (H39) | 0377b93 18:54:49 | 5bdbad5 19:27:07 | none |
+| probe 4 (H40) | eeac93a 20:00:00 | 4ef7c88 20:00:53 | none |
+| probe 5 (H41) | 2f00b96 20:25:44 | 31a098e 20:27:49 | none |
+| probe 6 (H42) | 52b7e03 20:30:31 | 592f44a 20:37:01 | none (height ≤ 30 restriction fixed in advance) |
+| probe 7 (H43) | b0d9f52 20:55:40 | 1493200 20:57:09 | none |
+| probe 8 (H44) | 1493200 20:57:09 | 36b5d46 20:58:55 | N changed 300 → 140 in 27182ef, 22 s after pre-registration (out of memory; no output of the N = 300 run exists); thresholds unchanged; one replicate; the "20 lines" are 10 mirror pairs |
+| probe 9 (H45) | cd31e40 21:18:58 | 552739b 21:20:20 | `probe9.wl` extended after the pre-registration commit by the post-hoc detrending block (results commit); criterion met by the common trend alone (31.3) |
+
+Run 10, reading: ρ′ is a ratio to the null of the *shuffled* set. At N = 100 shuffling {2} or {3} does not lengthen
+the longest line (19, 20, 19, 19 and 18, 19, 17, 18 against 19 unshuffled); the ratio rises because L0 falls
+(27 → 24.5–25 and 23–24) while the level count rises (337 → 353–365 and 373–381, i.e. up to +13 %, not "within
+10 %"). "Shuffling 2 and 3 lengthens the lines as much as shuffling 5" holds at N = 60 only; at N = 100 only the
+shuffles of 5 and of all p ≥ 5 lengthen them (19–21, 21–23).
+
+General: for runs 1–9 the evaluation scripts (`evaluate*.wl`) were written after the raw data existed (mtimes
+seconds to minutes after the data); the criteria were fixed in prose only. H45 was motivated by the weak line
+c = 8 already seen in probe 7 (N = 2000), a subset of the probe 6 data it was tested on.
+
+### 31.3 Weak spots
+
+**Probe 8 (depletion ≈ 2/3).** 🤔 not established. The computation is what section 28 says (E is exact by
+linearity; forced lines excluded). But:
+- the 20 lines are 10 mirror pairs; ratios 0.35, 0.54, 0.56, 0.60, 0.64, 0.70, 0.75, 0.77, 0.78, 0.95;
+- "the longest lines of the two sets are different lines" contradicts the output: 3 of the 10 pairs of the null's
+  list are in the actual's top list too, among them the actual's longest line ({26, 27.3}, ratio 0.95);
+- **support confound** (diagnostic on the same replicate, seed 808, no new replicates; post hoc): null C does not
+  keep m ≤ min(a, 1 − a) (Prop. 2.1). 36 % of the null replicate's points lie outside that triangle, where the
+  actual set has none. On the null's 20 longest lines a median 32 % of E comes from targets outside the triangle,
+  and actual/E_in (E restricted to targets inside) has median 0.95 (0.47 … 1.62). E_in underestimates a
+  support-respecting null, so the true depletion lies between "none" and 2/3; the measured 2/3 is of the size the
+  forbidden region alone produces. The same confound applies to ρ in the meet chart (run 4).
+- The null's top lines are two pencils: through (1/2, 0), i.e. f(X) − f(Y) = μ (μ = 4, 7/2, 2, 1, 1/2, 1/4), and through
+  (−1, 0) / (2, 0), i.e. 2f(X) + f(Y) = μ and mirror. Against E_in the first family is mostly below 1 (0.47, 0.61, 0.73, 0.80, 0.85, 1.13), the
+  second above (1.06 – 1.62).
+Needed: a null that respects m ≤ min(a, 1 − a) (e.g. swaps restricted to pairs that keep value ≤ k), several
+replicates and N, and the same check of impossible positions for Jan's chart before "product-set rigidity" is
+written as the reading of the 0.7.
+
+**Probe 9 (0.88 and 0.63).** Raw 0.88 is uninformative: Spearman(L, c) = −0.91 and Spearman(P, c) = −0.86, so H45's
+criterion was met by the size trend. The detrended association is real and robust (post hoc, from
+`data/probe6-pencil16000.m`): residual-L against log S(c) 0.63 (linear log–log), 0.61 (quadratic), 0.62 (cubic);
+partial rank correlation given c 0.43; c ≤ 28 only 0.59; odd c 0.75, even c 0.47 (no parity confound); second
+differences in c 0.59 (19 of 25 signs); permutation p < 10⁻⁴. The 234 non-integer c > 1 in the same file, with
+S(u/w) as in 31.1 and a trend in log u, log w: 0.49 (0.40 – 0.80 within each w), prime pairs 2.6 % of their
+points. But "follow (4.2)" overstates: log L = 7.82 − 0.53 log c + 0.29 log S (±0.06), against
+log P = 5.06 − 0.86 log c + 1.04 log S (±0.05). 🔬 The lines feel S(c) with elasticity ≈ 0.3, not 1.
+
+**c = 16.** 🤔 → partly explained. Reviewer hypothesis R1, written down before the run (not committed): in a
+census at N = 6000 of all integer c ≤ 70 (new: even c ≥ 30), with log L ~ log c + log S fitted on v_2(c) ≤ 3,
+the lines with v_2(c) ≥ 4 have residual ≤ −0.15 (≥ 3 of 4). Result: c = 16, 32, 48, 64 → −0.40, −0.15, −0.19,
+−0.43 ✅ (c = 32 on the bound; mean residual by v_2(c) = 0, 1, 2, 3: +0.03, 0.00, −0.04, −0.17). By type: the
+points with X, Y both odd carry the loss (c = 32: 9 against 58, 76 at c = 31, 33; c = 64: 9 against 39, 51;
+c = 16: 38 against 167, 81), the points with Y even do not (residuals −0.16, +0.08, 0.00, −0.31); X even occurs only for
+c ≤ 7. This is the 2-adic balance of 31.1: a local condition at ℓ = 2 that depends on v_2(c), invisible to the
+prime pairs (ν_2 = 1 for every c). The odd–odd points scale like prime pairs (c-exponent −0.85, S-exponent 0.44),
+the Y-even majority does not (−0.40, 0.23). One N, one census; the size of the loss is not derived.
+
+**"Linear growth is generic."** Heuristic. Arithmetic of the heuristic is consistent (≈ (3/2π²)N² points with
+a < 1/2, hit probability of order 1/N), but its uniformity assumption is the one section 26 itself refutes
+(lengths are not ∝ 1/(c − 1)). Established: ✅ for null C the expected number of points on a fixed generic line
+is at most the number of denominators per half (≤ N): t(k) is injective in k, so Σ_k n_q(t(k))/n_q ≤ 1 for each q.
+🔬 pencil lines of height ≤ 30: Λ/N = 0.1105, 0.1086, 0.1066 at N = 4000, 8000, 16000 (−1.8 % per doubling;
+N/(log N)^0.2 fits as well). Not established: a lower bound of order N for the null; anything for the actual
+generic lines beyond N = 140; linear growth of the null beyond N = 140 (L0/N fell 0.30 → 0.26).
+
+**Diamonds.** The supporting sentence is the wrong statement: one-dimensional density of {1/f(X)} does not give
+points near a = 1/2, which need x ≈ y with coprime X, Y. The right statement is easy: ✅ split the primes into two
+sets with divergent Σ 1/p; finite subproducts of p/(p − 1) over each are dense in [1, ∞), so {(f(X), f(Y)) :
+gcd(X, Y) = 1} is dense in [1, ∞)², hence the meet chart over all of ℚ is dense in the triangle
+m ≤ min(a, 1 − a), and every fixed open region contains points of F_N for N large. So each diamond closes in
+that sense. Open: the rate (the needed X, Y have many prime factors, denominators of order XY), and whether the
+regions stay under-dense relative to the ≈ N² points.
+
+### 31.4 Literature
+
+Read from the source text (PDF → text in `papers/`, OEIS internal format, StackExchange API) unless marked.
+
+- **Math.StackExchange 3632156** (P. Kagey, April 2020; accepted answer 3640072 by E. Delanoy): the order on ℕ
+  with covering relations n − n/p ⋖ n. The answer introduces λ_p = p/(p − 1), notes multiplicative independence,
+  embeds ℕ as an induced subposet of the product order on the monoid generated by the λ_p (our A, our ≼ on
+  integers), and concludes that the poset is a lattice. Its claim that the coordinatewise join of two integers is
+  an integer is false (5, 7 ↦ 35/4); the lattice conclusion survives with the integer join of 31.1.
+- **OEIS**: A334230 = meet in this lattice = `SuperparticularGCD` on integers (first 86 terms checked; formula
+  T(n, k) = m T(n/m, k/m), m = gcd); A334231 = its join; A064097 = Σ_p e_p(n) (rank; "a(p) = 1 + a(p − 1)");
+  A064415 = e_2(n) = (number of iterations of φ to reach 1) − [n odd], the completely additive function of
+  Shapiro and Erdős–Granville–Pomerance–Spiro (checked n ≤ 20000; A309243 lists v_2(T(n)) = A064415(n));
+  A329697 = Σ_{p odd} e_p(n); A333123, A332809 (chains, interval sizes); A309243 = T. So sgcd on integers was in
+  OEIS; "n ∧ (n + 1) not in OEIS" concerns that diagonal only.
+- **O. Leka**, *Exploring Pratt-Trees* (22 March 2026) and *Pratt-Internal Tropical Geometry on the Positive
+  Rationals* (23 March 2026), PDFs on the author's site (found by web search): the counts m_p(n) = e_p(n) with
+  multiplicity, the product formula n = ∏ (1 − 1/p)^{−m_p(n)}, the extension to ℚ>0, the integrality criterion
+  v_q ≥ 0 in these coordinates, "the meet of two integers is an integer" with the proof of step 1, the Pratt order
+  ≤_P, meet/join as coordinatewise min/max, (ℚ>0, ·, ≤_P) as a lattice-ordered group, (ac) ∧ (bc) = c(a ∧ b),
+  a ∧ b ≤ min(a, b), gcd(a, b) ≤_P a + b. Not found there (text search): the median, T as an automorphism, the
+  comparison with gcd (equality iff divisibility, else ≥ 2 gcd), a ∧ (1 − a), the coprime-pair parametrisation, lines.
+- **Ford, Konyagin, Luca**, arXiv:0904.0473: a ≺ b iff b ≡ 1 (mod a); prime chains p₁ ≺ … ≺ p_k; Pratt tree with
+  distinct prime factors; f(p) = number of nodes = number of chains ending at p, f(p) = 1 + Σ_{q \| p−1} f(q),
+  f(p) ≤ 2 log p/log 2 − 1, f(p) ≥ 0.378 log p for almost all p (Thm 2); N(x; p) ≤ x exp(log x (log₃ x + O(1))/log₂ x)
+  chains starting at p (Thm 1); height H(p) > c log₂ p for almost all p under a level-of-distribution hypothesis
+  (Thm 3), H(p) ≤ (log p)^0.9503 for almost all p (Thm 4); conjecture H(p) ~ e log₂ p. Bearing on us: unweighted
+  e_q(p) is the number of chains from q to p (ours weights by multiplicities); Thm 1 is an average bound for it.
+  Nothing on ≼ between integers or on containments B ≼ B + cΔ.
+- **Ford**, *Sieving by very thin sets of primes, and Pratt trees with missing primes*, arXiv:1212.3498
+  (abstract only): a set of primes closed under q ↦ prime factors of q − 1 and not containing all primes has
+  counting function O(x^{1−c}). (The notes omit "by" in the title.)
+- **Ionescu**, arXiv:1407.6659: Def. 2.1 "q << p iff q divides p − 1", multiplicity disregarded; Prop. 2.1 calls
+  (P, <<) a poset with least element 2 and says "chains of primes are paths in Pratt trees", so the order meant is
+  the transitive closure: q below p iff q occurs in the Pratt tree of p. **This is ≼ restricted to primes.**
+  ✅ Proof: if q is a node of the tree of p then the subtree at q is the tree of q, so e(q) ≤ e(p) (induction on
+  e(p) = δ_p + Σ_{r^k ∥ p−1} k e(r)); conversely q ≼ p gives e_q(p) ≥ e_q(q) = 1. Multiplicity changes the counts,
+  not the relation. Checked for all pairs of primes ≤ 3000. Read literally (one step, no closure) they differ:
+  3 ≼ 29 but 3 ∤ 28. His question whether the poset of primes is a lattice has the answer no: {3, 5} has the
+  incomparable minimal upper bounds 31 and 61. His tree t(p) with multiplicity (Remark 3.1) has e(p) as label
+  count; his map τ(X_p) = Div(p − 1) gives e = (1 − τ)^{−1}. No basis {p/(p − 1)}, no order on composites.
+- **Elliott and Kish** (two authors; the notes name Elliott alone): arXiv:1405.7130 is about mean values of
+  multiplicative functions in residue classes, with the dual group of ℚ* as framework; arXiv:1602.03263
+  determines ℚ*/Γ for Γ generated by (an + b)/(An + B) over all integers n. Neither contains the basis
+  {p/(p − 1)} (n restricted to primes); as a "nearest context" only the second qualifies.
+- Not read, from search results only: Bayless, *The Lucas–Pratt primality tree*, Math. Comp. 77 (2008) 495–502;
+  Bal, arXiv:2308.00455 (completely additive heights, abstract).
+
+**Already in print or online:** the basis {p/(p − 1)} and the coordinates (Delanoy 2020, Leka 2026); ≼ and the
+meet on ℕ, its integrality, homogeneity, ≤ min, the lattice (Kagey/Delanoy, OEIS A334230/A334231, Leka); the
+lattice-ordered group on ℚ>0 (Leka); T on ℕ (A309243); e_2 (A064415, EGPS); p ≼ q on primes (FKL chains, Ionescu).
+**Not found in these sources** (6 web searches, 12 OEIS entries, 7 texts): Prop. 2.1(iii)'s comparison with gcd,
+the median chart and Thm 3.1, Thm 3.2, sections 4–5. The sentence "the basis, the lattice and the charts were not
+found" in the notes has to be replaced; only the charts stand.
