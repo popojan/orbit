@@ -866,3 +866,32 @@ descendants (two mirror lines with 8 of 20, one pair with 4 of 18, the other 16 
 **Reading.** The Bézout replacement exists and supplies the longest line, but most long lines carry
 other, non-prime structure. Lines through (1, 1) are the equations c(f(X) − 1) = f(Y) − 1; on primes,
 1/(f(p) − 1) = p − 1, so their prime solutions are exactly linear relations between p − 1 and q − 1.
+
+## 23. The pencil through a = 1/2 (symbolic) and pre-registered probe 5: growth
+
+**Pencil (proved).** In the meet chart the point a = 1/2 is (1/2, 1/2), i.e. (X, Y) = (1, 1). The line
+through it and (k/q, m(k/q)) has slope
+
+  s = (m − 1/2)/(a − 1/2) = (q − 2 sgcd(k, q − k)) / (q − 2k),
+
+so the pencil is an integer problem: 2 sgcd(k, b) = (1 + s)k + (1 − s)b with b = q − k. For a < 1/2,
+s > 0; for a > 1/2, s < 0: every generic line of the pencil lies in one half, and a ↦ 1 − a maps slope s to −s.
+s = 1 is the forced line m = a (R(k) ⊆ R(q − k)). In (X, Y) the pencil is ψ(Y) = c ψ(X), ψ = f − 1
+(for squarefree n, ψ(n) = (n − φ(n))/φ(n)); the prime rays are its solutions in primes. The longest line
+of probe 4 (N = 100, 20 points, s = 2) belongs to this pencil.
+
+**Probe 5** (`scripts/probe5.wl`): one pass over F_N, N ≤ 4000, counting the points per slope; Λ(N) =
+longest generic pencil line (points including a = 1/2), snapshots N = 100, 250, 500, 1000, 2000, 4000.
+Sanity: Λ(100) must be 20 (probe 4).
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H41 | The longest pencil line grows sublinearly (constellations, not Bézout) | Λ(4000)/4000 ≤ 0.6 · Λ(250)/250 | Λ(4000)/4000 ≥ 0.9 · Λ(250)/250 | 🤔 |
+
+Prior: prime rays alone predict ≈ N/log² N, a factor ≈ 0.44 between N = 250 and 4000; composite
+solutions could make it slower. This probe concerns the actual lines only, not the comparison with
+the null.
+
+### Results (probe 5)
+
+*(to be filled after the run)*
