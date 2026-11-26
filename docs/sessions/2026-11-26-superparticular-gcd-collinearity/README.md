@@ -617,8 +617,10 @@ p ≥ 5, computed at N = 80 before the runs. Only admissible variants (L0/levels
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
 | H33 | ρ falls with ΣV out of sample | Spearman(ρ, ΣV) ≤ −0.7 over ≥ 12 admissible variants | Spearman ≥ −0.3, or < 12 admissible | 🤔 |
+| H34 | ΣV is not a proxy for the level count (added while run 9 was running, before its results were read) | partial corr(ρ, ΣV \| log levels) ≤ −0.4 over the admissible variants | partial corr ≥ −0.1 | 🤔 |
 
 Prior: the in-sample values were −0.70 (N = 60) and −0.91 (N = 100).
+For H34, post hoc on runs 3, 6–8: ΣV and log levels correlate 0.85 / 0.82; partial corr(ρ, ΣV | log levels) = −0.09 (N = 60), −0.57 (N = 100); partial corr(ρ, log levels | ΣV) = −0.27, −0.19.
 
 ### Results (run 9)
 
