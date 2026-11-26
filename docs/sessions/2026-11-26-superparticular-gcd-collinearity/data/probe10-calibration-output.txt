@@ -1,0 +1,38 @@
+N = 4000: pool 84055 elements, 7902 points on the 43 integer lines
+Prop. 2 on these points: types integral True, u1 u2 = c True, u2 = gcd(B_X, c) True, q = 2 B_X + (c + 1) Delta_X True
+prime c: {c, points with u2 = 1, points with u2 = c}: {{3, 112, 321}, {5, 188, 164}, {7, 221, 92}, {11, 157, 45}, {13, 167, 39}, {17, 153, 14}, {19, 148, 14}, {23, 122, 24}, {29, 92, 9}, {31, 91, 12}, {37, 90, 5}, {41, 79, 9}, {43, 82, 10}, {47, 92, 3}, {53, 74, 4}, {59, 73, 2}}
+v_2(c): lines, points, share odd-odd, share X odd Y even, share X even
+  0: 29 4827 0.399 0.595 0.006
+  1: 7 1734 0.395 0.59 0.015
+  2: 4 867 0.28700000000000003 0.713 0.
+  3: 2 345 0.194 0.806 0.
+  4: 1 129 0.202 0.798 0.
+stratum pairs (X, Y) by class of c:
+  l = 3 l | c - 1 (2454 points, 14 lines): pairs {{inf, inf} -> 1618, {star, star} -> 420, {one, one} -> 416}; (star,star)/diag = 0.20600000000000002, cross/diag = 0.
+  l = 3 generic (2595 points, 15 lines): pairs {{inf, inf} -> 1804, {one, one} -> 471, {star, zero} -> 206, {zero, star} -> 114}; (star,star)/diag = 0., cross/diag = 0.14100000000000001
+    ratio of (star,star)/diag special : generic = - (P^1 count: -); t = 0.68; R_l = (1 + ss_special)/(1 + ss_generic + cross) = 1.058
+  l = 5 l | c - 1 (1305 points, 8 lines): pairs {{star, star} -> 724, {inf, inf} -> 343, {one, one} -> 238}; (star,star)/diag = 1.246, cross/diag = 0.
+  l = 5 generic (4916 points, 27 lines): pairs {{star, star} -> 1867, {inf, inf} -> 1259, {one, one} -> 870, {star, zero} -> 510, {zero, star} -> 410}; (star,star)/diag = 0.877, cross/diag = 0.432
+    ratio of (star,star)/diag special : generic = 1.421 (P^1 count: 1.5`4.); t = 0.99; R_l = (1 + ss_special)/(1 + ss_generic + cross) = 0.973
+  l = 7 l | c - 1 (905 points, 6 lines): pairs {{star, star} -> 703, {one, one} -> 135, {inf, inf} -> 67}; (star,star)/diag = 3.48, cross/diag = 0.
+  l = 7 generic (5900 points, 31 lines): pairs {{star, star} -> 3497, {one, one} -> 812, {star, zero} -> 610, {zero, star} -> 504, {inf, inf} -> 477}; (star,star)/diag = 2.713, cross/diag = 0.864
+    ratio of (star,star)/diag special : generic = 1.283 (P^1 count: 1.25`4.); t = 1.27; R_l = (1 + ss_special)/(1 + ss_generic + cross) = 0.979
+  l = 11 l | c - 1 (499 points, 3 lines): pairs {{star, star} -> 430, {one, one} -> 56, {inf, inf} -> 13}; (star,star)/diag = 6.232, cross/diag = 0.
+  l = 11 generic (6758 points, 36 lines): pairs {{star, star} -> 5038, {one, one} -> 624, {star, zero} -> 419, {zero, star} -> 411, {inf, inf} -> 266}; (star,star)/diag = 5.6610000000000005, cross/diag = 0.933
+    ratio of (star,star)/diag special : generic = 1.101 (P^1 count: 1.125`4.); t = 1.32; R_l = (1 + ss_special)/(1 + ss_generic + cross) = 0.9520000000000001
+  l = 13 l | c - 1 (436 points, 3 lines): pairs {{star, star} -> 394, {one, one} -> 33, {inf, inf} -> 9}; (star,star)/diag = 9.381, cross/diag = 0.
+  l = 13 generic (6999 points, 37 lines): pairs {{star, star} -> 5500, {one, one} -> 507, {star, zero} -> 433, {zero, star} -> 420, {inf, inf} -> 139}; (star,star)/diag = 8.514, cross/diag = 1.32
+    ratio of (star,star)/diag special : generic = 1.102 (P^1 count: 1.1`4.); t = 1.55; R_l = (1 + ss_special)/(1 + ss_generic + cross) = 0.9580000000000001
+  l = 3 l || c (2071 points, 10 lines): pairs {{inf, inf} -> 804, {inf, star} -> 456, {inf, zero} -> 249, {one, one} -> 248, {star, one} -> 243, {zero, one} -> 71}; (star,star)/diag = 0., cross/diag = 0.
+  l = 5 l || c (1488 points, 7 lines): pairs {{star, one} -> 544, {inf, star} -> 461, {one, one} -> 162, {inf, zero} -> 121, {inf, inf} -> 108, {zero, one} -> 92}; (star,star)/diag = 0., cross/diag = 0.
+  l = 7 l || c (992 points, 5 lines): pairs {{star, one} -> 560, {inf, star} -> 224, {one, one} -> 103, {zero, one} -> 57, {inf, zero} -> 31, {inf, inf} -> 17}; (star,star)/diag = 0., cross/diag = 0.
+pool density in dyadic boxes 8 <= B, Delta < 1024: log density = {-0.16, -0.99, 0.24} . {1, log B, log Delta}, R^2 = 0.978
+pool strata relative to Haar, l = 3: all {inf -> 1.71, one -> 0.8200000000000001, star -> 0.8200000000000001, zero -> 0.65};  small side (3 Delta < B) {inf -> 2.71, one -> 0.61, star -> 0.68}
+pool strata relative to Haar, l = 5: all {inf -> 1.47, one -> 0.9500000000000001, star -> 0.9500000000000001, zero -> 0.71};  small side (3 Delta < B) {inf -> 2.07, one -> 0.78, star -> 0.9400000000000001, zero -> 0.34}
+pool strata relative to Haar, l = 7: all {inf -> 0.84, one -> 1.04, star -> 1.04, zero -> 0.9400000000000001};  small side (3 Delta < B) {inf -> 1.31, one -> 0.89, star -> 1.07, zero -> 0.44}
+pool: share of even n 0.91; small side: 1588 elements, even 0
+small side: r_v = share with v_2(B) >= v + 1, v = 1..6: {0.9, 0.74, 0.52, 0.33, 0.19, 0.08}
+Phi_2(v) = 1 - 0.40 (1 - r_v): log Phi_2 = {-0.04, -0.11, -0.21, -0.31, -0.39, -0.46};  predicted odd-odd share 0.40 r_v/Phi_2: {0.38, 0.33, 0.26, 0.18, 0.11, 0.05}
+integer c, N = 16000 (43 lines): log L ~ {1, log c, [3|c], [3|c-1], [5|c], [5|c-1], [7|c], [7|c-1], min(v_2(c),4)}:
+  coefficients {7.87, -0.54, 0.21, 0.1, 0.27, 0.03, 0.16, -0.01, -0.04}  standard errors {0.05, 0.01, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.01}  R^2 0.979
+  for comparison {1, log c, log S(c)}: {7.82, -0.54, 0.29}  R^2 0.924

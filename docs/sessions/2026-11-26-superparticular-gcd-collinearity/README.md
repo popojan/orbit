@@ -1384,3 +1384,195 @@ lattice-ordered group on ℚ>0 (Leka); T on ℕ (A309243); e_2 (A064415, EGPS); 
 **Not found in these sources** (6 web searches, 12 OEIS entries, 7 texts): Prop. 2.1(iii)'s comparison with gcd,
 the median chart and Thm 3.1, Thm 3.2, sections 4–5. The sentence "the basis, the lattice and the charts were not
 found" in the notes has to be replaced; only the charts stand.
+
+## 32. Local structure of the pencil lines at every prime (symbolic), and pre-registered probe 10
+
+Question: why do the composite solutions of ψ(Y) = cψ(X) feel the singular series S(c) of the prime pairs (sections 29, 31.3)?
+Short answer of this section: the lines have an exact local structure at every prime (32.1–32.3, proved); in it the two
+halves of S(c) behave differently. At primes ℓ | c − 1 the prime-pair mechanism survives on one stratum only and is cancelled
+by strata that prime pairs do not have (32.4); at primes ℓ | c the line splits into two families of solutions, a mechanism
+that is not Hardy–Littlewood's. The in-sample data (32.5) agree; the out-of-sample test is probe 10 (32.6).
+
+Notation. For n ≥ 2 write ψ(n) = Δ_n/B_n in lowest terms and A_n = B_n + Δ_n, so f(n) = A_n/B_n and A_n, B_n, Δ_n are pairwise
+coprime. φ*(n) = ∏_{p^k ∥ n} (p − 1)^k, so f(n) = n/φ*(n). For odd n, α(n) = Σ_{p^k ∥ n} k·v_2(p − 1) (section 31.1). c = u/w > 1 in
+lowest terms, v_ℓ(c) = v_ℓ(u) − v_ℓ(w).
+
+### 32.1 Normal form of a point: types (✅ proved)
+
+**Lemma 32.1.** A_n | n and B_n | φ*(n). Hence (a) a prime ℓ | A_n divides n, and then ψ(n) ≥ 1/(ℓ − 1); (b) a prime ℓ | B_n divides
+p − 1 for some prime p | n; (c) for odd n > 1, v_2(B_n) = α(n) ≥ 1.
+*Proof.* A_n/B_n is the reduced form of n/φ*(n). (a) f(n) ≥ f(ℓ) = ℓ/(ℓ − 1). (c) n is odd and v_2(φ*(n)) = α(n). ∎
+
+**Proposition 32.2 (denominator and type).** Let X, Y ≥ 2 be coprime, c = ψ(Y)/ψ(X) = u/w, G = gcd(B_X, B_Y), g = gcd(Δ_X, Δ_Y),
+u₂ = B_X/G, w₂ = B_Y/G, w₁ = Δ_X/g, u₁ = Δ_Y/g. Then
+1. u = u₁u₂ and w = w₁w₂, with u₂ = gcd(B_X, u), u₁ = gcd(Δ_Y, u), w₁ = gcd(Δ_X, w), w₂ = gcd(B_Y, w);
+2. the Farey point of (X, Y) is k/q with k = w₂A_X, q − k = u₂A_Y, sgcd(k, q − k) = lcm(B_X, B_Y) = u₂w₂G, and
+   q = lcm(B_X, B_Y)·(f(X) + f(Y)) = 2u₂w₂G + (u₁u₂ + w₁w₂)g;
+3. for integer c: ψ(Y) = (c/u₂)Δ_X / (B_X/u₂) with u₂ = gcd(B_X, c), and q = 2B_X + (c + 1)Δ_X.
+
+*Proof.* c = Δ_Y B_X/(Δ_X B_Y) = u₁u₂/(w₁w₂), and u₁u₂, w₁w₂ are coprime: gcd(u₁, w₁) = gcd(u₂, w₂) = 1 by construction,
+gcd(u₁, w₂) | gcd(Δ_Y, B_Y) = 1, gcd(u₂, w₁) | gcd(B_X, Δ_X) = 1. So u = u₁u₂, w = w₁w₂. gcd(B_X, u) = u₂·gcd(G, u₁) and
+gcd(G, u₁) | gcd(B_Y, Δ_Y) = 1; the other three likewise. For 2: k/(q − k) is f(X)/f(Y) = w₂A_X/(u₂A_Y) in lowest terms, because
+gcd(A_X, A_Y) | gcd(X, Y) = 1 (Lemma 32.1), gcd(A_X, u₂) | gcd(A_X, B_X) = 1, gcd(w₂, A_Y) = 1, gcd(w₂, u₂) = 1; sgcd = k/f(X)
+(section 27). 3 is the case w = 1. ∎
+
+So Den(a) = lcm(B_X, B_Y)(f(X) + f(Y)) for every coprime pair, and every line c is the disjoint union of its *types*
+(u₁, u₂; w₁, w₂): the part u₂/w₂ of c sits in the ratio of the denominators B_X/B_Y, the part u₁/w₁ in the ratio of the
+numerators Δ_Y/Δ_X of ψ. The type is read off from X alone. The points of a type are the coprime pairs (G, g) for which
+(u₂G + w₁g)/(u₂G) and (w₂G + u₁g)/(w₂G) both lie in f(ℕ), with coprime addresses, inside the triangle
+2u₂w₂G + (u₁u₂ + w₁w₂)g ≤ N. Prime pairs are the type (1, u; 1, w) with g = 1.
+
+### 32.2 Strata at a prime and the balance (✅ proved)
+
+For a prime ℓ and n ≥ 2 exactly one holds: **S_∞(d)**: ℓ^d ∥ B_n (f(n) ≡ ∞); **S_1(d)**: ℓ^d ∥ Δ_n (f(n) ≡ 1); **S_0**: ℓ | A_n
+(f(n) ≡ 0); **S_∗**: none (ψ(n) mod ℓ ∈ F_ℓ ∖ {0, −1}). Put λ_ℓ(n) = v_ℓ(ψ(n)): −d, d, 0, 0 respectively. For a prime n = p ≠ ℓ only
+S_∞ (p ≡ 1) and S_∗ occur.
+
+**Proposition 32.3.** On the line c: λ_ℓ(Y) = λ_ℓ(X) + v_ℓ(c). For odd ℓ the possible pairs (stratum of X, stratum of Y) are
+
+| class of c at ℓ | pairs |
+|---|---|
+| ℓ ∤ uw(u − w) | (∞_d, ∞_d), (1_d, 1_d); (0, ∗) with ψ(Y) ≡ −c; (∗, 0) with ψ(X) ≡ −1/c; (∗, ∗) with ψ(Y) ≡ cψ(X), ℓ − 3 residue classes |
+| ℓ \| u − w | (∞_d, ∞_d), (1_d, 1_d); (∗, ∗) with ψ(Y) ≡ ψ(X), ℓ − 2 residue classes; **S_0 does not occur on either side** |
+| ℓ^γ ∥ u | (∞_d, ∞_{d−γ}) for d > γ; (∞_γ, 0 or ∗); (∞_d, 1_{γ−d}) for d < γ; (0 or ∗, 1_γ); (1_d, 1_{d+γ}) |
+| ℓ^γ ∥ w | the mirror images (X and Y exchanged) |
+
+and v_ℓ(u₂) = min(γ, d) if X ∈ S_∞(d), v_ℓ(u₂) = 0 otherwise (ℓ^γ ∥ u).
+*Proof.* The balance is v_ℓ of ψ(Y) = cψ(X). If v_ℓ(c) = 0 the strata with λ ≠ 0 are matched with equal depth, and for λ = 0
+reduction mod ℓ gives ψ(Y) ≡ cψ(X) in F_ℓ^×. S_0 is the class ψ ≡ −1. The pair (0, 0) is impossible on any line: ℓ | A_X and
+ℓ | A_Y give ℓ | gcd(X, Y) (Lemma 32.1). If ℓ | u − w then c ≡ 1, so X ∈ S_0 ⟺ Y ∈ S_0, hence neither. If v_ℓ(c) = γ > 0 the cases
+are λ(X) = −d < −γ, = −γ, ∈ (−γ, 0), = 0, > 0. The statement on u₂ is v_ℓ(u₂) − v_ℓ(w₂) = v_ℓ(B_X) − v_ℓ(B_Y). ∎
+
+The lead "x ≡ 0 forces y ≡ 0 when ℓ | c − 1, so that stratum is forbidden" is the second row; precisely, forbidden is
+v_ℓ(f(X)) > 0, not ℓ | X (ℓ | X with a prime p ≡ 1 (mod ℓ) dividing X is allowed, that X lies in S_∞ or S_∗).
+
+### 32.3 The prime 2 (✅ proved)
+
+At ℓ = 2 the stratum S_∗ is empty. **Lemma.** λ_2(n) ≥ 0 implies n even. (S_0: 2 | A_n | n. S_1: Δ_n even, so A_n, B_n odd and
+v_2(f(n)) = 0, while odd n > 1 has v_2(f(n)) = −α(n) < 0.) For n = 2^k m, m odd: S_∞(α(m) − k) if k < α(m), S_0 if k > α(m), S_1 if
+k = α(m).
+
+**Proposition 32.4.** Let v = v_2(c). On the line c never λ_2(X) ≥ 0 and λ_2(Y) ≥ 0 together (both would be even), and:
+- v = 0: X and Y are both in S_∞(d) with the same d ≥ 1, i.e. v_2(B_X) = v_2(B_Y) ≥ 1;
+- v > 0: X ∈ S_∞(d) with d ≥ 1, and (i) d > v: Y ∈ S_∞(d − v); (ii) d = v: Y ∈ S_0, Y even, X odd, α(X) = v; (iii) d < v:
+  Y ∈ S_1(v − d), Y = 2^k m with k = α(m), X odd, α(X) = d. In (i), (ii) 2^v ∥ u₂ and u₁ is odd; in (iii) 2^d ∥ u₂, 2^{v−d} ∥ u₁;
+- v < 0: the mirror images.
+
+*Proof.* Balance and the lemma; X odd in (ii), (iii) because Y is even. ∎
+
+Corollaries. (a) The reviewer's lemma: odd X, Y have α(X) = α(Y) + v. (b) For even integer c, u₂ = B_X/B_Y is even: the 2-part of
+c can move to the numerators (u₁) only through the thin family (iii), X odd with α(X) < v. (c) Odd–odd points on the line c
+need α(X) ≥ v + 1, and their partner has Ω(Y) ≤ α(Y) = α(X) − v. (d) For odd c no point has an X or Y with λ_2 ≥ 0.
+
+### 32.4 Heuristic local factors (🤔; assumptions stated)
+
+**(a) ℓ | u − w against generic ℓ, odd ℓ.** Split a line into E (points with λ_ℓ ≠ 0: pairs (∞, ∞), (1, 1)) and the points
+with λ_ℓ = 0. Assume
+- (A1) *residue equidistribution*: in each population the stratum S_∗ is equidistributed over its ℓ − 2 residue classes, and
+  the memberships of X and Y are independent given their classes. Then every admissible pair of classes of S_∗ carries the
+  same expected number e of points; a pair with X ∈ S_0 carries τ_X e, with Y ∈ S_0: τ_Y e (τ = density of S_0 relative to one
+  class of S_∗ on that side);
+- (A2) E and e do not depend on the class of c in F_ℓ^× (for lines of comparable size).
+
+By Proposition 32.3 a generic line has E + (ℓ − 3 + t)e points and a line with ℓ | u − w has E + (ℓ − 2)e, t = τ_X + τ_Y ∈ [0, 2]:
+
+  R_ℓ = (E + (ℓ − 2)e) / (E + (ℓ − 3 + t)e).
+
+- Prime pairs: S_0 and S_1 are empty and S_∞ has the weight of one class, so t = 0, E = e, R_ℓ = (ℓ − 1)/(ℓ − 2): the
+  Hardy–Littlewood ratio (✅ as algebra; this is the unit–unit count x(cx − c + 1) ≢ 0 of the lead).
+- Saturated population (all ℓ + 1 points of P¹(F_ℓ) equally dense): t = 2, E = 2e, R_ℓ = ℓ/(ℓ + 1) < 1.
+- In general **R_ℓ > 1 iff t < 1**: the (c − 1)-half of S(c) is inherited only as far as the stratum S_0 (ℓ | A_n, which by
+  Lemma 32.1 needs ℓ | n and ψ(n) ≥ 1/(ℓ − 1), impossible for primes n ≠ ℓ) is rarer than half a residue class per side. The
+  special line gains one residue class of (∗, ∗) and loses the two classes (0, ∗), (∗, 0); coprimality forbids (0, 0).
+
+**(b) ℓ^γ ∥ u (or w).** Not derived. The exact part is the last rows of Proposition 32.3: the line is the union of the
+family with ℓ^γ in B_X/B_Y (X ∈ S_∞, contains all prime pairs) and the family with ℓ^γ in Δ_Y/Δ_X (Y ∈ S_1, y ≡ 1 (mod ℓ^γ),
+impossible for prime Y), plus mixed ones for γ ≥ 2. Their relative weight needs the density of Ψ = ψ(ℕ) under B ↦ B/ℓ and
+Δ ↦ ℓΔ, which I cannot derive. A crude independent-pool model (membership probability of Δ/B in Ψ = size law × stratum
+weights, both measured on Ψ itself, 32.5) gives for ℓ ∥ c the log-factor ≈ 0.25, 0.40, 0.32 at ℓ = 3, 5, 7 (hand evaluation)
+against 0.21, 0.27, 0.16 measured in sample: right sign and order, not a derivation; without the size law the same model
+gives the wrong sign. A generic ℓ has neither family: this half of the dependence on c is a count of families, not a
+coincidence of roots.
+
+**(c) ℓ = 2.** By corollary (c) the odd–odd points of a line with v_2(c) = v are carried by the X with α(X) ≥ v + 1. Assume
+(B1) the odd–odd points are thinned by exactly this admissibility, r_v = share of the odd X-population with α(X) ≥ v + 1,
+and (B2) the other points are not affected. With s₀ the odd–odd share at v = 0:
+
+  Φ_2(v) = 1 − s₀(1 − r_v),  odd–odd share at v: s₀ r_v/Φ_2(v).
+
+**(d) Assembly.** L_{u/w}(N) ≈ 𝔄(u, w; N) · Φ_2(|v_2(c)|) · ∏_{odd ℓ | u−w} R_ℓ · ∏_{ℓ^γ ∥ uw, ℓ odd} T_ℓ(γ), with 𝔄 smooth in (u, w). Derived
+(under A1, A2, B1, B2, with measured stratum densities): R_ℓ and Φ_2. Not derived: the archimedean factor 𝔄 (the growth
+≈ N^0.97 and the trend c^−0.54) and T_ℓ (empirical: e^0.21, e^0.27, e^0.16 for ℓ = 3, 5, 7). Independence between primes is
+assumed throughout. The X-population is not "integers up to a bound": the Farey bound is 2B_X + (c + 1)Δ_X ≤ N for integer c,
+a condition on (B_X, Δ_X), and the stratum densities depend on the size of ψ (S_0 is absent for ψ < 1/(ℓ − 1)); they are
+therefore measured on the line points or on Ψ, not derived.
+
+**(e) Tautology check.** The formula for R_ℓ is the count of points of P¹(F_ℓ) for any two independent sets with the same
+stratum densities; the ratio (ℓ − 2)/(ℓ − 3) of the (∗, ∗) classes is not specific to f. Specific are (i) the forbidden pair
+(0, 0) (a random pair of sets with the same marginals would keep it and get E + (ℓ − 2 + τ_Xτ_Y)e), and (ii) the values of t,
+which decide the sign. Nothing here explains *why* t is near 1.
+
+### 32.5 Calibration (exploratory, in sample)
+
+`scripts/probe10-calibration.wl`, output `data/probe10-calibration-output.txt`: the pool Ψ (the 84055 pairs B ≼ A with
+A + B ≤ 4000, i.e. the forced line) and the 7902 points of the 43 integer-c lines of section 29 at N = 4000; no non-integer c.
+
+- 🔬 Proposition 32.2 holds on all 7902 points. Prime c at N = 4000, (points with u₂ = 1, points with u₂ = c): c = 3: (112, 321),
+  5: (188, 164), 7: (221, 92), 11: (157, 45), 13: (167, 39), 17: (153, 14), 31: (91, 12), 47: (92, 3), 59: (73, 2). The family with c in
+  B_X/B_Y (which contains the prime pairs) decays fast, the family Δ_Y = cΔ_X, B_Y = B_X decays slowly; the trend c^−0.54 of the
+  whole line is their mixture.
+- Stratum pairs, generic lines against lines with ℓ | c − 1: ratio of (∗, ∗)/E = 1.42, 1.28, 1.10, 1.10 for ℓ = 5, 7, 11, 13
+  (P¹ count (ℓ − 2)/(ℓ − 3) = 1.5, 1.25, 1.125, 1.1); t = 0.68, 0.99, 1.27, 1.32, 1.55 for ℓ = 3, 5, 7, 11, 13; hence
+  R_ℓ = 1.058, 0.973, 0.979, 0.952, 0.958 (S(c) with elasticity 0.29 would give 1.22, 1.09, 1.05, 1.03, 1.03).
+- Integer lines at N = 16000, log L on {1, log c, [3 | c], [3 | c − 1], [5 | c], [5 | c − 1], [7 | c], [7 | c − 1], min(v_2(c), 4)}:
+  0.21, 0.10, 0.27, 0.03, 0.16, −0.01 (each ± 0.03), −0.04 ± 0.01 per level; R² = 0.979 against 0.924 for {1, log c, log S(c)}.
+  So in sample the association with S(c) is carried by the primes dividing c, and its size does not fall with ℓ as log S does.
+- Pool: density of Ψ in dyadic boxes 8 ≤ B, Δ < 1024 ≈ 0.85·B^−0.99·Δ^0.24 (R² = 0.98; flattens for Δ ≪ B, not a power law
+  there). Stratum densities relative to Haar measure on P¹(ℤ_ℓ): (∞, 1, ∗, 0) = (1.71, 0.82, 0.82, 0.65), (1.47, 0.95, 0.95, 0.71),
+  (0.84, 1.04, 1.04, 0.94) for ℓ = 3, 5, 7; on the side of small ψ (3Δ < B, all 1588 elements odd) S_0 is absent at ℓ = 3 and
+  has density 0.34, 0.44 at ℓ = 5, 7. The product of pool marginals overestimates the pairs (0, ∗), (∗, 0) on the lines by
+  about 1.5 (it predicts R_ℓ ≈ 0.91, 0.93, 0.89): the X–Y independence of an unconditioned pool model fails there, which is
+  why t is taken from line points.
+- 2-adic: odd–odd share by v_2(c) = 0, …, 4: 0.399, 0.395, 0.287, 0.194, 0.202. Small side of the pool: r_v = 0.90, 0.74, 0.52, 0.33,
+  0.19, 0.08 for v = 1, …, 6, so with s₀ = 0.40: log Φ_2 = −0.04, −0.11, −0.21, −0.31, −0.39, −0.46 and predicted odd–odd shares
+  0.38, 0.33, 0.26, 0.18. The reviewer's residuals (31.3, N = 6000): +0.03, 0.00, −0.04, −0.17 for v = 0, …, 3 (differences to
+  v = 0: −0.03, −0.07, −0.20) and −0.40, −0.19 (v = 4), −0.15 (v = 5), −0.43 (v = 6). Same order; c = 32 is off.
+
+### 32.6 Pre-registration of probe 10
+
+**Out of sample.** The 234 non-integer lines of `data/probe6-pencil16000.m` were so far used only for one aggregate Spearman
+(0.49 against S(u/w), section 31.3). Disclosures: the head of that file (counts up to N = 4000 for about 85 slopes) was
+displayed while reading its format, not analysed; the primary script was dry-run with the outcome replaced by random numbers
+(seen: 234 lines, all with L ≥ 30; class sizes); the census script was dry-run at N = 400, where one outcome line was displayed
+by mistake (odd–odd share for v ≥ 3: 0.312 on 80 points). The thresholds below were in the scripts before and were not changed.
+
+**Primary test** (`scripts/probe10.wl`, no new computation). L = length without the vertex, lines with L ≥ 30. OLS
+
+  log L = β₀ + β₁ log u + β₂ log w + Σ_{ℓ=3,5,7} (a_ℓ[ℓ | u] + b_ℓ[ℓ | w] + d_ℓ[ℓ | u − w]) + κ₊ log Φ_2(v_2(u)) + κ₋ log Φ_2(v_2(w)),
+
+with Φ_2 = 1, 0.96, 0.896, 0.808, 0.732 for v = 0, 1, 2, 3, ≥ 4 (32.5; fixed). The trend {1, log u, log w} is the only thing fitted
+that is not a measurement of a predicted quantity. S(c) alone predicts a_ℓ = b_ℓ = d_ℓ (= 0.29 log((ℓ − 1)/(ℓ − 2)) = 0.20, 0.083,
+0.053 with the in-sample elasticity) and κ = 0.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H46 | Primes dividing u lengthen the line, primes dividing u − w do not: A = mean_ℓ(a_ℓ − d_ℓ) > 0 (expected ≈ 0.17) | A ≥ 0.08 | A ≤ 0.03 | 🤔 |
+| H47 | The same for the denominator, a class never observed: Bm = mean_ℓ(b_ℓ − d_ℓ) > 0 (by the mirror symmetry of 32.3; size not derived) | Bm ≥ 0.08 | Bm ≤ 0.03 | 🤔 |
+| H48 | The factor at ℓ \| u − w is R_ℓ of 32.4 with the in-sample t: d_3 ≈ 0.055, (d_5 + d_7)/2 ≈ −0.025 | d_3 ∈ [−0.05, 0.13] and (d_5 + d_7)/2 ∈ [−0.10, 0.035] | d_3 ≥ 0.17 or (d_5 + d_7)/2 ≥ 0.06 | 🤔 |
+| H49 | The 2-adic loss has the size Φ_2 derived from the pool: κ₊ ≈ 1 (κ₋ reported only; no derivation for the denominator) | κ₊ ∈ [0.5, 1.5] | κ₊ ≤ 0.2 or κ₊ ≥ 2 | 🤔 |
+| H50 | Fully specified predictors, trend refitted to each: M_T = Σ_ℓ (a⁰_ℓ([ℓ \| u] + [ℓ \| w]) + d⁰_ℓ[ℓ \| u − w]) + log Φ_2(v_2(u)) + log Φ_2(v_2(w)), a⁰ = (0.21, 0.27, 0.16), d⁰ = (0.055, −0.03, −0.02), against M_S = 0.29 log S(u/w) | RSS_T ≤ 0.90 RSS_S | RSS_T ≥ RSS_S | 🤔 |
+
+**Census** (`scripts/probe10b.wl`, one new computation: N = 6000, slopes of height ≤ 30, per point ψ(X), ψ(Y) and parities;
+raw data `data/probe10-census6000.m`). First the proved statements are checked on every point (Propositions 32.2–32.4,
+Lemma 32.1(a)); a failure there would be an error in a proof. Hypotheses, on the non-integer lines, counts pooled over lines:
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H51 | Unit strata follow the P¹ count (A1, A2): ρ_ℓ = [(∗, ∗)/E on lines with ℓ \| u − w] / [(∗, ∗)/E on generic lines] = (ℓ − 2)/(ℓ − 3) | ρ_5 ∈ [1.3, 1.7] and ρ_7 ∈ [1.12, 1.40] | ρ_5 ∉ [1.2, 1.8] or ρ_7 ∉ [1.05, 1.5] | 🤔 |
+| H52 | The gain is cancelled by the S_0 classes: R_ℓ = (1 + (∗,∗)/E special) / (1 + (∗,∗)/E + cross/E generic) ≈ 0.97, 0.98 (ℓ = 5, 7), ≈ 1.06 (ℓ = 3) | R_5, R_7 ∈ [0.92, 1.03] and R_3 ∈ [1.00, 1.12] | R_5 ≥ 1.06 or R_7 ≥ 1.05 or R_3 ≥ 1.15 or R_3 < 0.95 | 🤔 |
+| H53 | Odd–odd depletion on lines with even u (w odd), size from the pool: shares 0.38, 0.33, 0.26, 0.18 for v_2(u) = 1, …, 4 against 0.40 at 0 | share(v ≥ 3) ≤ 0.30 and share(0) − share(v ≥ 3) ≥ 0.08 | share(v ≥ 3) ≥ share(0) − 0.03 | 🤔 |
+
+Between the thresholds a hypothesis is inconclusive. The integer lines of the census are printed for comparison only (in sample).
+
+### Results (probe 10)
+
