@@ -637,3 +637,24 @@ V at N = 80: 5: 0.164, 7: 0.056, 11: 0.039, 13: 0.012, 23: 0.004, 29: 0.002, 17,
 the number of levels: removing a coordinate lowers both. A coordinate shuffle (permute one prime's
 common coordinate inside classes, keep the rest) keeps that coordinate's distribution and roughly
 the level count and destroys only its arrangement in k — run 10.
+
+## 18. Pre-registered run 10: shuffling single coordinates inside classes
+
+`scripts/run10.wl`: for a set of primes P, permute the common coordinates (c_p)_{p ∈ P} among the
+a < 1/2 of each denominator class (mirrored to 1 − a), keep all other coordinates: the multiset of each
+shuffled coordinate per class is unchanged (checked), the level count stays close. ρ' = longest generic
+line of the shuffled set / L0 of null C applied to that set, mean over 4 draws. P ∈ {∅, {2}, {3},
+{2, 3}, {5}, {7}, {11}, all p ≥ 5}; N = 60 (R = 40 per draw), N = 100 (R = 20 per draw). ρ0 = ρ'(∅).
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H35 | The arrangement of the 5-coordinate matters | ρ'({5}) − ρ0 ≥ 0.10 at both N | ≤ 0.03 at both N | 🤔 |
+| H36 | The arrangement of the 2- and 3-coordinates is neutral | \|ρ'({2, 3}) − ρ0\| ≤ 0.05 at both N | ≥ 0.10 at both N | 🤔 |
+| H37 | The whole effect lives in the arrangement of p ≥ 5 | ρ'(p ≥ 5) ≥ 0.90 at both N | ≤ 0.80 at both N | 🤔 |
+
+Prior: all three likely after runs 3–9; a failure of H36 would mean removal and shuffling disagree
+about 2 and 3.
+
+### Results (run 10)
+
+*(to be filled after the run)*

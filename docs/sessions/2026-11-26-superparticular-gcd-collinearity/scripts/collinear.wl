@@ -81,3 +81,16 @@ lineHistG[pts_] := Module[{s = Sort@pairHash[homG[pts]], br, len, m, ty},
 (* lattice meet: plain coordinatewise min; homogeneous, meet(a, 1 - a) q = g(k, q - k) for a = k/q *)
 gMeet[a_] := With[{ea = co[a], eb = co[1 - a]}, With[{ps = Union[Keys@ea, Keys@eb]},
    Times @@ ((#/(# - 1))^Min[Lookup[ea, #, 0], Lookup[eb, #, 0]] & /@ ps)]];
+
+(* ---- coordinate shuffle: permute the common coordinates of a set of primes P inside denominator classes ---- *)
+commonCoords[a_] := With[{ea = co[a], eb = co[1 - a]}, Association@KeyValueMap[With[{u = #2, v = Lookup[eb, #1, 0]},
+     If[u v > 0, #1 -> Sign[u] Min[Abs[u], Abs[v]], Nothing]] &, ea]];
+gFromCoords[c_] := Times @@ KeyValueMap[(#1/(#1 - 1))^#2 &, c];
+(* returns a function that draws one shuffled point set, symmetric under a -> 1 - a *)
+coordShuffleMaker[n_, P_List] := Module[{half = Select[FareySequence[n], 0 < # < 1/2 &], cs, idx, mid},
+  cs = commonCoords /@ half; idx = GatherBy[Range@Length@half, Denominator[half[[#]]] &];
+  mid = If[EvenQ[n] || n >= 2, {{1/2, gFromCoords@commonCoords[1/2]}}, {}];
+  Function[Module[{part = KeyTake[#, P] & /@ cs, gs},
+     Do[part[[i]] = part[[RandomSample[i]]], {i, idx}];
+     gs = MapThread[gFromCoords[Join[KeyDrop[#1, P], #2]] &, {cs, part}];
+     Join[Transpose[{half, gs}], mid, Transpose[{1 - half, gs}]]]]];
