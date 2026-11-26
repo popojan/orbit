@@ -886,7 +886,7 @@ Sanity: Λ(100) must be 20 (probe 4).
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H41 | The longest pencil line grows sublinearly (constellations, not Bézout) | Λ(4000)/4000 ≤ 0.6 · Λ(250)/250 | Λ(4000)/4000 ≥ 0.9 · Λ(250)/250 | 🤔 |
+| H41 | The longest pencil line grows sublinearly (constellations, not Bézout) | Λ(4000)/4000 ≤ 0.6 · Λ(250)/250 | Λ(4000)/4000 ≥ 0.9 · Λ(250)/250 | ⏸️ inconclusive (0.79) |
 
 Prior: prime rays alone predict ≈ N/log² N, a factor ≈ 0.44 between N = 250 and 4000; composite
 solutions could make it slower. This probe concerns the actual lines only, not the comparison with
@@ -894,4 +894,21 @@ the null.
 
 ### Results (probe 5)
 
-*(to be filled after the run)*
+Output `data/probe5-output.txt`, raw snapshots `data/probe5-pencil.m`. Sanity Λ(100) = 20 (slope 2) ✓.
+
+| N | 100 | 250 | 500 | 1000 | 2000 | 4000 |
+|---|---|---|---|---|---|---|
+| Λ(N) | 20 | 35 | 65 | 122 | 222 | 442 |
+| Λ/N | 0.200 | 0.140 | 0.130 | 0.122 | 0.111 | 0.1105 |
+| winning slope | 2 | 2 | 2 | 2 | 3 | 3 |
+| forced line s = 1 | 468 | 1737 | 4659 | 12405 | 32460 | 84056 |
+
+- **H41 ⏸️** (ratio 0.79 between the thresholds 0.6 and 0.9; fitted exponent 0.91 over 250–4000).
+- Post hoc: Λ/N barely moves from N = 2000 to 4000 (0.111 → 0.1105), while prime rays alone would give a
+  factor ≈ 0.44 over the whole range. The data lean towards linear growth, i.e. some structure on the
+  lines that is denser than prime constellations.
+- Exploratory look (N ≤ 1500): on the lines s = 2 and s = 3 every X value occurs once; the points are
+  not prime multiples of one base. On s = 3 the condition is sgcd(k, k + j) = k − j with j = q − 2k, and
+  j varies (1, 3, 7, 9, 13, 19, …); e.g. j = 1 gives the primes p with (p + 1)/2 prime (then
+  R(p − 1) ⊆ R(p + 1)), again a constellation, but many offsets j contribute.
+- The forced line s = 1 (R(k) ⊆ R(q − k)) grows roughly quadratically: 84056 points at N = 4000.

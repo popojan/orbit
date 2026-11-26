@@ -1,0 +1,9 @@
+N=100: longest generic pencil line 20 points (incl. a = 1/2), ratio to N 0.2, slopes {2}; structured line s = 1: 468 points
+N=250: longest generic pencil line 35 points (incl. a = 1/2), ratio to N 0.14, slopes {2}; structured line s = 1: 1737 points
+N=500: longest generic pencil line 65 points (incl. a = 1/2), ratio to N 0.13, slopes {2}; structured line s = 1: 4659 points
+N=1000: longest generic pencil line 122 points (incl. a = 1/2), ratio to N 0.122, slopes {2}; structured line s = 1: 12405 points
+N=2000: longest generic pencil line 222 points (incl. a = 1/2), ratio to N 0.111, slopes {3}; structured line s = 1: 32460 points
+N=4000: longest generic pencil line 442 points (incl. a = 1/2), ratio to N 0.1105, slopes {3}; structured line s = 1: 84056 points
+ratio Lambda/N at 4000 over 250: 0.7892857142857143  fitted exponent of Lambda ~ N^b over 250..4000: 0.9089287138214587
+
+[exited with code 0]
