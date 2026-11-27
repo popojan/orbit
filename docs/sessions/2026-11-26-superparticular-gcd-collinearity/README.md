@@ -2248,8 +2248,8 @@ at N ≤ 500 with statistics suppressed). Seen before: the counts up to N = 4000
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H96 | The product model gives the size of the forced line | Φ/Φ_pred ∈ [0.8, 1.35] at each of N = 1000, 2000, 4000, 8000, 16000 | any outside [0.6, 1.7] | 🤔 |
-| H97 | It gives the growth exponent | local exponents of Φ and Φ_pred between N = 4000 and 16000 differ by ≤ 0.05 | by ≥ 0.12 | 🤔 |
+| H96 | The product model gives the size of the forced line | Φ/Φ_pred ∈ [0.8, 1.35] at each of N = 1000, 2000, 4000, 8000, 16000 | any outside [0.6, 1.7] | ✅ (1.13 – 1.19, drifting up) |
+| H97 | It gives the growth exponent | local exponents of Φ and Φ_pred between N = 4000 and 16000 differ by ≤ 0.05 | by ≥ 0.12 | ✅ (1.355 against 1.337) |
 
 Priors: Φ/Φ_pred between 1.05 and 1.3 (the positive association of H93), exponents equal within 0.03; observed exponent
 ≈ 1.37 from the earlier doublings. Sanity: the observed counts must reproduce 1736, 4658, 12404, 32459, 84055. Readout: shares of
@@ -2257,5 +2257,40 @@ Priors: Φ/Φ_pred between 1.05 and 1.3 (the positive association of H93), expon
 
 ### Results (probe 17)
 
-*(empty until the run)*
+Output `data/probe17-output.txt` (14 s). Sanity: the observed counts reproduce 1736, 4658, 12404, 32459, 84055 ✓.
 
+| N | 62 | 125 | 250 | 500 | 1000 | 2000 | 4000 | 8000 | 16000 |
+|---|---|---|---|---|---|---|---|---|---|
+| Φ observed | 228 | 643 | 1736 | 4658 | 12404 | 32459 | 84055 | 216004 | 550182 |
+| Φ predicted | 214 | 587 | 1577 | 4189 | 10981 | 28355 | 72554 | 184198 | 463379 |
+| observed/predicted | 1.067 | 1.094 | 1.101 | 1.112 | 1.130 | 1.145 | 1.159 | 1.173 | 1.187 |
+| local exponent per doubling, observed / predicted | | 1.50 / 1.46 | 1.43 / 1.43 | 1.42 / 1.41 | 1.41 / 1.39 | 1.39 / 1.37 | 1.37 / 1.36 | 1.36 / 1.34 | 1.35 / 1.33 |
+
+- **H96 ✅.** The product of one-coordinate domination probabilities gives the forced line within 13–19 % at N = 1000 … 16000.
+- **H97 ✅.** Exponent between N = 4000 and 16000: 1.355 observed, 1.337 predicted.
+- Not a clean fit: the ratio rises by about 0.014 per doubling over the whole range (1.07 → 1.19), so the model
+  under-predicts more and more; at this rate it would leave the band [0.8, 1.35] around N ≈ 10⁸.
+- By kind of k at N = 16000 (share of Φ; observed/predicted): k = 1: 2.9 %, 1.000; k = 2^a: 14.5 %, 0.996; k = 2^a 3^b: 20.7 %, 1.06;
+  primes: 5.3 %, 1.39; other k ≤ 100: 14.9 %, 1.17; other k > 100: 41.8 %, 1.36. The model is exact for one coordinate and loses with
+  every further coordinate of k: a b with a large tree dominates all coordinates at once (the positive association
+  of H93), and this grows with size.
+
+**Reading (post hoc, 🤔).** Φ(N)/N is, up to the coprimality and size conditions, the mean number of integers k ≼ b below a
+random b: the size of the integer lower set of b in the lattice, at most the number of divisors of T(b), ∏_r (e_r(b) + 1).
+With e_r(b) ≈ 0.9 log b/(r log r) this product is exp(O(log b/(log log b)²)), i.e. b to a power that tends to 0. So the
+"exponent 1.4" of sections 23–25 is not an exponent: the local exponent falls steadily (1.50, 1.43, 1.42, 1.41, 1.39, 1.37, 1.36,
+1.35) and the model reproduces the fall; the expected form is N^{1 + O(1/(log log N)²)}, not a power law. The powers of 2 alone
+give ≈ 0.42 N log₂ N (k = 2^a ≼ b ⟺ F(b) ≥ a). Section 25's open question ("why is this containment of positive
+density / what is the exponent") is answered to this extent: the forced line counts lower sets, and its growth is that
+of the divisor function of the address.
+Self-adversarial: the marginals are taken from the same integers b ≤ 16000 (one-coordinate statistics only, but in
+sample); the asymptotic form is a heuristic consequence, not measured; the drift of the ratio shows that independence
+across coordinates is an approximation that degrades, and a model of the association (through the number of nodes of
+b) is missing.
+
+**Open directions** (gated).
+- *Association through the tree size.* Condition the domination probabilities on the number of odd nodes G(b) (or on
+  F(b)): if the coordinates are independent given the size of the tree, the ratio 1.19 and its drift should disappear.
+  One more one-variable statistic, same sieve. The natural next test.
+- *The exact count of the lower set.* #{k ∈ ℕ : k ≼ b} as a function of e(b): which divisors of T(b) are addresses of
+  integers (the cone condition v_p ≥ 0 of section 31.1). Symbolic; would turn the reading above into a formula.

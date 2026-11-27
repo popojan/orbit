@@ -1,0 +1,14 @@
+N = 62: Phi observed 228  predicted 213.7  observed/predicted 1.0670
+N = 125: Phi observed 643  predicted 587.5  observed/predicted 1.0944
+N = 250: Phi observed 1736  predicted 1577.2  observed/predicted 1.1007
+N = 500: Phi observed 4658  predicted 4189.4  observed/predicted 1.1118
+N = 1000: Phi observed 12404  predicted 10980.9  observed/predicted 1.1296
+N = 2000: Phi observed 32459  predicted 28354.9  observed/predicted 1.1447
+N = 4000: Phi observed 84055  predicted 72554.1  observed/predicted 1.1585
+N = 8000: Phi observed 216004  predicted 184198.0  observed/predicted 1.1727
+N = 16000: Phi observed 550182  predicted 463378.7  observed/predicted 1.1873
+sanity (probe 5 counts minus the vertex): True
+H97 local exponent between N = 4000 and 16000: observed 1.3553  predicted 1.3375  difference +0.0177  (confirmed if |diff| <= 0.05, falsified if >= 0.12)
+readout local exponents (observed, predicted) per doubling: [(125, 1.496, 1.459), (250, 1.433, 1.425), (500, 1.424, 1.409), (1000, 1.413, 1.39), (2000, 1.388, 1.369), (4000, 1.373, 1.355), (8000, 1.362, 1.344), (16000, 1.349, 1.331)]
+H96 observed/predicted at the five largest N: [1.1296, 1.1447, 1.1585, 1.1727, 1.1873]  (confirmed if all in [0.8, 1.35], falsified if any outside [0.6, 1.7])
+readout N = 16000: shares of Phi by kind of k (observed count, share, observed/predicted): [('other k>100', 229716, 0.4175, 1.358), ('k=2^a3^b', 113877, 0.207, 1.06), ('other k<=100', 81679, 0.1485, 1.171), ('k=2^a', 79928, 0.1453, 0.996), ('k prime', 28984, 0.0527, 1.39), ('k=1', 15998, 0.0291, 1.0)]
