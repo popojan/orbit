@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-26 (follow-up to README sections 27–31)
 **Status:** probes 11, 11a, 12 run (pre-registration 1fb75d2, performance fix of probe 12 before any result 3b019b1):
-H50–H53, H57, H60 ✅, H56, H58 ❌, H54, H55, H59 ⏸️; probe 11c (H61, H62) see section 3b
+H50–H53, H57, H60 ✅, H56, H58 ❌, H54, H55, H59 ⏸️; probe 11c run (pre-registration 2ceb6a6): H61 ⏸️
 **Scope:** (b) what a sum–product statement for the lines of the meet chart would be, and whether the
 "depletion ≈ 2/3" and the "0.7" survive a null that respects the support; (c) the empty regions near a = 1/2.
 Hypotheses H50–H60. Scripts `scripts/probe11*.wl`, `scripts/probe12.wl`; outputs `data/probe11-*`, `data/probe12-*`.
@@ -301,15 +301,18 @@ forbids, and at the allowed positions the actual set is above the null frequency
 1. As measured ratios against null C both are solid in both charts: longest line 0.67–0.72 of the null's
    (Jan's chart replicated; meet chart now settled, H18 was inconclusive), per-line 0.66–0.73 on the null's ten
    longest lines (three N, 20 replicates each; probe 8 had one).
-2. The support confound of 31.3 is real but small: against the null that respects m ≤ a the two ratios are
-   0.74–0.80. The in-support estimate "≈ 0.95" was an overcorrection.
-3. Neither number is a constant of the point set. Along the chain of nulls the ratio rises with the constraint
+2. The support confound of 31.3 does not account for it: against the null that respects m ≤ a the two ratios
+   are 0.74–0.80 at N ≤ 140 (the in-support estimate "≈ 0.95" was an overcorrection), and on fixed lines the
+   ratio against E_S falls to 0.58 at N = 1600, the level of null C (probe 11c).
+3. Both numbers are relative to the null. Along the chain of nulls the ratio rises with the constraint
    kept and with the share of values left in place (ρ averaged over the three N — meet: 0.70, 0.77, 0.85, 0.96, 1.00
-   for C, S, CmS, R, X; Jan: 0.68, 0.72, 0.84 for C, CmR, R), and by L4 it is exactly 1 at the end of the chain. "0.7" is the distance of null C
-   from the lattice support, measured in longest lines.
+   for C, S, CmS, R, X; Jan: 0.68, 0.72, 0.84 for C, CmR, R), and by L4 it is exactly 1 at the end of the chain. Against null C the per-line ratio
+   is stable or slowly falling in N on fixed lines (0.65 → 0.61 meet, 0.66 → 0.55 Jan, N = 140 → 1600; probe 11c);
+   whether ρ stays near 0.7 beyond N = 140 is not measured.
 4. The reading "product-set rigidity / sum–product" is withdrawn (1.2, 1.5); "pair bookkeeping" (H57) and
-   "support" (H58) are not the mechanism either. What the data support: the lines of lowest height in the (x, y)
-   chart are where a level-preserving shuffle gains points, half of its gain being at lattice-forbidden positions.
+   "support" (H58) are not the mechanism either. What the data support is a description, not a mechanism: on the
+   lines of lowest height in the (x, y) chart the actual set carries about 0.6 of what a shuffle of the values
+   inside denominator classes puts there.
 
 ## 3b. Pre-registration: probe 11c (is the depletion stable in N?)
 
@@ -334,7 +337,27 @@ ratio drift towards 1; the share of null C values above the support was 0.36 at 
 
 ### Results (probe 11c)
 
-*(empty — pre-registration)*
+Output `data/probe11c-output.txt`, `data/probe11c-fixed-lines.m`. Sanity ✓ (counts and exact expectations at
+N = 140 reproduce probe 11 in all three sets, including the vectorised E_S).
+
+| set (12 fixed lines) | U(N) for N = 140, 200, 400, 800, 1600 | quartiles at 1600 | largest count, largest E at 1600 |
+|---|---|---|---|
+| meet, top lines of C, against E_C | 0.647, 0.608, 0.631, 0.620, 0.606 | 0.56–0.64 | 217, 317 |
+| meet, top lines of S, against E_S | 0.743, 0.661, 0.616, 0.589, 0.583 | 0.52–0.64 | 197, 294 |
+| Jan, top lines of C, against E_C | 0.661, 0.601, 0.576, 0.554, 0.548 | 0.51–0.63 | 184, 303 |
+
+- **H61 ⏸️ by the letter**: U(1600) − U(140) = −0.04, −0.16, −0.11, so not within ±0.10 in two sets; the falsifying
+  outcome (fading towards 1) did not occur in any set. The ratio falls slowly instead.
+- 🔬 On these lines the depletion is not a small-N effect: 0.61 (meet) and 0.55 (Jan) of the null C expectation
+  at N = 1600, with counts near 200.
+- The support-respecting expectation does not help at larger N: actual/E_S falls from 0.74 to 0.58 and meets the
+  C level; on the C lines actual/E_S = 0.70, 0.64, 0.62, 0.59, 0.59, i.e. E_S ≥ E_C from N = 400 on. The higher ratios of
+  S at N ≤ 140 come from S being half rigid there (40–49 % of the values moved), not from the removal of a confound.
+- Descriptive: the share of E_C at lattice-admissible targets on the C lines falls 0.42, 0.39, 0.31, 0.25, 0.20 while
+  the share above k stays 0.37, 0.35, 0.36, 0.37, 0.37 and the ratio stays near 0.6. So the post hoc split of
+  probe 11b ("half of the expectation at forbidden positions, enrichment at the allowed ones") is bookkeeping
+  whose two factors each drift by a factor 2; it is not a mechanism.
+- Not covered: the longest line of a null replicate (ρ) beyond N = 140, and lines that are not among the 12.
 
 ## 4. Symbolic: the diamonds
 
@@ -450,8 +473,90 @@ first interior points (0.3482 for p = 3, consistent with G°₃(1000) above).
 
 ## 6. For the notes
 
-*(after the results)*
+**Ready to paste (statements; proofs in sections 1.1, 1.2, 4, 5).**
+
+1. ✅ PROVEN. *Primitive triple.* For a = k/q in lowest terms with pair (X, Y), f(X) = A_X/B_X, f(Y) = A_Y/B_Y and
+   g = gcd(B_X, B_Y): k ∧ (q − k) = lcm(B_X, B_Y), k = A_X B_Y/g, q − k = A_Y B_X/g.
+2. ✅ PROVEN. *Denominator matching.* If the point lies on u₁x + u₂y = w (coprime integers), then B_X/g | u₁ and
+   B_Y/g | u₂. On the pencil line c: B_Y | B_X, B_X/B_Y | c, k = A_X.
+3. ✅ PROVEN. *Ray bound.* Let R(N) be the number of distinct x = a/m among the a < 1/2 of F_N. A line not
+   through (0, 0) has at most R(N) points with a < 1/2; a generic line at most 2R(N) + 1 points. R(N) ≤ #{x ∈ A :
+   numerator ≤ (N − 1)/2}. 🔬 R(N) = 58, 155, 356, 905, 2311 for N = 100, 200, 400, 800, 1600 (≈ N^{1.33}; not O(N)).
+4. ✅ PROVEN. *Rigidity.* Among the permutations of the values of m inside a denominator class, the actual
+   arrangement is the only one with m ≼ a and m ≼ 1 − a at every point (likewise for g with "every coordinate of g
+   between 0 and those of a and of 1 − a"). Any comparison with a shuffled set therefore measures how far the
+   shuffle leaves the lattice support.
+5. ✅ PROVEN. E^×({1..M}) = Σ_{m ≤ M} c_m ⌊M/m⌋² ~ (12/π²) M² log M (c₁ = 1, c_m = 2φ(m)); with Ford's theorem on the
+   multiplication table, f({1..M}) has doubling ≍ M/((log M)^{0.086} (log log M)^{3/2}). The truncations of A are not
+   multiplicatively structured in the sense required by sum–product theorems. 🔬 For the x-set of F_N (N = 100,
+   140): 468, 745 elements, doubling 66, 93, energy 12.6, 14.9 × \|𝔛\|² (interval of integers: 7.0, 7.5).
+6. ✅ (from Beukers–Schlickewei, Acta Arith. 78 (1996), Thm 1.1). A line αx + βy = 1, αβ ≠ 0, has at most
+   2^{16π(P)+16} points (X, Y) composed of primes ≤ P, uniformly in N. No information for F_N (rank ≈ 2π(N)).
+7. ✅ PROVEN. *Diamonds.* For an odd prime p, λ = p/(p − 1), r = 1/λ: the region m ≥ r·max(a, 1 − a) above the
+   crossing of the rays X = p and Y = p is {x ≤ λ, y ≤ λ}, and x ≤ λ iff X = p or X has only prime factors > p with
+   f(X) < λ. In it m − r/2 ≥ (p − 1)\|q − 2k\|/(2pq), so the first point above (1/2, r/2) in F_N is at height
+   ≥ (p − 1)/(2pN); equality at height (p − 1)/(2pq) holds exactly for (k, q − k) = (pt − 1, pt) with (p − 1)t ≼ pt − 1.
+   🔬 For p = 3, 5, 7 and N = 500 … 256000 the first point is within a factor 1.6 of this bound (slopes −0.999,
+   −0.994, −0.998); the first interior point is 3–40 times higher. 🤔 That {t : (p − 1)t ≼ pt − 1} is infinite with
+   bounded ratios (ratios ≤ 2.3 for pt ≤ 3·10⁵, p ≤ 13).
+8. 🔬 NUMERICALLY VERIFIED (N = 100, 120, 140; 20 replicates). Longest generic line relative to the median longest
+   line of null C: 0.67, 0.68, 0.68 (Jan's chart), 0.70, 0.72, 0.69 (meet chart). On the ten longest lines of a null C
+   replicate the actual set has 0.69, 0.67, 0.66 (Jan) and 0.69, 0.73, 0.67 (meet) of the exact expectation. Against the
+   null restricted to m ≤ a (meet chart): 0.80, 0.74, 0.76 and 0.80, 0.77, 0.74. Against a shuffle that keeps g between
+   1 and a in the lattice (Jan's chart, 65 % of the values moved): 0.86, 0.81, 0.86, with 0.73, 0.70, 0.74 for an
+   unconstrained shuffle of the same share.
+9. 🔬 (12 fixed lines per set, N = 140 … 1600, exact expectations.) Actual count/null C expectation: 0.65, 0.61, 0.63,
+   0.62, 0.61 (meet), 0.66, 0.60, 0.58, 0.55, 0.55 (Jan); against the support-respecting expectation 0.74, 0.66, 0.62, 0.59,
+   0.58. The depletion does not fade with N on these lines.
+10. 🔬 In the meet chart the lines with the highest null expectation, and the longest lines of the actual set at
+    N = 120, 140, are x − y = μ and 2x + y = μ, x + 2y = μ (slopes 1, −2, −1/2 in the (x, y) chart), not the pencil
+    through (1, 1).
+
+**To withdraw from `sgcd-notes.tex`.**
+- Section 4, "Two energies": the identity "length of the pencil line = \|Ψ ∩ cΨ\|" (review), the inequality
+  max_μ r(λ, μ) ≤ E_λ(A)^{1/2} as a statement with content (it never beats r ≤ \|A\|), and the two sentences "The sum–product
+  phenomenon … suggests that the monoid A has small additive energies …" and "A proof would have to quantify how
+  far the Farey truncation of A is from being multiplicatively closed."
+- "What the measurements say", third item: "on the null's longest lines about 2/3. The longest lines of the two
+  sets are different lines: the null's are high-expectation lines plus a fluctuation, depleted in the actual
+  set. Depletion and the fluctuation bonus make the 0.7." Replace by items 8–10 (the longest actual line at
+  N = 140 is among the null's top lines: 4a − 23m + 4 = 0, 26 points, E_C = 27.3, E_S = 31.1).
+- Fifth item (diamonds): "1/f is approached from above only through X with many prime factors. Since products of
+  1 − 1/p approximate every number in (0, 1), they should close as N → ∞." Replace by item 7.
+- Open questions: "A quantitative sum–product statement for A ∩ (λA + μ) …, and the depletion factor ≈ 2/3: is it
+  stable in N?" (channel does not match; stability: item 9) and "Do the diamonds close, and at which rate?" (item 7).
+- The phrase "product set A × A" may stay as a description (Theorem 3.2), but the chart is a sparse part of it:
+  5999 points for 745 values of x at N = 140.
 
 ## 7. Open directions
 
-*(after the results)*
+**Active.**
+- *ρ beyond N = 140 without the pair table.* The longest lines of the actual set and of the nulls at N ≤ 140 have
+  small coefficients (≤ 59). Enumerate the lines of bounded height directly, count exactly on the actual set and on
+  null replicates, N up to a few thousand; answers "is 0.7 a constant" for ρ, which probe 11c answers only for
+  fixed lines. Gate: the parameter that matters is the height bound (must be checked against the known top lines
+  at N ≤ 140 first); not known because nobody has the object; the technique (exact counting per line) is the
+  natural one for the question.
+
+**Speculative (one question in three places; no technique known to me).**
+- Density of solutions of w·(k ∧ b) = u₁k + u₂b among coprime pairs: pencil lines (README 25: B ≼ B + cΔ), fixed
+  generic lines (probe 11c: counts ≈ 0.12 N, 0.6 of the shuffle expectation), and the tip gap (D5: (p − 1)t ≼ pt − 1).
+  All three are Pratt containments between integers in an affine relation. Would need a joint model of the Pratt
+  coordinates of n and n + j; Ford–Konyagin–Luca give statistics for one prime at a time. Not to be pursued
+  without such a tool.
+
+**Considered and rejected.**
+- *Sum–product rigidity as the explanation of the depletion*: the truncations of A have no small doubling and
+  nearly minimal multiplicative energy (1.2); energy cannot bound a longest line (1.5).
+- *S-unit bounds for line lengths*: rank ≈ 2π(N) (1.3).
+- *Incidence bounds*: saturated by the classical chart, far above our counts (1.4).
+- *Pair bookkeeping*: the excess on rays is paid by 2-point lines; generic lines with ≥ 3 points carry more pair
+  mass in the actual set (H57).
+- *Support confound as the explanation*: H50, H51 survive it, H58 shows the matched unconstrained shuffle makes
+  shorter lines, and at N = 1600 the support-respecting expectation is the larger one (probe 11c).
+- *Few rays (L3) as the explanation*: the ray count does not order the nulls, Jan's chart has no ray concentration,
+  and the concentration fades with N while the depletion does not.
+- *Lattice-admissible share × enrichment* (probe 11b): the two factors drift by a factor 2 from N = 140 to 1600 at
+  constant product.
+- *A special closing rate of the diamonds, and a link to the distribution of φ(n)/n*: the first point sits at the
+  trivial Diophantine height (D5); the extremal X are not typical.

@@ -1,0 +1,24 @@
+=== meet C (12 fixed lines) ===
+  check at N = 140 against probe 11: actual True  expectation True
+  N=140: median actual/E_C 0.647   median actual/E_S 0.696   E_C share at lattice-admissible targets 0.417   E_C share above k 0.367   quartiles of the primary ratio {0.6, 0.77}   max actual 26.  max E 31.3
+  N=200: median actual/E_C 0.608   median actual/E_S 0.638   E_C share at lattice-admissible targets 0.387   E_C share above k 0.352   quartiles of the primary ratio {0.56, 0.67}   max actual 34.  max E 44.1
+  N=400: median actual/E_C 0.631   median actual/E_S 0.616   E_C share at lattice-admissible targets 0.305   E_C share above k 0.359   quartiles of the primary ratio {0.58, 0.65}   max actual 59.  max E 85.60000000000001
+  N=800: median actual/E_C 0.62   median actual/E_S 0.591   E_C share at lattice-admissible targets 0.245   E_C share above k 0.37   quartiles of the primary ratio {0.56, 0.67}   max actual 111.  max E 164.10000000000002
+  N=1600: median actual/E_C 0.606   median actual/E_S 0.588   E_C share at lattice-admissible targets 0.199   E_C share above k 0.373   quartiles of the primary ratio {0.56, 0.64}   max actual 217.  max E 316.6
+  U(1600) - U(140) = -0.042
+=== meet S (12 fixed lines) ===
+  check at N = 140 against probe 11: actual True  expectation True
+  N=140: median actual/E_C 0.802   median actual/E_S 0.743   E_C share at lattice-admissible targets 0.396   E_C share above k 0.376   quartiles of the primary ratio {0.63, 0.81}   max actual 26.  max E 31.400000000000002
+  N=200: median actual/E_C 0.676   median actual/E_S 0.661   E_C share at lattice-admissible targets 0.337   E_C share above k 0.38   quartiles of the primary ratio {0.56, 0.7000000000000001}   max actual 34.  max E 44.6
+  N=400: median actual/E_C 0.659   median actual/E_S 0.616   E_C share at lattice-admissible targets 0.254   E_C share above k 0.386   quartiles of the primary ratio {0.5700000000000001, 0.67}   max actual 59.  max E 84.7
+  N=800: median actual/E_C 0.626   median actual/E_S 0.589   E_C share at lattice-admissible targets 0.194   E_C share above k 0.407   quartiles of the primary ratio {0.54, 0.6900000000000001}   max actual 106.  max E 158.20000000000002
+  N=1600: median actual/E_C 0.623   median actual/E_S 0.583   E_C share at lattice-admissible targets 0.159   E_C share above k 0.408   quartiles of the primary ratio {0.52, 0.64}   max actual 197.  max E 293.6
+  U(1600) - U(140) = -0.159
+=== jan C (12 fixed lines) ===
+  check at N = 140 against probe 11: actual True  expectation True
+  N=140: median actual/E_C 0.661   quartiles of the primary ratio {0.47000000000000003, 0.6900000000000001}   max actual 22.  max E 31.8
+  N=200: median actual/E_C 0.601   quartiles of the primary ratio {0.53, 0.75}   max actual 29.  max E 43.800000000000004
+  N=400: median actual/E_C 0.5760000000000001   quartiles of the primary ratio {0.46, 0.65}   max actual 57.  max E 83.60000000000001
+  N=800: median actual/E_C 0.554   quartiles of the primary ratio {0.51, 0.61}   max actual 99.  max E 159.
+  N=1600: median actual/E_C 0.548   quartiles of the primary ratio {0.51, 0.63}   max actual 184.  max E 303.3
+  U(1600) - U(140) = -0.113
