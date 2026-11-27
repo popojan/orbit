@@ -2294,3 +2294,50 @@ b) is missing.
   One more one-variable statistic, same sieve. The natural next test.
 - *The exact count of the lower set.* #{k ∈ ℕ : k ≼ b} as a function of e(b): which divisors of T(b) are addresses of
   integers (the cone condition v_p ≥ 0 of section 31.1). Symbolic; would turn the reading above into a formula.
+
+## 44. Symbolic repair of the model: the domination lemma; pre-registered probe 18 (2026-11-27)
+
+Jan: "zkusíš opravit model symbolickou alternativou, nebo ji něco blokuje?" Nothing blocks it; the symbolic side
+shows where the product model of section 43 multiplies in conditions that are already implied.
+
+**Domination lemma (✅ proved; to be checked on every pair of probe 18).** For positive integers k, b:
+
+  k ≼ b ⟺ e_q(b) ≥ e_q(k) for every prime q dividing k.
+
+*Proof.* ⟹ is the definition. ⟸: by downward induction on the prime r, e_r(b) ≥ e_r(k) for all r. For r above the
+largest prime of k both sides of the claim are trivial (e_r(k) = 0). If the claim holds for all primes q > r, then
+e_r(b) = v_r(b) + Σ_{q>r} e_q(b) v_r(q − 1) ≥ Σ_{q>r} e_q(k) v_r(q − 1), which is e_r(k) when r ∤ k (then v_r(k) = 0); when r | k the
+inequality is the hypothesis. Only v_r(b) ≥ 0 is used. ∎
+
+**Corollaries (✅).**
+1. For a prime q: q ≼ b ⟺ q occurs in the tree of b ⟺ b has a prime factor p with q ≼ p. So ↑q is the set of multiples of the
+   primes above q, and "q is absent from the tree of b" is a completely multiplicative property of b.
+2. If the prime factors of k are pairwise incomparable (none in the tree of another): k ≼ b ⟺ e_q(b) ≥ v_q(k) for all q | k.
+3. ↑k = {b : k ≼ b} is closed under multiplication by integers: a set of multiples.
+4. (Restating Theorem 2 of section 21 on the line X = 1.) The coprime pairs with k ≼ b are exactly (B_Y, A_Y), Y ∈ ℕ, where
+   f(Y) = Y/φ*(Y) = A_Y/B_Y in lowest terms. Hence **Φ(N) + 1 = #{Y ≥ 1 : A_Y + B_Y ≤ N}: the number of elements of the monoid
+   A = ⟨p/(p − 1)⟩ of height (numerator + denominator) at most N.** The forced line is the counting function of the
+   monoid by height.
+
+**What was wrong in model A (section 43).** It multiplied a domination probability for every coordinate of k. By the
+lemma only the prime divisors of k count; the coordinates below them are dominated automatically (a q-node of the tree
+of b brings its whole subtree). For a prime k = q model A used P(e_q ≥ 1) · P(e_2 ≥ e_2(q)) · P(e_3 ≥ e_3(q)) ⋯ where the first factor is
+the whole event: the ratio 1.39 for primes. **Model B:** Φ_pred = Σ_{pairs} ∏_{q | k} P(e_q(b′) ≥ e_q(k) | q ∤ b′), b′ of the binary size of b.
+Still an independence assumption, now only between the different prime divisors of k.
+
+**Probe 18** (`scripts/probe18-forced-line-lemma.py`: probe 17 with model B added and the lemma checked on all pairs; one dry
+run at N ≤ 500 with statistics suppressed). Seen before: all of probe 17 (model A ratios 1.13 – 1.19, by kind of k).
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H98 | Model B gives the forced line | Φ/Φ_B ∈ [0.93, 1.12] at N = 1000, …, 16000 and closer to 1 than model A at all five | any ratio outside [0.85, 1.25], or closer at fewer than four | 🤔 |
+| H99 | and removes most of the drift | \|ratio(16000) − ratio(1000)\| ≤ 0.03 (model A: +0.058) | ≥ 0.05 | 🤔 |
+
+Priors: ratios between 1.02 and 1.10 (a positive association between the thresholds at different prime divisors
+remains, e.g. between e_2 and the presence of an odd q whose node brings its own 2s); drift about +0.02. The lemma must
+hold on every pair, otherwise the proof is wrong.
+
+### Results (probe 18)
+
+*(empty until the run)*
+
