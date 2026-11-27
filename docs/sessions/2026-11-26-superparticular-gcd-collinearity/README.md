@@ -1769,3 +1769,49 @@ Considered and rejected: r(q) as a primality test (tautology, corollary above); 
 recursion through p − 1: different channels); proving densities (as hard as independence of the factorisations of k and
 k + b).
 
+## 36. Additive triples in the lattice: tripod form, the two charts as sections, the size of the meet (2026-11-27, symbolic)
+
+Not pre-registered; each statement checked once to try to refute it (`scripts/check-triple-tripod.wl`,
+`data/check-triple-tripod-output.txt`). k, b coprime, q = k + b, t = k/b, μ = med(k, b, q), F = e_2 (OEIS A064415).
+
+**Tripod form (✅; F_120; a general fact about medians, nothing specific to this basis).** Put (α, β, γ) = (k, b, q)/μ. Then
+α + β = γ and med(α, β, γ) = 1, i.e. at every prime at most one of the three has a positive and at most one a negative
+coordinate (T α, T β, T γ have pairwise coprime numerators and pairwise coprime denominators). Conversely a pair of
+positive rationals (α, β) with med(α, β, α + β) = 1 comes from exactly one a = α/(α + β). So
+
+  **Jan's chart is the chart of median-primitive triples: a = α/γ, g = 1/γ, and (a/g, (1 − a)/g) = (α, β).**
+
+Its forced lines are α, β or γ fixed, its sides g = a, g = 1 − a, g = 1 are α = 1, β = 1, γ = 1 (section 35 is β = 1). Both
+charts are sections of the rays of ℚ>0²: t ↦ (t, 1)/λ(t) with λ homogeneous of degree 1, λ = gcd (classical coprime
+pairs), λ = t ∧ 1 (meet chart, section 21), λ = med(t, 1, t + 1) (Jan's chart). The d-distances from μ to k, b, q are the legs
+of the tripod; d(k, b) = d(k, μ) + d(μ, b). 🔬 Mean legs over a < 1/2 in F_200: 3.3, 2.4, 2.9.
+*Proof.* Homogeneity of the median, and "median of three numbers is 0" ⟺ no two of them have the same strict sign. ∎
+
+**The side β = 1 as non-cancellation (✅).** b is between k and q iff T(q/k) = T(q/b) · T(b/k) without cancellation
+(section 35, form 5). Classically (T = id) this happens only for b = 1.
+
+**K_p, the divisor family (✅; odd p ≤ 541).** For a prime p and d | p − 1, d > 1: b = (p − 1)/d belongs to K_p iff
+e_r(p − b) ≤ e_r(b) at every prime r with e_r(d) > 0 (d = 2 is the lemma of section 35). *Proof.* e(b) = e(p − 1) − e(d) and
+e(p) = e(p − 1) + δ_p; where e_r(d) = 0 the middle value equals the upper one. ∎ 🔬 Of the 667 elements of K_p for p ≤ 541,
+173 have b | p − 1 and 523 have b ≼ p − 1.
+
+**The meet of two integers is large (✅ proved; coprime 2 ≤ k < b ≤ 300, n ≤ 20000).**
+1. F(n) ≥ log₃ n for all n ≥ 1. *Proof.* F is completely additive with F(2) = 1, F(p) = F(p − 1) = 1 + F((p − 1)/2) for odd p;
+   by induction F(p) ≥ 1 + log₃((p − 1)/2) = log₃(3(p − 1)/2) ≥ log₃ p. ∎ (For the number of iterations of φ this lower bound
+   is classical — Pillai, Shapiro; from memory, not checked.)
+2. k ∧ b ≥ 2^{min(F(k), F(b))} ≥ min(k, b)^{log 2/log 3} (exponent 0.6309…), with equality for (3, 4) and for k = 3^i against
+   suitable powers of 2. *Proof.* e_2(k ∧ b) = min(F(k), F(b)), and an element of A is at least 2^{e_2}. ∎
+3. Hence k ∧ b = v forces min(k, b) ≤ v^{log 3/log 2}: a fixed value of the superparticular gcd has a bounded smaller
+   argument (cf. the tally of section 14), and in the meet chart q·m(a) ≥ (q·min(a, 1 − a))^{0.63}. The same bound holds for
+   μ = q·g(a), since e_2(μ) is the median of F(k), F(b), F(q).
+🔬 Typical size: log(k ∧ b)/log k has quartiles 0.85, 0.91, 0.97 (k ≥ 100, b ≤ 300), log μ/log q has mean 0.89 (F_200);
+F(n)/log n has mean 1.21 for 1000 ≤ n ≤ 20000, so the 2-part 2^{F(n)} of n is about n^{0.84}.
+
+**Reading.** In these coordinates an integer is mostly its 2-coordinate, and the superparticular gcd of two integers is,
+to first order, 2^{min(F(k), F(b))}: nearly as large as the smaller number, where the ordinary gcd of a coprime pair is 1.
+So the first-order question behind "addition against the lattice" is the joint behaviour of the completely additive
+function F on k, b and k + b (F(p) = F(p − 1); the function of Shapiro and Erdős–Granville–Pomerance–Spiro). The side
+condition at the prime 2 is "F(b) between F(k) and F(k + b)", and the lemma on (p + 1)/2 uses F alone. What the odd
+coordinates add on top of F is the second-order question. Status of both: open; literature on F(n), F(n + 1) to be read
+before anything is claimed.
+

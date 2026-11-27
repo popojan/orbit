@@ -1,0 +1,8 @@
+1a. F(n) >= Log[3,n] for n<=20000: True
+1b. sgcd >= 2^min(F) >= min^(log2/log3), coprime 2<=k<b<=300: True
+   exponent log(sgcd)/log(min): min 0.6309297535714573 at {3, 4, 2}; quartiles {0.8613531161467861, 0.924991853908117, 0.9787657991161101}; mean 0.9090212051031779
+   for k>=100: quartiles {0.8479614640438253, 0.9116071172671066, 0.9673285457099701} mean 0.9009929728600554; mean F(n)/log n for n in 1000..20000: 1.2125900072128162
+2. pairwise orthogonal: True; g = 1/gamma: True; injective: True
+4. divisor-family criterion holds (odd p <= 541): True; of 667 elements of K_p: b | p-1: 173, b below p-1 in the lattice: 523
+5. mean legs (d(k,mu), d(b,mu), d(q,mu)) over a<1/2 in F_200: {3.2894521668029437, 2.4260016353229763, 2.8500408830744073}; share with shortest leg at q: 0.4212591986917416
+   mean log(mu)/log(q): 0.8859261688320693; mean log(k^b)/log(k) (k>=20): 0.9009383904121987
