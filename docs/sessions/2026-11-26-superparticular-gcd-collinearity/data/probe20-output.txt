@@ -1,0 +1,6 @@
+claim 1 (squarefree products of incomparable tree primes, <= b, are below b): True
+claim 2 (F(b) >= number of distinct tree primes of b, minus one for b = 2^a): True
+b in [10^1, 2*10^1): mean L(b) = 8.20  mean antichain count = 2.80  mean ratio A/L = 0.343  mean number of distinct tree primes = 2.60  mean log L / (log b/log log b) = 0.767
+b in [10^2, 2*10^2): mean L(b) = 26.04  mean antichain count = 4.64  mean ratio A/L = 0.179  mean number of distinct tree primes = 3.82  mean log L / (log b/log log b) = 1.037
+b in [10^3, 2*10^3): mean L(b) = 71.82  mean antichain count = 7.34  mean ratio A/L = 0.104  mean number of distinct tree primes = 4.92  mean log L / (log b/log log b) = 1.143
+b in [10^4, 2*10^4): mean L(b) = 166.65  mean antichain count = 10.15  mean ratio A/L = 0.063  mean number of distinct tree primes = 5.81  mean log L / (log b/log log b) = 1.189

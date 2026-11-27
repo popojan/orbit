@@ -404,6 +404,11 @@ of the first $m\le\log_2b+1$ primes, $\Psi(b,p_m)$ with $p_m=O(\log b\log\log b)
 
 \noindent The local exponents measured for $\Phi$ (1.50 at $N\approx100$, 1.35 at 16000) are effective exponents of such a function.
 
+No pointwise lower bound of the same shape is possible: for $b=2^a$ the tree has the single prime 2, so $L(b)=\#\{k\le b:\ k\pr b\}$ is $a+1$, and in general
+$L(b)\ge F(b)+1\ge\log_3b$ \status{proved}. \status{numerical} For random $b$ up to $2\cdot10^4$ the mean of $\log L(b)/(\log b/\log\log b)$ is 0.77, 1.04, 1.14, 1.19 by decade,
+so $\Phi$ plausibly has the order $N\exp(c\log N/\log\log N)$; squarefree products of pairwise incomparable tree primes, which are always below $b$,
+account for a falling share of $L(b)$ (0.34 down to 0.06) and do not suffice for a proof.
+
 \medskip\noindent{\it The lines of slope one in the plot of {\tt diff}.} The points $(n,{\tt diff}[n])$ with the same meet $c=n\wedge(n+1)$ lie on the line
 ${\tt diff}=n-c$. \status{proved} The line $c$ is the finite set of $n$ with $c\le n\le c^{\log3/\log2}$ for which $n$ and $n+1$ lie above $c$ and nothing larger
 does; its points are the solutions of $f(Y)-f(X)=1/c$ with coprime $X,Y$ ($n=cf(X)$), i.e.\ the part with gap 1 of the line $y-x=1/c$ of the $(x,y)$

@@ -2485,8 +2485,8 @@ at NMAX = 2000 with statistics suppressed). Seen before: Φ itself (sections 43�
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H101 | The antichain construction captures a constant share of the lower set | mean A(b)/L(b) ≥ 0.25 in each decade [10^J, 2·10^J), J = 1 … 4, and not falling by more than 0.1 between J = 1 and J = 4 | mean ratio ≤ 0.10 in any decade, or a fall of ≥ 0.25 | 🤔 |
-| H102 | The lower set grows in the shape of the upper bound | mean of log L(b)/(log b/log log b) in [10⁴, 2·10⁴) ≥ 0.5 | ≤ 0.2 | 🤔 |
+| H101 | The antichain construction captures a constant share of the lower set | mean A(b)/L(b) ≥ 0.25 in each decade [10^J, 2·10^J), J = 1 … 4, and not falling by more than 0.1 between J = 1 and J = 4 | mean ratio ≤ 0.10 in any decade, or a fall of ≥ 0.25 | ❌ (0.063; fall 0.28) |
+| H102 | The lower set grows in the shape of the upper bound | mean of log L(b)/(log b/log log b) in [10⁴, 2·10⁴) ≥ 0.5 | ≤ 0.2 | ✅ (1.19) |
 
 Priors: H101 ratio 0.3 – 0.6, slowly falling (non-squarefree k are missed); H102 the quantity is still rising with b, so the
 measured value says little about the limit — this is a readout with a threshold, not a decisive test. Both claims of the
@@ -2494,5 +2494,38 @@ construction must hold on every tested b, otherwise the proof is wrong.
 
 ### Results (probe 20)
 
-*(empty until the run)*
+Output `data/probe20-output.txt` (3 s). Both claims of the construction hold on every tested b.
 
+| b in | [10, 20) | [10², 2·10²) | [10³, 2·10³) | [10⁴, 2·10⁴) |
+|---|---|---|---|---|
+| mean L(b) | 8.2 | 26.0 | 71.8 | 166.7 |
+| mean antichain count A(b) | 2.8 | 4.6 | 7.3 | 10.2 |
+| mean A(b)/L(b) | 0.343 | 0.179 | 0.104 | 0.063 |
+| mean number of distinct tree primes | 2.6 | 3.8 | 4.9 | 5.8 |
+| mean log L(b)/(log b/log log b) | 0.77 | 1.04 | 1.14 | 1.19 |
+
+- **H101 ❌**, twice over: the ratio is 0.063 in the last decade and falls by 0.28 across the range. Squarefree products of
+  incomparable tree primes are a vanishing share of the lower set; the typical k ≼ b is not squarefree (the dense
+  coordinates carry multiplicities). A(b) grows roughly like 2^{ω_T(b)/2} while L(b) grows faster.
+- **H102 ✅.** log L(b)/(log b/log log b) = 1.19 and still rising: the lower set does grow in the shape of the upper bound of
+  section 46, so that bound is of the right type, not merely an artefact of the smooth-number estimate.
+
+**Sharpening: a pointwise lower bound of that shape is impossible (✅).** For b = 2^a the tree has the single prime 2, so by the
+domination lemma k ≼ b forces k = 2^j with j ≤ a, i.e. L(2^a) = a + 1 ≈ log₂ b. In general L(b) ≥ F(b) + 1 ≥ log₃ b (the powers
+of 2 are always below b), and this is attained. So exp(c log b/log log b) can only hold *on average* over b — which is all
+that Φ(N) = Σ_b L(b) needs. The right statement to aim at is therefore:
+
+  🤔 **Σ_{b ≤ N} L(b) = N · exp((c + o(1)) log N/log log N)** for some c > 0,
+
+with the upper bound of section 46 giving c ≤ C and probe 20 showing the mean of log L already at 1.19 log b/log log b.
+What a proof needs is a lower bound for the number of tree primes of a typical b together with their spread — i.e. the
+statistics of Ford–Konyagin–Luca (the number of distinct primes in a Pratt tree is ≫ (log p)^{1/2 − ε} for almost all
+primes p, section 31.4) applied to composite b. Not attempted; the channel (almost-all statements about Pratt trees)
+matches, the tool is in the literature.
+
+**Open directions** (gated).
+- *The average lower bound.* Combine "almost every b has ≫ (log b)^{1/2 − ε} distinct tree primes" (Ford's theorem, for
+  primes; needs an extension to composites, which is easy since the tree of b contains the tree of its largest prime
+  factor) with a subset-sum count to get Σ_b L(b) ≥ N exp(c log N/log log N)^{1/2 − ε}-type bounds. Weaker than the upper bound
+  but of the same type; the gap is then in the exponent of log.
+**Considered and rejected:** antichains as the main construction (H101 ❌); a pointwise lower bound (b = 2^a).
