@@ -2074,3 +2074,40 @@ Output `data/probe14-output.txt` (62 s). Exact identities 1 and 2 hold for n ≤
 - Self-adversarial: one window for the meet; the √(log n) growth of the deficit is a model consequence, not measured over
   a range; the +0.05 residual correlation is unexplained; nothing here is tested on general triples (k, b, k + b), where
   the sizes of k and b differ and the comparison of means, not the fluctuations, decides the minimum.
+
+## 40. A formula for the covariance: squared innovations over the nodes; pre-registered probe 15 (2026-11-27)
+
+**Exact (✅; from identities 1, 2 of section 39).** Put c_r = log(r/odd(r − 1)) for an odd prime r (the size a node consumes) and
+ξ²_r = v_2(r − 1) − α_2 c_r, ξ³_r = δ_{r3} − α_3 c_r (the *innovations* of the node for the coordinates 2 and 3). Then for every n
+
+  e_2(n) − α_2 log n = Σ_{r odd} e_r(n) ξ²_r + v_2(n)(1 − α_2 log 2),  e_3(n) − α_3 log n = Σ_{r odd} e_r(n) ξ³_r − α_3 v_2(n) log 2,
+
+and Σ_r α_r ξ_r = 0 for each coordinate: the fluctuation of a coordinate is the sum of the innovations over the odd nodes.
+
+**Model (🤔).** If the nodes of the tree are, to second order, an i.i.d. sequence of types that stops when the size log n is
+used up (a renewal process with reward), the fluctuation has variance (number of nodes) × (mean squared innovation):
+
+  C_ab = Σ_{r odd} α_r ξ^a_r ξ^b_r,  i.e. the slope in log n of the additive function n ↦ Σ_{r odd} e_r(n) ξ^a_r ξ^b_r.
+
+This expresses the second-order constants (c = C_22 of section 38, C_33, C_23) through first moments of node statistics only:
+C_22 = S[v²] − 2α_2 S[vc] + α_2² S[c²], C_33 = α_3 − 2α_3² log 3 + α_3² S[c²], C_23 = α_3 − α_3 S[vc] − α_2 α_3 log 3 + α_2 α_3 S[c²], where
+S[g] is the slope of Σ_{r odd} e_r(n) g(r) and v = v_2(r − 1). Known weakness: multiplicities of a small prime in an integer
+are geometric, not Bernoulli (3-nodes cluster), and node types depend on depth; so deviations of 10–20 % would not
+surprise.
+
+**Probe 15** (`scripts/probe15-variance-formula.py`, sieve to 2·10⁶; slopes between the windows W_4 and W_6; measured C from
+the residual variances in the same windows; one dry run at 2·10⁴ with statistics suppressed). Seen before: the measured
+C of probe 14 (0.0487, 0.187, −0.087 per unit log n), and my rough hand evaluation of the formula with guessed α_r for
+r ≥ 11: C_22 ≈ 0.045, C_33 ≈ 0.22.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H92 | The covariance of (e_2, e_3) is the sum of squared innovations over the nodes | predicted/measured ∈ [0.9, 1.1] for each of C_22, C_33, C_23 | any ratio outside [0.75, 1.33] | 🤔 |
+
+Prior: C_22 near the lower edge of the band, C_33 above it (inconclusive overall). Readouts: the node rate A, the node means of
+v, c, v², vc, c², the implied correlation.
+
+### Results (probe 15)
+
+*(empty until the run)*
+
