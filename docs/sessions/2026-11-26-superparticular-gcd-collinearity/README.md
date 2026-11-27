@@ -1891,3 +1891,68 @@ the control statements (G0–G3 classification, twin Proposition 1) was not chec
 **Considered and rejected:** a Pratt mechanism for the 0.7 (generic); the 2-adic reading of c = 8, 16 (generic dip);
 measuring "is 0.7 a constant" beyond N = 140 as a question about this basis (it is a question about integral lattice charts).
 
+## 38. F on consecutive integers: exact layer, a branching heuristic, pre-registered probe 13 (2026-11-27)
+
+Jan: "nejzajímavější směr je 3. společné chování F na k, b, k+b nebo nějaká jednodušší související varianta";
+theory first, nothing published outside the repository. F = e_2: completely additive, F(2) = 1, F(p) = F(p − 1).
+
+**Gate.**
+- *Where does addition enter at all?* e(n) = v(n)·M with M the matrix of rows e(r), r prime, and for a coprime triple the
+  valuation vectors v(k), v(b), v(k + b) have disjoint supports. So the lattice read on an additive triple is the classical
+  factorisation of the triple pushed through M; the only place where addition enters M is its own recursion
+  e(r) = δ_r + e(r − 1), i.e. the triples (1, r − 1, r) with r prime. The question therefore splits into (i) the one-variable
+  law of F on shifted primes (the EGPS problem, conditional there), and (ii) independence of the factorisations of
+  n and n + 1 (classical heuristics; theorems only for small additive functions). Neither is specific to triples.
+- *Simplest variant that still contains everything:* the pair (n, n + 1), i.e. D(n) = F(n + 1) − F(n) = e_2((n + 1)/n), the
+  2-coordinate of the superparticular ratio itself. D(p − 1) = 0 for every prime p is the Pratt-specific atom.
+- *Why not known?* EGPS treat the mean and normal order of F; nothing on F(n) against F(n + 1) was found in their text
+  (OCR search only), nor a statement on the size of the fluctuations. Not checked beyond that; no novelty claimed.
+- *Channel.* Statistics of F are probabilistic number theory; exact statements are available only for the algebraic
+  layer below. A theorem on the joint law is out of reach; what can be done is an explicit heuristic with numbers
+  that can fail.
+
+**Exact layer (✅ proved; checked in `scripts/probe13-F-consecutive.py` for n ≤ 20000).** Let φ*(n) = ∏_{p^a ∥ n} (p − 1)^a.
+1. *Orbit formula.* e(n) = Σ_{j ≥ 0} v(φ*^j(n)) and T(n) = ∏_{j ≥ 0} φ*^j(n): the coordinates are the valuations summed along
+   the orbit n → φ*(n) → … → 1, the address is the product of the orbit. In particular F(n) = Σ_j v_2(φ*^j(n)).
+   *Proof.* e(n) = v(n) + e(φ*(n)) because e(p) = δ_p + e(p − 1) and both sides are completely additive. ∎
+   (This is the recursion (2.30) of EGPS unrolled; f(n) = n/φ*(n).)
+2. *Exponent and mantissa.* n = 2^{F(n)} · ω(n) with ω(n) = ∏_{r odd} (r/(r − 1))^{e_r(n)} ≥ 1 completely multiplicative,
+   ω(2) = 1, ω(p) = ω(p − 1) · p/(p − 1); 2^{F(n)} ≤ n ≤ 3^{F(n)}, with equality exactly at powers of 2 and of 3.
+3. *Sum.* For k ≤ b: log₃(2^{F(k)} + 2^{F(b)}) ≤ F(k + b) ≤ log₂(3^{F(k)} + 3^{F(b)}), hence
+   (log 2/log 3) · F(b) ≤ F(k + b) ≤ (log 3/log 2) · F(b) + 1. Equality would need k, b powers of 2 and k + b a power of 3
+   (or conversely), so by Mihăilescu-type finiteness the constants are not attained beyond small cases (1 + 2 = 3, 1 + 8 = 9,
+   1 + 3 = 4, 3 + … ); the true extremal behaviour is open.
+4. *Consecutive integers.* D(n) = F(n + 1) − F(n) = log₂(1 + 1/n) − log₂(ω(n + 1)/ω(n)); D(p − 1) = 0 for p prime;
+   F(p + 1) − F(p − 1) = D((p − 1)/2) for odd p (so the lemma of section 35 concerns D at m with 2m + 1 prime).
+
+**Heuristic (🤔; not a derivation of constants).** Write h(n) = F(n) − α log n. For a prime p, h(p) = h(p − 1) + O(1/p), and
+h(p − 1) is the sum of h over the prime factors of p − 1. If the factorisation of p − 1 is that of a random even integer
+with the usual local densities, then (a) the mean is self-consistent for one value of α only (the EGPS constant), and
+(b) a variance proportional to log n is self-consistent: Var h(n) = Σ_i c · log P_i = c · log n over the prime factors P_i of n.
+The innovation at each node of the tree is the random multiplicity of the small primes in p − 1 (each with its fixed
+h(2) ≈ 0.16, h(3) ≈ −0.33, h(7) ≈ −0.35, …), and the tree has of order log n nodes. Prediction: **the fluctuations of F
+are of order √(log n), not √(log log n)** as for ω(n) or any additive function with bounded values on primes; and
+D(n), a difference of two nearly independent such fluctuations, has ties with probability of order 1/√(log n) apart
+from the atom of the primes (1/log n), so most ties are eventually accidental.
+
+**Probe 13** (`scripts/probe13-F-consecutive.py`, sieve to 2·10⁷; one dry run at 2·10⁵ with all statistics suppressed,
+to test the code). Windows W_j = [10^j, 2·10^j), j = 3, …, 7; residuals from a least-squares line in log n inside each window.
+Seen before this pre-registration: mean F(n)/log n = 1.21 for 10³ ≤ n ≤ 2·10⁴ and P(F(p + 1) ≤ F(p − 1)) = 0.76 for p ≤ 1000
+(section 35, 36); nothing else about D or the variance.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H83 | Var of the residual of F grows linearly in log n | R = (V_7 − V_6)/(V_4 − V_3) ≥ 0.8 (linear gives 1) | R ≤ 0.65 (log log gives 0.535, bounded gives ≈ 0) | 🤔 |
+| H85 | F(n) and F(n + 1) are nearly independent beyond parity | \|corr\| of parity-centred residuals at n, n + 1 in W_7 ≤ 0.1 | ≥ 0.2 | 🤔 |
+| H86 | Away from primes the ties are those of a lattice Gaussian | in W_7, for n even and for n odd, n + 1 composite: observed P(D = 0) / [exp(−Δ²/2σ²)/(σ√(2π))] ∈ [0.8, 1.25] (Δ, σ = mean, sd of D in the class) | either ratio outside [0.67, 1.5] | 🤔 |
+| H87 | F(p + 1) − F(p − 1) is symmetric about 0, so the 76 % of section 35 is (1 + P(tie))/2 | primes in [10⁶, 2·10⁷): \|P(≤ 0) − (1 + P(= 0))/2\| ≤ 0.01 | ≥ 0.03 | 🤔 |
+
+(H84 is not used.) Priors: H83 linear (the heuristic); H85 slightly negative correlation (the Kubilius covariance of
+"p | n" and "p | n + 1"); H86 holds; H87 holds (p − 1 and p + 1 are exchanged by p ↦ −p in every residue ring).
+Readouts without criterion: slopes (estimates of α), V_j and V_j/log, P(D = 0) and sd(D) per window, the share of ties
+with n + 1 prime, the distribution of D in W_7.
+
+### Results (probe 13)
+
+*(empty until the run)*
+
