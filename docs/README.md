@@ -1,6 +1,6 @@
 # Documentation Index
 
-**Generated:** 2026-11-27 01:07:17
+**Generated:** 2026-11-27 04:21:44
 
 ## Theorems (Master References)
 
@@ -53,6 +53,7 @@
 ## Recent Sessions (Last 10)
 
 - [Superparticular gcd of a and 1 − a: collinear points](sessions/2026-11-26-superparticular-gcd-collinearity/README.md) *(2026-11-27)*
+- [Control study: what is generic for a change of basis, what is specific to {p/(p − 1)}](sessions/2026-11-26-superparticular-gcd-collinearity/twin-control.md) *(2026-11-27)*
 - [Lines against the null, and the diamonds](sessions/2026-11-26-superparticular-gcd-collinearity/lines-null-and-diamonds.md) *(2026-11-27)*
 - [Other finite product representations of ℚ>0: what any of them must pay](sessions/2026-11-22-one-plus-reciprocal-products/representation-landscape.md) *(2026-11-25)*
 - [Divisibility in the superparticular representation (Jan's `gcd`)](sessions/2026-11-22-one-plus-reciprocal-products/superparticular-gcd.md) *(2026-11-25)*
@@ -61,7 +62,6 @@
 - [∏ (1 + 1/U_n(x)) = 1/(1 − q): Jan's golden-ratio limit, with proof](sessions/2026-11-22-one-plus-reciprocal-products/chebyshev-u-product.md) *(2026-11-23)*
 - [⊕-closure of a seed set: density, gaps, and the interval condition](sessions/2026-11-22-one-plus-reciprocal-products/oplus-closure-density.md) *(2026-11-23)*
 - [2026-11-22 — Products of (1 + 1/a): shortest and least-sum representations, the basis {p/(p−1)}, Cantor square roots](sessions/2026-11-22-one-plus-reciprocal-products/README.md) *(2026-11-23)*
-- [2026-11-16 — Symmetric step sets: reciprocal kernel, zero drift (direction D1)](sessions/2026-11-16-symmetric-steps-reciprocal-kernel/README.md) *(2026-11-16)*
 
 ## Navigation
 
