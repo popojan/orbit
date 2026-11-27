@@ -2592,3 +2592,87 @@ primality test it would be filtering (section 48). The session's own contributio
 that orders the candidates is the same S(c) that was measured on the pencil lines — there with c = (s + 1)/(s − 1), here with
 c = d.
 
+
+## 50. Primality tests and the lattice: Lucas, Pocklington, and why the coordinates are no lever (2026-11-27)
+
+Jan, continuing after section 49: could the superparticular coordinates help with primality after all (the previous
+session ended at the Hardy–Littlewood singular series), and does `SuperparticularGCD[# - 1, #] &` have a connection with
+Pocklington's primality test? Notation: g(N) = (N − 1) ∧ N, so diff[N − 1] = N − 1 − g(N).
+
+**What the three classical statements are** (for a reader without the references).
+- *Lucas (1876/1891).* N is prime iff some a has order N − 1 modulo N; checkable with the complete factorisation of
+  N − 1: a^{N−1} ≡ 1 and a^{(N−1)/q} ≢ 1 (mod N) for every prime q | N − 1.
+- *Pratt (1975).* Lucas applied recursively, to certify also that the q are prime: a tree with root N whose nodes are the
+  primes q | N − 1, then the primes of q − 1, … This is the Pratt tree; e_r(N) = number of nodes labelled r.
+- *Pocklington (1914).* Only a factored part is needed: N − 1 = F·R, gcd(F, R) = 1, F completely factored. If for every prime
+  q | F some a_q satisfies a_q^{N−1} ≡ 1 (mod N) and gcd(a_q^{(N−1)/q} − 1, N) = 1, then every prime p | N is ≡ 1 (mod F). Hence
+  F > √N proves N prime. Lucas is the case F = N − 1.
+
+**(1) The equality case is Lucas–Pratt (✅, sections 30, 42).** g(N) = N − 1 ⟺ N − 1 ≼ N ⟺ N prime. For a prime N the vector
+e(N) = δ_N + e(N − 1) is the label count of its Pratt certificate. So `SuperparticularGCD[# - 1, #] &` returns N − 1 exactly when
+Lucas' test would succeed; it is the *shape* of the Lucas–Pratt certificate with the witnesses a removed.
+
+**(2) Pocklington inside the lattice (✅ proved; to be checked for N ≤ 10⁶ by probe 21).** Put
+γ(N) = gcd of p − 1 over the primes p | N,  φ*(N) = ∏ (p − 1)^{v_p(N)},  β(N) = gcd(N − 1, φ*(N)).
+- (a) *γ is what a Pocklington certificate certifies.* For q^a ‖ N − 1 a witness a_q exists iff q^a | γ(N). (⟹: the order of a_q
+  modulo p divides N − 1 and not (N − 1)/q, so q^a | ord_p(a_q) | p − 1. ⟸: N is odd, each (ℤ/p^k)^× is cyclic of order divisible
+  by q^a; take a_q of order q^a modulo every p^k ‖ N.) So the certifiable F are the unitary divisors of N − 1 that divide γ(N), and
+  Pocklington's theorem is the remark γ(N) ≤ p_min − 1 < √N for composite N. Also γ(N) | N − 1 always (N = ∏ p^{v_p} ≡ 1 mod γ).
+- (b) *Chain.* γ(N) | β(N) ≼ g(N) ≼ N − 1. (γ | p − 1 | φ*(N) and γ | N − 1; β | N − 1 gives β ≼ N − 1, and β | φ*(N) ≼ N because
+  N/φ*(N) = f(N) ∈ A; divisibility implies ≼.) Stronger for γ: e(N) = Σ_p v_p(N)(δ_p + e(p − 1)) ≥ Ω(N)·e(γ), i.e. γ^{Ω(N)} ≼ N — the lattice
+  form of "every prime factor is > γ".
+- (c) *N prime ⟺ γ(N) = N − 1 ⟺ g(N) = N − 1.* The two ends of the chain detect primes, by Pocklington–Lucas and by section 42.
+- (d) *Consequence.* A Pocklington certificate with factored part F proves **F ≼ g(N)**: a lower bound for the meet that is
+  obtained without factoring N. It is the only way known to me of reading anything about e(N) from below without the
+  factorisation of N (training knowledge, no literature search for "coordinates of the Pratt tree from below").
+- (e) *The converse fails, and there is no size threshold.* F | N − 1 and F ≼ N do not give F | γ(N). By hand: N = 9, F = 4
+  (e(9) = 2δ_3 + 2δ_2 ≥ e(4) = 2δ_2), 4 > √9; N = 561 = 3·11·17, F = 80 = β(561) (e_2(561) = 8 ≥ e_2(80) = 6, e_5 = 1 ≥ 1), 80 > √561, g(561) = 480.
+  So "a divisor of N − 1 above √N lies under g(N)" is not a primality proof.
+
+**Why the lattice is weaker: two losses and one omission.** With τ the strictly triangular matrix τ_{pq} = v_q(p − 1), the
+coordinates are e = v(1 − τ)^{−1} = v + vτ + vτ² + … (section 31: Ionescu's τ).
+- *Pooling.* e is additive: e_q(N) = Σ_p v_p(N) e_q(p). Pocklington needs q^a | p − 1 for **each** prime factor (a minimum over
+  p); the lattice sees the sum over p. A Carmichael number pools perfectly (p − 1 | N − 1 for all p).
+- *Depth.* Pocklington uses one application of τ (v_q(p − 1)); e_q also counts q below other primes (τ², τ³, …).
+- *No witness.* The group (ℤ/N)^× is what makes level one readable without factoring N (a^{(N−1)/q} mod N). Nothing known
+  reads τ² this way: a prime r | p − 1 with r ∤ N − 1 is invisible to a^{N−1}.
+All the group methods are statements about single rows of τ: Fermat liars (∏_p gcd(N − 1, p − 1) of them), Pocklington
+(min_p v_q(p − 1)), Pollard's p − 1 (p − 1 | M), the cyclotomy test (primes q with q − 1 | t). Higher powers of τ occur in one place
+only — Pratt's recursion, which certifies the *inputs* q of Lucas' test, not N. The coordinates are the resolvent of a
+matrix of which primality proving needs one row, partially.
+
+**(3) Why g cannot be a test of a given N (✅).** The vector e(N) determines the factorisation of N: v_p(N) = e_p(N) − Σ_{q>p} e_q(N) v_p(q − 1),
+and the largest q with e_q(N) > 0 is the largest prime factor. So any procedure that returns e(N) factors N, while the
+predicate g(N) = N − 1 is decidable in polynomial time. Cost ladder for a given N: primality test < Pocklington (part of
+N − 1 above √N, or N^{1/3} in the refinement of Brillhart–Lehmer–Selfridge — from memory) < Lucas (all of N − 1) < Pratt
+(recursively) = e(N − 1) < e(N) for composite N (factoring N as well). The lattice lives on the top rungs.
+
+**(4) The control bases of section 37 are the trees of the other classical tests.** Basis P = {p/(p − 1)} ↔ the N − 1 tests
+(group 𝔽_p^×, order p − 1). The twin basis W = {(p + 1)/p} ↔ the N + 1 tests: Lucas sequences, i.e. the norm-one subgroup of
+𝔽_{p²}^×, order p + 1; Morrison (1975) is the N + 1 analogue of Pocklington (prime factors ≡ ±1 modulo the factored part of N + 1),
+Brillhart–Lehmer–Selfridge (1975) combine both (statements from the Prime Pages and MathWorld, the papers not read).
+The cover "n ≼ n + 1 ⟺ n + 1 prime" and its mirror in W — the two items that section 37 found Pratt-specific and mirrored
+in the twin — are Lucas' theorem for N − 1 and for N + 1. The random triangular basis R belongs to no group, and has
+neither. (Elliptic-curve primality proving replaces p ∓ 1 by #E(𝔽_p) = p + 1 − t and the tree by a chain; from memory, and
+p/#E(𝔽_p) is not triangular. Not pursued.)
+
+**Probe 21** (`scripts/probe21-pocklington.py`, exact; 3 ≤ N ≤ 10⁶; dry run at N ≤ 3000 with statistics suppressed: no violation
+of H103). ℓ(N) = the largest divisor F of N − 1 with F ≼ N (by the domination lemma: e_q(N) ≥ e_q(F) for the primes q | F).
+Seen before: the hand examples 9 and 561 above; nothing else.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H103 | (2a–c) as stated: γ \| N − 1, γ \| β, β ≼ g, e(N) ≥ Ω(N) e(γ), β \| ℓ, primes ⟺ γ = N − 1 ⟺ g = N − 1, γ < √N for composites | no violation, N ≤ 10⁶ | any violation | 🤔 (proved) |
+| H104 | The lattice form of Pocklington's hypothesis is far from a proof but thin: composites with ℓ(N) > √N are a small, falling share | share among composites in [10⁵, 10⁶) < 5 % and below the share in [10⁴, 10⁵) | ≥ 10 %, or rising | 🤔 |
+| H105 | Depth matters: ℓ(N) > β(N) (a divisor admitted only through τ², τ³, …) for a substantial share of composites | share in [10⁵, 10⁶) ≥ 20 % | ≤ 5 % | 🤔 |
+
+Priors. H104: a prime q | N − 1 is admissible roughly when it occurs in the tree of N, probability ≈ min(1, 0.9 log N/(q log q))
+(section 42), which gives a typical ℓ of order 20 at N ≈ 10⁶; ℓ > 10³ is a tail event, guess 1 – 4 %. H105: guess 40 – 70 % (3 | N − 1
+with 3 in the tree of N only below 7, 13, 19, …). Readouts: the first composites with ℓ > √N, the largest log ℓ/log N, the share with
+β > √N, composites with g(N) = N − 3 (the maximum for composite N when N − 1 = 2r), and for primes in (5·10⁵, 10⁶] the mean
+number of nodes Σ_r e_r(p) and of distinct primes of the Pratt tree per log p (certificate size; Bayless and
+Ford–Konyagin–Luca study these, section 30).
+
+### Results (probe 21)
+
+(pending)
