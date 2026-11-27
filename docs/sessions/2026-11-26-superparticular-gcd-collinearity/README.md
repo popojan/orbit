@@ -2227,3 +2227,35 @@ as 1 when X exceeded the sieve); the script was fixed and rerun, all other lines
   k ≼ b needs all of them inside the tree of b, which for a top prime r costs a factor ≈ log b/(r log r).
 Self-adversarial: one size pair (10³, 10⁶); independent k and b, not coprime pairs of the Farey range; the description
 of the frequent X and the law α_r ≈ 0.9/(r log r) are post hoc readings of one run.
+
+## 43. The forced line m = a against the model: pre-registered probe 17 (2026-11-27)
+
+The forced line of the meet chart is Φ(N) = #{1 ≤ k < b, gcd(k, b) = 1, k + b ≤ N, k ≼ b} (section 23: 1737, 4659, 12405, 32460, 84056
+points for N = 250, …, 4000 including the vertex; growth ≈ N^{1.4}, unexplained in section 25).
+
+**Model prediction.** By section 42 the event k ≼ b is "every coordinate of k is dominated", close to independent across
+the coordinates of b. So
+
+  Φ_pred(N) = Σ_{k < b, gcd = 1, k + b ≤ N} ∏_{r : e_r(k) > 0} P(e_r(b′) ≥ e_r(k)),
+
+where b′ is a random integer of the same binary size as b (⌊log₂ b′⌋ = ⌊log₂ b⌋), and for a prime r dividing k the
+probability is conditioned on r ∤ b′ (coprimality: then r has to come from deeper in the tree of b). Only one-coordinate
+marginals of single integers enter; no parameter is fitted. The exponent of Φ is then whatever this sum produces.
+
+**Probe 17** (`scripts/probe17-forced-line.py`, exact coordinates for all primes ≤ 8000, N = 62, 125, 250, …, 16000; one dry run
+at N ≤ 500 with statistics suppressed). Seen before: the counts up to N = 4000 (above), the ratio 1.18 of H93 at
+(10³, 10⁶); not the counts at 8000 and 16000, and no value of Φ_pred.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H96 | The product model gives the size of the forced line | Φ/Φ_pred ∈ [0.8, 1.35] at each of N = 1000, 2000, 4000, 8000, 16000 | any outside [0.6, 1.7] | 🤔 |
+| H97 | It gives the growth exponent | local exponents of Φ and Φ_pred between N = 4000 and 16000 differ by ≤ 0.05 | by ≥ 0.12 | 🤔 |
+
+Priors: Φ/Φ_pred between 1.05 and 1.3 (the positive association of H93), exponents equal within 0.03; observed exponent
+≈ 1.37 from the earlier doublings. Sanity: the observed counts must reproduce 1736, 4658, 12404, 32459, 84055. Readout: shares of
+Φ at N = 16000 by kind of k (1, powers of 2, 2^a 3^b, primes, others) with their own ratios.
+
+### Results (probe 17)
+
+*(empty until the run)*
+
