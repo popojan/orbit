@@ -35,6 +35,7 @@
 15. Slope-one lines of diff, model C, growth of the forced line (README §45–46, probe 19, H100 pre-registered). ✅ The points (n, diff[n]) with the same meet c = n ∧ (n+1) lie on diff = n − c: a finite segment c ≤ n ≤ c^{log 3/log 2}, starting on the axis iff c + 1 is prime; its points are the solutions of f(Y) − f(X) = 1/c with coprime X, Y (gap-1 part of the line y − x = 1/c of the meet chart). 🔬 n ≤ 20000: 2771 lines, the longest at c = 4608, 5760, 3840, 2304, 3072 (2^a 3^b 5^c on the typical ray α of the monoid). 🔬 Model C (joint tail of e₂, e₃ when 6 | k) gives Φ within 0.8–2.5 %, but by cancellation: even composite k +8…12 %, odd composite k > 100 −37 % (independence between prime divisors fails in both directions). ✅ (given de Bruijn's smooth-number estimate, quoted from memory) N − 1 ≤ Φ(N) ≤ N^{1 + C log log log N/log log N}: the forced line is N^{1+o(1)}; heuristic true order N·exp(c log N/log log N), open.
 16. Lower bound for the forced line (README §47, probe 20, H101–H102 pre-registered). ✅ Squarefree products of pairwise incomparable tree primes of b with product ≤ b are below b (so L(b) ≥ A(b)); ✅ no pointwise lower bound of the shape exp(c log b/log log b) exists, since L(2^a) = a + 1, and always L(b) ≥ F(b) + 1 ≥ log₃ b. ❌ H101: the antichain count is a falling share of L(b) (0.34, 0.18, 0.10, 0.063 by decade to 2·10⁴) — the typical k ≼ b is not squarefree. ✅ H102: mean log L(b)/(log b/log log b) = 0.77, 1.04, 1.14, 1.19, still rising, so the upper bound of item 15 is of the right type. Target restated: Σ_{b ≤ N} L(b) = N·exp((c+o(1)) log N/log log N), to be proved on average via the number of distinct primes in a Pratt tree (Ford–Konyagin–Luca).
 17. Jan's system diff[n] = diff[n+d] = 0 (README §48–49). ✅ It says exactly "n+1 and n+d+1 are prime" (diff[m] = 0 ⟺ m+1 prime), so for a given n it is a prime-gap question; solvable without factorisation, but by a primality test, not by the coordinate statistics, which give densities and never a single d. Under "d smallest" the approximate solution is a ranking of the candidates by the Hardy–Littlewood weight S(d) = ∏_{ℓ odd | d}(ℓ−1)/(ℓ−2) — **the same singular series measured on the pencil lines in item 7, with c = d**. 🔬 [10⁶, 4·10⁶): pair counts match 2C₂S(d)x/log²x to 1 % for d = 2 … 210; consecutive-gap frequencies 6 (15.3 %), 12 (10.0 %), 2 (9.1 %), 4 (9.0 %); mean gap 14.66 vs log x = 14.73; smallest d has mean 13.92, champion 6. General rule: a lattice equation is cheap exactly when the domination lemma collapses it to one coordinate (then it is classical), expensive when the whole vector enters (then statistics describe it only in distribution).
+18. Lucas / Pocklington in the lattice (README §50, probe 21, H103–H105 pre-registered in 18c9d6d). ✅ PROVEN (checked N ≤ 10⁶): with g(N) = (N−1) ∧ N, γ(N) = gcd_{p|N}(p−1), β(N) = gcd(N−1, ∏(p−1)^{v_p}): γ | β ≼ g ≼ N−1; a Pocklington witness for q^a ‖ N−1 exists iff q^a | γ(N), so a Pocklington certificate with factored part F proves F ≼ g(N); N prime ⟺ γ = N−1 ⟺ g = N−1 (Lucas' theorem without the witnesses). The converse fails at every size seen: F | N−1, F ≼ N, F > √N for 1.25 % of composites in (10⁵, 10⁶] (falling), and (N−1)/2 ≼ N for composite N = 9, 33, 49, 65, 161, …, 860161. Reason: the lattice pools over the prime factors of N and over the depth of the tree (e = v(1−τ)^{−1}), Pocklington needs one row of τ per prime factor, read through (ℤ/N)^×. ✅ e(N) determines the factorisation of N, so g is no test of a given N. The control bases are the trees of the classical tests: P ↔ N−1 (Lucas, Pocklington, Pratt), twin W ↔ N+1 (Lucas sequences, Morrison, BLS; sources not read). 🔬 Readout: Pratt trees of primes near 10⁶ have 2.02 log p nodes (= Σ α_r, post hoc) and 0.59 log p distinct primes. No computational lever; results uncommitted.
 
 ### Open
 The joint behaviour of F = e₂ on k, b, k+b (first-order form of "addition against the lattice"; one-variable theory conditional on Elliott–Halberstam, speculative); why superparticular pencil lines exceed the shuffle by ≈ 2; the density of Pratt containments between integers in an affine relation — no technique known. Closed: inheritance of S(c) (no), sum–product (wrong channel), diamonds (trivial rate), a Pratt mechanism for the 0.7 (generic).
@@ -62,6 +63,27 @@ Scripts `scripts/00–56` (Wolfram, Python), outputs in `data/`. Paclet module `
 
 ### Open
 Infinitely many tie atoms? Candidate bound for the ILP and expansion bound for the chain are empirical; proof of the chain rule beyond 2^m/p; what decides greedy lock-in without knowing (x₁, y₁).
+
+---
+
+## November 22, 2026: rationals as sums of few raw tuples — no fixed number suffices; two and three fail explicitly
+
+### Status
+❌ FALSIFIED (every a/b ∈ (0,1) is at most two raw tuples; at most three) + ✅ PROVEN (tuple values = differences 1/x − 1/y; one-tuple criterion; two and three terms decidable; numerators ≤ 10 two terms, ≤ 12 three terms; no fixed number of terms suffices) + 🔬 NUMERICALLY VERIFIED (three terms for all b ≤ 3350). Not pre-registered. Session `sessions/2026-11-22-two-raw-tuples/`, notes `raw-tuple-sums-notes.pdf`. Jan: "opravdu by každé racionální číslo mohlo být popsané jen dvěma symbolickými sumami?"
+
+### Summary
+1. **One tuple.** f(A,v,m) = m/(A(A+vm)) = {A,v,1,m}; reduced c/e is one tuple iff e = cAv + d with d | A² (then m = cA²/d). Every n/((n+1)q) is {q,1,1,nq}.
+2. **Two tuples are decidable.** f = 1/(Av) − 1/X; the larger tuple has Av < 2/r, and what remains is a finite test or a two-unit-fraction equation (pX−q)(pY−q) = q². Implemented twice independently (Python, Wolfram Language); they agree.
+3. **Counterexamples.** 38/53 and 42/53 first; 3077 of the 48677 reduced a/b with b ≤ 400, a share rising with b (0.9 % for b ≤ 100, 8.4 % for 301–400). 279/331 is checkable by hand. The six-parameter count was misleading: the problem is a two-unit-fraction problem in disguise.
+4. **Numerators a ≤ 10:** covering systems of identity families mod M (M = 4 for a = 4, up to 25200 for a = 10), each checked exactly over one period, which suffices because validity is inherited from b to b + M.
+5. **Three tuples are not enough.** A tuple's value is 1/x − 1/y (v is irrelevant for the value). Three terms are decidable by a finite case analysis (proof in the notes, code audited against it); 2026907/2634613 and 94135/118169 (smallest found, b prime) are sums of no three, by three implementations (Python ×2, Wolfram); none for b ≤ 3350.
+6. **No fixed number suffices**: sums of ≤ k elements lie in the 2k-fold sumset of the compact countable {0, ±1/n}, so they form a countable closed set and cover a share → 0 of the a/b; this is Nathanson (2019) Thm 4 for signed unit fractions, after Sierpiński (1956). The minimal number is O(log log b) (unit-fraction theorem).
+
+### Verification
+`docs/sessions/2026-11-22-two-raw-tuples/scripts/01–10` and `scripts/three/` (python3 + sympy/numpy, wolframscript; outputs in `results/`).
+
+### Open
+Growth of the minimal number of terms (log log b?); smallest b not a sum of three (between 3351 and 118169); an explicit fraction not a sum of four.
 
 ---
 

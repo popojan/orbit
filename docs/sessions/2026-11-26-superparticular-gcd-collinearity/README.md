@@ -2662,9 +2662,9 @@ Seen before: the hand examples 9 and 561 above; nothing else.
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H103 | (2a–c) as stated: γ \| N − 1, γ \| β, β ≼ g, e(N) ≥ Ω(N) e(γ), β \| ℓ, primes ⟺ γ = N − 1 ⟺ g = N − 1, γ < √N for composites | no violation, N ≤ 10⁶ | any violation | 🤔 (proved) |
-| H104 | The lattice form of Pocklington's hypothesis is far from a proof but thin: composites with ℓ(N) > √N are a small, falling share | share among composites in [10⁵, 10⁶) < 5 % and below the share in [10⁴, 10⁵) | ≥ 10 %, or rising | 🤔 |
-| H105 | Depth matters: ℓ(N) > β(N) (a divisor admitted only through τ², τ³, …) for a substantial share of composites | share in [10⁵, 10⁶) ≥ 20 % | ≤ 5 % | 🤔 |
+| H103 | (2a–c) as stated: γ \| N − 1, γ \| β, β ≼ g, e(N) ≥ Ω(N) e(γ), β \| ℓ, primes ⟺ γ = N − 1 ⟺ g = N − 1, γ < √N for composites | no violation, N ≤ 10⁶ | any violation | ✅ |
+| H104 | The lattice form of Pocklington's hypothesis is far from a proof but thin: composites with ℓ(N) > √N are a small, falling share | share among composites in [10⁵, 10⁶) < 5 % and below the share in [10⁴, 10⁵) | ≥ 10 %, or rising | ✅ (1.25 % after 2.24 %) |
+| H105 | Depth matters: ℓ(N) > β(N) (a divisor admitted only through τ², τ³, …) for a substantial share of composites | share in [10⁵, 10⁶) ≥ 20 % | ≤ 5 % | ✅ (27.1 %) |
 
 Priors. H104: a prime q | N − 1 is admissible roughly when it occurs in the tree of N, probability ≈ min(1, 0.9 log N/(q log q))
 (section 42), which gives a typical ℓ of order 20 at N ≈ 10⁶; ℓ > 10³ is a tail event, guess 1 – 4 %. H105: guess 40 – 70 % (3 | N − 1
@@ -2674,5 +2674,155 @@ number of nodes Σ_r e_r(p) and of distinct primes of the Pratt tree per log p (
 Ford–Konyagin–Luca study these, section 30).
 
 ### Results (probe 21)
+
+Output `data/probe21-output.txt` (36 s); the hand examples and g(860161) agree with the paclet's `SuperparticularGCD`.
+
+- **H103 ✅.** No violation of (2a–c) for 3 ≤ N ≤ 10⁶.
+- **H104 ✅.** Share of composites with ℓ(N) > √N by decade of N: 10.1 %, 6.3 %, 3.8 %, 2.24 %, 1.25 % (N up to 10², …, 10⁶); with the level-one
+  quantity β(N) > √N: 7.3 %, 3.4 %, 1.5 %, 0.70 %, 0.29 %. First cases (N, ℓ, γ): (9, 4, 2), (25, 8, 4), (33, 16, 2), (49, 24, 6), (57, 8, 2), (65, 32, 4), (81, 16, 2),
+  (91, 18, 6). The prior (1 – 4 %) held.
+- **H105 ✅,** below the prior: ℓ(N) > β(N) for 27.1 % of the composites in the last decade (21.6 %, 24.7 % in the two before), not 40 – 70 %.
+  Depth admits more divisors in about a quarter of the cases, slowly more often.
+- Readouts. Largest log ℓ/log N = 0.949 at N = 860161 = 59·61·239, where ℓ = (N − 1)/2 = 2¹²·3·5·7 lies under N. Odd composites with
+  (N − 1)/2 ≼ N: 9, 33, 49, 65, 161, 385, 705, 961, 1025, 1537, 1729, 2881, … — so no exponent θ < 1 makes "F | N − 1, F ≼ N, F > N^θ" a proof
+  in this range (whether the family is infinite: not examined). g(N) = N − 3 for 3131 odd composites (15, 39, 87, 123, 159, …; for odd
+  composite N this is the largest possible value, g ≤ (N − 1)(1 − 1/r) with a private prime r ≤ (N − 1)/2; for even N = 2·prime with
+  N − 1 prime, g = N − 2, section 42): closeness of g(N) to N − 1 in size says nothing, only equality does.
+- Certificate size (readout, primes in (5·10⁵, 10⁶]): mean number of nodes Σ_r e_r(p) = 2.017 log p, mean number of distinct
+  primes 0.588 log p. Post hoc: 2.017 agrees with Σ_r α_r from sections 39 and 42 (1.220 + 0.273 + 0.118 + 0.054 + 0.9·Σ_{r ≥ 11} 1/(r log r) ≈ 2.04).
+  With the same law the number of modular multiplications of a Pratt certificate, ≈ Σ_r e_r(p)·log₂ r per exponentiation, is
+  of order log p · Σ_{r ≤ p} 1/r ≈ log p · log log p — superlinear, the shape of Bayless' theorem (more than C log p multiplications for
+  almost all primes, every C; known to me from the search summary and the survey arXiv:0810.2067 only). A heuristic
+  consistency, not a derivation.
+
+**Answer to the two questions.**
+- *Connection with Pocklington:* yes, a precise one-sided one. g(N) = N − 1 is Lucas' theorem (the complete case of
+  Pocklington) with the witnesses removed; a Pocklington certificate with factored part F proves F | γ(N) ≼ g(N); the lattice
+  statement F ≼ g(N) is strictly weaker (pooling over the prime factors and over the depth of the tree) and is not a proof
+  at any size of F seen. Pocklington reads one row of τ through the group (ℤ/N)^×; g is built from (1 − τ)^{−1}.
+- *Help with primality:* not as a test or a certificate of a given N — (3) sharpens section 48: reading e(N) factors N,
+  and what a primality proof needs is one partially known row of τ plus witnesses, which the lattice forgets. What the
+  coordinates do describe is the *cost and shape of Lucas–Pratt certificates* (node counts α_r, the readout above) and, by (4),
+  the same for N + 1 certificates in the twin basis.
+
+**Open directions** (gated).
+- *Certificate cost from the coordinate laws* — channel matches (coordinates count certificate nodes; the question is
+  certificate size). Literature gate: Bayless (2008) and Ford–Konyagin–Luca cover the number of multiplications, the
+  height and the number of distinct primes; both must be read before anything is claimed. Speculative as to novelty:
+  the constants (2.02 nodes, 0.59 distinct primes per log p at 10⁶; the second cannot be a true constant if FKL's count of
+  distinct primes is sublinear — to be checked against their theorem).
+- *The N + 1 mirror made exact:* state Morrison's theorem in the basis W as in (2) (γ⁺(N) built from p − (D/p), chain to the join
+  of N and N + 1). Cheap, symbolic; value: closes the dictionary of (4). Would need Morrison's note first.
+**Considered and rejected:** g as a primality test (3); "lattice Pocklington" with a size threshold (H104 readout: ℓ = (N − 1)/2 for
+composite N); reading τ² without factoring N (no group acts — channel mismatch: (ℤ/N)^× knows the orders p − 1, not the
+primality or the predecessors of their prime factors); the coordinate statistics as a test (section 48).
+
+## 51. Can the meet be a fixed point of a function f[p, q, ·]? (2026-11-27)
+
+Jan: may a function f exist so that `f[p, q, #] == # &@SuperparticularGCD[p, q]` holds for any rational p/q?
+As written the condition is satisfied by f[p, q, x] = x, so it has content only with two extra requirements:
+(U) the meet is the *only* fixed point, (C) f is not allowed to compute the Pratt coordinates.
+
+- **(U) alone: yes (✅; 2000 integer pairs ≤ 10⁶ and 500 rational pairs, `SuperparticularAddress`).** T is an isomorphism of
+  (ℚ>0, ∧) onto (ℚ>0, gcd) (section 30), so p ∧ q = T⁻¹(gcd(T(p), T(q))) = G/φ*(G) with G = gcd(T(p), T(q)), T(n) = ∏_j φ*^j(n). Then
+  **f[p, q, x] = x · gcd(T(p), T(q))/T(x)** has x = p ∧ q as its unique fixed point (T is injective). It needs T, i.e. the iterated
+  totient, i.e. the factorisations of p, q, p′ − 1, …
+- **(C) as "computable in polynomial time without the factorisations": no, conditionally (🤔 conditional argument, not a
+  proof).** For a prime r, r ∧ N = r ⟺ r ≼ N ⟺ r occurs in the Pratt tree of N (section 44, Corollary 1; rechecked on 1200 pairs).
+  So testing the candidate x = r in such an f decides whether r lies in the tree of N, which for N = pq contains the
+  question "does r divide φ(N)?" — the Φ-hiding problem of Cachin–Micali–Stadler (1999: deciding whether a given small prime
+  divides φ(m) for a composite m of unknown factorisation is assumed intractable; r ≪ N^{1/4}). The two questions differ by
+  the event "r sits deeper in the tree", of probability ≈ 0.9 log N/(r log r) by section 42, negligible for large r. So an
+  efficient f with property (U) would break Φ-hiding (heuristically, through that estimate). The same holds for any
+  efficient iteration converging to the meet. Not examined: whether an oracle for ∧ factors N in polynomial time.
+- **The exception is the slice of section 50.** On (p, q) = (N − 1, N) the single candidate x = N − 1 can be tested in polynomial
+  time (it is primality). Other candidates on the same slice are again statements about the tree of N.
+- **(C) as "an algebraic or elementary formula": not expected (🤔, numerical grounds only).** A polynomial relation
+  P(p, q, x) = 0 would confine (n ∧ (n + 1))/n to finitely many branches, while by section 39 it is spread like
+  exp(−deficit) with a deficit of order √log n. Not proved.
+- **Jan's plot of f[p/q, x] − x for x = 1 … p (✅ explained; three examples).** With G = gcd(T(p), T(q)) and c(x) = T(x)/x = T(φ*(x)),
+  f − x = G/c(x) − x: a union of lines of slope −1 with intercepts G/c. c(x) = 1 for x = 2^a, 2 for 3·2^a, 4 for 5·2^a and 9·2^a, 8, 12, 16, …,
+  but typically c(x) ≈ x^{1.4 – 1.7} (median of log c/log x: 1.38, 1.60, 1.75 for p = 720, 5040, 30031), so most points lie on y = −x itself
+  (G/c(x) < 1 for 30 %, 67 %, 94 % of the x). The lines carry G only as their common intercept scale; the zero is the single
+  point with T(x) = G, at x = G/φ*(G) on the line c = φ*(G) (720/1001: G = 11520, zero at 720, c = 16; 5040/10007: G = 15360, zero at 1920, c = 8;
+  30031/65537: G = 4096, zero at 4096, c = 1). No root-finding is involved and nothing is bypassed: drawing the plot uses the
+  factorisations behind T(p), T(q) and every T(x), and once G is known the solution is immediate.
+
+## 52. Is there anything to squeeze out? A plan (2026-11-27)
+
+Jan: "GCD je rychlé, pořád lepší než faktorizace, že? Cíl průzkumu: superparticular reprezentace nebo něco k ní vedoucí
+(gcd, address…), bez rekurzivní faktorizace. Dovedeš takový průzkum naplánovat — máš nápady jak začít, nebo je to předem
+prohrané?" Not predetermined lost, but the target has to move: the expensive step is not ∧, it is T.
+
+**Diagnosis: the representation is cheap to use and expensive to enter.** gcd is fast on integers one holds. T(N) is not
+such an integer: T(N) = ∏ over the nodes of the Pratt tree of their labels (section 51), so holding T(N) means holding the
+factorisation of N, of each p − 1, and so on. Even one step is already the wall: φ*(N) = ∏(p − 1)^{v_p} for N = pq is
+φ(N) up to squares, and computing φ(N) for a semiprime is equivalent to factoring. So "without recursive factorisation"
+is not the right restriction to relax; *recursion* is not what costs, the *first* step is.
+
+**Inventory: what algebra attached to N is computable without factoring N** (the honest reason the wall is where it is).
+Everything one can do with an unfactored N happens in finite rings ℤ[x]/(N, f): the orders of elements there divide
+∏_p (p^d − 1)-type numbers, i.e. one *row* of τ in one of the bases of section 37 (d = 1: Pratt basis, N − 1 tests;
+d = 2: the twin basis, N + 1 tests; elliptic curves: p + 1 − t). So:
+- *Level one, pooled:* accessible (λ(N) = lcm(p − 1) through element orders, γ(N) through Pocklington witnesses, section 50).
+- *Level one, per prime r:* "r | φ(N)" is the Φ-hiding problem — assumed intractable for 2 < r ≪ N^{1/4}
+  (Cachin–Micali–Stadler 1999). Not quite nothing is accessible: N mod r is free, and for N = pq with xy = N mod r in (ℤ/r)^×
+  there are r − 1 residue pairs, of which 2 have a factor ≡ 1 when N ≢ 1 (mod r) but only 1 (namely (1, 1)) when N ≡ 1 (mod r).
+  So the free residue gives a factor-2 bias, advantage ≈ 1/r — the classical r = 3 caveat (Gentry–Ramzan), quantified. H107 below.
+- *Level two:* only through **smoothness probes**. Pollard's p − 1 decides "some p | N has p − 1 B-smooth" in time ≈ B, and ECM does
+  the same for p + 1 − t. In lattice language: *a tree that is shallow and smooth is accessible, a deep or rough one is not*,
+  and the cost is exponential in the size of the non-smooth part. This is the sharp form of the "no lever" verdict of
+  section 30: the coordinates are the resolvent (1 − τ)^{−1}, the computable world is τ plus smoothness oracles.
+So the plan must not aim at "e(N) for unfactored N" (section 51: that is Φ-hiding, and more).
+
+**Where the representation is free (the three entrances).** (i) *Upward-built numbers*: Maurer / Shawe–Taylor prime
+generation gives e(p) by construction (`docs/learning/bottom-up-primality-construction.md`). (ii) *Small numbers*: a linear
+sieve gives every e(n), n ≤ X, with no factoring at all (all probes of this session). (iii) *Structured families*: 2^k − 1,
+k! + 1, 1 + lcm(1..n) (A051453, Jan's `prsti`) where the predecessor factorisation is known by construction.
+A useful question must take its input from one of the three.
+
+**Track H — close the door with a theorem instead of a heuristic** (the ∧-oracle; cheap, symbolic + small checks).
+What can an oracle for x ∧ N do, for x of our choosing and N unfactored?
+1. ✅ *Small coordinates leak.* x = 2^k gives 2^{min(k, e_2(N))}, so binary search returns e_2(N) exactly. For a small prime r,
+   x = r^k has e(x) = k·e(r) with known support tree(r), and the returned value factors over tree(r), so min(k e_q(r), e_q(N)) is
+   read off for every q ∈ tree(r); with k ≥ log₂ N this gives **e_q(N) for every prime q ≤ B in poly(B, log N) queries** (H106).
+2. ✅ *Membership for any prime we can place.* x = r returns r iff r ∈ tree(N) (section 44). So the oracle is a Φ-hiding
+   distinguisher up to the event "r sits deeper in the tree than level one", whose probability section 42 estimates at
+   ≈ 0.9 log N/(r log r) — to be measured (H108). This replaces section 51's heuristic by a reduction with a measured error term.
+3. ⏸️ *Does the oracle factor N?* Unclear, and this is the first real question. Knowing e_q(N) for all q ≤ B is *not* obviously
+   enough: in log N = Σ_q e_q(N) log(q/(q − 1)) a large node contributes ≈ e_q/q, so the small coordinates nearly exhaust the
+   identity and the large ones (among them the prime factors) are not pinned. The recovery formula
+   v_p(N) = e_p(N) − Σ_{q>p} e_q(N) v_p(q − 1) runs the *wrong way* (it needs the large coordinates first). Target: either an algorithm
+   (then ∧ is factoring-equivalent, and the door is shut unconditionally) or a proof that the small coordinates carry
+   O(1) bits about the factorisation (then the lattice has a genuinely partial oracle, which is interesting in itself).
+**Track E — use the entrances** (where the representation costs nothing; modest but positive).
+4. *Shared certificates.* For a set S of primes the total Pratt work is the node count of the **join**, the savings are the
+   **meets**; the lattice is the exact book-keeping of subtree reuse in batch primality proving. Measurable with the sieve:
+   how much does a common pool save for S = all primes in a window, and what is the optimal order? Channel match: the
+   coordinates count certificate nodes, the question asks about certificate cost.
+5. *Cheap certificates.* Primes with minimal Σ_r e_r(p) log r at a given size (the ILP machinery of the superparticular
+   products session applies: minimal representations). Gives "cheap-to-prove primes", a design question, not a test.
+6. *The N + 1 mirror* (section 50's open item): Morrison's theorem stated in the twin basis.
+**Considered and rejected before starting** (gate #5, channel match): computing e(N) or any single large coordinate for
+unfactored N (Φ-hiding / factoring); a closed formula for p ∧ q (section 51); reading τ² without a smoothness probe (no
+group of order involving φ*(φ*(N)) is attached to N — the natural channel of ℤ/N is level one only); the plot of
+f[p/q, x] as a root-finding problem (section 51: the lines are T(x)/x, the zero is G/φ*(G), everything already known).
+
+**Probe 22** (`scripts/probe22-oracle-and-residues.py`; sieve to 10⁴, semiprimes N = pq with p ≠ q in (10³, 10⁴), 200000 samples,
+seed 22; one dry run with statistics suppressed). Seen before: nothing of this kind in the session.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H106 | The ∧-oracle leaks small coordinates exactly (Track H item 1) | recovered e_q(N) = true e_q(N) for all q ∈ tree(r), r ∈ {3, 5, 7, 11}, on every sample | any mismatch | 🤔 (proved) |
+| H107 | The free residue gives the factor-2 bias: P(r \| φ(N) \| N ≡ 1 mod r) ≈ 1/(r−1), P(· \| N ≢ 1) ≈ 2/(r−1) | both within 10 % relative for r = 3, 5, 7, 11, 13 | either outside 25 % | 🤔 |
+| H108 | The oracle's error in the Φ-hiding reduction is the deep-node term | mean of P(r ∈ tree(N) \| r ∤ φ(N)) · r log r/log N over primes 20 < r < 100 in [0.5, 2] | outside [0.2, 5] | 🤔 |
+
+Priors: H106 is proved, the run is a check of the implementation; H107 holds with a small correction from p ≡ q (excluded)
+and from r | N; H108 the ratio a little below 1 (section 42 measured 0.9 for the *total* node law, deep nodes are a part of it).
+Readouts: the advantage of the residue distinguisher as a function of r; the share of samples where r ∈ tree(N) but r ∤ φ(N)
+for small r (the oracle's error there); how many bits of the factorisation the small coordinates determine, measured as the
+number of semiprimes in the sample sharing a given vector (e_q(N))_{q ≤ 100} (the first empirical word on Track H item 3).
+
+### Results (probe 22)
 
 (pending)
