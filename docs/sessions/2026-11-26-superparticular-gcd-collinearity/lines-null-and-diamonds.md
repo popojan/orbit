@@ -2,10 +2,10 @@
 
 **Date:** 2026-11-26 (follow-up to README sections 27–31)
 **Status:** probes 11, 11a, 12 run (pre-registration 1fb75d2, performance fix of probe 12 before any result 3b019b1):
-H50–H53, H57, H60 ✅, H56, H58 ❌, H54, H55, H59 ⏸️; probe 11c run (pre-registration 2ceb6a6): H61 ⏸️
+H50–H53, H57, H60 ✅, H56, H58 ❌, H54, H55, H59 ⏸️; probe 11c run (pre-registration 2ceb6a6): H65 ⏸️
 **Scope:** (b) what a sum–product statement for the lines of the meet chart would be, and whether the
 "depletion ≈ 2/3" and the "0.7" survive a null that respects the support; (c) the empty regions near a = 1/2.
-Hypotheses H50–H60. Scripts `scripts/probe11*.wl`, `scripts/probe12.wl`; outputs `data/probe11-*`, `data/probe12-*`.
+Hypotheses H50–H60 and H65. Scripts `scripts/probe11*.wl`, `scripts/probe12.wl`; outputs `data/probe11-*`, `data/probe12-*`.
 
 Notation as in README section 21 and the notes: e_p coordinates in the basis {p/(p−1)}, ≼ the coordinatewise
 order, ∧ = sgcd, f = T⁻¹ (completely multiplicative, f(p) = p/(p−1)), A = f(ℕ). A point of the meet chart is
@@ -330,7 +330,10 @@ lines, exact counts and exact expectations for N = 140, 200, 400, 800, 1600.
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H61 | The per-line depletion on the lines of highest expectation is stable from N = 140 to N = 1600 | \|U(1600) − U(140)\| ≤ 0.10 in all three sets | U(1600) ≥ U(140) + 0.15 in at least two sets, or U(1600) ≥ 0.95 in one | 🤔 |
+| H65 | The per-line depletion on the lines of highest expectation is stable from N = 140 to N = 1600 | \|U(1600) − U(140)\| ≤ 0.10 in all three sets | U(1600) ≥ U(140) + 0.15 in at least two sets, or U(1600) ≥ 0.95 in one | 🤔 |
+
+Numbering: this hypothesis was pre-registered as H61 (commit 2ceb6a6) and renamed H65 after the results, because
+README section 32 uses H61–H64; label only, no text or threshold changed.
 
 Prior: none firm. The concentration on rays fades with N (31 % → 6 % on the heaviest ray), which would let the
 ratio drift towards 1; the share of null C values above the support was 0.36 at all three N, which would not.
@@ -346,7 +349,7 @@ N = 140 reproduce probe 11 in all three sets, including the vectorised E_S).
 | meet, top lines of S, against E_S | 0.743, 0.661, 0.616, 0.589, 0.583 | 0.52–0.64 | 197, 294 |
 | Jan, top lines of C, against E_C | 0.661, 0.601, 0.576, 0.554, 0.548 | 0.51–0.63 | 184, 303 |
 
-- **H61 ⏸️ by the letter**: U(1600) − U(140) = −0.04, −0.16, −0.11, so not within ±0.10 in two sets; the falsifying
+- **H65 ⏸️ by the letter**: U(1600) − U(140) = −0.04, −0.16, −0.11, so not within ±0.10 in two sets; the falsifying
   outcome (fading towards 1) did not occur in any set. The ratio falls slowly instead.
 - 🔬 On these lines the depletion is not a small-N effect: 0.61 (meet) and 0.55 (Jan) of the null C expectation
   at N = 1600, with counts near 200.
