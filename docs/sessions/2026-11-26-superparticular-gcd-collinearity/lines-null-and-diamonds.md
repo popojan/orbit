@@ -138,8 +138,8 @@ Candidates for a sharper statement, each put through the gate:
 - *"A × A has small additive energy, hence short generic lines."* Rejected: 1.2 (no multiplicative structure
   in the quantitative sense) and 1.5 (energy does not bound a maximum).
 - *"The longest generic line is at most C·N."* Speculative: true for f = id (Bézout), no technique known to me
-  for counting k with sgcd(k, b) equal to an affine form; would need at least R(N) = O(N), which probe 11a
-  can refute. Not promoted.
+  for counting k with sgcd(k, b) equal to an affine form. L3 would give it only if R(N) = O(N), which probe 11a
+  refutes (R ≈ N^{1.33}); 🔬 the fixed lines of probe 11c carry ≈ 0.12–0.14 N points at N = 1600. Not promoted.
 - *"The ratio to the null tends to a constant (0.7)."* Not theorem-shaped: by L4 the ratio is a property of the
   null (how far it leaves the lattice support), not of the set. What can be measured is at which link of the
   chain C ⊃ S ⊃ R the shortening disappears (section 3).
