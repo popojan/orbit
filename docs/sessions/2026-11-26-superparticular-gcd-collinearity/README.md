@@ -1,7 +1,7 @@
 # Superparticular gcd of a and 1 − a: collinear points
 
 **Date:** 2026-11-26
-**Status:** sections 1–30: session of 2026-11-26 (run 1: H1, H2, H4 ❌, H3 by the letter, H5 ✅; pre-registration 6541e06). Sections 31–34 and `lines-null-and-diamonds.md`: follow-up of 2026-11-26/27 — adversarial review, local structure of the pencil, nulls, diamonds. **Section 34 lists which readings of sections 21–30 are withdrawn; read it first.**
+**Status:** sections 1–30: session of 2026-11-26 (run 1: H1, H2, H4 ❌, H3 by the letter, H5 ✅; pre-registration 6541e06). Sections 31–37, `lines-null-and-diamonds.md` and `twin-control.md`: follow-up of 2026-11-26/27 — adversarial review, local structure of the pencil, nulls, diamonds, additive triples, control with other bases. **Sections 34 and 37 list which earlier readings are withdrawn and what is generic; read them first.**
 **Paclet:** `Orbit/Kernel/SuperparticularProducts.wl` (`SuperparticularRepresentation`, `SuperparticularCoordinates`)
 **Notes:** `sgcd-notes.tex` (OpTeX, revised after section 34; compile with `for i in 1 2 3; do optex sgcd-notes.tex; done`)
 
@@ -1797,8 +1797,8 @@ e(p) = e(p − 1) + δ_p; where e_r(d) = 0 the middle value equals the upper one
 
 **The meet of two integers is large (✅ proved; coprime 2 ≤ k < b ≤ 300, n ≤ 20000).**
 1. F(n) ≥ log₃ n for all n ≥ 1. *Proof.* F is completely additive with F(2) = 1, F(p) = F(p − 1) = 1 + F((p − 1)/2) for odd p;
-   by induction F(p) ≥ 1 + log₃((p − 1)/2) = log₃(3(p − 1)/2) ≥ log₃ p. ∎ (For the number of iterations of φ this lower bound
-   is classical — Pillai, Shapiro; from memory, not checked.)
+   by induction F(p) ≥ 1 + log₃((p − 1)/2) = log₃(3(p − 1)/2) ≥ log₃ p. ∎ (Erdős–Granville–Pomerance–Spiro 1990, eq. (1.1), attribute ⌈log n/log 3⌉ ≤ k(n) to Pillai 1929, k = number of
+   iterations of φ, F = k for even n and k − 1 for odd n; for odd n the bound here is slightly stronger than (1.1) read directly.)
 2. k ∧ b ≥ 2^{min(F(k), F(b))} ≥ min(k, b)^{log 2/log 3} (exponent 0.6309…), with equality for (3, 4) and for k = 3^i against
    suitable powers of 2. *Proof.* e_2(k ∧ b) = min(F(k), F(b)), and an element of A is at least 2^{e_2}. ∎
 3. Hence k ∧ b = v forces min(k, b) ≤ v^{log 3/log 2}: a fixed value of the superparticular gcd has a bounded smaller
@@ -1814,4 +1814,80 @@ function F on k, b and k + b (F(p) = F(p − 1); the function of Shapiro and Erd
 condition at the prime 2 is "F(b) between F(k) and F(k + b)", and the lemma on (p + 1)/2 uses F alone. What the odd
 coordinates add on top of F is the second-order question. Status of both: open; literature on F(n), F(n + 1) to be read
 before anything is claimed.
+
+## 37. Control with other bases and second literature pass: what is generic, what is Pratt, what was known (2026-11-27)
+
+Details, proofs and the pre-registered runs (H66–H82; pre-registration e3ecf1c, results 50a653d) are in `twin-control.md`.
+Systems: **P** = {p/(p − 1)}; **W** = the twin {(p + 1)/p}; **R** = a random triangular basis {p/n_p}, n_p uniform in
+[⌈p/2⌉, p − 1], one seed. Properties: G0 any basis; G1 generators > 1; G2 "prime over integer" (equivalently the numerator
+of f(n) divides n); G3 superparticular generators. P is the only basis with G2 and G3; W has G3 and the mirror of G2
+(the denominator of f(n) divides n).
+
+**Generic (✅ by proof, G0 or G1).** The lattice, T, both charts and the parametrisation, the tripod form (section 36), the
+side predicate in all five forms (section 35), rigidity (L4), the types and the local balance (32.1, 32.2), m ≤ min(a, 1 − a).
+**Generic for G2 (✅).** Integers in the positive cone, integrality of the meet, gcd | a ∧ b, the dichotomy
+a ∧ b = gcd ⟺ divisibility, (ℕ, ≼) a lattice, sgcd(k, q − k) = lcm(B_X, B_Y). In W these fail for the meet and hold in mirrored
+form for the join (2 ∧′ 5 = 5/3, 2 ∨′ 5 = 6). General form: k ∧ b = lcm(B_X, B_Y)/gcd(A_X, A_Y) in any basis.
+**Specific to P (mirrored in W, absent in R).** (i) n ≼ n + 1 ⟺ n + 1 prime, with the corollary of section 35 and K_p (in W:
+n ≼′ n + 1 ⟺ n prime or n = 1; in R only when n_p = p − 1); (ii) ψ(p) = 1/(p − 1), hence prime pairs as linear relations;
+(iii) the forced factor 2 of p − 1: F(n) ≥ log₃ n and the bound k ∧ b ≥ min(k, b)^{0.63} of section 36 (R: only k ∧ b ≥ 2; W: no
+lower bound, 2 ∧′ 5^j = 2(5/6)^j → 0).
+
+**Numerical verdicts (🔬 N = 100, 140 for lines, N ≤ 2000 for the pencil; one seed of R; "generic" = also in R and/or W).**
+
+| Finding | P | R | W (join chart) | Verdict |
+|---|---|---|---|---|
+| longest generic line / null C, meet chart | 0.71, 0.69 | 0.63, 0.59 | 0.87, 0.83 | **generic** (H66–H69 ✅; W ⏸️) |
+| per-line depletion T1 against null C | 0.69, 0.66 | 0.63, 0.61 | 0.73, 0.71 | **generic** |
+| longest pencil line Λ/N at N = 2000 | 0.111 | 0.089 | 0.161 | linear growth generic for integral charts (H74 ✅) |
+| pencil lines / shuffle expectation, c = 4 … 10 | 1.87 | 1.08 | 2.38 | **specific to superparticular bases** (H78 ❌) |
+| weak line c = 8 (relative to neighbours) | 0.64 | 0.60 | 0.70 | **generic** (H77 ❌) |
+| \|S_N\| local exponents (side g = 1 − a) | 1.27–1.32 | 1.34–1.54 | 1.19–1.31 | generic |
+| log(k ∧ b)/log k, median | 0.91 | 0.78 | 0.96 | large in all three (H82 ⏸️) |
+
+In the twin *meet* chart (not integral: 88–91 % of the values are non-integral) lines are provably finite
+(`twin-control.md`, Proposition 1: B_X | u₁, B_Y | u₂ on u₁x + u₂y = w) and the longest has 5 points: integrality is what makes
+long lines possible.
+
+**Consequences for earlier sections.**
+- The 0.7 and the per-line depletion are not a property of the Pratt basis: a random triangular basis shows them more
+  strongly. With rigidity (L4, generic) they are a statement about shuffling values of *any* integral lattice chart inside
+  denominator classes. The search for a Pratt mechanism of the 0.7 (sections 5–20, 27–28) is closed on that ground.
+- Sections 33, 34: the reading of the short lines c = 8, 16 ("a pure power of 2 has no second family; the 2-part cannot
+  move to the numerators") is **withdrawn**: the same dip appears in R, where 2 is not special and the 2-adic statements
+  of 32.3 fail; part of it is already in the shuffle expectation. The dependence on the primes of u·w (probe 10) was not
+  retested in the controls; the profile over c = 2 … 10 has rank correlation 0.87, 0.78 with P's.
+- What remains specific in the numbers is the excess of the pencil lines over the shuffle (about 2 in P and W, 1.08 in R),
+  carried by composite points too (1.3–2.3 without the prime pairs).
+
+**Literature, second pass (sources read by the agent as stated in its report; Leka's long text by keyword only).**
+- **Erdős, Granville, Pomerance, Spiro**, *On the normal behavior of the iterates of some arithmetic functions* (1990),
+  pp. 181–183: F_q for every prime q is e_q; (2.30) F_p(n) = v_p(n) + Σ_q v_p(q − 1) F_q(n); (2.31) log n = Σ_p F_p(n) log(p/(p − 1));
+  (2.34) F_p(n) ≤ log n/log p. **So the coordinates and the basis identity on integers date from 1990**, before Delanoy 2020
+  and Leka 2026; section 31.4 is corrected by this. Conditionally (Elliott–Halberstam-type hypotheses) F has normal order
+  α log n with α not evaluated; our 0.84 = α log 2 with α ≈ 1.21 empirically. Nothing found there on F(n) against F(n + 1).
+- **Leka**, third text (*Sequence of Graphs and the Riemann Hypothesis*, 26 March 2026), missed in 31.4: m_2(n) ≥ 1 and
+  2 ≤_P b (Lemma 5.2, Prop. 5.3), the cover theorem a ≺_P b ⟺ b/a = q/(q − 1) (Thm 5.8), the distance
+  d(a, b) = Σ |m_p(a) − m_p(b)| with a hypercube embedding (Thm 5.12, Cor. 5.14), p − 1 ≺_P p (Prop. 8.1). His Lemma 4.3
+  "gcd(a, b) ≤_P a + b" (tropical text) concerns the ordinary gcd; his Remark 16: "there is no comparably simple rule
+  involving the ordinary sum a + b".
+- **Ionescu's question** (arXiv:1407.6659 §2.2: "whether it is a lattice"; journal version NNTDM 21 (2015) 1–9 per a search
+  result): no published answer found (citing papers are his own; three searches). The counterexample {3, 5} ↦ 31, 61 stands.
+- **OEIS:** no entries for |K_p|, the denominators with K_q ≠ ∅, or n ∧ (n + 1) = 1, 2, 2, 4, 4, 6, 4, 4, 4, 10, 8, 12 (5 queries).
+
+**Not found in the literature after both passes:** the dichotomy a ∧ b = gcd ⟺ divisibility (else ≥ 2 gcd); non-distributivity
+of (ℕ, ≼) and the integer join; the converse half of "n ≼ n + 1 ⟺ n + 1 prime" as a stated result; the median, the two charts
+and T(k/b) = X/Y; betweenness and the tripod form on additive triples; the failure of k ∧ b ≼ k + b; the bound
+k ∧ b ≥ min(k, b)^{log 2/log 3}; anything on the coordinates of n and n + 1 jointly; an answer to Ionescu's question. Novelty of
+the control statements (G0–G3 classification, twin Proposition 1) was not checked.
+
+**Open directions** (gated).
+- *F on additive triples* (first-order form of "addition against the lattice", section 36): the joint behaviour of the
+  completely additive F on k, b, k + b. Channel: F is the EGPS function, its one-variable theory is conditional on
+  Elliott–Halberstam; a two-variable statement is out of reach as a theorem. Speculative; a falsifiable heuristic
+  (independence of F(n) and F(n + 1) after centring) would need a pre-registered test.
+- *Why superparticular pencils exceed the shuffle by a factor ≈ 2* (P and W, not R): the one numerical feature that
+  survived the control. Would need the family weights of section 33 in all three systems first.
+**Considered and rejected:** a Pratt mechanism for the 0.7 (generic); the 2-adic reading of c = 8, 16 (generic dip);
+measuring "is 0.7 a constant" beyond N = 140 as a question about this basis (it is a question about integral lattice charts).
 

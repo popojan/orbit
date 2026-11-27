@@ -275,7 +275,7 @@ points also use the class 0, which exactly these lines lose. At $\ell\mid uw$ th
   is 1.02, 0.975, 0.93 for $\ell=3,5,7$ (census at $N=6000$).
 * So the earlier finding that the lengths follow \ref[hl] (rank correlation 0.6 after detrending, prime points being 5\,\%) was a projection: both $\log S$
   and the lengths grow with the number of small primes in $uw$. Not derived: the sizes of the factors at $\ell\mid uw$, the size of the loss on lines with
-  $v_2(c)\ge4$ (the lines $c=8,16,32,64$ are short; a pure power of 2 has no second family), and the dependence on the size of $c$.
+  $v_2(c)\ge4$ (the lines $c=8,16,32,64$ are short; the dip at $c=8$ also appears for a random triangular basis, so it is not a 2-adic effect of this basis), and the dependence on the size of $c$.
 \enditems
 
 \medskip\noindent{\it Lines against the shuffle.} Null C permutes the values of $m$ (or $g$) among the $a<1/2$ of equal denominator.
@@ -301,7 +301,14 @@ Every comparison with a shuffle therefore measures how far the shuffle leaves th
 * The longest lines of the actual set at $N=120,140$ are $x-y=\mu$ and $2x+y=\mu$, which also have the highest null expectation; the pencil through $(1,1)$
   leads only at $N=100$.
 \enditems
-\noindent No mechanism is established. In particular the sum--product phenomenon is not one: its theorems need small multiplicative doubling or large
+\noindent{\it Control.} The same measurements for a random triangular basis $\{p/n_p\}$ ($n_p$ uniform in $[\lceil p/2\rceil,p-1]$, one seed) give
+0.63, 0.59 for the longest line and 0.63, 0.61 per line ($N=100,140$), and for the join chart of the twin basis $\{(p+1)/p\}$ 0.87, 0.83 and 0.73, 0.71.
+So the shortening is a property of integral lattice charts in general, not of the basis $\{p/(p-1)\}$. What does separate the superparticular bases
+from the random one is the excess of the pencil lines over the shuffle expectation: 1.87 here, 2.38 for the twin, 1.08 for the random basis
+($c=4,\dots,10$, $N=2000$). In the meet chart of the twin, which is not integral, lines are provably finite. The classification of all statements of
+these notes as generic or specific is in {\tt twin-control.md}.
+
+\medskip\noindent No mechanism is established. In particular the sum--product phenomenon is not one: its theorems need small multiplicative doubling or large
 multiplicative energy, and the truncations of $A$ have neither, since $f(\{1,\dots,M\})$ is multiplicatively the interval and
 $$
   E^\times(\{1,\dots,M\})=\sum_{m\le M}c_m\lfloor M/m\rfloor^2\sim{12\over\pi^2}M^2\log M\qquad(c_1=1,\ c_m=2\varphi(m))
@@ -309,6 +316,32 @@ $$
 \status{proved}, a logarithm above the minimum. Finite-rank bounds (Beukers--Schlickewei: at most $2^{16\pi(P)+16}$ points with $X,Y$ composed of
 primes $\le P$ on a line $\alpha x+\beta y=1$) and incidence bounds say nothing at these sizes. Ruled out earlier: residues of $k$ or $q$ modulo small numbers,
 single primes (removing 5 undoes most of the shortening, but no small set of primes carries it alone) and the kind of denominator.
+
+\medskip\noindent{\it Additive triples.} All of the above reads the lattice on a triple $(k,b,q)$, $q=k+b$. Let $\mu=\med(k,b,q)$ and
+$(\alpha,\beta,\gamma)=(k,b,q)/\mu$.
+
+\label[tripod]
+\prop
+\status{proved} {\rm(i)} $\alpha+\beta=\gamma$ and $\med(\alpha,\beta,\gamma)=1$: at every prime at most one of the three has a positive and at most one a negative coordinate.
+Jan's chart is $a=\alpha/\gamma$, $g=1/\gamma$, a bijection between $\Q\cap(0,1)$ and such pairs $(\alpha,\beta)$; its sides $g=a$, $g=1-a$, $g=1$ are $\alpha=1$, $\beta=1$, $\gamma=1$.
+{\rm(ii)} $g(a)=1-a$ iff $b$ lies between $k$ and $q$, iff $d(k,q)=d(k,b)+d(b,q)$, iff $T(t)$ and $T(t+1)$ have coprime numerators and coprime denominators
+($t=k/b$). For $k=1$ this holds iff $q$ is prime.
+{\rm(iii)} With $F=e_2$: $F(n)\ge\log_3n$, and for integers $k,b\ge1$
+$$
+  k\wedge b\ \ge\ 2^{\min(F(k),F(b))}\ \ge\ \min(k,b)^{\log2/\log3},
+$$
+with equality for $(3,4)$. The same bound holds for $\mu$.
+\endprop
+
+\proof (i) Homogeneity of the median; the median of three numbers is $0$ iff no two have the same strict sign. (ii) is (i) with $\beta=1$, divided by $b$;
+for $k=1$ it reads $q-1\pr q$. (iii) $F$ is completely additive with $F(2)=1$ and $F(p)=F(p-1)=1+F((p-1)/2)\ge\log_3(3(p-1)/2)\ge\log_3p$ by induction;
+$e_2(k\wedge b)=\min(F(k),F(b))$ and an element of $A$ is at least $2^{e_2}$. \endproof
+
+\noindent Both charts are sections $t\mapsto(t,1)/\lambda(t)$ of the rays of $\Q_{>0}^2$: $\lambda=\gcd$ classically, $\lambda=t\wedge1$ for the meet chart, $\lambda=\med(t,1,t+1)$
+for Jan's; and $X/Y=T(k/b)$, so Theorem~\ref[param] is the automorphism $T$ written in lowest terms. \status{numerical} $\log(k\wedge b)/\log k$ has median 0.91
+($100\le k<b\le300$) and $2^{F(n)}$ is about $n^{0.84}$: in these coordinates an integer is mostly its 2-coordinate, and the superparticular gcd of two
+integers is nearly as large as the smaller one. (i) and (ii) hold in any basis; (iii) and the case $k=1$ of (ii) need the basis $\{p/(p-1)\}$.
+Classically $\gcd(k,b)=\gcd(k,k+b)$; here not even $k\wedge b\pr k+b$ holds ($3\wedge7=3$, $10$).
 
 \medskip\noindent{\it Diamonds.} Near $a=1/2$ the plot of the meet chart shows empty regions above the crossings of the rays $X=p$ and $Y=p$.
 
@@ -363,6 +396,12 @@ Two rounds of searching (26 November 2026; the second by an independent reviewer
   A064415 ($e_2(n)$, the number of iterations of $\varphi$ to reach 1 minus $[n$ odd$]$; the additive function of Shapiro and of
   Erdős, Granville, Pomerance and Spiro), A329697 ($\sum_{p>2}e_p(n)$), and A309243 (R.~Sigrist, 2019): $T$ on integers, completely multiplicative
   with $a(p)=p\,a(p-1)$.
+* P.~Erdős, A.~Granville, C.~Pomerance, C.~Spiro, {\it On the normal behavior of the iterates of some arithmetic functions} (1990): the
+  functions $F_q$ are the coordinates $e_q$ on integers, with $F_p(n)=v_p(n)+\sum_{q}v_p(q-1)F_q(n)$, $\log n=\sum_{p}F_p(n)\log(p/(p-1))$ and
+  $F_p(n)\le\log n/\log p$; so the coordinates on integers date from 1990. $F=F_2$ has normal order $\alpha\log n$ under hypotheses of
+  Elliott--Halberstam type; the bound $\lceil\log n/\log3\rceil\le k(n)$ for the number of iterations of $\varphi$ is attributed there to Pillai (1929).
+* O.~Leka, {\it Sequence of Graphs and the Riemann Hypothesis} (March 2026): $e_2(n)\ge1$, the cover relation $b/a=q/(q-1)$, the distance $d$
+  with a hypercube embedding, $p-1\pr p$.
 * O.~Leka, {\it Exploring Pratt-Trees} and {\it Pratt-Internal Tropical Geometry on the Positive Rationals} (March 2026, PDFs on the author's site):
   the counts $e_p$, the product formula, the extension to $\Q_{>0}$, the integrality criterion, integrality of the meet of two integers,
   $(\Q_{>0},\cdot,\pr)$ as a lattice-ordered group, homogeneity, $a\wedge b\le\min(a,b)$.
@@ -376,19 +415,21 @@ Two rounds of searching (26 November 2026; the second by an independent reviewer
 * P.~D.~T.~A.~Elliott and J.~Kish, {\it Harmonic analysis on the positive rationals}, arXiv:1405.7130 and 1602.03263: the second determines
   $\Q^*/\Gamma$ for $\Gamma$ generated by the ratios $(an+b)/(An+B)$ over all $n$; no basis $\{p/(p-1)\}$.
 \enditems
-\noindent Not found in these sources (6 web searches, 12 OEIS entries, 7 texts): the comparison with the gcd in Proposition~\ref[deflation](iii),
-the median chart and Theorem~\ref[chartsthm], Theorem~\ref[param], and Sections~\ref[lines]--\ref[path]. Not in OEIS: $n\wedge(n+1)=4,4,6,4,4,4,10,8,12,\dots$
+\noindent Not found in these sources (two passes; Leka's long text by keyword only): the comparison with the gcd in Proposition~\ref[deflation](iii),
+non-distributivity and the integer join, the converse half of Proposition~\ref[pathint], the median chart and Theorem~\ref[chartsthm], $T(k/b)=X/Y$,
+Proposition~\ref[tripod], the lines, and an answer to Ionescu's question. Not in OEIS: $n\wedge(n+1)=4,4,6,4,4,4,10,8,12,\dots$
 (searched without the leading terms).
 
 \sec[open] Open questions
 
 \begitems
-* Is 0.7 a constant as $N\to\infty$? (Measurable by enumerating lines of bounded height; the known longest lines have coefficients at most 59.)
-* The sizes of the factors at $\ell\mid uw$ on the pencil: the share of the family with $\ell$ in $B_X/B_Y$ is 0.68, 0.41, 0.24, 0.20, 0.12 for $\ell=3,\dots,13$.
-* One question in three places: the density of Pratt containments between integers in an affine relation, $B\pr B+c\Delta$ on the pencil, the fixed
-  generic lines (about 0.6 of the shuffle expectation), and $(p-1)t\pr pt-1$ at the tips of the diamonds. No technique is known to us; it would need
-  a joint model of the coordinates of $n$ and $n+j$.
+* The joint behaviour of the completely additive $F=e_2$ on $k$, $b$, $k+b$: the first-order form of ``addition against the lattice''. Its
+  one-variable theory is conditional; no technique is known to us.
+* Why the pencil lines of the superparticular bases exceed the shuffle expectation by a factor of about 2, and the sizes of the factors at $\ell\mid uw$.
+* The density of Pratt containments between integers in an affine relation: $B\pr B+c\Delta$ on the pencil, $(p-1)t\pr pt-1$ at the tips of the diamonds.
 * Which coprime triples have $\med(k,q-k,q)\notin\Z$?
 \enditems
+\noindent Closed: a mechanism for the 0.7 specific to this basis (the shortening is generic), inheritance of the singular series, the sum--product reading,
+a special closing rate of the diamonds.
 
 \bye
