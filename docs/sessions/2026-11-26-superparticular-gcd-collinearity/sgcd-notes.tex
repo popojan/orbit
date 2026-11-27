@@ -389,8 +389,27 @@ $e_r(b)=v_r(b)+\sum_{q>r}e_q(b)v_r(q-1)\ge\sum_{q>r}e_q(k)v_r(q-1)$, and this is
 \noindent\status{numerical}, pre-registered, $N\le16000$: the lemma holds on every pair. Taking for each pair the product over the primes $q\mid k$ of the
 probabilities $P(e_q(b')\ge e_q(k))$, $b'$ a random integer of the size of $b$ not divisible by $q$, gives $\Phi$ within 3.4--5.2\,\% for $N=1000,\dots,16000$
 (550182 points against 531875 at $N=16000$; local exponent 1.355 against 1.362), exact for prime $k$. A product over all coordinates of $k$, which ignores (i),
-is off by 13--19\,\% with a growing error. The local exponent of $\Phi$ falls steadily (1.50 at $N\approx100$, 1.35 at 16000): the growth is $N^{1+o(1)}$, not a
-power law.
+is off by 13--19\,\% with a growing error. With the joint tail of $(e_2,e_3)$ for $6\mid k$ the total is within 0.8--2.5\,\%, but partly by cancellation:
+even composite $k$ are under-predicted by about 10\,\% (an odd node brings its own 2s) and odd composite $k>100$ over-predicted by 37\,\% (two large primes
+compete for room in $b\le N$).
+
+\label[growth]
+\prop
+\status{proved} (given de Bruijn's estimate for smooth numbers, quoted from memory) $N-1\le\Phi(N)\le N^{1+C\log\log\log N/\log\log N}$. So $\Phi(N)=N^{1+o(1)}$.
+\endprop
+
+\proof If $k\pr b$ then $k\le b$ and every prime divisor of $k$ occurs in the tree of $b$ (Proposition~\ref[domination]), which has at most $\log_2b+1$
+distinct primes since its number of odd nodes is at most $F(b)\le\log_2b$. So the number of $k\pr b$ is at most the number of integers up to $b$ composed
+of the first $m\le\log_2b+1$ primes, $\Psi(b,p_m)$ with $p_m=O(\log b\log\log b)$, and $\log\Psi(x,y)=O(\log x\log\log\log x/\log\log x)$ for such $y$. \endproof
+
+\noindent The local exponents measured for $\Phi$ (1.50 at $N\approx100$, 1.35 at 16000) are effective exponents of such a function.
+
+\medskip\noindent{\it The lines of slope one in the plot of {\tt diff}.} The points $(n,{\tt diff}[n])$ with the same meet $c=n\wedge(n+1)$ lie on the line
+${\tt diff}=n-c$. \status{proved} The line $c$ is the finite set of $n$ with $c\le n\le c^{\log3/\log2}$ for which $n$ and $n+1$ lie above $c$ and nothing larger
+does; its points are the solutions of $f(Y)-f(X)=1/c$ with coprime $X,Y$ ($n=cf(X)$), i.e.\ the part with gap 1 of the line $y-x=1/c$ of the $(x,y)$
+chart; it starts on the axis iff $c+1$ is prime. \status{numerical} For $n\le20000$ there are 2771 lines; the longest are $c=4608$, 5760, 3840, 2304, 3072
+(781 to 563 points), all of the form $2^a3^b5^c$ with coordinates in the proportion of $\alpha$: the meet is the coordinatewise minimum of the dense
+coordinates, and the frequent minima lie on the typical ray of the monoid.
 
 \medskip\noindent{\it Diamonds.} Near $a=1/2$ the plot of the meet chart shows empty regions above the crossings of the rays $X=p$ and $Y=p$.
 

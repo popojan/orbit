@@ -1,0 +1,12 @@
+N = 62: Phi observed 228  observed/A 1.0670  observed/B 1.0494  observed/C 1.0297
+N = 125: Phi observed 643  observed/A 1.0944  observed/B 1.0627  observed/C 1.0412
+N = 250: Phi observed 1736  observed/A 1.1007  observed/B 1.0560  observed/C 1.0280
+N = 500: Phi observed 4658  observed/A 1.1118  observed/B 1.0517  observed/C 1.0218
+N = 1000: Phi observed 12404  observed/A 1.1296  observed/B 1.0516  observed/C 1.0246
+N = 2000: Phi observed 32459  observed/A 1.1447  observed/B 1.0484  observed/C 1.0217
+N = 4000: Phi observed 84055  observed/A 1.1585  observed/B 1.0446  observed/C 1.0165
+N = 8000: Phi observed 216004  observed/A 1.1727  observed/B 1.0398  observed/C 1.0137
+N = 16000: Phi observed 550182  observed/A 1.1873  observed/B 1.0344  observed/C 1.0080
+H100 model C ratios at the five largest N: [1.0246, 1.0217, 1.0165, 1.0137, 1.008]  model B: [1.0516, 1.0484, 1.0446, 1.0398, 1.0344]  (confirmed if all C ratios in [0.98, 1.035] and closer to 1 than B at all five; falsified if any outside [0.96, 1.06] or closer at fewer than four)
+readout N = 16000: by kind of k (share of Phi, observed/B, observed/C): [('k=2^a3^b', 0.207, 1.06, 0.999), ('other k>100, 2 | k', 0.1971, 1.076, 1.076), ('other k>100, 6 | k', 0.1711, 1.203, 1.104), ('k=2^a', 0.1453, 0.996, 0.996), ('other k<=100, 2 | k', 0.0749, 1.084, 1.084), ('k prime', 0.0527, 0.999, 0.999), ('other k<=100, odd', 0.0523, 0.997, 0.997), ('other k>100, odd', 0.0494, 0.626, 0.626), ('k=1', 0.0291, 1.0, 1.0), ('other k<=100, 6 | k', 0.0213, 1.176, 1.124)]
+readout local exponent between N = 4000 and 16000: observed 1.3553  model C 1.3614

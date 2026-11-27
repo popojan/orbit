@@ -2402,12 +2402,61 @@ check, not a test. The test is what remains overall.
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H100 | With the joint tail of the two dense coordinates the forced line is reproduced | Φ/Φ_C ∈ [0.98, 1.035] at N = 1000, …, 16000 and closer to 1 than model B at all five | any ratio outside [0.96, 1.06], or closer at fewer than four | 🤔 |
+| H100 | With the joint tail of the two dense coordinates the forced line is reproduced | Φ/Φ_C ∈ [0.98, 1.035] at N = 1000, …, 16000 and closer to 1 than model B at all five | any ratio outside [0.96, 1.06], or closer at fewer than four | ✅ (1.025 … 1.008), with compensating errors |
 
 Prior: ratios 1.01 – 1.03; the remainder in k = 2^a · (odd), where the node of an odd q brings its own 2s (the threshold on e_2
 and the presence of q are positively associated). Seen before: probes 17, 18.
 
 ### Results (probe 19)
 
-*(empty until the run)*
+Output `data/probe19-output.txt` (15 s).
 
+| N | 1000 | 2000 | 4000 | 8000 | 16000 |
+|---|---|---|---|---|---|
+| observed/A | 1.130 | 1.145 | 1.159 | 1.173 | 1.187 |
+| observed/B | 1.052 | 1.048 | 1.045 | 1.040 | 1.034 |
+| observed/C | 1.025 | 1.022 | 1.017 | 1.014 | 1.008 |
+
+- **H100 ✅ by the letter.** Model C is within 0.8 – 2.5 % and closer than B at all five N; local exponent 1.355 observed, 1.361 model C.
+- **But the agreement is partly a cancellation** (readout at N = 16000, observed/C by kind of k): k = 2^a 3^b 0.999 (exact by
+  construction), primes 0.999, k = 2^a 0.996, odd composite k ≤ 100: 0.997; even k not divisible by 3: 1.08; k divisible by 6
+  (not 2^a 3^b): 1.10 – 1.12; **odd composite k > 100: 0.63** (4.9 % of Φ). The independence between different prime divisors
+  fails in both directions: the threshold on e_2 and the presence of an odd q are positively associated (the q-node
+  brings its 2s), while two large odd primes compete for room in a b ≤ N (each needs its own prime factor p ≡ 1 mod q), a
+  negative association at these sizes. The total is within 1 % at N = 16000 because the two nearly cancel there.
+- So the model is exact where the lemma reduces the event to one coordinate or one joint table, and wrong by +8 … +12 %
+  and −37 % in the two mixed classes. A further repair would have to model pairs (2, q) and (q, q′); not attempted.
+
+## 46. The growth of the forced line: Φ(N) = N^{1+o(1)} (2026-11-27, symbolic; the speculative direction, gated)
+
+**Gate.** Channel: Φ(N) + 1 counts the elements of the monoid A by height (section 44); an asymptotic law needs the joint
+presence of several primes in one tree, which the model does not have right (section 45). What *can* be proved is an
+upper bound, by the domination lemma and a count of smooth numbers. The range N ≤ 16000 cannot distinguish slowly
+varying forms, so nothing here is tested numerically.
+
+**Proposition (✅ proved, given the cited estimate for smooth numbers — quoted from memory, not checked).**
+N − 1 ≤ Φ(N) ≤ N^{1 + C log log log N / log log N} for an absolute constant C and large N. In particular Φ(N) = N^{1+o(1)}: the forced
+line has no exponent larger than 1.
+*Proof.* Lower bound: k = 1. Upper bound: Φ(N) ≤ Σ_{b ≤ N} L(b), L(b) = #{k ≤ b : k ≼ b}. If k ≼ b then every prime divisor q of k
+occurs in the tree of b (lemma: e_q(b) ≥ e_q(k) ≥ 1), and k ≤ b. The tree of b has at most log₂ b + 1 distinct primes, because
+the number of odd nodes is Σ_{r odd} e_r(b) ≤ F(b) ≤ log₂ b (identity 1 of section 39). So L(b) is at most the number of integers
+≤ b composed of some fixed set of m ≤ log₂ b + 1 primes, which is largest for the first m primes: L(b) ≤ Ψ(b, p_m) with
+p_m = O(log b · log log b). For y of this size, log Ψ(x, y) = O(log x · log log log x / log log x) (de Bruijn; the formula
+log Ψ(x, y) ≈ (log x/log y) log(1 + y/log x) + (y/log y) log(1 + log x/y)). ∎
+This turns the reading of section 43 into a statement: the local exponents 1.50, …, 1.35 of sections 23–25 and 43 are
+effective exponents of a function of the form N^{1+o(1)}.
+
+**Heuristic for the true order (🤔).** With presence probabilities ≈ min(1, 0.9 log N/(q log q)) for a prime q and about
+α_q log N admissible exponents at the dense primes, the Euler product for Σ_k ∏_{q | k} P(q-condition) has logarithm
+≈ 0.9 log N/log log N from the sparse primes, plus one log log N for each dense prime: Φ(N) ≈ N · exp(c log N/log log N) · (log N)^{O(1)}.
+The product ignores the competition for room seen in probe 19 (odd composite k: 0.63), so it over-counts; the
+measured log(Φ/N)/(log N/log log N) = 0.45, 0.60, 0.71, 0.78, 0.83 for N = 62, 250, 1000, 4000, 16000 is still rising. Whether the
+true order is exp(c log N/log log N) with a smaller c, or smaller, is open.
+
+**Open directions** (gated).
+- *A lower bound of the same shape.* Φ(N) ≥ N exp(c′ log N/log log N)? Would need many k below a positive proportion of b,
+  e.g. k = products of distinct tree primes of b in disjoint subtrees (antichains of the tree). Symbolic; plausible.
+- *The association terms* ((2, q) positive, (q, q′) negative): a model through "which prime factor of b carries q".
+  Needed before any quantitative use of the product model beyond the forced line.
+**Considered and rejected:** fitting an asymptotic form to N ≤ 16000 (the ratio above has not settled); bounding L(b)
+by the divisor function of T(b) (exp(O(log² b/log log b)), useless).
