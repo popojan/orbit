@@ -2153,3 +2153,48 @@ different size; anything on triples (k, b, k + b) with k ≪ b.
 - *Control basis for the √(log n) law* (random triangular basis): presumably the same law with other constants; cheap.
 **Considered and rejected:** deriving c from first moments of node statistics (H92 ❌); extremal constants in the sum
 inequality (S-unit channel).
+
+## 42. diff[n] = n − n ∧ (n + 1), and the Pratt defect for k ≪ b: pre-registered probe 16 (2026-11-27)
+
+Jan: "dává smysl koukat na tohle? `diff[n_] := n - SuperparticularGCD[n, n + 1]`", then the law of D = k − k ∧ b for b ≫ k.
+
+**diff is the Pratt defect at gap 1 (✅ proved; to be checked for n ≤ 3000 by the script).** With D(k, b) = k − k ∧ b (section 27),
+diff[n] = D(n, n + 1), so diff[n]/n = 1 − 1/f(X_n) with X_n = T(n)/gcd(T(n), T(n + 1)) the part of the address of n that n + 1 lacks.
+1. diff[n] = 0 ⟺ n + 1 is prime (Proposition 5.1 of the notes).
+2. For a prime p that does not occur in the tree of b: D(p, b) = 1 + D(p − 1, b), since e(p) = δ_p + e(p − 1). Hence for an odd
+   prime p, by homogeneity, **diff[p] = 1 + 2 · diff[(p − 1)/2]**.
+3. diff[n] = 1 ⟺ n is an odd prime and (n + 1)/2 is prime (from 1 and 2: the primes of section 23).
+4. In the pencil of section 26, (c − 1) · D = j: the points a = n/(2n + 1) next to the vertex have gap j = 1, so diff[n] = D says that
+   n/(2n + 1) lies on the pencil line c = 1 + 1/D. The level sets of diff are the j = 1 slices of the pencil lines.
+So it makes sense to look at it, as the simplest slice of the defect; by section 39 its size is n(1 − e^{−deficit}) with a
+deficit of order √(log n), i.e. diff[n] is a positive proportion of n for most n, and 0 exactly at n = p − 1.
+
+**The defect for k ≪ b: what the model says (🤔).** D/k = 1 − 1/f(X), X = ∏_r r^{(e_r(k) − e_r(b))⁺} the *private part* of k. For
+independent k and b the pair is independent by construction, so the content is in the one-variable laws:
+- *dense coordinates are dominated*: e_r(b) − e_r(k) has mean α_r log(b/k) and variance C_rr (log k + log b) + O(1); for
+  k ≈ 10³, b ≈ 10⁶ the coordinate 2 is 8 standard deviations away (never private), the coordinate 3 only about one:
+  P(e_3(k) > e_3(b)) ≈ Φ(−(1.886 + 0.5)/2.07) = 0.124 with the constants of probes 13–14 (α_3 = 0.273, C_33 = 0.187, offset 0.14);
+- *sparse coordinates*: a prime r of the tree of k is shared iff it occurs in the tree of b; for large r this is a rare
+  event counted over the ≈ 0.8 log b nodes of b, so e_r(b) should be nearly Poisson;
+- *k ≼ b* (D = 0) needs every coordinate of k dominated; if the coordinates of b acted independently, P(k ≼ b) would be the
+  mean over k of ∏_r P(e_r(b) ≥ e_r(k)). The coordinates of b are not independent (corr(e_2, e_3) = −0.92, and a large tree
+  favours all sparse coordinates at once), so this is the assumption most likely to fail.
+
+**Probe 16** (`scripts/probe16-defect.py`, exact arithmetic; k uniform in [10³, 2·10³), b uniform in [10⁶, 2·10⁶), independent,
+200000 pairs, seed 16; one dry run at k ≈ 10², b ≈ 10⁴ with statistics suppressed). Seen before: section 27's shares of D/k
+over F_2000 (0: 5.3 %, then X = 17, 5, 13, 7, 3) and probes 13–15.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H93 | Domination is independent across the coordinates of b | observed P(k ≼ b) / mean_k ∏_r P(e_r(b) ≥ e_r(k)) ∈ [0.8, 1.25] | outside [0.5, 2] | 🤔 |
+| H94 | Sparse coordinates of b are Poisson | mean over primes 20 < r < 100 of −log P(e_r(b) = 0)/E e_r(b) ∈ [0.9, 1.1] | outside [0.8, 1.25] | 🤔 |
+| H95 | The Gaussian model with the constants of probes 13–14 gives the privacy of the coordinate 3 | P(e_3(k) > e_3(b)) ∈ [0.10, 0.15] (model: 0.124) | outside [0.08, 0.19] | 🤔 |
+
+Priors: H93 ratio above 1 (positive association), possibly outside the band; H94 a little below 1 (random number of
+nodes: over-dispersion); H95 holds. Readouts: the most frequent private parts X and defects D, the mean of log(k/(k ∧ b))
+with its shares by coordinate, P(e_2(k) > e_2(b)), r · E e_r(b)/log b for r = 23, 47, 97, and diff[1..40].
+
+### Results (probe 16)
+
+*(empty until the run)*
+
