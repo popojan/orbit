@@ -1,9 +1,9 @@
 # Superparticular gcd of a and 1 − a: collinear points
 
 **Date:** 2026-11-26
-**Status:** run complete; H1, H2, H4 ❌ falsified, H3 met only by the letter, H5 ✅ confirmed (pre-registration: commit 6541e06)
+**Status:** sections 1–30: session of 2026-11-26 (run 1: H1, H2, H4 ❌, H3 by the letter, H5 ✅; pre-registration 6541e06). Sections 31–34 and `lines-null-and-diamonds.md`: follow-up of 2026-11-26/27 — adversarial review, local structure of the pencil, nulls, diamonds. **Section 34 lists which readings of sections 21–30 are withdrawn; read it first.**
 **Paclet:** `Orbit/Kernel/SuperparticularProducts.wl` (`SuperparticularRepresentation`, `SuperparticularCoordinates`)
-**Notes:** `sgcd-notes.tex` (OpTeX, 4 pp, rewritten top-down after section 29: coordinates, lattice, two charts and the coprime-pair parametrisation, lines in the product set A × A (reduction, pencils, energies, singular series, measurements), the path; compile with `for i in 1 2 3; do optex sgcd-notes.tex; done`)
+**Notes:** `sgcd-notes.tex` (OpTeX, revised after section 34; compile with `for i in 1 2 3; do optex sgcd-notes.tex; done`)
 
 ## 1. Setup
 
@@ -1669,3 +1669,53 @@ solutions inherit S(c)" has the answer: they do not, except on one stratum.
 - Φ_2 from thinning the stock of odd X (B1, B2): B2 fails (above).
 - Reading the residual association with S(c) as a local factor of composite solutions (sections 29, 31.3): replaced by the
   families at ℓ | uw.
+
+## 34. Follow-up of 2026-11-26/27: summary, withdrawn readings, open directions
+
+Three independent passes: an adversarial review (section 31), the local structure of the pencil lines (sections 32–33,
+probe 10) and the lines against the null with the diamonds (`lines-null-and-diamonds.md`, probes 11, 11a, 11c, 12).
+Hypotheses H46–H49 and H61–H64 are in section 32, H50–H60 and H65 in `lines-null-and-diamonds.md`; every test was
+pre-registered in its own commit (3f26c44, 1fb75d2, 2ceb6a6), deviations are listed where they occurred.
+
+**Withdrawn or corrected readings of sections 21–30.**
+
+| Where | Earlier statement | Now |
+|---|---|---|
+| 30, notes | basis {p/(p − 1)}, lattice not found in the literature | known: Kagey–Delanoy 2020 (Math.SE 3632156), OEIS A334230/A334231, Leka 2026 (31.4). Not found: comparison with gcd, the charts, the coprime-pair parametrisation, the lines |
+| 25, notes Prop. 4.3(iv) | X has a partner on line c iff B ≼ B + c(A − B) | plus equality of e_p at every p \| X (coprimality); most integer solutions are not coprime (31.1) |
+| 29 (duality) | length of the pencil line c = \|Ψ ∩ cΨ\| | false (coprimality; 31.1); the energy inequality max r ≤ E^{1/2} is empty (`lines-null-and-diamonds.md` 1.5) |
+| 29, H45 | pencil lengths follow the singular series S(c); composite solutions inherit its local factors | ❌ as a mechanism (probe 10): no dependence on the primes of u − w (net factor 1.02, 0.975, 0.93 at ℓ = 3, 5, 7), dependence on the primes of u·w through a different mechanism (two families of solutions, 32.2, 33). The correlation with S(c) is a projection |
+| 29 | c = 8 is weak because S(8) is small | same phenomenon as c = 16: a pure power of 2 has no odd prime and so no second family; size not derived (33) |
+| 27, 28 | 0.7 = depletion (product-set rigidity, sum–product) + the null's fluctuation bonus; the longest lines of the two sets are different lines | the sum–product channel does not match (truncations of A have near-maximal doubling and near-minimal multiplicative energy); the longest actual line at N = 140 is among the null's top lines; no mechanism is established (`lines-null-and-diamonds.md` 1.2, 7) |
+| 28, 31.3 | depletion ≈ 2/3, possibly a support artefact | replicated: 0.66–0.73 against null C in both charts (N = 100–140, 20 replicates), 0.74–0.80 against a null respecting m ≤ a; on fixed lines 0.55–0.61 at N = 1600, no fading. The support confound does not explain it; the split by line family of 31.3 was an artefact (H56 ❌) |
+| 26 | diamonds: lower ends r/2; X = 65; "approached only through X with many prime factors" | the gaps end at the first points above the tips (96/287, …); the second diamond belongs to X₀ = 49; the first point above (1/2, (p − 1)/(2p)) is at height ≍ 1/N, within a factor 1.6 of the bound (p − 1)/(2pN) (probe 12) |
+| 21 | no finiteness theorem applies | Beukers–Schlickewei applies to the P-smooth part with a constant 2^{16π(P)+16}, useless here |
+| 18 (H35) | ✅ | ⏸️ by the letter (0.097 < 0.10 at N = 100; 31.2) |
+
+**New statements** (proofs at the places cited).
+- ✅ Normal form (32.1): with ψ(n) = Δ_n/B_n in lowest terms, the Farey point of a coprime pair (X, Y) has
+  sgcd(k, q − k) = lcm(B_X, B_Y) and q = lcm(B_X, B_Y)(f(X) + f(Y)); on the line c = u/w every point has a type
+  u = u₁u₂, w = w₁w₂ with B_X/B_Y = u₂/w₂, Δ_Y/Δ_X = u₁/w₁; prime pairs are the type u₁ = w₁ = 1.
+- ✅ Local balance and strata (32.2, 32.3): v_ℓ(ψ(Y)) = v_ℓ(ψ(X)) + v_ℓ(c); the pair "ℓ divides the numerators of f(X) and
+  f(Y)" never occurs; for ℓ | u − w neither numerator is divisible by ℓ; the prime 2 for all parities (contains the
+  reviewer's lemma α(X) = α(Y) + v_2(c)).
+- ✅ Rigidity (`lines-null-and-diamonds.md` L4): inside a denominator class the actual arrangement is the only
+  permutation of the values with m ≼ a and m ≼ 1 − a. Every comparison with a shuffle measures how far the shuffle
+  leaves the lattice support; the ratios rise to exactly 1 along the nulls C → S → R → X.
+- ✅ Ray bound (L3), E^×({1..M}) = Σ c_m ⌊M/m⌋² ~ (12/π²) M² log M (1.2), the diamond bound (D5).
+- ✅ Ionescu's order is ≼ on primes; the primes are not a lattice under it ({3, 5} ↦ 31, 61); (ℕ, ≼) is a
+  non-distributive lattice with the integer join of 31.1.
+
+**Open directions** (gated; details in section 33 and `lines-null-and-diamonds.md` 7).
+- *Is 0.7 a constant?* Measure ρ beyond N = 140 by enumerating lines of bounded height (the known top lines have
+  coefficients ≤ 59) instead of the pair table. Answerable with the existing tools.
+- *Family weights at ℓ | uw* (speculative): the share of the B-family, 0.68, 0.41, 0.24, 0.20, 0.12 for ℓ = 3, …, 13, needs the
+  law of P(B ≼ B + Δ) on the pool at larger N before any attempt at a derivation.
+- *One question in three places* (speculative, no technique known): the density of Pratt containments between
+  integers in an affine relation — pencil lines (B ≼ B + cΔ), fixed generic lines (≈ 0.6 of the shuffle
+  expectation), the tip gap ((p − 1)t ≼ pt − 1). Would need a joint model of the Pratt coordinates of n and n + j.
+
+**Considered and rejected:** sum–product rigidity, S-unit bounds, incidence bounds, pair bookkeeping, the support
+confound and the ray count as explanations of the depletion; a special closing rate of the diamonds or a link to the
+distribution of φ(n)/n; S(c) as a local factor of composite solutions; the size of the v_2(c) loss from thinning of
+odd X alone (H49, H64 ⏸️). Reasons at the cited places.

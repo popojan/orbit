@@ -1,6 +1,6 @@
 % sgcd-notes.tex -- the superparticular gcd, two charts of (0,1), and lines in a product set (OpTeX, Unicode math).
 % Compile from this directory:  for i in 1 2 3; do optex sgcd-notes.tex; done
-% Session record: README.md (sections 1--29); scripts and data in this folder.
+% Session record: README.md (sections 1--34) and lines-null-and-diamonds.md; scripts and data in this folder.
 
 \loadmath{[texgyrepagella-math]}
 \fontfam[Equity]
@@ -40,7 +40,7 @@
 
 \centerline{\it A gcd that sees primes, two charts of the unit interval, and lines in a product set}
 \medskip
-\centerline{Notes for the orbit project, 26 November 2026}
+\centerline{Notes for the orbit project, 26 November 2026, revised 27 November}
 \bigskip
 
 \noindent
@@ -54,19 +54,19 @@ $\{p/(p-1)\}$, the order, its meet on integers and the lattice-ordered group on 
 A334230, Leka 2026; Section~\ref[lit]); the comparison with the ordinary gcd, the two charts, the coprime-pair parametrisation and
 the lines were not found there. Labels: \status{proved}, \status{numerical}, \status{post hoc}. The hypotheses behind the numerical
 claims were pre-registered before the runs that tested them; readings made afterwards are marked post hoc. The full record with all
-numbers and scripts, and an adversarial review (section 31), is {\tt README.md}.
+numbers and scripts, and an adversarial review (section 31), is {\tt README.md} with {\tt lines-null-and-diamonds.md}.
 
 \sec[setup] Coordinates, the address and the monoid
 
 Every positive rational $r$ is uniquely
 \label[coords]
 $$
-  r=\prod_p\Bigl({p\over p-1}\Bigr)^{e_p(r)},\qquad e_p(r)\in\Z\ \hbox{almost all $0$},
+  r=\prod_p\Bigl({p\over p-1}\Bigr)^{e_p(r)},\qquad e_p(r)\in\Z\ \hbox{almost all 0},
   \eqmark
 $$
 and $e:\Q_{>0}\to\bigoplus_p\Z$ is a group isomorphism ({\tt SuperparticularCoordinates}). The exponents are computed from the top prime
 down: $e_p(r)=v_p(r)+\sum_{q>p}e_q(r)\,v_p(q-1)$. For an integer $n$ all $e_p(n)\ge0$ and $e_p(n)$ counts the occurrences of $p$ in the
-{\it Pratt tree} of $n$ (factor $n$, replace each prime $q$ by $q-1$, factor again, down to $1$), with multiplicity; e.g.\
+{\it Pratt tree} of $n$ (factor $n$, replace each prime $q$ by $q-1$, factor again, down to 1), with multiplicity; e.g.\
 $e(31)=\{2{:}4,3{:}1,5{:}1,31{:}1\}$. (The Pratt tree of Ford, Konyagin and Luca uses the distinct prime factors of $q-1$; the order
 below does not depend on this choice, the counts do.)
 
@@ -120,7 +120,7 @@ distance $d(r,s)=\sum_p|e_p(r)-e_p(s)|$ (the number of Signed factors of $r/s$),
 \sec[charts] Two charts of the unit interval
 
 For $0<a<1$ let $b=1-a$. Jan's function $g(a)$ is the product over the intersection of the Signed representations of $a$ and $b$: prime by
-prime it keeps the smaller of $e_p(a),e_p(b)$ in absolute value when both have the same sign, and $0$ otherwise. The meet $m(a)=a\wedge b$
+prime it keeps the smaller of $e_p(a),e_p(b)$ in absolute value when both have the same sign, and 0 otherwise. The meet $m(a)=a\wedge b$
 keeps the plain minimum.
 
 \label[chartsthm]
@@ -131,10 +131,10 @@ $$
 $$
 \endthm
 
-\proof The coordinates of $1$ vanish, and the median of $u,v,0$ is the same-sign minimum. Homogeneity gives the integer forms, and a median of
+\proof The coordinates of 1 vanish, and the median of $u,v,0$ is the same-sign minimum. Homogeneity gives the integer forms, and a median of
 three dominates the meet of any two. \endproof
 
-So $q\,m(a)=k\wedge(q-k)$ is an integer between $1$ and $\min(k,q-k)$, equal to $1$ only for $k\in\{1,q-1\}$, while $\gcd(k/q,(q-k)/q)=1/q$ always.
+So $q\,m(a)=k\wedge(q-k)$ is an integer between 1 and $\min(k,q-k)$, equal to 1 only for $k\in\{1,q-1\}$, while $\gcd(k/q,(q-k)/q)=1/q$ always.
 ($q\,g(a)$ is not always an integer; the first exception is $k=65$, $q=158$.)
 
 \label[param]
@@ -152,7 +152,7 @@ where $x=f(X)$, $y=f(Y)$. Examples: $(1,1)\mapsto1/2$, $(2,1)\mapsto2/3$, $(3,2)
 \proof $x=a/m$ and $y=b/m$ have coordinates $e(a)-\min(e(a),e(b))$ and $e(b)-\min(e(a),e(b))$: nonnegative, and in each coordinate one of them
 vanishes. So $X=T(x)$, $Y=T(y)$ are coprime integers. Conversely, coprime $X,Y$ give $x\wedge y=1$, and $a=x/(x+y)$ has
 $a\wedge(1-a)=(x\wedge y)/(x+y)=1/(x+y)$ by homogeneity, so $a/m=x$. For $g/m$: coordinatewise $\min(x_p,y_p)=0$, so the median clamps $(x+y)_p$ to
-$[0,\max(x_p,y_p)]$; under $T$, $\max$ is the exponent in $XY$ and clamping at $0$ keeps the numerator. \endproof
+$[0,\max(x_p,y_p)]$; under $T$, $\max$ is the exponent in $XY$ and clamping at 0 keeps the numerator. \endproof
 
 For $f={\rm id}$ this is the classical $a=X/(X+Y)$ with $\gcd(a,1-a)=1/(X+Y)$: the meet chart is the classical picture read through $T$. Two
 consequences. In the coordinates $(x,y)=(a/m,(1-a)/m)$ the meet chart is the product set $A\times A$ restricted to coprime pairs and to the Farey
@@ -212,47 +212,119 @@ Generic lines of this pencil lie in one half; $a\mapsto1-a$ maps the line $c$ to
 \proof (i) $s=(m-1/2)/(a-1/2)$ with $m=k\wedge(q-k)/q$. (ii) Rearranging, $(c-1)(k-k\wedge(q-k))=q-2k$. (iii) $k\wedge(q-k)=k/x=k/f(X)$; insert into
 (ii). (iv) $\psi(Y)=c\psi(X)$ asks that $f(Y)=(B_X+c(A_X-B_X))/B_X$ lie in $A$, i.e.\ have nonnegative coordinates, and $Y$ must be coprime to $X$:
 its coordinates vanish at the primes of $X$. Without the equality the solution $Y$ exists but the pair is not a point: for $c=2$, $X=2$ one gets $Y=6$,
-and $a=2/5$ has the pair $(1,3)$. Most integer solutions of $\psi(Y)=c\psi(X)$ are of this kind (for $c=2$, $X\le3000$: $155$ of $834$ are coprime).
+and $a=2/5$ has the pair $(1,3)$. Most integer solutions of $\psi(Y)=c\psi(X)$ are of this kind (for $c=2$, $X\le3000$: 155 of 834 are coprime).
 (v) $\psi(q)=c\,\psi(p)$ reads $w(p-1)=u(q-1)$; then $a=x/(x+y)=p(q-1)/(p(q-1)+q(p-1))$. \endproof
 
-\medskip\noindent{\it Two energies.} Let $\Psi=\psi(\N)=A-1$. The length of the pencil line $c$ is $|\Psi\cap c\Psi|$ (within range), and
-$$
-  \sum_c|\Psi\cap c\Psi|^2=E^\times(\Psi)=\#\{(u,v,u',v')\in\Psi^4:\ uv'=u'v\},
-$$
-the multiplicative energy of the shifted monoid. For a generic slope $\lambda$, the lines $y=\lambda x+\mu$ have lengths $r(\lambda,\mu)=|A\cap(\lambda A+\mu)|$ and
-$$
-  \sum_\mu r(\lambda,\mu)^2=E_\lambda(A)=\#\{(a,b,a',b')\in A^4:\ b-b'=\lambda(a-a')\},\qquad \max_\mu r(\lambda,\mu)\le E_\lambda(A)^{1/2},
-$$
-an additive energy of $A$. The group $(\Q_{>0},\cdot)^2$ acts on the lines by $(\alpha,\beta)\mapsto(\alpha/f(u),\beta/f(v))$ ($X\mapsto uX$, $Y\mapsto vY$), but not on
-their lengths. The sum--product phenomenon (Erdős--Szemerédi; Elekes; Solymosi: a set of reals cannot have both much additive and much
-multiplicative structure) suggests that the monoid $A$ has small additive energies $E_\lambda$ while its shift $A-1$ keeps much multiplicative
-energy. A proof would have to quantify how far the Farey truncation of $A$ is from being multiplicatively closed.
+\medskip\noindent{\it Normal form.} For $n\ge2$ write $\psi(n)=\Delta_n/B_n$ in lowest terms and $A_n=B_n+\Delta_n$, so $f(n)=A_n/B_n$; then $A_n\mid n$,
+and a prime $\ell\mid A_n$ forces $\psi(n)\ge1/(\ell-1)$.
 
-\medskip\noindent{\it Singular series.} For the pair $(q,\,cq-c+1)$ let $\nu_\ell=\#\{q\bmod\ell:\ \ell\mid q(cq-c+1)\}$; then $\nu_\ell=1$ when
-$\ell\mid c(c-1)$ (the root $q\equiv(c-1)/c$ is $0$ or absent) and $\nu_\ell=2$ otherwise; $c(c-1)$ is even, so $\nu_2=1$. The Hardy--Littlewood heuristic gives for the prime points of the line $c$
+\label[types]
+\prop
+\status{proved} Let $X,Y\ge2$ be coprime, $G=\gcd(B_X,B_Y)$, and let $k/q$ be the Farey point of $(X,Y)$. Then
+$$
+  k\wedge(q-k)=\lcm(B_X,B_Y),\qquad k={A_XB_Y\over G},\qquad q-k={A_YB_X\over G},\qquad q=\lcm(B_X,B_Y)\,\bigl(f(X)+f(Y)\bigr).
+$$
+If the point lies on the pencil line $c=u/w$ (lowest terms), there is a unique factorisation $u=u_1u_2$, $w=w_1w_2$ with
+$B_X/B_Y=u_2/w_2$ and $\Delta_Y/\Delta_X=u_1/w_1$ in lowest terms; $u_2=\gcd(B_X,u)$ and $w_1=\gcd(\Delta_X,w)$ are read off from $X$ alone.
+\endprop
+
+\proof $k/(q-k)=f(X)/f(Y)=A_XB_Y/(A_YB_X)$, and after dividing by $G$ this is in lowest terms: $\gcd(A_X,A_Y)$ divides $\gcd(X,Y)=1$ and
+$A_n$, $B_n$ are coprime. The meet is $k/f(X)$. On the line, $c=\Delta_Y\,B_X/(\Delta_X\,B_Y)$, and the four factors are pairwise coprime
+across numerator and denominator. \endproof
+
+So every pencil line is a disjoint union of {\it types} $(u_1,u_2;w_1,w_2)$: the part $u_2/w_2$ of $c$ sits in the ratio of the denominators
+of $\psi$, the part $u_1/w_1$ in the ratio of its numerators. Prime pairs are the type $u_1=w_1=1$.
+
+\label[strata]
+\prop
+\status{proved} On the line $c$, $v_\ell(\psi(Y))=v_\ell(\psi(X))+v_\ell(c)$ for every prime $\ell$. Call $n$ of class $\infty$, 1, 0 or $*$ at $\ell$ according as
+$\ell$ divides $B_n$, $\Delta_n$, $A_n$ or none of them ($f(n)\equiv\infty,1,0$ or a unit $\ne1$). Then for odd $\ell$:
+{\rm(i)} the pair $(0,0)$ occurs on no line;
+{\rm(ii)} if $\ell\nmid uw$, the classes $\infty$ and 1 are matched with themselves at equal depth, and otherwise $\psi(Y)\equiv c\,\psi(X)\pmod\ell$ with both sides
+units (class 0 is $\psi\equiv-1$);
+{\rm(iii)} if $\ell\mid u-w$, the class 0 occurs on neither side, and the classes $*$ offer $\ell-2$ pairs of residues instead of $\ell-3$;
+{\rm(iv)} if $\ell^\gamma\parallel u$, the factor $\ell^\gamma$ is split between $B_X/B_Y$ (which gets $\ell^{\min(\gamma,d)}$ when $X$ is of class $\infty$ at depth $d$) and
+$\Delta_Y/\Delta_X$ (then $Y$ is of class 1); a prime $Y$ is never of class 1, so prime pairs lie in the first family.
+For $\ell=2$ the class $*$ is empty and $v_2(\psi(n))\ge0$ forces $n$ even; on a line with $v=v_2(c)>0$, $B_X$ is even and $B_X/B_Y$ carries the
+whole 2-part of $c$ unless $X$ is odd with $\alpha(X)<v$, where $\alpha(n)=\sum_{p^k\parallel n}k\,v_2(p-1)$; odd $X,Y>1$ have $\alpha(X)=\alpha(Y)+v$.
+\endprop
+
+\proof Apply $v_\ell$ to $\psi(Y)=c\,\psi(X)$ and reduce modulo $\ell$ where both valuations vanish. Class 0 is $\psi\equiv-1$; two numerators divisible by $\ell$
+give $\ell\mid\gcd(X,Y)$; for $c\equiv1$ the class 0 on one side forces it on the other. The case distinctions are in README, section 32. \endproof
+
+\medskip\noindent{\it Singular series.} For the prime pairs $(q,\,cq-c+1)$ of an integer line let $\nu_\ell=\#\{q\bmod\ell:\ \ell\mid q(cq-c+1)\}$; then $\nu_\ell=1$ when
+$\ell\mid c(c-1)$ (the root $q\equiv(c-1)/c$ is 0 or absent) and $\nu_\ell=2$ otherwise; $c(c-1)$ is even, so $\nu_2=1$. The Hardy--Littlewood heuristic gives for the prime points of the line $c$
 \label[hl]
 $$
-  P_c(N)\approx2C_2\,S(c)\int_2^{N/(2c)}{dt\over\log t\,\log ct},\qquad S(c)=\prod_{\ell\mid c(c-1),\ \ell>2}{\ell-1\over\ell-2},\qquad C_2=\prod_{\ell>2}{\ell(\ell-2)\over(\ell-1)^2}.
+  P_c(N)\approx2C_2\,S(c)\int_2^{N/(2c)}{dt\over\log t\,\log ct},\qquad S(c)=\prod_{\ell\mid c(c-1),\ \ell>2}{\ell-1\over\ell-2},\qquad C_2=\prod_{\ell>2}{\ell(\ell-2)\over(\ell-1)^2};
   \eqmark
 $$
-Thus $c=8$ ($c(c-1)=56$, one odd prime) is weak and $c=15$ ($15\cdot14=2\cdot3\cdot5\cdot7$) strong.
+for $c=u/w$ the product is over the odd $\ell\mid uw(u-w)$. Proposition~\ref[strata] shows what becomes of the two halves of $S(c)$ on the whole line.
+At $\ell\mid u-w$ the gain of one residue class is the same count $x(cx-c+1)\not\equiv0$, now in the variable $x=f(X)$ on the unit classes; but composite
+points also use the class 0, which exactly these lines lose. At $\ell\mid uw$ the mechanism is different: the line has two families
+(Proposition~\ref[strata](iv)) where a generic prime offers one.
 
-\medskip\noindent{\it What the measurements say} \status{numerical}. Against null C (the values of $g$ or $m$ permuted among the $a$ of equal denominator):
+\medskip\noindent{\it What the measurements say about the pencil} \status{numerical}.
 \begitems
-* In Jan's chart the longest generic line has about $0.7$ of the null's longest, $L_0$; short lines are slightly more frequent, the crossover at $k\approx L_0/3$
-  ($N=60$--$140$).
-* Longest lines grow linearly in both: about $0.11N$ on the pencil of the meet chart ($N\le16000$), $0.26N$ for the null. Linear growth is generic
-  (about $N^2$ points, an integer hitting an affine target); only the constant needs explaining.
-* On each line compare the actual count with the exact null expectation: on the pencil lines the actual set has $1$--$2.5$ times the expectation;
-  on the null's longest lines about $2/3$. The longest lines of the two sets are different lines: the null's are high-expectation lines plus
-  a fluctuation, depleted in the actual set. Depletion and the fluctuation bonus make the $0.7$.
-* The pencil lengths follow \ref[hl] (Spearman $0.88$ over $c=2,\dots,59$, $0.63$ after removing the common trend in $c$), although prime points
-  are only $5\,\%$ of them; the prime rays of Proposition~\ref[rays] are a minority on most long lines.
-* Near $a=1/2$ the ray grid leaves empty intervals of $m$ above $r/2$, $r=1/f(X)=(p-1)/p$ for small $p$ (the diamonds of the plot): $1/f$ is approached
-  from above only through $X$ with many prime factors. Since products of $1-1/p$ approximate every number in $(0,1)$, they should close as $N\to\infty$.
+* The longest pencil lines of slope height at most 30 have $0.1105N$, $0.1086N$, $0.1066N$ points at $N=4000,\ 8000,\ 16000$. A line of the null has at most
+  one expected point per denominator, so linear growth is the generic scale; a lower bound of that order is not proved for either set.
+* Pre-registered, on the 234 lines with non-integer $c$ at $N=16000$ (not used before): the length does not depend on the primes of $u-w$ (log-factors
+  0.05 ± 0.02, 0.01 ± 0.02, −0.02 ± 0.02 for $\ell=3,5,7$, where $S(c)$ at the earlier fitted elasticity would give 0.20, 0.08, 0.05), and it grows with
+  the primes of $u$ (0.13, 0.24, 0.15) and of $w$ (0.09, 0.20, 0.18). This model explains 49\,\% of the detrended variance of $\log L$, $S(c)$ alone 21\,\%.
+* On the unit classes the gain at $\ell\mid u-w$ is there: 1.54 and 1.24 for $\ell=5,7$ against $(\ell-2)/(\ell-3)=1.5,\ 1.25$. With the loss of the class 0 the net factor
+  is 1.02, 0.975, 0.93 for $\ell=3,5,7$ (census at $N=6000$).
+* So the earlier finding that the lengths follow \ref[hl] (rank correlation 0.6 after detrending, prime points being 5\,\%) was a projection: both $\log S$
+  and the lengths grow with the number of small primes in $uw$. Not derived: the sizes of the factors at $\ell\mid uw$, the size of the loss on lines with
+  $v_2(c)\ge4$ (the lines $c=8,16,32,64$ are short; a pure power of 2 has no second family), and the dependence on the size of $c$.
 \enditems
-\noindent Ruled out on the way: residues of $k$ or $q$ modulo small numbers, single primes (removing $5$ undoes most of the shortening, but no small set of
-primes carries it alone), pencils of the null, and the kind of denominator.
+
+\medskip\noindent{\it Lines against the shuffle.} Null C permutes the values of $m$ (or $g$) among the $a<1/2$ of equal denominator.
+
+\label[rigid]
+\prop
+\status{proved} Among the permutations of the values of $m$ inside a denominator class, the actual arrangement is the only one with $m\pr a$ and
+$m\pr1-a$ at every point.
+\endprop
+
+\proof A value placed at $k/q$ must be $\pr(k\wedge(q-k))/q$, the value that was there. The total number of Signed factors is preserved by a permutation,
+so each inequality is an equality. \endproof
+
+Every comparison with a shuffle therefore measures how far the shuffle leaves the lattice support; there is no null strictly between.
+\status{numerical}, pre-registered, $N=100,120,140$ with 20 replicates:
+\begitems
+* The longest generic line has 0.67, 0.68, 0.68 (Jan's chart) and 0.70, 0.72, 0.69 (meet chart) of the median longest line of null C.
+* On the ten longest lines of a null replicate the actual set has 0.66--0.73 of the exact null expectation in both charts. Against a null that keeps
+  $m\le a$ (which null C violates at a third of the points) the two ratios are 0.74--0.80; against shuffles restricted further in the lattice they
+  rise to 1.
+* On twelve fixed lines of highest null expectation the ratio is 0.65, 0.61, 0.63, 0.62, 0.61 for $N=140,\dots,1600$ (meet chart; 0.66 to 0.55 in Jan's chart): the
+  depletion does not fade.
+* The longest lines of the actual set at $N=120,140$ are $x-y=\mu$ and $2x+y=\mu$, which also have the highest null expectation; the pencil through $(1,1)$
+  leads only at $N=100$.
+\enditems
+\noindent No mechanism is established. In particular the sum--product phenomenon is not one: its theorems need small multiplicative doubling or large
+multiplicative energy, and the truncations of $A$ have neither, since $f(\{1,\dots,M\})$ is multiplicatively the interval and
+$$
+  E^\times(\{1,\dots,M\})=\sum_{m\le M}c_m\lfloor M/m\rfloor^2\sim{12\over\pi^2}M^2\log M\qquad(c_1=1,\ c_m=2\varphi(m))
+$$
+\status{proved}, a logarithm above the minimum. Finite-rank bounds (Beukers--Schlickewei: at most $2^{16\pi(P)+16}$ points with $X,Y$ composed of
+primes $\le P$ on a line $\alpha x+\beta y=1$) and incidence bounds say nothing at these sizes. Ruled out earlier: residues of $k$ or $q$ modulo small numbers,
+single primes (removing 5 undoes most of the shortening, but no small set of primes carries it alone) and the kind of denominator.
+
+\medskip\noindent{\it Diamonds.} Near $a=1/2$ the plot of the meet chart shows empty regions above the crossings of the rays $X=p$ and $Y=p$.
+
+\label[diamond]
+\prop
+\status{proved} For an odd prime $p$ let $\lambda=p/(p-1)$, $r=1/\lambda$. The region $m\ge r\max(a,1-a)$ is $\{x\le\lambda,\ y\le\lambda\}$, and $x\le\lambda$ iff $X=p$ or all
+prime factors of $X$ exceed $p$ and $f(X)<\lambda$. In this region $m-r/2\ge(p-1)|q-2k|/(2pq)$, so its first point in $F_N$ lies at height at least $(p-1)/(2pN)$ above
+$(1/2,r/2)$, with equality at height $(p-1)/(2pq)$ exactly for $(k,q-k)=(pt-1,pt)$ with $(p-1)t\pr pt-1$.
+\endprop
+
+\proof $a=xm$ and $1-a=ym$, so $m\ge r\max(a,1-a)$ iff $\max(x,y)\le\lambda$; a prime factor $p'<p$ of $X$ gives $f(X)\ge p'/(p'-1)>\lambda$, and $p\mid X$ gives
+$f(X)\ge\lambda$ with equality only for $X=p$. Then $m-r/2\ge r\,(\max(a,1-a)-1/2)=r\,|q-2k|/(2q)$ and $|q-2k|\ge1$ off the axis. The equality case is in
+{\tt lines-null-and-diamonds.md}, section 4. \endproof
+
+\noindent\status{numerical} For $p=3,5,7$ and $N=500,\dots,256000$ the first point is within a factor 1.6 of this bound (fitted exponents −0.999, −0.994, −0.998). The
+diamonds are the statement that $p/(p-1)$ is isolated from below in $A$ at bounded height, and they close at the trivial rate $1/N$.
 
 \sec[path] Jan's subtraction path
 
@@ -272,11 +344,11 @@ With Jan's same-sign $g$ the rational path often leaves $\Q_{>0}$, since $g$ can
 
 \rem
 \status{proved} For an odd prime $v$ and primes $p,q$: $p\wedge q=v$ only if one of them is $v$ and $v$ lies in the Pratt tree of the other (otherwise
-both reach $v$ through some $r-1=vt$ with $t$ even, which adds a $2$, and $p\wedge q\ge2v$). So in the tally of $p\wedge q$ over pairs of primes the count of
+both reach $v$ through some $r-1=vt$ with $t$ even, which adds a 2, and $p\wedge q\ge2v$). So in the tally of $p\wedge q$ over pairs of primes the count of
 a prime value $v$ is the number of primes $q\le x$ whose Pratt tree contains $v$, and the prime values form the lower envelope of the tally.
 The count is at least $\pi(x;v,1)\approx\pi(x)/(v-1)$, which is its size only while $v$ is large compared with $x$; for fixed $v$ and $x\to\infty$
 it is almost all primes, since the primes whose tree misses $v$ are closed under $q\mapsto$ prime factors of $q-1$ and such sets have counting
-function $O(x^{1-c})$ (Ford, arXiv:1212.3498, abstract only). At $x=1583$: $216$ against $\pi(x;3,1)=120$ for $v=3$, and $8$ against $3$ for $v=53$.
+function $O(x^{1-c})$ (Ford, arXiv:1212.3498, abstract only). At $x=1583$: 216 against $\pi(x;3,1)=120$ for $v=3$, and 8 against 3 for $v=53$.
 \endrem
 
 \sec[lit] Literature found
@@ -288,7 +360,7 @@ Two rounds of searching (26 November 2026; the second by an independent reviewer
   (our $A$ and $\pr$), and that it is a lattice. (The answer takes the coordinatewise join of integers to be an integer, which fails for $5,7$; the
   conclusion survives with the integer join of Section~\ref[lattice].)
 * OEIS A334230 (the meet, {\tt SuperparticularGCD} on integers, with $T(n,k)=m\,T(n/m,k/m)$, $m=\gcd$), A334231 (the join), A064097 ($\sum_{p}e_p(n)$),
-  A064415 ($e_2(n)$, the number of iterations of $\varphi$ to reach $1$ minus $[n$ odd$]$; the additive function of Shapiro and of
+  A064415 ($e_2(n)$, the number of iterations of $\varphi$ to reach 1 minus $[n$ odd$]$; the additive function of Shapiro and of
   Erdős, Granville, Pomerance and Spiro), A329697 ($\sum_{p>2}e_p(n)$), and A309243 (R.~Sigrist, 2019): $T$ on integers, completely multiplicative
   with $a(p)=p\,a(p-1)$.
 * O.~Leka, {\it Exploring Pratt-Trees} and {\it Pratt-Internal Tropical Geometry on the Positive Rationals} (March 2026, PDFs on the author's site):
@@ -300,7 +372,7 @@ Two rounds of searching (26 November 2026; the second by an independent reviewer
   K.~Ford, {\it Sieving by very thin sets of primes, and Pratt trees with missing primes}, arXiv:1212.3498 (abstract only).
 * L.~M.~Ionescu, {\it A natural partial order on the prime numbers}, arXiv:1407.6659: $q\ll p$ iff $q\mid p-1$, closed transitively. This is $\pr$
   restricted to primes ($q$ is a node of the tree of $p$ iff $e(q)\le e(p)$). His question whether the primes form a lattice under it has the answer no:
-  $3$ and $5$ have the incomparable minimal upper bounds $31$ and $61$.
+  3 and 5 have the incomparable minimal upper bounds 31 and 61.
 * P.~D.~T.~A.~Elliott and J.~Kish, {\it Harmonic analysis on the positive rationals}, arXiv:1405.7130 and 1602.03263: the second determines
   $\Q^*/\Gamma$ for $\Gamma$ generated by the ratios $(an+b)/(An+B)$ over all $n$; no basis $\{p/(p-1)\}$.
 \enditems
@@ -311,11 +383,11 @@ the median chart and Theorem~\ref[chartsthm], Theorem~\ref[param], and Sections~
 \sec[open] Open questions
 
 \begitems
-* Why do the composite solutions of $\psi(Y)=c\,\psi(X)$ (95\,\% of the pencil points) follow the local factors $S(c)$ of the prime pairs?
-* A quantitative sum--product statement for $A\cap(\lambda A+\mu)$ with $A$ the Farey-truncated monoid, and the depletion factor $\approx2/3$: is it stable
-  in $N$?
-* Is $0.7$ a constant as $N\to\infty$?
-* Do the diamonds close, and at which rate?
+* Is 0.7 a constant as $N\to\infty$? (Measurable by enumerating lines of bounded height; the known longest lines have coefficients at most 59.)
+* The sizes of the factors at $\ell\mid uw$ on the pencil: the share of the family with $\ell$ in $B_X/B_Y$ is 0.68, 0.41, 0.24, 0.20, 0.12 for $\ell=3,\dots,13$.
+* One question in three places: the density of Pratt containments between integers in an affine relation, $B\pr B+c\Delta$ on the pencil, the fixed
+  generic lines (about 0.6 of the shuffle expectation), and $(p-1)t\pr pt-1$ at the tips of the diamonds. No technique is known to us; it would need
+  a joint model of the coordinates of $n$ and $n+j$.
 * Which coprime triples have $\med(k,q-k,q)\notin\Z$?
 \enditems
 
