@@ -1,6 +1,6 @@
 # Documentation Index
 
-**Generated:** 2026-11-27 05:33:02
+**Generated:** 2026-11-27 05:42:51
 
 ## Theorems (Master References)
 
