@@ -1719,3 +1719,53 @@ pre-registered in its own commit (3f26c44, 1fb75d2, 2ceb6a6), deviations are lis
 confound and the ray count as explanations of the depletion; a special closing rate of the diamonds or a link to the
 distribution of φ(n)/n; S(c) as a local factor of composite solutions; the size of the v_2(c) loss from thinning of
 odd X alone (H49, H64 ⏸️). Reasons at the cited places.
+
+## 35. Jan's shot: the side g = 1 − a of the median triangle (2026-11-27, exploratory, not pre-registered)
+
+Jan: `Select[FareySequence@101, SuperparticularMedian[#, 1 - #, 1] == 1 - # &]`, and the ratios of the running products
+of the selected fractions, `Table[Times @@ Select[FareySequence@k, …], {k, 1, 22}] // Log // Differences // Exp` =
+1/2, 1/3, 1, 3/25, 1, 1/7, 1, 5/9, 1, 126/14641, 1, 35/2197, 1, 1, 1, 9/289, 1, 77/6859, 1, 11/21, 7/22.
+Checks: `scripts/check-median-side.wl`, `check-median-side-2.wl` (each statement checked once to try to refute it).
+
+**The predicate (✅ proved; F_120).** For a = k/q in lowest terms, b = q − k, t = a/(1 − a) = k/b, the following are equivalent:
+1. g(a) = 1 − a, i.e. med(k, b, q) = b (Theorem 1 of section 21);
+2. b lies between k and q in the lattice: every e_p(b) is between e_p(k) and e_p(q);
+3. d(k, q) = d(k, b) + d(b, q) for the distance d = number of Signed factors: a shortest path from k to the sum q
+   passes through the other summand;
+4. e_p(t) · e_p(t + 1) ≤ 0 for all p (section 2), i.e. med(t, t + 1, 1) = 1: Jan's same-sign gcd of t and t + 1 is 1;
+5. T(t) and T(t + 1) have coprime numerators and coprime denominators.
+*Proof.* 1 ⟺ 2 ⟺ 3 are the definition of the median and its metric characterisation. Dividing by b, 2 says that 1 is
+between t and t + 1, which is 4; 5 is 4 read through T. ∎
+In Jan's chart this is the forced line g = 1 − a. The three sides g = a, g = 1 − a, g = 1 (median ≡ k, ≡ b, ≡ q at every
+prime) have 342, 342 and 96 points in F_200 (of 12231).
+
+**Corollary (✅).** 1/q satisfies the predicate iff q is prime: then b = q − 1 must lie between 1 and q, i.e. q − 1 ≼ q
+(Proposition 5.1 of the notes). So this is the Pratt recursion again, not a new primality criterion.
+
+**The ratios.** The k-th ratio is r(q) = ∏_{k ∈ K_q} k/q with K_q = {k coprime to q : q − k between k and q}: the product of
+the new fractions of denominator q. r(q) = 1 iff K_q = ∅. For a prime p, 1 ∈ K_p, so r(p) ≠ 1 with denominator p^{|K_p|}
+(126/14641 = 1·3·6·7/11⁴). It is not a prime indicator: 9, 21, 22, 25, 26, 33, … have K_q ≠ ∅, and the share of such
+composite q is 🔬 0.39, 0.42, 0.45, 0.46 in the ranges 2–100, 101–200, 201–400, 401–800. The mean of |K_p| grows (3.8, 6.4, 7.5,
+9.4 in the same ranges); K_p = {1} only for p = 2, 3, 7 up to 400. |S_N| = 57, 137, 342, 828, 2046 for N = 50, …, 800 (local
+exponents 1.27–1.32), a falling share of F_N. Of the 828 points with q ≤ 400, 88 have b = k ∧ q and 491 have a < 1/2.
+
+**Lemma (✅ proved; odd primes ≤ 1000).** (p + 1)/2 ∈ K_p ⟺ e_2(p + 1) ≤ e_2(p − 1) (e_2 = OEIS A064415); true for 76 % of
+the primes ≤ 1000. *Proof.* b = (p − 1)/2, k = (p + 1)/2: e(b) = e(p − 1) − e(2) and e(p) = e(p − 1) + δ_p, so b is between
+k and p at every prime other than 2 trivially, and at 2 the condition is e_2(k) ≤ e_2(b) = e_2(p − 1) − 1. ∎
+
+**Theorem 2 of section 21 is T itself (✅; F_120).** X/Y = T(a/(1 − a)) in lowest terms: t = x/y = f(X)/f(Y) = f(X/Y) and
+f = T⁻¹ is multiplicative. So the coprime-pair parametrisation is the automorphism T applied to t = a/(1 − a), written in
+lowest terms, together with m = 1/(f(X) + f(Y)). This removes it from the list of statements "not found in the literature"
+as a separate result.
+
+**Reading and plan.** Every object of this session is the Pratt lattice read on an additive triple (k, b, k + b):
+the meet chart is the minimum of k and b, Jan's chart the median of the triple, the lines are affine relations, the
+path is subtraction, this predicate is "the median is b everywhere". The classical counterpart is
+gcd(k, b) = gcd(k, k + b); here neither it nor the weaker k ∧ b ≼ k + b holds (3 ∧ 7 = 3 ⋠ 10). Plan, agreed with Jan:
+lines parked; (1) a control with the twin basis {(p + 1)/p} to separate what is generic for unitriangular automorphisms
+from what is specific to p − 1; (2) symbolic: types of additive triples, K_p from the tree of p − 1; (3) Leka's texts read
+in full for what they say about addition; (4) one pre-registered count only if (2) produces a number.
+Considered and rejected: r(q) as a primality test (tautology, corollary above); a link to abc (radicals against a
+recursion through p − 1: different channels); proving densities (as hard as independence of the factorisations of k and
+k + b).
+

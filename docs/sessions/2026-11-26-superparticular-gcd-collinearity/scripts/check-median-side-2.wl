@@ -1,0 +1,27 @@
+PacletDirectoryLoad[DirectoryName[$InputFileName, 5]]; << Orbit`;
+med = SuperparticularMedian; T = SuperparticularAddress; G = SuperparticularGCD;
+pred[a_] := med[a, 1 - a, 1] == 1 - a;
+fs = Select[FareySequence[120], 0 < # < 1 &];
+xy[a_] := With[{m = G[a, 1 - a]}, {T[a/m], T[(1 - a)/m]}];
+Print["1. X/Y == T[a/(1-a)] on F_120: ", AllTrue[fs, Divide @@ xy[#] == T[#/(1 - #)] &]];
+cop[t_] := With[{u = T[t], v = T[t + 1]}, CoprimeQ[Numerator[u], Numerator[v]] && CoprimeQ[Denominator[u], Denominator[v]]];
+Print["2. pred <=> num/den of T(t), T(t+1) coprime: ", AllTrue[fs, pred[#] === cop[#/(1 - #)] &]];
+dist[r_, s_] := If[r == s, 0, Total[Abs[FactorInteger[T[r/s]][[All, 2]]]]];
+Print["3. pred <=> d(k,q) = d(k,b)+d(b,q): ", AllTrue[fs, With[{k = Numerator[#], q = Denominator[#]}, pred[#] === (dist[k, q] == dist[k, q - k] + dist[q - k, q])] &]];
+e2[n_] := IntegerExponent[T[n], 2];
+ps = Prime[Range[2, PrimePi[1000]]];
+Print["4. (p+1)/2 in K_p <=> e2(p+1) <= e2(p-1), odd p<=1000: ", AllTrue[ps, pred[((# + 1)/2)/#] === (e2[# + 1] <= e2[# - 1]) &], "; share true: ", N@Mean[Boole[e2[# + 1] <= e2[# - 1]] & /@ ps]];
+cnt[n_] := Count[Select[FareySequence[n], 0 < # < 1 &], _?pred];
+c = Table[{n, cnt[n], Length[FareySequence[n]] - 2}, {n, {50, 100, 200, 400, 800}}];
+Print["5. N, |S_N|, |F_N|: ", c, "  local exponents: ", N[Log2 /@ Ratios[c[[All, 2]]], 3]];
+f100 = Select[FareySequence[200], 0 < # < 1 &];
+g[a_] := med[a, 1 - a, 1];
+Print["6. F_200: g=a: ", Count[f100, a_ /; g[a] == a], "  g=1-a: ", Count[f100, a_ /; g[a] == 1 - a], "  g=1: ", Count[f100, a_ /; g[a] == 1], "  m=a: ", Count[f100, a_ /; G[a, 1 - a] == a], "  of ", Length[f100]];
+Print["   examples g=1: ", Take[Select[f100, g[#] == 1 &], UpTo[12]]];
+new[q_] := Select[Range[q - 1], CoprimeQ[#, q] && pred[#/q] &];
+hit = Table[new[q] =!= {}, {q, 2, 800}];
+Print["7. share of composite q with K_q nonempty, by range (2-100,101-200,201-400,401-800): ", N[Table[With[{qs = Select[Range[r[[1]], r[[2]]], ! PrimeQ[#] &]}, Mean[Boole[hit[[# - 1]]] & /@ qs]], {r, {{2, 100}, {101, 200}, {201, 400}, {401, 800}}}], 3]];
+Print["   |K_p| for primes: mean by range: ", N[Table[Mean[Length[new[#]] & /@ Select[Range[r[[1]], r[[2]]], PrimeQ]], {r, {{2, 100}, {101, 200}, {201, 400}, {401, 800}}}], 3]];
+(* how often is b = q-k below p-1 in the lattice, and b = k^q *)
+all = Flatten[Table[{k, q}, {q, 2, 400}, {k, new[q]}], 1];
+Print["8. among ", Length[all], " points q<=400: b = k^q (sgcd): ", Count[all, {k_, q_} /; q - k == G[k, q]], "; b = k v q: ", Count[all, {k_, q_} /; q - k == SuperparticularLCM[k, q]], "; a<1/2: ", Count[all, {k_, q_} /; 2 k < q]];
