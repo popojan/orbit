@@ -2560,3 +2560,35 @@ collapses it to one coordinate (then it is a primality or divisibility statement
 whole vector; the statistics describe the second kind in distribution only. This is section 30's assessment in sharper
 form: there is no computational lever, because where the objects are cheap they are already classical.
 
+## 49. The smallest d: what an approximate solution looks like (2026-11-27)
+
+Jan: the question was aimed at primality — can the system of section 48 be solved *another* way, approximately and
+under assumptions, e.g. that d is the smallest possible? Checked in `scripts/check-smallest-gap.py`
+(primes in [10⁶, 4·10⁶), 203·10³ gaps).
+
+**What an approximate solution can mean here.** With n + 1 = p prime, d_min = (next prime after p) − p − ... i.e. the gap.
+Three things are available without factoring and without testing every candidate:
+1. *A ranking of the candidates.* d must be even, and the Hardy–Littlewood weight of the pair (m, m + d) is
+   S(d) = ∏_{ℓ odd, ℓ | d} (ℓ − 1)/(ℓ − 2) — the same singular series as on the pencil lines (section 29), here with c = d.
+   🔬 Counts of pairs (m, m + d) both prime against 2C₂S(d)x/log²x: ratio 1.024, 1.013, 1.009, 1.010, 1.011, 1.011, 1.010, 1.011 for
+   d = 2, 4, 6, 8, 10, 12, 30, 210. So the ranking by S(d) is accurate to about 1 % in this range: d = 6, 12, 18, 30 are a factor 2
+   likelier than d = 2, 4, 8, 16, and d = 30, 60, 90 (S = 8/3) are the best candidates of all.
+2. *The distribution of the smallest d.* 🔬 Observed frequencies of consecutive-prime gaps: d = 6 (15.3 %), 12 (10.0 %), 2 (9.1 %),
+   4 (9.0 %), 10 (8.3 %), 18 (6.6 %), 8 (6.5 %), 14 (5.3 %), 24 (4.1 %), 16 (3.8 %); mean gap 14.66 against log x = 14.73. The most frequent
+   value is 6, not 2: the singular-series bias survives the "no prime in between" correction (this is the classical
+   *jumping champion*; 6 holds until about 1.7·10³⁵, then 30 — from memory, not checked). Over 20000 primes above 10⁶ the
+   mean smallest d is 13.92 and the champion is 6 (16 %), then 12, 2, 4.
+3. *The model's shape.* Under Hardy–Littlewood the gaps are asymptotically Poisson with intensity 1/log x (Gallagher;
+   from memory, not checked), so P(d_min > t log x) ≈ e^{−t}: the smallest d is log x on average, has no useful upper bound
+   (prime gaps), and no modulus-free formula.
+**So the approximate answer under "d smallest" is: test the candidates in the order of S(d) — first d ≡ 0 (mod 30), then
+(mod 6), …, and expect to succeed after about log x/⟨savings⟩ candidates; the expected answer is 6.** The savings are the
+classical wheel: sieving the interval by the primes up to y leaves a share ∏_{p ≤ y}(1 − 1/p) ≈ 2e^{−γ}/log y of the candidates,
+after which each survivor still needs one primality test.
+
+**What this does not become.** The ranking is statistical: it changes the order of the tests, not their necessity, and
+gives no certificate. Nothing in the lattice improves on it, because every coordinate e_q(m) is more expensive than the
+primality test it would be filtering (section 48). The session's own contribution here is the identification: the weight
+that orders the candidates is the same S(c) that was measured on the pencil lines — there with c = (s + 1)/(s − 1), here with
+c = d.
+
