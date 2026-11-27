@@ -1,6 +1,6 @@
 # Documentation Index
 
-**Generated:** 2026-11-26 22:12:28
+**Generated:** 2026-11-27 01:07:17
 
 ## Theorems (Master References)
 
@@ -52,7 +52,8 @@
 
 ## Recent Sessions (Last 10)
 
-- [Superparticular gcd of a and 1 − a: collinear points](sessions/2026-11-26-superparticular-gcd-collinearity/README.md) *(2026-11-26)*
+- [Superparticular gcd of a and 1 − a: collinear points](sessions/2026-11-26-superparticular-gcd-collinearity/README.md) *(2026-11-27)*
+- [Lines against the null, and the diamonds](sessions/2026-11-26-superparticular-gcd-collinearity/lines-null-and-diamonds.md) *(2026-11-27)*
 - [Other finite product representations of ℚ>0: what any of them must pay](sessions/2026-11-22-one-plus-reciprocal-products/representation-landscape.md) *(2026-11-25)*
 - [Divisibility in the superparticular representation (Jan's `gcd`)](sessions/2026-11-22-one-plus-reciprocal-products/superparticular-gcd.md) *(2026-11-25)*
 - [Least sum of a product by merging the union of least-sum lists](sessions/2026-11-22-one-plus-reciprocal-products/merge-descent.md) *(2026-11-24)*
@@ -61,7 +62,6 @@
 - [⊕-closure of a seed set: density, gaps, and the interval condition](sessions/2026-11-22-one-plus-reciprocal-products/oplus-closure-density.md) *(2026-11-23)*
 - [2026-11-22 — Products of (1 + 1/a): shortest and least-sum representations, the basis {p/(p−1)}, Cantor square roots](sessions/2026-11-22-one-plus-reciprocal-products/README.md) *(2026-11-23)*
 - [2026-11-16 — Symmetric step sets: reciprocal kernel, zero drift (direction D1)](sessions/2026-11-16-symmetric-steps-reciprocal-kernel/README.md) *(2026-11-16)*
-- [2026-11-15 — Review of the Beatty-barrier paper; the Galois group of the kernel polynomial for every slope](sessions/2026-11-15-beatty-paper-review/README.md) *(2026-11-15)*
 
 ## Navigation
 
