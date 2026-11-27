@@ -2005,3 +2005,43 @@ tested on triples, only on pairs (n, n + 1).
 **Considered and rejected:** extremal constants in the sum inequality 3 (S-unit equations, different channel);
 runs of equal F (follow from the tie probability, no structure expected).
 
+## 39. The other coordinates on (n, n + 1) and the meet of consecutive integers: pre-registered probe 14 (2026-11-27)
+
+**Exact layer (✅ proved; checked for n ≤ 1000 in `scripts/probe14-coordinates.py`).** Taking v_2 of the product formula:
+1. F(n) = v_2(n) + Σ_{r odd} e_r(n) · v_2(r − 1): the 2-coordinate counts the odd nodes of the tree, each with the 2-power of
+   r − 1. In particular F(n) ≥ v_2(n) + Σ_{r odd} e_r(n), with equality iff every odd prime of the tree is ≡ 3 (mod 4).
+2. log n = v_2(n) log 2 + Σ_{r odd} e_r(n) · log(r/odd(r − 1)), odd(m) the odd part of m: the identity of the odd tree.
+3. So each odd node r contributes log(r/odd(r − 1)) to log n and v_2(r − 1) to F: a "2-efficiency"
+   v_2(r − 1) log 2 / log(r/odd(r − 1)) < 1, equal to 0.631 for r = 3 (the minimum, log 2/log 3), 0.861 for 5, 0.818 for 7, 0.979 for 17,
+   and → 1 for large r; a direct factor 2 has efficiency 1. α log 2 = 1 − Σ_{r odd} α_r log(r/(r − 1)) is the mean
+   efficiency (0.846 by probe 13), and the bounds log₃ n ≤ F(n) ≤ log₂ n are the extreme node types.
+Consequence for the fluctuations (🤔): at fixed size, more 3-nodes means fewer 2s, since 3 is the least efficient node.
+The residuals of e_2 and e_3 should be negatively correlated, and all covariances should grow linearly in log n by the
+branching argument of section 38.
+
+**Meet of consecutive integers.** log(n ∧ (n + 1)) = Σ_r log(r/(r − 1)) · min(e_r(n), e_r(n + 1)). If the coordinate vectors of
+n and n + 1 are independent given the class of n mod 6 (the forced part: parity and divisibility by 3), then for
+each coordinate E min(e_r(n), e_r(n + 1)) = Σ_{t ≥ 1} P(e_r(n) ≥ t) · P(e_r(n + 1) ≥ t), computed from the marginals alone. Pairs with
+n + 1 prime are excluded (there n ∧ (n + 1) = n).
+
+**Probe 14** (`scripts/probe14-coordinates.py`; part A: e_2, e_3, e_5, e_7 to 2·10⁷, windows W_j as in probe 13; part B: all
+coordinates e_r, r ≤ 1000, to 2·10⁶, window [10⁶, 2·10⁶); one dry run at 2·10⁵ / 2·10⁴ with statistics suppressed). Seen before:
+the results of probe 13 (e_2 only) and the F_200 statistics of section 36 (mean log μ/log q = 0.89, log(k ∧ b)/log k ≈ 0.9 for
+k ≥ 100, b ≤ 300); nothing about e_3, e_5, their covariances, or n ∧ (n + 1) beyond n ≤ 12.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H88 | Var of the residual of e_3 grows linearly in log n | R = (V_7 − V_6)/(V_4 − V_3) ≥ 0.8 | R ≤ 0.65 | 🤔 |
+| H89 | e_2 and e_3 fluctuate against each other | corr of their residuals in W_7 ≤ −0.3 | ≥ −0.1 | 🤔 |
+| H90 | e_3(n) and e_3(n + 1) are nearly independent beyond n mod 6 | \|corr\| of the residuals centred by n mod 6, in W_7, ≤ 0.1 | ≥ 0.2 | 🤔 |
+| H91 | The meet of consecutive integers is that of independent marginals | deficit ratio Δ_obs/Δ_pred ∈ [0.9, 1.1], Δ = mean log n − mean log(n ∧ (n + 1)), n + 1 composite, classes n mod 6 | outside [0.8, 1.25] | 🤔 |
+
+Priors: H88 linear; H89 between −0.5 and −0.9; H90 holds; H91 ratio between 1.00 and 1.08 (divisibility of n and n + 1 by a
+prime ≥ 5 is exclusive, which lowers the minimum a little). Readouts without criterion: slopes α_r and Σ α_r log(r/(r − 1))
+over r ≤ 7, the covariance matrix per unit log n, R for e_5, the same correlation for e_2 centred by n mod 6, the mean of
+log(n ∧ (n + 1))/log n and its shares by coordinate.
+
+### Results (probe 14)
+
+*(empty until the run)*
+
