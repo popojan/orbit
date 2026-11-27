@@ -2529,3 +2529,34 @@ matches, the tool is in the literature.
   factor) with a subset-sum count to get Σ_b L(b) ≥ N exp(c log N/log log N)^{1/2 − ε}-type bounds. Weaker than the upper bound
   but of the same type; the gap is then in the exponent of log.
 **Considered and rejected:** antichains as the main construction (H101 ❌); a pointwise lower bound (b = 2^a).
+
+## 48. What the statistics can and cannot solve: the system diff[n] = diff[n + d] = 0 (2026-11-27)
+
+Jan asked whether the statistics, without factorisation, could approximately solve
+`Solve[{n - SuperparticularGCD[n, n+1] == 0, n+d - SuperparticularGCD[n+d, n+d+1] == 0}, {n, d}]` for a given n.
+
+**The system is a prime-pair question (✅, section 42).** diff[m] = 0 ⟺ m ≼ m + 1 ⟺ m + 1 is prime. So the two equations say
+exactly: n + 1 prime and n + d + 1 prime. For a given n the system is unsolvable unless n + 1 is prime, and then its
+solution set is {d = q − n − 1 : q prime}, i.e. the prime gaps above n + 1. With n free it is the Polignac/Hardy–Littlewood
+problem for the pair (m, m + d).
+
+**Consequences for the model.**
+- *No factorisation is needed, but statistics are not what replaces it.* diff[m] = 0 is a primality condition, and primality
+  is decidable in polynomial time (and the Pratt tree of m itself is not needed). So this particular system is "solvable
+  without factorisation" — by a primality test, not by the coordinate statistics.
+- *What the statistics do give is the density, never a solution.* The model of sections 38–42 can say that the fraction of
+  admissible m near x is 1/log x, and with the singular series of section 29 (ν_ℓ for the pair) how the count of d in a
+  range depends on d; it cannot produce one d, because for a single m it gives a probability, not a truth value.
+- *Where the model would have content is D ≠ 0.* diff[m] = D is the statement that m/(2m + 1) lies on the pencil line
+  c = 1 + 1/D (section 42), a condition on the whole coordinate vector; there the Gaussian–Poisson description is the
+  informative one, and the primality shortcut does not apply.
+🔬 Illustration (`scripts/check-diff-zero-system.py`): for n = 1299708 (n + 1 the 100000th prime) the first solutions are
+d = 12, 34, 54, 82, 102, 108, …; the number of solutions d ≤ 10000 is 705 against the prediction 10000/log n = 710.3; over the 1472
+admissible n in [10⁶, 10⁶ + 2·10⁴) the smallest solution has mean 13.59 against log n = 13.82 and maximum 80. The statistics
+match the counts to within a per cent and say nothing about which d.
+
+**General rule for this session's objects.** An equation in the lattice is cheap exactly when the domination lemma
+collapses it to one coordinate (then it is a primality or divisibility statement), and expensive when it involves the
+whole vector; the statistics describe the second kind in distribution only. This is section 30's assessment in sharper
+form: there is no computational lever, because where the objects are cheap they are already classical.
+
