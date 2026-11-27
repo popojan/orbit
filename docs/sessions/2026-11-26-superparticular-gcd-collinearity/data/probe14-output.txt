@@ -1,0 +1,18 @@
+window j=3: slopes a_2=1.1538 a_3=0.4035 a_5=0.0954 a_7=0.0462  variances V_2=0.3990 V_3=1.4960 V_5=0.7032 V_7=0.3812  cov(2,3)=-0.7085 corr(2,3)=-0.9171
+window j=4: slopes a_2=1.2098 a_3=0.3051 a_5=0.1103 a_7=0.0211  variances V_2=0.5087 V_3=1.9309 V_5=0.9313 V_7=0.4949  cov(2,3)=-0.9091 corr(2,3)=-0.9172
+window j=5: slopes a_2=1.2185 a_3=0.2817 a_5=0.1087 a_7=0.0525  variances V_2=0.6205 V_3=2.3598 V_5=1.1397 V_7=0.6053  cov(2,3)=-1.1097 corr(2,3)=-0.9170
+window j=6: slopes a_2=1.2198 a_3=0.2724 a_5=0.1202 a_7=0.0516  variances V_2=0.7325 V_3=2.7904 V_5=1.3506 V_7=0.7154  cov(2,3)=-1.3111 corr(2,3)=-0.9171
+window j=7: slopes a_2=1.2200 a_3=0.2731 a_5=0.1176 a_7=0.0535  variances V_2=0.8451 V_3=3.2206 V_5=1.5603 V_7=0.8255  cov(2,3)=-1.5128 corr(2,3)=-0.9170
+readout: covariance matrix of the residuals (2,3,5,7) per unit log n in the last window: [[0.0513, -0.0918, 0.0137, -0.0155], [-0.0918, 0.1954, -0.071, 0.0213], [0.0137, -0.071, 0.0947, -0.0193], [-0.0155, 0.0213, -0.0193, 0.0501]]
+readout: correlation matrix: [[1.0, -0.917, 0.197, -0.305], [-0.917, 1.0, -0.522, 0.215], [0.197, -0.522, 1.0, -0.28], [-0.305, 0.215, -0.28, 1.0]]
+readout: sum of slope*log(r/(r-1)) over r = 2,3,5,7: 0.9909  parts: [np.float64(0.8457), np.float64(0.1107), np.float64(0.0262), np.float64(0.0083)]
+H88 e_3: increments I_3..I_6 0.4348 0.4289 0.4306 0.4302  R = I_6/I_3 = 0.989  (confirmed for e_3 if >= 0.8, falsified if <= 0.65; e_5 is a readout)
+H88 e_5: increments I_3..I_6 0.2282 0.2084 0.2109 0.2097  R = I_6/I_3 = 0.919  (confirmed for e_3 if >= 0.8, falsified if <= 0.65; e_5 is a readout)
+H89 corr(resid e_2, resid e_3) in the window j=7: -0.9170  (confirmed if <= -0.3, falsified if >= -0.1)
+H90 corr of residuals of e_3 at n, n+1, centred by n mod 6, window j=7: 0.0454  (confirmed if |.| <= 0.1, falsified if >= 0.2)
+readout corr of residuals of e_2 at n, n+1, centred by n mod 6, window j=7: 0.0479
+exact: F(n) = v_2(n) + sum_{r odd} e_r(n) v_2(r-1), n <= 1000: True   log n = sum_r e_r log(r/(r-1)), n <= 1000: True
+H91 window [10^6, 2*10^6), n+1 composite (929565 pairs): mean log n = 14.2020; mean log(n^(n+1)): observed 13.1587, independent marginals 13.1523; deficit observed 1.0433, predicted 1.0498, ratio 0.9938  (confirmed if in [0.9, 1.1], falsified if outside [0.8, 1.25])
+readout: mean log(n^(n+1))/log n = 0.9265; share of the mean log-meet carried by r = 2: 0.8837, r = 3: 0.0915, r = 5: 0.0182, r >= 7: 0.0065
+readout: observed minus predicted contribution to the log-meet by coordinate r = 2, 3, 5, 7, 11, 13: [0.01241, -0.00018, -0.00283, -0.00158, -0.0005, -0.00036]
+readout: all pairs in the window (n+1 prime included): mean log(n^(n+1))/log n = 0.9317

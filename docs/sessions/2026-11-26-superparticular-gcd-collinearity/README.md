@@ -2031,10 +2031,10 @@ k ≥ 100, b ≤ 300); nothing about e_3, e_5, their covariances, or n ∧ (n + 
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H88 | Var of the residual of e_3 grows linearly in log n | R = (V_7 − V_6)/(V_4 − V_3) ≥ 0.8 | R ≤ 0.65 | 🤔 |
-| H89 | e_2 and e_3 fluctuate against each other | corr of their residuals in W_7 ≤ −0.3 | ≥ −0.1 | 🤔 |
-| H90 | e_3(n) and e_3(n + 1) are nearly independent beyond n mod 6 | \|corr\| of the residuals centred by n mod 6, in W_7, ≤ 0.1 | ≥ 0.2 | 🤔 |
-| H91 | The meet of consecutive integers is that of independent marginals | deficit ratio Δ_obs/Δ_pred ∈ [0.9, 1.1], Δ = mean log n − mean log(n ∧ (n + 1)), n + 1 composite, classes n mod 6 | outside [0.8, 1.25] | 🤔 |
+| H88 | Var of the residual of e_3 grows linearly in log n | R = (V_7 − V_6)/(V_4 − V_3) ≥ 0.8 | R ≤ 0.65 | ✅ (0.99) |
+| H89 | e_2 and e_3 fluctuate against each other | corr of their residuals in W_7 ≤ −0.3 | ≥ −0.1 | ✅ (−0.917) |
+| H90 | e_3(n) and e_3(n + 1) are nearly independent beyond n mod 6 | \|corr\| of the residuals centred by n mod 6, in W_7, ≤ 0.1 | ≥ 0.2 | ✅ (+0.045) |
+| H91 | The meet of consecutive integers is that of independent marginals | deficit ratio Δ_obs/Δ_pred ∈ [0.9, 1.1], Δ = mean log n − mean log(n ∧ (n + 1)), n + 1 composite, classes n mod 6 | outside [0.8, 1.25] | ✅ (0.994) |
 
 Priors: H88 linear; H89 between −0.5 and −0.9; H90 holds; H91 ratio between 1.00 and 1.08 (divisibility of n and n + 1 by a
 prime ≥ 5 is exclusive, which lowers the minimum a little). Readouts without criterion: slopes α_r and Σ α_r log(r/(r − 1))
@@ -2043,5 +2043,34 @@ log(n ∧ (n + 1))/log n and its shares by coordinate.
 
 ### Results (probe 14)
 
-*(empty until the run)*
+Output `data/probe14-output.txt` (62 s). Exact identities 1 and 2 hold for n ≤ 1000.
 
+| window [10^j, 2·10^j) | j = 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|
+| slopes α_2, α_3, α_5, α_7 | 1.154, 0.404, 0.095, 0.046 | 1.210, 0.305, 0.110, 0.021 | 1.2185, 0.282, 0.109, 0.053 | 1.2198, 0.272, 0.120, 0.052 | 1.2200, 0.273, 0.118, 0.054 |
+| variance of the residual of e_2, e_3, e_5, e_7 | 0.399, 1.496, 0.703, 0.381 | 0.509, 1.931, 0.931, 0.495 | 0.621, 2.360, 1.140, 0.605 | 0.733, 2.790, 1.351, 0.715 | 0.845, 3.221, 1.560, 0.826 |
+| corr(e_2, e_3) | −0.9171 | −0.9172 | −0.9170 | −0.9171 | −0.9170 |
+
+- **H88 ✅.** Increments of Var e_3 per decade: 0.4348, 0.4289, 0.4306, 0.4302 (R = 0.99); for e_5: 0.228, 0.208, 0.211, 0.210 (R = 0.92).
+- **H89 ✅.** corr(e_2, e_3) = −0.917, the same to three digits in every window.
+- **H90 ✅.** Residuals of e_3 at n and n + 1, centred by n mod 6: +0.045 (e_2: +0.048). Small and positive; not explained.
+- **H91 ✅.** For 10⁶ ≤ n < 2·10⁶ with n + 1 composite: mean log n = 14.202, mean log(n ∧ (n + 1)) = 13.159 observed against 13.152
+  from independent marginals; deficits 1.043 and 1.050, ratio 0.994.
+- Readouts. Covariance of the residuals of (e_2, e_3, e_5, e_7) per unit of log n in W_7:
+  [[0.051, −0.092, 0.014, −0.016], [−0.092, 0.195, −0.071, 0.021], [0.014, −0.071, 0.095, −0.019], [−0.016, 0.021, −0.019, 0.050]];
+  correlations (2,3) −0.92, (3,5) −0.52, (2,7) −0.31, (5,7) −0.28, (3,7) +0.22, (2,5) +0.20. Σ α_r log(r/(r − 1)) over r = 2, 3, 5, 7 is
+  0.8457 + 0.1107 + 0.0262 + 0.0083 = 0.991 (the identity of EGPS gives 1 over all r). Mean of log(n ∧ (n + 1))/log n: 0.9265 with
+  n + 1 composite, 0.9317 over all pairs; the coordinate 2 carries 88.4 % of the log-meet, 3: 9.2 %, 5: 1.8 %, r ≥ 7: 0.65 %.
+
+**Reading (🔬 n ≤ 2·10⁷ for the coordinates, one window at 10⁶ for the meet; constants measured).**
+- The coordinate vector behaves as e(n) ≈ α log n + (Gaussian vector of covariance C log n), with C singular along
+  w = (log(r/(r − 1))) by the product formula (post hoc check on the 4 × 4 block: C w = −0.001, +0.003, …), independent at n
+  and n + 1 up to the class of n mod 6. The correlation −0.917 of e_2 and e_3 is the efficiency argument: 3-nodes are the
+  cheapest way to spend size without producing 2s.
+- **The superparticular gcd of consecutive integers is n^{1 − o(1)}.** The deficit log n − log(n ∧ (n + 1)) is ≈ 1.04 at n ≈ 10⁶,
+  i.e. n ∧ (n + 1) ≈ n/2.8 in geometric mean, and under the model it grows like κ√(log n) (each coordinate contributes
+  log(r/(r − 1)) · E|difference|/2 with differences of order √(log n)). So the exponent "0.9" of section 36 is not a constant: it
+  is 1 − κ/√(log n) with κ ≈ 0.28. The ordinary gcd of the same pair is 1.
+- Self-adversarial: one window for the meet; the √(log n) growth of the deficit is a model consequence, not measured over
+  a range; the +0.05 residual correlation is unexplained; nothing here is tested on general triples (k, b, k + b), where
+  the sizes of k and b differ and the comparison of means, not the fluctuations, decides the minimum.
