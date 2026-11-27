@@ -1942,10 +1942,10 @@ Seen before this pre-registration: mean F(n)/log n = 1.21 for 10³ ≤ n ≤ 2·
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H83 | Var of the residual of F grows linearly in log n | R = (V_7 − V_6)/(V_4 − V_3) ≥ 0.8 (linear gives 1) | R ≤ 0.65 (log log gives 0.535, bounded gives ≈ 0) | 🤔 |
-| H85 | F(n) and F(n + 1) are nearly independent beyond parity | \|corr\| of parity-centred residuals at n, n + 1 in W_7 ≤ 0.1 | ≥ 0.2 | 🤔 |
-| H86 | Away from primes the ties are those of a lattice Gaussian | in W_7, for n even and for n odd, n + 1 composite: observed P(D = 0) / [exp(−Δ²/2σ²)/(σ√(2π))] ∈ [0.8, 1.25] (Δ, σ = mean, sd of D in the class) | either ratio outside [0.67, 1.5] | 🤔 |
-| H87 | F(p + 1) − F(p − 1) is symmetric about 0, so the 76 % of section 35 is (1 + P(tie))/2 | primes in [10⁶, 2·10⁷): \|P(≤ 0) − (1 + P(= 0))/2\| ≤ 0.01 | ≥ 0.03 | 🤔 |
+| H83 | Var of the residual of F grows linearly in log n | R = (V_7 − V_6)/(V_4 − V_3) ≥ 0.8 (linear gives 1) | R ≤ 0.65 (log log gives 0.535, bounded gives ≈ 0) | ✅ (1.03) |
+| H85 | F(n) and F(n + 1) are nearly independent beyond parity | \|corr\| of parity-centred residuals at n, n + 1 in W_7 ≤ 0.1 | ≥ 0.2 | ✅ (+0.009) |
+| H86 | Away from primes the ties are those of a lattice Gaussian | in W_7, for n even and for n odd, n + 1 composite: observed P(D = 0) / [exp(−Δ²/2σ²)/(σ√(2π))] ∈ [0.8, 1.25] (Δ, σ = mean, sd of D in the class) | either ratio outside [0.67, 1.5] | ✅ (1.01, 1.02) |
+| H87 | F(p + 1) − F(p − 1) is symmetric about 0, so the 76 % of section 35 is (1 + P(tie))/2 | primes in [10⁶, 2·10⁷): \|P(≤ 0) − (1 + P(= 0))/2\| ≤ 0.01 | ≥ 0.03 | ✅ (+0.004) |
 
 (H84 is not used.) Priors: H83 linear (the heuristic); H85 slightly negative correlation (the Kubilius covariance of
 "p | n" and "p | n + 1"); H86 holds; H87 holds (p − 1 and p + 1 are exchanged by p ↦ −p in every residue ring).
@@ -1954,5 +1954,54 @@ with n + 1 prime, the distribution of D in W_7.
 
 ### Results (probe 13)
 
-*(empty until the run)*
+Output `data/probe13-output.txt` (14 s). Exact layer: orbit formula and 2^F ≤ n ≤ 3^F hold for n ≤ 20000.
+
+| window [10^j, 2·10^j) | j = 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|
+| slope of F in log n | 1.154 | 1.210 | 1.2185 | 1.2198 | 1.2200 |
+| V_j (variance of the residual) | 0.399 | 0.509 | 0.621 | 0.733 | 0.845 |
+| sd of D(n) | 0.93 | 1.03 | 1.13 | 1.23 | 1.31 |
+| P(D = 0) | 0.466 | 0.435 | 0.399 | 0.367 | 0.341 |
+| P(n + 1 prime) | 0.135 | 0.103 | 0.084 | 0.070 | 0.061 |
+| primes: P(F(p + 1) ≤ F(p − 1)), P(=) | 0.756, 0.467 | 0.725, 0.394 | 0.690, 0.368 | 0.681, 0.346 | 0.666, 0.324 |
+
+- **H83 ✅.** The increments of the variance per decade are 0.1097, 0.1118, 0.1120, 0.1125: R = 1.03. The variance of F grows
+  linearly in log n, by 0.0487 per unit of log n (post hoc: V ≈ 0.0487 · log n + 0.04).
+- **H85 ✅.** Correlation of the parity-centred residuals at n and n + 1: +0.009 (the prior expected a small negative value).
+- **H86 ✅.** With n + 1 composite, D has mean −0.35, sd 1.31 for even n and +0.31, 1.32 for odd n; the ties are 0.297 and 0.300
+  against 0.294 and 0.295 from the lattice Gaussian.
+- **H87 ✅.** P(F(p + 1) ≤ F(p − 1)) = 0.6689 against (1 + 0.3302)/2 = 0.6651 for 10⁶ ≤ p < 2·10⁷.
+- Readouts: in W_7 the distribution of D is −4: 0.003, −3: 0.024, −2: 0.094, −1: 0.208, 0: 0.341, 1: 0.207, 2: 0.094, 3: 0.024, 4: 0.004;
+  17.8 % of the ties have n + 1 prime.
+
+**Reading (🔬 one range, n ≤ 2·10⁷; constants measured, not derived).** To the accuracy seen,
+
+  F(n) = α log n + (fluctuation of variance c log n),  α ≈ 1.220, c ≈ 0.049,
+
+with fluctuations at n and n + 1 uncorrelated and D(n) a lattice Gaussian of variance ≈ 2c log n away from the primes.
+Consequences, each a prediction for larger n rather than a result:
+- ties F(n) = F(n + 1) have probability ≈ 1/√(4πc log n) ≈ 1.28/√(log n) for n + 1 composite, against 1/log n for the forced
+  ties at primes; the share of forced ties is ≈ 0.78/√(log n) (0.19 predicted, 0.178 seen at 10⁷) and tends to 0;
+- the share of primes with (p + 1)/2 ∈ K_p (lemma of section 35) is (1 + P(tie))/2 and tends to 1/2, slowly: 0.76 at 10³,
+  0.67 at 10⁷;
+- the 2-part of n is n^{α log 2} = n^{0.846} up to a factor 2^{O(√log n)}; the exponent 0.84 of section 36 is α log 2.
+Self-adversarial notes. (i) A variance linear in log n is a fixed point of the recursion for any c, so the heuristic
+predicted the growth law, not the constant; neither α nor c is derived, and EGPS state that α is only "effectively
+computable". (ii) The mechanism (branching through the rows e(r) = δ_r + e(r − 1)) uses only that the row of a prime is
+the coordinate vector of an integer of the same size; it should hold for any "prime over integer" basis with n_p ≍ p,
+so the √(log n) law is presumably *not* specific to p − 1 — untested. Specific to p − 1 is the atom D(p − 1) = 0.
+(iii) Whether the size of the fluctuations of F is in the literature was not checked beyond the OCR search of EGPS.
+(iv) For a coprime triple the same model gives F(k), F(b), F(k + b) independent around α log of each; this was not
+tested on triples, only on pairs (n, n + 1).
+
+**Open directions** (gated).
+- *Derive c (and α) from the small primes.* The quantities m(L)/L and W(L)/L are conserved by the continuum recursion, so
+  they are fixed where it fails, at small primes. A convergent expression in terms of F(2), F(3), F(5), … would be a
+  result; EGPS did not evaluate α. Speculative: needs the exact recursion for the mean and variance over shifted primes
+  with its error terms, i.e. the same level-of-distribution input as EGPS.
+- *The other coordinates.* e_3, e_5, … on (n, n + 1) and the full vector E(n) = e((n + 1)/n): is the lattice type of a pair
+  or triple asymptotically that of independent Gaussian vectors with the covariance structure of the rows of M?
+  Would give the density of the sides (section 35) and of the meet's size. Needs the covariance of (e_2, e_3) first.
+**Considered and rejected:** extremal constants in the sum inequality 3 (S-unit equations, different channel);
+runs of equal F (follow from the tie probability, no structure expected).
 

@@ -1,0 +1,23 @@
+exact: orbit formula F(n) = sum_j v_2(phistar^j n), n <= 20000: True  2^F <= n <= 3^F: True
+window j=3: slope 1.1538 intercept 0.415  V_j = 0.3990  V_j/ln(1.44*10^j) = 0.0549
+window j=4: slope 1.2098 intercept 0.033  V_j = 0.5087  V_j/ln(1.44*10^j) = 0.0531
+window j=5: slope 1.2185 intercept -0.048  V_j = 0.6205  V_j/ln(1.44*10^j) = 0.0522
+window j=6: slope 1.2198 intercept -0.062  V_j = 0.7325  V_j/ln(1.44*10^j) = 0.0517
+window j=7: slope 1.2200 intercept -0.066  V_j = 0.8451  V_j/ln(1.44*10^j) = 0.0513
+H83 increments I_3..I_6: 0.1097 0.1118 0.1120 0.1125  R = I_6/I_3 = 1.026  (linear in log: 1; loglog: 0.535; confirmed if >= 0.8, falsified if <= 0.65)
+H85 corr(resid(n), resid(n+1)), parity-centred, window j=7: 0.0094  (confirmed if |.| <= 0.1, falsified if >= 0.2)
+H86 n even, n+1 composite: mean D -0.3510 sd 1.3082  ties observed 0.2972 predicted 0.2942 ratio 1.010  (confirmed if both in [0.8, 1.25], falsified if either outside [0.67, 1.5])
+H86 n odd, n+1 composite: mean D 0.3085 sd 1.3180  ties observed 0.3000 predicted 0.2945 ratio 1.019  (confirmed if both in [0.8, 1.25], falsified if either outside [0.67, 1.5])
+readout window j=7: P(D=0) = 0.3412; share of ties with n+1 prime = 0.1776; P(n+1 prime) = 0.0606
+readout distribution of D in the window: -4:0.0033 -3:0.0239 -2:0.0941 -1:0.2082 0:0.3412 1:0.2073 2:0.0936 3:0.0243 4:0.0035
+readout j=3: P(D=0) = 0.4660  sd(D) = 0.9311  P(n+1 prime) = 0.1350
+readout j=4: P(D=0) = 0.4353  sd(D) = 1.0266  P(n+1 prime) = 0.1033
+readout j=5: P(D=0) = 0.3986  sd(D) = 1.1316  P(n+1 prime) = 0.0839
+readout j=6: P(D=0) = 0.3665  sd(D) = 1.2250  P(n+1 prime) = 0.0704
+readout j=7: P(D=0) = 0.3412  sd(D) = 1.3123  P(n+1 prime) = 0.0606
+H87 primes in [1000000, 20000000): P(F(p+1) <= F(p-1)) = 0.6689  P(=) = 0.3302  (1+B)/2 = 0.6651  difference +0.0038  (confirmed if |diff| <= 0.01, falsified if >= 0.03)
+readout primes j=3: P(F(p+1) <= F(p-1)) = 0.7556  P(=) = 0.4667
+readout primes j=4: P(F(p+1) <= F(p-1)) = 0.7251  P(=) = 0.3940
+readout primes j=5: P(F(p+1) <= F(p-1)) = 0.6896  P(=) = 0.3679
+readout primes j=6: P(F(p+1) <= F(p-1)) = 0.6805  P(=) = 0.3460
+readout primes j=7: P(F(p+1) <= F(p-1)) = 0.6661  P(=) = 0.3244

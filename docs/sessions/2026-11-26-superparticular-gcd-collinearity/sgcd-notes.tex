@@ -343,6 +343,16 @@ for Jan's; and $X/Y=T(k/b)$, so Theorem~\ref[param] is the automorphism $T$ writ
 integers is nearly as large as the smaller one. (i) and (ii) hold in any basis; (iii) and the case $k=1$ of (ii) need the basis $\{p/(p-1)\}$.
 Classically $\gcd(k,b)=\gcd(k,k+b)$; here not even $k\wedge b\pr k+b$ holds ($3\wedge7=3$, $10$).
 
+\medskip\noindent{\it The 2-coordinate on consecutive integers.} With $\varphi^*(n)=\prod_{p^a\parallel n}(p-1)^a$ one has $e(n)=\sum_{j\ge0}v(\varphi^{*j}(n))$ and
+$T(n)=\prod_{j\ge0}\varphi^{*j}(n)$ \status{proved}: the coordinates are the valuations summed along the orbit of $\varphi^*$ (the recursion of Erdős, Granville,
+Pomerance and Spiro unrolled). For a coprime triple the valuation vectors of $k$, $b$, $k+b$ have disjoint supports, so addition enters only through the
+rows $e(r)=\delta_r+e(r-1)$ of this recursion, and $D(n)=F(n+1)-F(n)$ vanishes at $n=p-1$. \status{numerical}, pre-registered, $n\le2\cdot10^7$:
+the variance of $F(n)-\alpha\log n$ grows linearly in $\log n$ (increments per decade 0.1097, 0.1118, 0.1120, 0.1125; $\alpha\approx1.220$, variance
+$\approx0.049\log n$), not like $\log\log n$; the fluctuations at $n$ and $n+1$ are uncorrelated (0.009); away from the primes $D(n)$ is a lattice Gaussian
+(ties 0.297 and 0.300 against 0.294 and 0.295); and $F(p+1)-F(p-1)$ is symmetric. So ties $F(n)=F(n+1)$ have probability about $1.28/\sqrt{\log n}$, of
+which the forced ones at primes are a vanishing share, and $2^{F(n)}=n^{0.846}$ up to $2^{O(\sqrt{\log n})}$. Neither constant is derived; the growth
+law follows from a branching heuristic and is presumably not specific to this basis.
+
 \medskip\noindent{\it Diamonds.} Near $a=1/2$ the plot of the meet chart shows empty regions above the crossings of the rays $X=p$ and $Y=p$.
 
 \label[diamond]
