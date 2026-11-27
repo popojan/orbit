@@ -371,12 +371,26 @@ $X=\prod_{r}r^{(e_r(k)-e_r(b))^+}$ the private part of $k$, and the primes of th
 (Gaussian model: 12.4\,\%); sparse coordinates are Poisson; $k\pr b$ in 4.2\,\% (3.6\,\% if the coordinates of $b$ dominated independently). The frequent
 private parts are single top primes $r=2^a3^b+1$ (17, 13, 7, 19, 5, 37), whose subtree $b$ dominates.
 
-\medskip\noindent{\it The forced line.} The forced line $m=a$ of the meet chart counts $\Phi(N)=\#\{k<b:\ \gcd(k,b)=1,\ k+b\le N,\ k\pr b\}$, so $\Phi(N)/N$ is
-essentially the mean number of integers below a random $b$ in the lattice. \status{numerical}, pre-registered: the product over the coordinates of $k$ of
-the one-coordinate domination probabilities gives $\Phi$ within 13--19\,\% for $N=1000,\dots,16000$ (550182 points against 463379 at $N=16000$) and the local
-exponent 1.355 against 1.337; it is exact for $k=2^a$ and loses with every further coordinate, the ratio drifting up with $N$. The local exponent itself
-falls steadily (1.50 at $N\approx100$, 1.35 at 16000): the count is bounded by the number of divisors of $T(b)$, and the growth is of the form
-$N^{1+o(1)}$, not a power law.
+\medskip\noindent{\it The forced line.} The forced line $m=a$ of the meet chart counts $\Phi(N)=\#\{k<b:\ \gcd(k,b)=1,\ k+b\le N,\ k\pr b\}$.
+
+\label[domination]
+\prop
+\status{proved} {\rm(i)} For positive integers $k,b$: $k\pr b$ iff $e_q(b)\ge e_q(k)$ for every prime $q$ dividing $k$.
+{\rm(ii)} For a prime $q$: $q\pr b$ iff $q$ occurs in the tree of $b$, iff $b$ has a prime factor $p$ with $q\pr p$; the set $\{b:\ k\pr b\}$ is closed under
+multiplication by integers.
+{\rm(iii)} The coprime pairs with $k\pr b$ are exactly $(B_Y,A_Y)$, $Y\in\N$, with $f(Y)=A_Y/B_Y$ in lowest terms; so $\Phi(N)+1$ is the number of elements of the
+monoid $A$ of height (numerator plus denominator) at most $N$.
+\endprop
+
+\proof (i) By downward induction on the prime $r$: if $e_q(b)\ge e_q(k)$ for all $q>r$, then
+$e_r(b)=v_r(b)+\sum_{q>r}e_q(b)v_r(q-1)\ge\sum_{q>r}e_q(k)v_r(q-1)$, and this is $e_r(k)$ when $r\nmid k$. (ii) is (i) for $k=q$, and $e(bm)=e(b)+e(m)$.
+(iii) is Theorem~\ref[param] on the line $X=1$. \endproof
+
+\noindent\status{numerical}, pre-registered, $N\le16000$: the lemma holds on every pair. Taking for each pair the product over the primes $q\mid k$ of the
+probabilities $P(e_q(b')\ge e_q(k))$, $b'$ a random integer of the size of $b$ not divisible by $q$, gives $\Phi$ within 3.4--5.2\,\% for $N=1000,\dots,16000$
+(550182 points against 531875 at $N=16000$; local exponent 1.355 against 1.362), exact for prime $k$. A product over all coordinates of $k$, which ignores (i),
+is off by 13--19\,\% with a growing error. The local exponent of $\Phi$ falls steadily (1.50 at $N\approx100$, 1.35 at 16000): the growth is $N^{1+o(1)}$, not a
+power law.
 
 \medskip\noindent{\it Diamonds.} Near $a=1/2$ the plot of the meet chart shows empty regions above the crossings of the rays $X=p$ and $Y=p$.
 

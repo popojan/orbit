@@ -2330,8 +2330,8 @@ run at N ≤ 500 with statistics suppressed). Seen before: all of probe 17 (mode
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H98 | Model B gives the forced line | Φ/Φ_B ∈ [0.93, 1.12] at N = 1000, …, 16000 and closer to 1 than model A at all five | any ratio outside [0.85, 1.25], or closer at fewer than four | 🤔 |
-| H99 | and removes most of the drift | \|ratio(16000) − ratio(1000)\| ≤ 0.03 (model A: +0.058) | ≥ 0.05 | 🤔 |
+| H98 | Model B gives the forced line | Φ/Φ_B ∈ [0.93, 1.12] at N = 1000, …, 16000 and closer to 1 than model A at all five | any ratio outside [0.85, 1.25], or closer at fewer than four | ✅ (1.052 … 1.034) |
+| H99 | and removes most of the drift | \|ratio(16000) − ratio(1000)\| ≤ 0.03 (model A: +0.058) | ≥ 0.05 | ✅ (−0.017) |
 
 Priors: ratios between 1.02 and 1.10 (a positive association between the thresholds at different prime divisors
 remains, e.g. between e_2 and the presence of an odd q whose node brings its own 2s); drift about +0.02. The lemma must
@@ -2339,5 +2339,33 @@ hold on every pair, otherwise the proof is wrong.
 
 ### Results (probe 18)
 
-*(empty until the run)*
+Output `data/probe18-output.txt` (16 s). **The lemma holds on every pair** k < b, k + b ≤ 16000 (coprime or not).
 
+| N | 62 | 250 | 1000 | 2000 | 4000 | 8000 | 16000 |
+|---|---|---|---|---|---|---|---|
+| Φ observed | 228 | 1736 | 12404 | 32459 | 84055 | 216004 | 550182 |
+| model A (all coordinates) | 214 | 1577 | 10981 | 28355 | 72554 | 184198 | 463379 |
+| model B (prime divisors of k) | 217 | 1644 | 11796 | 30959 | 80469 | 207727 | 531875 |
+| observed/A | 1.067 | 1.101 | 1.130 | 1.145 | 1.159 | 1.173 | 1.187 |
+| observed/B | 1.049 | 1.056 | 1.052 | 1.048 | 1.045 | 1.040 | 1.034 |
+
+- **H98 ✅.** Model B is within 3.4 – 5.2 % for N = 1000 … 16000 and closer than model A at all five N.
+- **H99 ✅.** The ratio of model B moves by −0.017 from N = 1000 to 16000, towards 1 (model A: +0.058, away from 1).
+- Local exponent between 4000 and 16000: observed 1.355, model A 1.337, model B 1.362.
+- By kind of k at N = 16000 (observed/A, observed/B): primes 1.39 → 0.999; other k > 100: 1.36 → 1.03; other k ≤ 100: 1.17 → 1.06; k = 2^a 3^b:
+  1.06 → 1.06 (unchanged: both coordinates are prime divisors); k = 2^a: 0.996; k = 1: 1.
+
+**Reading.** The excess of section 43 was not an association in the data but a redundancy in the model: by the lemma the
+coordinates below the prime divisors of k carry no extra condition. What is left, 3 – 6 %, is the dependence between the
+thresholds at different prime divisors of the same k (largest for k = 2^a 3^b and small k, where the two dense coordinates
+2 and 3 are both tested), and it shrinks with N in this range. Self-adversarial: marginals in sample, one range; the
+remaining error is not modelled; novelty of the lemma not checked (it is elementary, and Leka's integrality criterion
+is the same induction).
+
+**Open directions** (gated).
+- *The joint tail of (e_2, e_3).* Replace the product of the two dense thresholds by their joint tail P(e_2 ≥ s, e_3 ≥ t) (a
+  two-dimensional table per size): should remove the 6 % at k = 2^a 3^b. Cheap; closes the model for the forced line.
+- *Counting the monoid by height* (corollary 4): Φ(N) + 1 = #{x ∈ A : height(x) ≤ N}. A direct count needs the distribution
+  of the cancellation gcd(Y, φ*(Y)); with the model this is now a sum over k of products over q | k of presence
+  probabilities, i.e. over sets of multiples (corollary 3). An asymptotic statement would need the density of the sets
+  of multiples of the primes above q — Ford's thin-set theorem is the relevant tool. Speculative.

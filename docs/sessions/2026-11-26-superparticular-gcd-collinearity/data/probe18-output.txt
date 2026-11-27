@@ -1,0 +1,13 @@
+N = 62: Phi observed 228  model A 213.7 (ratio 1.0670)  model B 217.3 (ratio 1.0494)  lemma holds on all pairs: True
+N = 125: Phi observed 643  model A 587.5 (ratio 1.0944)  model B 605.1 (ratio 1.0627)  lemma holds on all pairs: True
+N = 250: Phi observed 1736  model A 1577.2 (ratio 1.1007)  model B 1643.9 (ratio 1.0560)  lemma holds on all pairs: True
+N = 500: Phi observed 4658  model A 4189.4 (ratio 1.1118)  model B 4428.9 (ratio 1.0517)  lemma holds on all pairs: True
+N = 1000: Phi observed 12404  model A 10980.9 (ratio 1.1296)  model B 11795.9 (ratio 1.0516)  lemma holds on all pairs: True
+N = 2000: Phi observed 32459  model A 28354.9 (ratio 1.1447)  model B 30959.3 (ratio 1.0484)  lemma holds on all pairs: True
+N = 4000: Phi observed 84055  model A 72554.1 (ratio 1.1585)  model B 80468.5 (ratio 1.0446)  lemma holds on all pairs: True
+N = 8000: Phi observed 216004  model A 184198.0 (ratio 1.1727)  model B 207727.0 (ratio 1.0398)  lemma holds on all pairs: True
+N = 16000: Phi observed 550182  model A 463378.7 (ratio 1.1873)  model B 531875.0 (ratio 1.0344)  lemma holds on all pairs: True
+H98 model B ratios at the five largest N: [1.0516, 1.0484, 1.0446, 1.0398, 1.0344]  model A: [1.1296, 1.1447, 1.1585, 1.1727, 1.1873]  B closer to 1 than A at 5 of 5  (confirmed if all B ratios in [0.93, 1.12] and closer than A at all five; falsified if any outside [0.85, 1.25] or closer at fewer than four)
+H99 drift of the model B ratio from N = 1000 to 16000: -0.0171  (model A: +0.0577; confirmed if |drift| <= 0.03, falsified if >= 0.05)
+readout local exponent between N = 4000 and 16000: observed 1.3553  model A 1.3375  model B 1.3623
+readout N = 16000: by kind of k (share of Phi, observed/model A, observed/model B): [('other k>100', 0.4175, 1.358, 1.033), ('k=2^a3^b', 0.207, 1.06, 1.06), ('other k<=100', 0.1485, 1.171, 1.064), ('k=2^a', 0.1453, 0.996, 0.996), ('k prime', 0.0527, 1.39, 0.999), ('k=1', 0.0291, 1.0, 1.0)]
