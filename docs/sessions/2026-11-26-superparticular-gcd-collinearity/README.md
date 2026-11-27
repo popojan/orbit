@@ -2460,3 +2460,39 @@ true order is exp(c log N/log log N) with a smaller c, or smaller, is open.
   Needed before any quantitative use of the product model beyond the forced line.
 **Considered and rejected:** fitting an asymptotic form to N ≤ 16000 (the ratio above has not settled); bounding L(b)
 by the divisor function of T(b) (exp(O(log² b/log log b)), useless).
+
+## 47. The lower bound for the forced line: antichains of the tree; pre-registered probe 20 (2026-11-27)
+
+The remaining gap of section 46: Φ(N) ≥ N − 1 against Φ(N) ≤ N^{1 + C log log log N/log log N}. The upper bound came from
+"k ≼ b uses only the tree primes of b"; a lower bound needs many k below a typical b.
+
+**Construction (✅ proved; to be checked in probe 20).** Call primes q, r of the tree of b *incomparable* if neither
+q ≼ r nor r ≼ q. For a set S of pairwise incomparable tree primes of b with ∏_{q ∈ S} q ≤ b, the product k = ∏ q satisfies k ≼ b.
+*Proof.* By the domination lemma (section 44) it suffices that e_q(b) ≥ e_q(k) for every q | k. For q ∈ S, e_q(k) = 1 + Σ_{r ∈ S, r ≠ q} e_q(r) = 1,
+since incomparability gives e_q(r) = 0; and e_q(b) ≥ 1 because q is a tree prime of b. ∎
+Distinct S give distinct k (squarefree, distinct supports), so **L(b) = #{k ≤ b : k ≼ b} ≥ A(b)**, the number of such sets.
+
+**What A(b) is worth (🤔).** The tree of b has ω_T(b) distinct primes, and Σ_{r odd} e_r(b) ≤ F(b) ≈ 1.22 log b, so ω_T(b) ≤ F(b) + 1
+(claim 2 of the probe). Most tree primes are small (the sparse law α_r ≈ 0.9 log b/(r log r) of section 42 makes the
+primes up to log b present with probability ≈ 1), and a prime q is comparable with r only if q occurs in the tree of r, which
+for two random tree primes is rare. So A(b) should be close to the number of subsets of the tree primes with product ≤ b —
+an "incomparable subset-sum" count. If the tree primes were the first m = ω_T(b) primes, products ≤ b would already give
+exp(c log b/log log b) subsets, matching the shape of the upper bound. Whether the actual tree primes are spread enough
+for this is the question.
+
+**Probe 20** (`scripts/probe20-antichain-bound.py`, exact; L(b) and A(b) for 300 random b in each decade up to 2·10⁴; one dry run
+at NMAX = 2000 with statistics suppressed). Seen before: Φ itself (sections 43–46), never L(b) or A(b) for individual b.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H101 | The antichain construction captures a constant share of the lower set | mean A(b)/L(b) ≥ 0.25 in each decade [10^J, 2·10^J), J = 1 … 4, and not falling by more than 0.1 between J = 1 and J = 4 | mean ratio ≤ 0.10 in any decade, or a fall of ≥ 0.25 | 🤔 |
+| H102 | The lower set grows in the shape of the upper bound | mean of log L(b)/(log b/log log b) in [10⁴, 2·10⁴) ≥ 0.5 | ≤ 0.2 | 🤔 |
+
+Priors: H101 ratio 0.3 – 0.6, slowly falling (non-squarefree k are missed); H102 the quantity is still rising with b, so the
+measured value says little about the limit — this is a readout with a threshold, not a decisive test. Both claims of the
+construction must hold on every tested b, otherwise the proof is wrong.
+
+### Results (probe 20)
+
+*(empty until the run)*
+
