@@ -2186,9 +2186,9 @@ over F_2000 (0: 5.3 %, then X = 17, 5, 13, 7, 3) and probes 13–15.
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H93 | Domination is independent across the coordinates of b | observed P(k ≼ b) / mean_k ∏_r P(e_r(b) ≥ e_r(k)) ∈ [0.8, 1.25] | outside [0.5, 2] | 🤔 |
-| H94 | Sparse coordinates of b are Poisson | mean over primes 20 < r < 100 of −log P(e_r(b) = 0)/E e_r(b) ∈ [0.9, 1.1] | outside [0.8, 1.25] | 🤔 |
-| H95 | The Gaussian model with the constants of probes 13–14 gives the privacy of the coordinate 3 | P(e_3(k) > e_3(b)) ∈ [0.10, 0.15] (model: 0.124) | outside [0.08, 0.19] | 🤔 |
+| H93 | Domination is independent across the coordinates of b | observed P(k ≼ b) / mean_k ∏_r P(e_r(b) ≥ e_r(k)) ∈ [0.8, 1.25] | outside [0.5, 2] | ✅ (1.18) |
+| H94 | Sparse coordinates of b are Poisson | mean over primes 20 < r < 100 of −log P(e_r(b) = 0)/E e_r(b) ∈ [0.9, 1.1] | outside [0.8, 1.25] | ✅ (1.009) |
+| H95 | The Gaussian model with the constants of probes 13–14 gives the privacy of the coordinate 3 | P(e_3(k) > e_3(b)) ∈ [0.10, 0.15] (model: 0.124) | outside [0.08, 0.19] | ✅ (0.122) |
 
 Priors: H93 ratio above 1 (positive association), possibly outside the band; H94 a little below 1 (random number of
 nodes: over-dispersion); H95 holds. Readouts: the most frequent private parts X and defects D, the mean of log(k/(k ∧ b))
@@ -2196,5 +2196,34 @@ with its shares by coordinate, P(e_2(k) > e_2(b)), r · E e_r(b)/log b for r = 2
 
 ### Results (probe 16)
 
-*(empty until the run)*
+Output `data/probe16-output.txt` (7 s). Deviation: the readout of the defects D was wrong in the first run (f(X) was taken
+as 1 when X exceeded the sieve); the script was fixed and rerun, all other lines are identical in both runs.
 
+- Exact facts 1–3 hold for n ≤ 3000. diff[1..40] = 0, 0, 1, 0, 1, 0, 3, 4, 5, 0, 3, 0, 1, 2, 7, 0, 9, 0, 11, 12, 13, 0, 7, 8, 9, 14, 15, 0, 5, 0, 15, 16, 17, 18,
+  11, 0, 1, 2, 23, 0; most frequent values for n ≤ 3000: 0 (431 times), 1 (44), 2 (32), 3 (20), 5 (15).
+- **H93 ✅.** P(k ≼ b) = 0.0420 against 0.0356 for independent coordinates of b: ratio 1.18 (a positive association, as expected,
+  inside the band).
+- **H94 ✅.** −log P(e_r(b) = 0)/E e_r(b) = 1.009 on average over the primes 20 < r < 100: Poisson.
+- **H95 ✅.** P(e_3(k) > e_3(b)) = 0.1221 against 0.124 from the Gaussian model with the constants of probes 13–14;
+  P(e_2(k) > e_2(b)) = 0 in 200000 pairs.
+- Readouts. Mean of log(k/(k ∧ b)) = 0.2145 (k ∧ b ≈ k/1.24 in geometric mean), carried by the coordinate 3 (36 %), 5 (24 %) and
+  r ≥ 7 (40 %), none by 2. Most frequent private parts X: 1 (4.2 %), 17 (1.36 %), 13 (1.21 %), 7 (1.08 %), 19 (0.99 %), 5 (0.91 %), 37, 31,
+  41, 11, 689 = 13 · 53, 73, 97, 203 = 7 · 29, 61, 253 = 11 · 23. Most frequent defects: 0 (4.2 %), 3, 1, 2 (≈ 1.0 % each), 4, 6, 7, 10, 8.
+  r · E e_r(b)/log b = 0.32, 0.20, 0.19 for r = 23, 47, 97.
+
+**The law of the defect for k ≪ b (reading).**
+- ✅ *Structure.* The primes of the tree of k that do not occur in the tree of b form an **upper set** of the tree of k: if
+  q occurs in the tree of b, so does every prime of the tree of q. So, at the level of presence, the private part X is
+  generated from the top of the tree of k, and D = k(1 − 1/f(X)).
+- 🔬 *Which X.* The frequent private parts are single primes r with r − 1 composed of 2 and 3 (17, 13, 7, 19, 5, 37, 73, 97:
+  r = 2^a 3^b + 1), then of 2, 3, 5 (31, 41, 11, 61), and two-step chains 53 → 13, 29 → 7, 23 → 11: a top prime of k that b
+  lacks, standing on a subtree that b dominates because its coordinates are dense. This is the pattern of section 27
+  (X = 17, 5, 13, 7, 3 in F_2000), now with its reason.
+- 🔬 *Sizes.* Dense coordinates follow the Gaussian model of section 39 (H95: the coordinate 3 is private in 12 % of the
+  pairs at this size ratio, the coordinate 2 never); sparse coordinates are Poisson (H94) with mean ≈ 0.9 log b/(r log r)
+  (post hoc: r log r · α_r = 0.90, 0.95, 0.72, 1.0, 0.79, 0.86 for r = 3, 5, 7, 23, 47, 97), i.e. about one node of size > r per
+  log r of size, each divisible by r with probability 1/r; domination across coordinates is close to independent (H93).
+- So for b ≫ k the defect is governed by the top primes of the tree of k: D/k ≈ Σ 1/r over the private top primes, and
+  k ≼ b needs all of them inside the tree of b, which for a top prime r costs a factor ≈ log b/(r log r).
+Self-adversarial: one size pair (10³, 10⁶); independent k and b, not coprime pairs of the Farey range; the description
+of the frequent X and the law α_r ≈ 0.9/(r log r) are post hoc readings of one run.

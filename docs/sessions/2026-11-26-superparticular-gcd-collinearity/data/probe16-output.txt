@@ -1,0 +1,10 @@
+exact (n <= 3000): sgcd(n, n+1) integer: True  diff = 0 <=> n+1 prime: True  diff = 1 <=> n and (n+1)/2 prime: True  diff[p] = 1 + 2 diff[(p-1)/2] for odd primes p: True
+diff[1..40]: [0, 0, 1, 0, 1, 0, 3, 4, 5, 0, 3, 0, 1, 2, 7, 0, 9, 0, 11, 12, 13, 0, 7, 8, 9, 14, 15, 0, 5, 0, 15, 16, 17, 18, 11, 0, 1, 2, 23, 0]
+readout: most frequent values of diff[n], n <= 3000: [(0, 431), (1, 44), (2, 32), (3, 20), (5, 15), (11, 11), (6, 11), (9, 9), (8, 8), (7, 7), (24, 7), (35, 7)]
+pairs: k in [10^3, 2*10^3), b in [10^6, 2*10^6), independent, M = 200000
+H93 P(k below b in the lattice): observed 0.04197  predicted with independent coordinates of b 0.03558  ratio 1.180  (confirmed if in [0.8, 1.25], falsified if outside [0.5, 2])
+H94 sparse coordinates Poisson: mean over primes 20 < r < 100 of -log P(e_r(b) = 0) / mean e_r(b) = 1.0087  (confirmed if in [0.9, 1.1], falsified if outside [0.8, 1.25]);  r * mean e_r(b) / log b for r = 23, 47, 97: [0.321, 0.204, 0.188]
+H95 P(e_3(k) > e_3(b)) = 0.1221  (Gaussian model: 0.124; confirmed if in [0.10, 0.15], falsified if outside [0.08, 0.19]);  readout P(e_2(k) > e_2(b)) = 0.000000
+readout: mean log(k / sgcd(k, b)) = 0.2145; shares by coordinate 2, 3, 5, >= 7: [0.0, 0.3573, 0.2383, 0.4044]
+readout: most frequent private parts X = T(k)/gcd(T k, T b): [(1, 0.042), (17, 0.0136), (13, 0.0121), (7, 0.0108), (19, 0.0099), (5, 0.0091), (37, 0.0078), (31, 0.0075), (41, 0.0073), (11, 0.0072), (689, 0.0067), (73, 0.0064), (97, 0.0059), (203, 0.0059), (61, 0.0058), (253, 0.005)]
+readout: most frequent defects D: [(0, 0.042), (3, 0.0106), (1, 0.0104), (2, 0.0103), (4, 0.0089), (6, 0.0079), (7, 0.0073), (10, 0.0073), (8, 0.0069), (15, 0.0065), (18, 0.0065), (5, 0.0064)]

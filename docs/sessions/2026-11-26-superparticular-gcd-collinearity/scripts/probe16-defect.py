@@ -76,20 +76,14 @@ for k, eb in zip(ks, eb_all):
         for r, a in ek.items(): pr *= s(r, a)
         kcache[k] = (ek, pr)
     ek, pr = kcache[k]; pred0 += pr
-    X = 1; ld = 0.0
+    X = 1; ld = 0.0; fX = Fraction(1)
     for r, a in ek.items():
         d = a - eb.get(r, 0)
         if d > 0:
             X *= r**d; w = d * math.log(r / (r - 1)); ld += w; part[2 if r == 2 else 3 if r == 3 else 5 if r == 5 else 7] += w
+            fX *= Fraction(r, r - 1)**d       # fixed after the first run: f(X) from the private exponents (X can exceed the sieve)
     obs0 += (X == 1); logdef += ld; Xc[X] += 1
-    fX = Fraction(1)
-    if X > 1:
-        n = X
-        while n > 1:
-            p = spf[n] if n <= N else None
-            if p is None: break
-            n //= p; fX *= Fraction(p, p - 1)
-    D = k - Fraction(k) / fX; Dc[int(D)] += 1
+    D = k - Fraction(k) / fX; assert D.denominator == 1; Dc[int(D)] += 1
     gt3 += (ek.get(3, 0) > eb.get(3, 0)); gt2 += (ek.get(2, 0) > eb.get(2, 0))
 P(f"pairs: k in [10^{JK}, 2*10^{JK}), b in [10^{JB}, 2*10^{JB}), independent, M = {M}")
 P(f"H93 P(k below b in the lattice): observed {obs0/M:.5f}  predicted with independent coordinates of b {pred0/M:.5f}  ratio {obs0/pred0 if pred0 else float('nan'):.3f}",

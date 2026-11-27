@@ -363,6 +363,14 @@ $n$ and $n+1$ (mean $\log n=14.202$). So $n\wedge(n+1)$ is about $n/2.8$ there a
 covariance as a sum of squared node innovations (nodes treated as independent) was tested and falsified: it overestimates by 20--40\,\%, because the
 innovations of large and small nodes compensate along each chain of the tree.
 
+\medskip\noindent{\it The defect.} Jan's ${\tt diff}[n]=n-n\wedge(n+1)$ is the Pratt defect $D(k,b)=k-k\wedge b$ at gap 1. \status{proved}: it vanishes iff $n+1$
+is prime; for a prime $p$ outside the tree of $b$, $D(p,b)=1+D(p-1,b)$, hence ${\tt diff}[p]=1+2\,{\tt diff}[(p-1)/2]$ for odd primes; ${\tt diff}[n]=1$ iff
+$n$ and $(n+1)/2$ are prime; and ${\tt diff}[n]=D$ says that $n/(2n+1)$ lies on the pencil line $c=1+1/D$. In general $D=k(1-1/f(X))$ with
+$X=\prod_rr^{(e_r(k)-e_r(b))^+}$ the private part of $k$, and the primes of the tree of $k$ missing from the tree of $b$ form an upper set of that tree.
+\status{numerical}, pre-registered, $k\approx10^3$, $b\approx10^6$ independent: the coordinate 2 is never private, the coordinate 3 in 12.2\,\% of the pairs
+(Gaussian model: 12.4\,\%); sparse coordinates are Poisson; $k\pr b$ in 4.2\,\% (3.6\,\% if the coordinates of $b$ dominated independently). The frequent
+private parts are single top primes $r=2^a3^b+1$ (17, 13, 7, 19, 5, 37), whose subtree $b$ dominates.
+
 \medskip\noindent{\it Diamonds.} Near $a=1/2$ the plot of the meet chart shows empty regions above the crossings of the rays $X=p$ and $Y=p$.
 
 \label[diamond]
