@@ -1,7 +1,8 @@
 # Control study: what is generic for a change of basis, what is specific to {p/(p − 1)}
 
 **Date:** 2026-11-27 (control (1) of the plan in README section 35; README section 36 added while this was written)
-**Status:** D1 (symbolic classification) written and checked; D2 pre-registered below (H66–H82), not yet run
+**Status:** D1 (symbolic classification) written and checked; D2 run (pre-registration e3ecf1c): H66–H69, H71, H73, H74, H76,
+H79–H81 ✅, H77, H78 ❌, H70, H72, H75, H82 ⏸️; verdict table in section 3
 **Scope:** every statement of the session is re-read in two other bases of (ℚ>0, ·): which proofs use only "a basis",
 which use more, and which statements fail. Then the measured numbers (0.7, pencil growth, the side g = 1 − a, the size of
 the meet) are recomputed in the controls. Scripts `scripts/twin-*.wl`, outputs `data/twin-*`.
@@ -209,23 +210,23 @@ first ten replicates of probe 11 exactly, hence ρ; T1 within 0.02 of the archiv
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H66 | Depletion of the longest line is generic in G2: R, meet chart | ρ(C) ≤ 0.80 at N = 100 and 140 | ρ(C) ≥ 0.92 at both | 🤔 |
-| H67 | the same in the median chart of R | ρ(C) ≤ 0.80 at both N | ρ(C) ≥ 0.92 at both | 🤔 |
-| H68 | Per-line depletion is generic in G2 | T1(C) ≤ 0.80 at both N in both charts of R | T1(C) ≥ 0.95 at both N in both charts | 🤔 |
-| H69 | It survives the support-respecting null in R | ρ(S) ≤ 0.85 at both N | ρ(S) ≥ 0.95 at both | 🤔 |
-| H70 | Depletion in the integral chart of the twin (W join) | ρ(C) ≤ 0.80 and T1(C) ≤ 0.80 at both N | ρ(C) ≥ 0.92 at both | 🤔 |
-| H71 | W meet chart is degenerate (Proposition 1): short actual lines, far below the shuffle | longest generic line ≤ 8 and ρ(C) ≤ 0.5 at both N | longest generic line ≥ 15 at either N | 🤔 |
-| H72 | Depletion in the (self-dual) median chart of W | ρ(C) ≤ 0.80 at both N | ρ(C) ≥ 0.92 at both | 🤔 |
-| H73 | W meet chart: pencil lines stay bounded | Λ(2000) ≤ 12 and Λ(2000) − Λ(250) ≤ 6 | Λ(2000)/2000 ≥ 0.8 × Pratt's | 🤔 |
-| H74 | Linear growth of the longest pencil line is generic for integral charts | (Λ(2000)/2000)/(Λ(500)/500) ≥ 0.78 in R meet and in W join | ≤ 0.60 in either | 🤔 |
-| H75 | The structure of p − 1 (prime rays, unit fractions) sets the level: R is lower | Λ(2000)/2000 in R ≤ 0.5 × Pratt's 0.111 | ≥ 0.8 × Pratt's | 🤔 |
-| H76 | W join (same local structure, p + 1) reproduces the Pratt level | Λ(2000)/2000 ≥ 0.8 × Pratt's | ≤ 0.5 × Pratt's | 🤔 |
-| H77 | The weak line c = 8 is a 2-adic effect (needs all n_p even): D8 = L_8/√(L_7 L_9), Pratt 0.64 | D8 ≤ 0.78 in W join and D8 ≥ 0.90 in R | D8 ≤ 0.78 in R, or D8 ≥ 0.90 in W join | 🤔 |
-| H78 | The enrichment of pencil lines over null C (probe 7; Pratt geometric mean of L_c/E_C over c = 4 … 10 is 1.87) is generic | ≥ 1.4 in R | ≤ 1.1 in R | 🤔 |
-| H79 | \|S_N\| ~ N^{1.3} is generic: R | the three local exponents (50 → 100 → 200 → 400) lie in [1.05, 1.55] | overall exponent 50 → 400 outside [0.9, 1.7] | 🤔 |
-| H80 | the same in W | as H79 | as H79 | 🤔 |
-| H81 | g = 1 is the rarest side (the owner of the largest prime of k, b, q cannot be the middle one, and q is the largest number) | count(g = 1) < count(g = 1 − a) at N = 200 in R and in W | count(g = 1) > count(g = 1 − a) in one of them | 🤔 |
-| H82 | "The meet of two integers is nearly the smaller one" is generic | median θ ≥ 0.80 in R and in W | median θ ≤ 0.60 in R and in W | 🤔 |
+| H66 | Depletion of the longest line is generic in G2: R, meet chart | ρ(C) ≤ 0.80 at N = 100 and 140 | ρ(C) ≥ 0.92 at both | ✅ |
+| H67 | the same in the median chart of R | ρ(C) ≤ 0.80 at both N | ρ(C) ≥ 0.92 at both | ✅ |
+| H68 | Per-line depletion is generic in G2 | T1(C) ≤ 0.80 at both N in both charts of R | T1(C) ≥ 0.95 at both N in both charts | ✅ |
+| H69 | It survives the support-respecting null in R | ρ(S) ≤ 0.85 at both N | ρ(S) ≥ 0.95 at both | ✅ |
+| H70 | Depletion in the integral chart of the twin (W join) | ρ(C) ≤ 0.80 and T1(C) ≤ 0.80 at both N | ρ(C) ≥ 0.92 at both | ⏸️ |
+| H71 | W meet chart is degenerate (Proposition 1): short actual lines, far below the shuffle | longest generic line ≤ 8 and ρ(C) ≤ 0.5 at both N | longest generic line ≥ 15 at either N | ✅ |
+| H72 | Depletion in the (self-dual) median chart of W | ρ(C) ≤ 0.80 at both N | ρ(C) ≥ 0.92 at both | ⏸️ |
+| H73 | W meet chart: pencil lines stay bounded | Λ(2000) ≤ 12 and Λ(2000) − Λ(250) ≤ 6 | Λ(2000)/2000 ≥ 0.8 × Pratt's | ✅ |
+| H74 | Linear growth of the longest pencil line is generic for integral charts | (Λ(2000)/2000)/(Λ(500)/500) ≥ 0.78 in R meet and in W join | ≤ 0.60 in either | ✅ |
+| H75 | The structure of p − 1 (prime rays, unit fractions) sets the level: R is lower | Λ(2000)/2000 in R ≤ 0.5 × Pratt's 0.111 | ≥ 0.8 × Pratt's | ⏸️ |
+| H76 | W join (same local structure, p + 1) reproduces the Pratt level | Λ(2000)/2000 ≥ 0.8 × Pratt's | ≤ 0.5 × Pratt's | ✅ |
+| H77 | The weak line c = 8 is a 2-adic effect (needs all n_p even): D8 = L_8/√(L_7 L_9), Pratt 0.64 | D8 ≤ 0.78 in W join and D8 ≥ 0.90 in R | D8 ≤ 0.78 in R, or D8 ≥ 0.90 in W join | ❌ |
+| H78 | The enrichment of pencil lines over null C (probe 7; Pratt geometric mean of L_c/E_C over c = 4 … 10 is 1.87) is generic | ≥ 1.4 in R | ≤ 1.1 in R | ❌ |
+| H79 | \|S_N\| ~ N^{1.3} is generic: R | the three local exponents (50 → 100 → 200 → 400) lie in [1.05, 1.55] | overall exponent 50 → 400 outside [0.9, 1.7] | ✅ |
+| H80 | the same in W | as H79 | as H79 | ✅ |
+| H81 | g = 1 is the rarest side (the owner of the largest prime of k, b, q cannot be the middle one, and q is the largest number) | count(g = 1) < count(g = 1 − a) at N = 200 in R and in W | count(g = 1) > count(g = 1 − a) in one of them | ✅ |
+| H82 | "The meet of two integers is nearly the smaller one" is generic | median θ ≥ 0.80 in R and in W | median θ ≤ 0.60 in R and in W | ⏸️ |
 
 D8 is evaluated only if L_7, L_9 ≥ 30 in the chart. A chart whose null C median longest line at N = 100 is below 12 is flagged
 "short lines" and its ρ is not interpreted. Reported without hypothesis: integrality share of the values, moved share, the
@@ -270,8 +271,134 @@ shuffle of the W meet chart has much longer lines than the chart itself.
 
 ### Results (D2)
 
-(empty until the runs)
+Outputs `data/twin-depletion-N100/N140.{m,txt}`, `data/twin-pencil-N2000.m`, `data/twin-pencil-output.txt`, `data/twin-side-N400.m`,
+`data/twin-side-output.txt`, `data/twin-evaluation.txt` (the pre-registered evaluation, unchanged). No hash collision in any line table.
+
+**Anchors ✓ (all).** P: longest lines 20, 26 and 19, 25; the null maxima of the first ten replicates of probe 11 are reproduced
+exactly, and so are ρ and T1 (the tie rule changed nothing); Λ = 20, 35, 65, 122, 222; L_c and E_C equal to probe 7; \|S_N\| = 57, 137, 342,
+828; sides 342, 342, 96; θ quartiles 0.848, 0.912, 0.967; mean F/log n = 1.213.
+
+**Depletion** (pairs are N = 100, 140; 10 replicates; ρ, T1 as defined above).
+
+| chart | integral values | longest actual | null C median | ρ(C) | T1(C) | ρ(S) | T1(S) | own top lines, actual/E_C |
+|---|---|---|---|---|---|---|---|---|
+| P meet | 1, 1 | 20, 26 | 28, 37.5 | 0.71, 0.69 | 0.69, 0.66 | 0.75, 0.72 | 0.77, 0.74 | 1.18, 1.31 |
+| P median | 1, 1 | 19, 25 | 28.5, 37.5 | 0.67, 0.67 | 0.70, 0.66 | | | 1.19, 1.11 |
+| R meet | 1, 1 | 18, 22 | 28.5, 37 | 0.63, 0.59 | 0.63, 0.61 | 0.67, 0.60 | 0.68, 0.66 | 0.88, 0.85 |
+| R median | 0.998, 0.997 | 17, 22 | 24.5, 32.5 | 0.69, 0.68 | 0.56, 0.60 | | | 1.23, 1.24 |
+| W join | 1, 1 | 31, 43 | 35.5, 51.5 | 0.87, 0.83 | 0.73, 0.71 | 0.78, 0.76 | 0.80, 0.78 | 1.15, 1.13 |
+| W meet | 0.12, 0.09 | 5, 5 | 14, 17.5 | 0.36, 0.29 | 0.16, 0.13 | 0.48, 0.38 | 0.21, 0.14 | 3.7, 6.9 |
+| W median | 0.98, 0.98 | 25, 36 | 30.5, 45 | 0.82, 0.80 | 0.78, 0.66 | | | 0.98, 1.00 |
+
+- **H66 ✅, H67 ✅, H68 ✅, H69 ✅.** In the random basis the longest line is 0.59–0.69 of the shuffle's, the per-line ratio 0.56–0.63,
+  and the support-respecting null changes little (0.60–0.67). The depletion is at least as strong as in the Pratt basis.
+  🔬 one seed, two N, 10 replicates.
+- **H70 ⏸️.** W join: ρ(C) = 0.87, 0.83 (between the thresholds), but T1(C) = 0.73, 0.71 and ρ(S) = 0.78, 0.76 are at the Pratt level. The
+  per-line depletion is there; the longest line is less short. Its lines are much longer in absolute terms (43 against 26 at
+  N = 140, nine of its ten longest lines are of family B).
+- **H71 ✅.** W meet: the longest generic line has 5 points at both N, the shuffle's 14 and 17.5; no "short lines" flag was
+  raised (the shuffles have long lines, the chart does not). This is Proposition 1 seen numerically: 88–91 % of the values are
+  non-integral, and the actual arrangement puts no three points on a line of small height.
+- **H72 ⏸️.** W median: ρ(C) = 0.82, 0.80, T1(C) = 0.78, 0.66; a depletion, weaker than Pratt's at N = 100.
+
+**Pencil through a = 1/2** (N = 100, 250, 500, 1000, 2000).
+
+| chart | Λ(N) | Λ/N | growth ratio 2000 : 500 | L_c, c = 2 … 10 (N = 2000) | L_c/E_C | prime pairs among the points, c = 2 … 10 |
+|---|---|---|---|---|---|---|
+| P meet | 20, 35, 65, 122, 222 | 0.200, 0.140, 0.130, 0.122, 0.111 | 0.85 | 222, 218, 185, 178, 195, 154, 99, 157, 155 | 0.96, 1.11, 1.53, 1.64, 1.97, 1.91, 1.48, 2.25, 2.55 | 21, 32, 22, 13, 23, 21, 6, 12, 15 |
+| R meet | 11, 26, 51, 94, 177 | 0.110, 0.104, 0.102, 0.094, 0.088 | 0.87 | 167, 177, 125, 123, 93, 86, 57, 104, 85 | 0.70, 0.89, 0.99, 1.15, 0.86, 1.09, 0.83, 1.45, 1.35 | 2, 2, 1, 1, 1, 0, 1, 2, 0 |
+| W join | 17, 45, 88, 163, 322 | 0.170, 0.180, 0.176, 0.163, 0.161 | 0.92 | 312, 322, 285, 257, 163, 179, 93, 100, 143 | 1.46, 1.88, 2.47, 2.62, 2.32, 2.58, 1.82, 2.04, 2.98 | 25, 32, 23, 14, 25, 15, 11, 12, 16 |
+| W meet | 4, 5, 5, 6, 7 | 0.040, 0.020, 0.010, 0.006, 0.004 | 0.35 | 1, 1, 1, 2, 1, 2, 1, 1, 2 | 0.1–0.4 | 0 |
+
+- **H73 ✅.** W meet: Λ = 4, 5, 5, 6, 7; the longest lines have c = 533/5, 1021/13 (large numerators, as Proposition 1 requires:
+  B_X | u). The lines c = 2, 3, 4, 6, 8, 9 are the vertex alone, c = 5, 7, 10 have one more point each.
+- **H74 ✅.** Growth ratios 0.87 (R) and 0.92 (W join) against 0.85 (P): linear growth of the longest pencil line needs only
+  integral chart values. Without them (W meet) there is no growth at all.
+- **H75 ⏸️.** R: Λ(2000)/2000 = 0.0885 = 0.797 × Pratt's, 0.003 below the "level generic" threshold 0.8 and far above 0.5. The
+  longest lines (c = 2, 3) of R are 0.75–0.81 of Pratt's; for c ≥ 4 they are 0.48–0.69 of Pratt's.
+- **H76 ✅.** W join: Λ(2000)/2000 = 0.161, 1.45 × Pratt's.
+- **H77 ❌.** D8 = 0.64 (P), 0.60 (R), 0.70 (W join): the line c = 8 is weak in the random basis too, where 2 is not a special
+  prime and odd n can have v_2(ψ(n)) ≥ 0. My prediction from D1 (f4) was wrong; the weakness of c = 8 is not a consequence
+  of the 2-adic structure 32.3. (E_C has a shallow dip of its own, 0.89, 0.92, 0.88 of its neighbours.)
+- **H78 ❌.** Geometric mean of L_c/E_C over c = 4 … 10: 1.87 (P), 2.38 (W join), **1.08 (R)**. In the random basis the pencil
+  lines carry what a shuffle puts on them; in the two superparticular systems they carry about twice that. Prime pairs
+  are 5–15 % of the points in P and W join and ≈ 1 % in R, so the excess is not the prime pairs themselves: without them
+  P still has 1.3–2.3 times E_C on c = 4 … 10.
+- Descriptive: rank correlation of the profile (L_2, …, L_10) with Pratt's: 0.87 (R), 0.78 (W join). R's longest non-integer
+  lines are c = 3/2 (126) and 5/3 (119).
+
+**Sides of the median triangle; size of the meet.**
+
+| | \|S_N\|, N = 50, 100, 200, 400 | local exponents | sides g = a, 1 − a, 1 at N = 200 | θ quartiles (min) | meets < 1 | e_2(n)/log n | share of log n in the 2-coordinate |
+|---|---|---|---|---|---|---|---|
+| P | 57, 137, 342, 828 | 1.27, 1.32, 1.28 | 342, 342, 96 | 0.85, 0.91, 0.97 (0.63) | 0 | 1.21 | 0.84 |
+| R | 57, 144, 420, 1094 | 1.34, 1.54, 1.38 | 420, 420, 36 | 0.70, 0.78, 0.85 (0.42) | 0 | 0.98 | 0.68 |
+| W | 67, 153, 379, 914 | 1.19, 1.31, 1.27 | 379, 379, 222 | 0.93, 0.96, 0.98 (0.82) | 0 | 1.64 | 0.66 (as (3/2)^{e_2}) |
+
+- **H79 ✅ by the letter** (1.544 against the bound 1.55), **H80 ✅.** Overall exponents 50 → 400: 1.29 (P), 1.42 (R), 1.26 (W).
+- **H81 ✅.** g = 1 is the rarest side in both controls; in W it is much more frequent (222) than in P (96), in R rarer (36).
+- **H82 ⏸️**, as expected: median θ = 0.78 (R), 0.96 (W), against 0.91 (P). The meet of two integers of comparable size is
+  "nearly the smaller one" in all three systems; most so in the twin, least in the random basis, whose minimum over
+  the range is 0.42 against the Pratt bound 0.63. In this range no twin meet is below 1 (the examples 2 ∧ 5^j need very
+  unequal sizes).
+
+**Reading.**
+1. The depletion ("0.7") is generic for prime-over-integer bases: the random member has it, a little stronger. By L4 (G0) it
+   measures how far a shuffle leaves the lattice support, and the support of R is of the same kind. Nothing about p − 1.
+2. What the shuffle comparison measures at the other end is integrality: where the chart values are not integers (W meet)
+   the actual set has no long lines at all (provably), while its shuffles have them.
+3. The one measured quantity in which the random basis differs in kind from the Pratt basis is the **excess of the
+   pencil lines over the shuffle** (probe 7): ≈ 1.9 in P, ≈ 2.4 in W join, ≈ 1.1 in R. Both systems that have it have ψ(p) a
+   unit fraction and Dickson-type prime pairs; the system without it has neither. The prime pairs are a minority of the
+   points, so "prime rays" is too narrow a name: the composite points on the same lines carry the excess too.
+4. Linear growth, the shape of the profile in c including the weak c = 8, and the exponent of |S_N| are generic.
+
+**Caveats.** One random seed; N ≤ 140 for the lines and ≤ 2000 for the pencil; "generic" means "also in one random member of
+G2 and/or in the twin", not "in every basis". R keeps n_p ≥ p/2 (generators in (1, 2]); a family with small n_p would have
+large generators and may differ. H75 landed 0.003 below a threshold. The weaker ρ(C) of W join is not explained (different
+support, longer lines of family B). Probe 10's census (primes of u·w against u − w) and probe 11c (fixed lines to N = 1600)
+were not repeated in the controls.
+
+**Deviations.** (1) The evaluation script's pencil and side parts were executed for the first time on the test data; they ran
+unchanged. (2) A debug run of the D1 checks (an exponential backtracking over the class q = 31, later reduced to q ≤ 16) survived a
+first kill and ran for about a minute next to the two test runs, and before that next to debug and timing runs: three kernels
+instead of two; it wrote nothing. (3) Scope reduced before the pre-registration at the coordinator's request: one random seed,
+N = 100 and 140, 10 replicates, pencil to N = 2000, sides to N = 400.
 
 ## 3. D3 — verdict table
 
-(after the results)
+Evidence levels: ✅ proof in section 1; 🔬 numerical, with range; "untested" where neither.
+
+| Finding of the session | Verdict | Evidence |
+|---|---|---|
+| Lattice, T-conjugated gcd, homogeneity, medians, metric (notes 2; README 14, 21) | generic (G0) | ✅ 1.2 a |
+| Meet of integers is an integer, gcd \| a ∧ b ≤ min, equality iff divisibility, (ℕ, ≼) lattice (Prop. 2.1(iii), 31.1) | generic for prime-over-integer bases (G2); fails in the twin, where the join takes over | ✅ 1.2 b; 🔬 19701 pairs |
+| Both charts as lattice polynomials; T(k/b) = X/Y; m = 1/(f(X) + f(Y)) (21, 35) | generic (G0) | ✅ |
+| Tripod form (36) | generic (G0) | ✅; 🔬 F_60, three systems |
+| n ≼ n + 1 ⟺ n + 1 prime; 1/q on the side ⟺ q prime (notes 5.1, README 35) | Pratt-specific (G2 with n_p = p − 1); mirrored in the twin (n prime), absent in R | ✅ 1.2 d; 🔬 n ≤ 6000 |
+| Side predicate, forms 1–5 (35) | generic (G0) | ✅ |
+| Rigidity L4; denominator matching L2; ray bound L3 | generic (G0); the numerator bound in L3 needs G2 | ✅ |
+| Primitive triple L1, k ∧ b = lcm(B_X, B_Y) | G2; general form lcm(B)/gcd(A) | ✅ 1.2; 🔬 F_60 |
+| Normal form and types on a pencil line (32.1) | item 1 generic; items 2–3 G2; "prime pairs are the type u₁ = w₁ = 1" needs unit fractions (P, W) | ✅ |
+| Local balance, strata, "no S_0 at ℓ \| u − w" (32.2) | balance generic; exclusions G2 (mirrored in W meet: B_X \| u, finite lines) | ✅ Proposition 1 |
+| 2-adic statements (32.3) | need all n_p even: P and W join; false in R | ✅; 🔬 318 odd n ≤ 3000 in R |
+| Dickson rays (22) | algebra generic; infinite prime families only for ψ(p) = 1/(p ∓ 1) (conjecturally); none in W meet (proved) | ✅ / 🤔 for R |
+| Diamonds: wedge = corner; description of A ∩ [1, λ_p]; bound D2/D5; equality cases | generic / needs λ_p decreasing (P, W) / G2 / G3 | ✅ 1.2 h; rates untested in the controls |
+| Ionescu's order = ≼ on primes; non-distributivity of (ℕ, ≼) | statements about the Pratt basis itself | untested in the controls |
+| "0.7": longest line against null C, both charts | **generic** (R: 0.59–0.69); W join 0.83–0.87, W median 0.80–0.82 | 🔬 N = 100, 140, 10 replicates, one seed |
+| Per-line depletion on the null's top lines (T1), and against the support-respecting null | **generic** (R: 0.56–0.63; S: 0.60–0.68; W join 0.71–0.73, S 0.76–0.80) | 🔬 same |
+| Depletion on fixed lines up to N = 1600 (probe 11c) | untested beyond N = 140 | — |
+| Linear growth of the longest pencil line | **generic for integral charts** (R, W join); absent without integrality (W meet, bounded) | 🔬 N ≤ 2000; ✅ Proposition 1 |
+| Pencil lines above the shuffle expectation (probe 7: up to 2.5×) | **specific to the superparticular systems** (P 1.87, W join 2.38; R 1.08) | 🔬 N = 2000, c = 4 … 10, one seed |
+| Level Λ/N of the longest pencil line | mixed: R 0.80 of Pratt, W join 1.45 | 🔬 N = 2000 |
+| Dependence of the lengths on the primes of u·w, not of u − w (probe 10) | untested directly; profile in c generic in shape (rank correlation with Pratt's 0.87, 0.78), weak c = 8 **generic** (0.60, 0.70 against 0.64), so not a 2-adic effect of p − 1 | 🔬 c = 2 … 10 only |
+| \|S_N\| ~ N^{1.3} | **generic** (1.42 in R, 1.26 in W); levels within a factor 1.3 | 🔬 N ≤ 400 |
+| Size of the meet (36): F(n) ≥ log₃ n, k ∧ b ≥ min(k, b)^{0.63} | bound: needs G2 and a forced factor 2 (P; mirrored for the join in W); typical size large in all three (θ = 0.91, 0.78, 0.96) | ✅ 1.2 s; 🔬 12259 pairs |
+
+**Where the Pratt-specific content is.** (i) Consecutive integers: n ≼ n + 1 ⟺ n + 1 prime and what follows from it (the
+primality corollary of section 35, K_p, the equality cases of D5). (ii) Unit fractions ψ(p) = 1/(p − 1): prime pairs as linear
+relations, and — the only *number* that separates the systems — pencil lines at about twice the shuffle expectation, composite
+points included. (iii) The forced factor 2 of p − 1: F(n) ≥ log₃ n and the lower bound for the meet. Each of the three is shared
+by the twin basis in mirrored form; what only the Pratt basis has is these three together with ℕ ⊂ A and a chart inside the
+triangle. Not Pratt-specific: the lattice and both charts, rigidity, the 0.7 against the shuffle, the linear growth of lines,
+the weak line c = 8, the exponent 1.3.

@@ -1,0 +1,68 @@
+=== depletion: N = {100, 140}, 10 replicates ===
+{pratt, meet, C}: actual longest {20, 26}  null median longest {28., 37.5}  rho {0.714, 0.693}  T1 {0.688, 0.662} IQR {{0.675, 0.744}, {0.636, 0.676}}  moved {0.851, 0.872}  integral values {1., 1.}  hash collisions {0, 0}
+{pratt, meet, S}: actual longest {20, 26}  null median longest {26.5, 36.}  rho {0.755, 0.722}  T1 {0.769, 0.738} IQR {{0.729, 0.814}, {0.723, 0.743}}  moved {0.402, 0.486}  integral values {1., 1.}  hash collisions {0, 0}
+{pratt, med, C}: actual longest {19, 25}  null median longest {28.5, 37.5}  rho {0.667, 0.667}  T1 {0.703, 0.658} IQR {{0.685, 0.724}, {0.644, 0.665}}  moved {0.778, 0.803}  integral values {1., 1.}  hash collisions {0, 0}
+{rand, meet, C}: actual longest {18, 22}  null median longest {28.5, 37.}  rho {0.632, 0.595}  T1 {0.627, 0.607} IQR {{0.612, 0.669}, {0.558, 0.637}}  moved {0.835, 0.87}  integral values {1., 1.}  hash collisions {0, 0}
+{rand, meet, S}: actual longest {18, 22}  null median longest {27., 36.5}  rho {0.667, 0.603}  T1 {0.683, 0.661} IQR {{0.658, 0.709}, {0.647, 0.674}}  moved {0.601, 0.677}  integral values {1., 1.}  hash collisions {0, 0}
+{rand, med, C}: actual longest {17, 22}  null median longest {24.5, 32.5}  rho {0.694, 0.677}  T1 {0.555, 0.597} IQR {{0.527, 0.583}, {0.547, 0.605}}  moved {0.782, 0.812}  integral values {0.998, 0.997}  hash collisions {0, 0}
+{twin, join, C}: actual longest {31, 43}  null median longest {35.5, 51.5}  rho {0.873, 0.835}  T1 {0.725, 0.71} IQR {{0.678, 0.833}, {0.659, 0.71}}  moved {0.756, 0.791}  integral values {1., 1.}  hash collisions {0, 0}
+{twin, join, S}: actual longest {31, 43}  null median longest {40., 56.5}  rho {0.775, 0.761}  T1 {0.799, 0.781} IQR {{0.797, 0.836}, {0.777, 0.782}}  moved {0.398, 0.5}  integral values {1., 1.}  hash collisions {0, 0}
+{twin, meet, C}: actual longest {5, 5}  null median longest {14., 17.5}  rho {0.357, 0.286}  T1 {0.162, 0.131} IQR {{0.143, 0.164}, {0.122, 0.143}}  moved {0.936, 0.952}  integral values {0.12, 0.09}  hash collisions {0, 0}
+{twin, meet, S}: actual longest {5, 5}  null median longest {10.5, 13.}  rho {0.476, 0.385}  T1 {0.207, 0.141} IQR {{0.135, 0.249}, {0.131, 0.152}}  moved {0.483, 0.596}  integral values {0.12, 0.09}  hash collisions {0, 0}
+{twin, med, C}: actual longest {25, 36}  null median longest {30.5, 45.}  rho {0.82, 0.8}  T1 {0.778, 0.661} IQR {{0.678, 0.804}, {0.63, 0.694}}  moved {0.735, 0.763}  integral values {0.984, 0.984}  hash collisions {0, 0}
+anchor (Pratt, same seeds as probe 11, its first 10 replicates): rho archive {{meet, C} -> {0.714, 0.693}, {meet, S} -> {0.755, 0.722}, {med, C} -> {0.667, 0.667}}; identical null maxima: {{True, True}, {True, True}, {True, True}}; actual longest equal: {{True, True}, {True, True}}
+anchor T1: archive {{meet, C} -> {0.688, 0.662}, {meet, S} -> {0.769, 0.738}, {med, C} -> {0.703, 0.658}}  here {{meet, C} -> {0.688, 0.662}, {meet, S} -> {0.769, 0.738}, {med, C} -> {0.703, 0.658}}; |difference| <= 0.02: {{True, True}, {True, True}, {True, True}}
+H66 rand meet rho(C): CONFIRMED
+H67 rand med rho(C): CONFIRMED
+H68 rand T1(C), both charts: CONFIRMED
+H69 rand meet rho(S): CONFIRMED
+H70 twin join rho(C) and T1(C): INCONCLUSIVE
+H71 twin meet: actual longest <= 8 and rho(C) <= 0.5: CONFIRMED
+H72 twin med rho(C): INCONCLUSIVE
+short-line flag (null C median longest < 12 at N = 100): {}
+the actual sets' own top lines, median actual/E_C: {{pratt, meet} -> {1.182, 1.313}, {pratt, med} -> {1.19, 1.107}, {rand, meet} -> {0.875, 0.85}, {rand, med} -> {1.231, 1.237}, {twin, join} -> {1.154, 1.131}, {twin, meet} -> {3.722, 6.883}, {twin, med} -> {0.984, 1.004}}
+families of the actual top lines at N = 140: {{pratt, meet} -> <|B -> 3, A -> 2, P -> 1, O -> 4|>, {pratt, med} -> <|O -> 5, B -> 4, A -> 1|>, {rand, meet} -> <|O -> 3, B -> 5, A -> 2|>, {rand, med} -> <|B -> 5, P -> 1, A -> 1, O -> 3|>, {twin, join} -> <|B -> 9, A -> 1|>, {twin, meet} -> <|O -> 9, P -> 1|>, {twin, med} -> <|B -> 7, O -> 3|>}
+=== pencil through a = 1/2 ===
+{pratt, meet}: Lambda(N), N = {100, 250, 500, 1000, 2000}: {20, 35, 65, 122, 222}  Lambda/N {0.2, 0.14, 0.13, 0.122, 0.111}  argmax c at 2000: {2}  growth ratio (Lambda/N at 2000 over 500): 0.854
+    top lines at 2000 {c, points}: {{2, 221}, {3, 217}, {6, 194}, {4, 184}, {5, 177}, {9, 156}, {10, 154}, {7, 153}}
+    L_c, c = 2..10: {222, 218, 185, 178, 195, 154, 99, 157, 155}
+    E_C: {231.70000000000002, 196.8, 121.2, 108.60000000000001, 99., 80.60000000000001, 67., 69.9, 60.800000000000004}
+    L_c/E_C: {0.958, 1.108, 1.527, 1.64, 1.97, 1.91, 1.477, 2.245, 2.548}
+    {points, prime pairs} on c = 2..10: {{221, 21}, {217, 32}, {184, 22}, {177, 13}, {194, 23}, {153, 21}, {98, 6}, {156, 12}, {154, 15}}  forced {X = 1, Y = 1}: {32459, 0}  distinct lines 225092
+{rand, meet}: Lambda(N), N = {100, 250, 500, 1000, 2000}: {11, 26, 51, 94, 177}  Lambda/N {0.11, 0.104, 0.102, 0.094, 0.088}  argmax c at 2000: {3}  growth ratio (Lambda/N at 2000 over 500): 0.868
+    top lines at 2000 {c, points}: {{3, 176}, {2, 166}, {3/2, 126}, {4, 124}, {5, 122}, {5/3, 119}, {9, 103}, {6, 92}}
+    L_c, c = 2..10: {167, 177, 125, 123, 93, 86, 57, 104, 85}
+    E_C: {238.5, 198.3, 126.80000000000001, 107.4, 108., 78.7, 69., 71.8, 63.}
+    L_c/E_C: {0.7, 0.893, 0.986, 1.145, 0.861, 1.092, 0.826, 1.449, 1.349}
+    {points, prime pairs} on c = 2..10: {{166, 2}, {176, 2}, {124, 1}, {122, 1}, {92, 1}, {85, 0}, {56, 1}, {103, 2}, {84, 0}}  forced {X = 1, Y = 1}: {30978, 0}  distinct lines 309290
+{twin, join}: Lambda(N), N = {100, 250, 500, 1000, 2000}: {17, 45, 88, 163, 322}  Lambda/N {0.17, 0.18, 0.176, 0.163, 0.161}  argmax c at 2000: {3}  growth ratio (Lambda/N at 2000 over 500): 0.915
+    top lines at 2000 {c, points}: {{3, 321}, {2, 311}, {4, 284}, {5, 256}, {7, 178}, {5/2, 169}, {6, 162}, {7/2, 150}}
+    L_c, c = 2..10: {312, 322, 285, 257, 163, 179, 93, 100, 143}
+    E_C: {213.3, 171., 115.5, 98.10000000000001, 70.10000000000001, 69.3, 51.2, 49., 48.1}
+    L_c/E_C: {1.462, 1.883, 2.468, 2.62, 2.324, 2.583, 1.818, 2.042, 2.975}
+    {points, prime pairs} on c = 2..10: {{311, 25}, {321, 32}, {284, 23}, {256, 14}, {162, 25}, {178, 15}, {92, 11}, {99, 12}, {142, 16}}  forced {X = 1, Y = 1}: {0, 6247}  distinct lines 359917
+{twin, meet}: Lambda(N), N = {100, 250, 500, 1000, 2000}: {4, 5, 5, 6, 7}  Lambda/N {0.04, 0.02, 0.01, 0.006, 0.004}  argmax c at 2000: {533/5, 1021/13}  growth ratio (Lambda/N at 2000 over 500): 0.35
+    top lines at 2000 {c, points}: {{533/5, 6}, {1021/13, 6}, {2821/5, 5}, {1739/11, 5}, {979/7, 5}, {3289/25, 5}, {493/7, 5}, {715/19, 5}}
+    L_c, c = 2..10: {1, 1, 1, 2, 1, 2, 1, 1, 2}
+    E_C: {6.2, 8.9, 8.700000000000001, 7.6000000000000005, 4.7, 7.800000000000001, 2.3000000000000003, 7.4, 6.}
+    L_c/E_C: {0.161, 0.112, 0.115, 0.264, 0.215, 0.257, 0.438, 0.136, 0.331}
+    {points, prime pairs} on c = 2..10: {{0, 0}, {0, 0}, {0, 0}, {1, 0}, {0, 0}, {1, 0}, {0, 0}, {0, 0}, {1, 0}}  forced {X = 1, Y = 1}: {6247, 0}  distinct lines 570981
+anchor: Pratt Lambda = {20, 35, 65, 122, 222}: True; L_c = probe 7: True; E_C = probe 7: True
+H73 twin meet chart, pencil lines bounded: Lambda(2000) = 7, Lambda(2000) - Lambda(250) = 2: CONFIRMED
+H74 linear growth in the integral charts: growth ratios rand 0.868, twin join 0.915 (Pratt 0.854): CONFIRMED
+H75 rand level Lambda/N at 2000 = 0.088 against Pratt 0.111 (ratio 0.797): p - 1 matters for the level: INCONCLUSIVE
+H76 twin join level = 0.161 (ratio 1.45): reproduces the Pratt level: CONFIRMED
+H77 dip at c = 8, D8 = L_8/Sqrt[L_7 L_9]: {{pratt, meet} -> 0.637, {rand, meet} -> 0.603, {twin, join} -> 0.695, {twin, meet} -> Missing[too few points]}: 2-adic origin: FALSIFIED
+H78 enrichment over null C on c = 4..10 (geometric mean of L_c/E_C): {{pratt, meet} -> 1.869, {rand, meet} -> 1.08, {twin, join} -> 2.377, {twin, meet} -> 0.229}: generic (rand): FALSIFIED
+rank correlation of the profile L_c (c = 2..10) with Pratt's: {{rand, meet} -> 0.867, {twin, join} -> 0.783, {twin, meet} -> -0.456}
+=== sides of the median triangle, size of the meet ===
+pratt: |S_N| (g = 1 - a), N = {50, 100, 200, 400}: {57, 137, 342, 828}  local exponents {1.265, 1.32, 1.276}  overall 1.287  sides {g = a, g = 1 - a, g = 1} at 200: {342, 342, 96}  share of F_N on g = 1 - a: {0.074, 0.045, 0.028, 0.017}
+    theta quartiles {0.848, 0.912, 0.967} min 0.631 share of meets < 1 0.  e_2/log n 1.213  share of log n in the 2-coordinate 0.841
+rand: |S_N| (g = 1 - a), N = {50, 100, 200, 400}: {57, 144, 420, 1094}  local exponents {1.337, 1.544, 1.381}  overall 1.421  sides {g = a, g = 1 - a, g = 1} at 200: {420, 420, 36}  share of F_N on g = 1 - a: {0.074, 0.047, 0.034, 0.022}
+    theta quartiles {0.698, 0.776, 0.847} min 0.418 share of meets < 1 0.  e_2/log n 0.977  share of log n in the 2-coordinate 0.677
+twin: |S_N| (g = 1 - a), N = {50, 100, 200, 400}: {67, 153, 379, 914}  local exponents {1.191, 1.309, 1.27}  overall 1.257  sides {g = a, g = 1 - a, g = 1} at 200: {379, 379, 222}  share of F_N on g = 1 - a: {0.087, 0.05, 0.031, 0.019}
+    theta quartiles {0.929, 0.957, 0.983} min 0.817 share of meets < 1 0.  e_2/log n 1.637  share of log n in the 2-coordinate 0.664
+anchor: Pratt |S_N| = {57, 137, 342, 828}: True; sides at 200 = {342, 342, 96}: True; theta quartiles = {0.85, 0.91, 0.97}: True; e_2/log n = 1.21: True
+H79 growth of |S_N| in rand: CONFIRMED;  H80 in twin: CONFIRMED
+H81 g = 1 is the rarest side at N = 200: CONFIRMED
+H82 the meet of two integers is typically large (median theta): rand 0.776, twin 0.957: generic: INCONCLUSIVE

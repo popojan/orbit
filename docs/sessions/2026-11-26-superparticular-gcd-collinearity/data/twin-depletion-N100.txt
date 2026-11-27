@@ -1,0 +1,18 @@
+N=100 pratt meet: points 3043, longest generic 20, integral values 1. (7 s)
+   null C (72 s): longest generic, median 28. range {24, 33}; moved 0.851
+   null S (69 s): longest generic, median 26.5 range {24, 28}; moved 0.402
+N=100 pratt med: points 3043, longest generic 19, integral values 1. (7 s)
+   null C (70 s): longest generic, median 28.5 range {24, 31}; moved 0.778
+N=100 rand meet: points 3043, longest generic 18, integral values 1. (6 s)
+   null C (70 s): longest generic, median 28.5 range {24, 33}; moved 0.835
+   null S (71 s): longest generic, median 27. range {23, 27}; moved 0.601
+N=100 rand med: points 3043, longest generic 17, integral values 0.998 (8 s)
+   null C (70 s): longest generic, median 24.5 range {20, 29}; moved 0.782
+N=100 twin join: points 3043, longest generic 31, integral values 1. (6 s)
+   null C (72 s): longest generic, median 35.5 range {33, 38}; moved 0.756
+   null S (71 s): longest generic, median 40. range {35, 44}; moved 0.398
+N=100 twin meet: points 3043, longest generic 5, integral values 0.12 (8 s)
+   null C (70 s): longest generic, median 14. range {10, 19}; moved 0.936
+   null S (72 s): longest generic, median 10.5 range {9, 14}; moved 0.483
+N=100 twin med: points 3043, longest generic 25, integral values 0.984 (7 s)
+   null C (69 s): longest generic, median 30.5 range {28, 38}; moved 0.735
