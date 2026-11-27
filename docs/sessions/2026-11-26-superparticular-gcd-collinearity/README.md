@@ -2102,12 +2102,54 @@ r ≥ 11: C_22 ≈ 0.045, C_33 ≈ 0.22.
 
 | | Hypothesis | Confirmed if | Falsified if | Status |
 |---|---|---|---|---|
-| H92 | The covariance of (e_2, e_3) is the sum of squared innovations over the nodes | predicted/measured ∈ [0.9, 1.1] for each of C_22, C_33, C_23 | any ratio outside [0.75, 1.33] | 🤔 |
+| H92 | The covariance of (e_2, e_3) is the sum of squared innovations over the nodes | predicted/measured ∈ [0.9, 1.1] for each of C_22, C_33, C_23 | any ratio outside [0.75, 1.33] | ❌ (1.42, 1.20, 1.32) |
 
 Prior: C_22 near the lower edge of the band, C_33 above it (inconclusive overall). Readouts: the node rate A, the node means of
 v, c, v², vc, c², the implied correlation.
 
 ### Results (probe 15)
 
-*(empty until the run)*
+Output `data/probe15-output.txt`. The odd-tree identity holds to 2·10⁻¹⁵ for n ≤ 5000. Between W_4 and W_6: α_2 = 1.2200,
+α_3 = 0.2734; node rate A = 0.798 odd nodes per unit of log n; per node: mean c = 1.254, mean c² = 1.930, mean v² = 3.206,
+mean vc = 2.456.
 
+| | measured | sum of squared innovations | ratio |
+|---|---|---|---|
+| C_22 | 0.0486 | 0.0691 | 1.42 |
+| C_33 | 0.1866 | 0.2243 | 1.20 |
+| C_23 | −0.0873 | −0.1151 | 1.32 |
+
+- **H92 ❌.** The i.i.d.-node formula overestimates all three second moments, C_22 by 42 %. The implied correlation, −0.924,
+  is close to the measured −0.917: the direction of the fluctuation is right, its size is not.
+- **Diagnosis (post hoc, 🤔).** The innovations do not have mean zero level by level: a large node has ξ² ≈ 0.154 · v_2(r − 1) > 0
+  (mean +0.31), the small nodes at the bottom are negative (ξ²_3 = −0.34), and every chain of the tree runs from large
+  nodes to small ones. The positive innovations at the top are therefore compensated *deterministically* further down
+  (h(p) has mean ≈ 0 at every scale, so the subtree below a prime cancels its innovation on average). The i.i.d. model
+  counts these compensating means as variance. A correct accounting has to use increments centred given the size of
+  the node; in the continuum form of section 38 it reads c · 2 log 2 = Var(ξ_p) + d, with Var(ξ_p) = (1 − α log 2)² · Var v_2(p − 1) = 0.048
+  for large p and d the constant term of the variance of h over the odd parts of p − 1 (implied d ≈ 0.020), which again
+  depends on the small scales. So c is not a first-moment quantity; H92's formula is an upper bound in all three cases
+  here, not an identity.
+- What survives: the exact decomposition into node innovations, the node statistics (0.80 odd nodes per unit log, of
+  mean size 1.25), and the sign and approximate direction of the covariance.
+
+## 41. Where the theory stands after probes 13–15 (2026-11-27)
+
+**Established numerically (pre-registered, n ≤ 2·10⁷):** e(n) = α log n + fluctuation with covariance C log n, C singular along
+log(r/(r − 1)); α = (1.220, 0.273, 0.118, 0.054, …), C_22 = 0.049, C_33 = 0.187, corr(e_2, e_3) = −0.917; vectors at n and n + 1
+independent up to n mod 6; the meet of consecutive integers equals that of independent marginals (0.6 %), so
+n ∧ (n + 1) = n^{1 − o(1)}. **Exact:** orbit formula, node identities and efficiencies, decomposition into innovations.
+**Falsified:** the i.i.d.-node (renewal) formula for C. **Not derived:** α and C; the size of the meet for pairs of
+different size; anything on triples (k, b, k + b) with k ≪ b.
+
+**Open directions** (gated).
+- *The meet for pairs of different size.* For b ≫ k the comparison of means decides min(e_r(k), e_r(b)) at the dense
+  coordinates, so k ∧ b should be k up to the sparse coordinates of k (odd primes of its tree missing from the tree of b):
+  the Pratt defect D = k − k ∧ b of section 27 would then be a sum over "private" primes of k. A prediction for the law of
+  D/k (the values 1 − 1/f(X), section 27) from the model — a test that connects back to the meet chart. Doable with the
+  existing sieve.
+- *Centred innovations.* Whether a size-conditioned version of the innovation sum reproduces C; needs the mean profile
+  of ξ by node size first. Speculative.
+- *Control basis for the √(log n) law* (random triangular basis): presumably the same law with other constants; cheap.
+**Considered and rejected:** deriving c from first moments of node statistics (H92 ❌); extremal constants in the sum
+inequality (S-unit channel).

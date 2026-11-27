@@ -1,0 +1,6 @@
+exact: log n = v_2(n) log 2 + sum over odd nodes of log(r/odd(r-1)), n <= 5000: max error 1.78e-15
+windows j=4, 6: alpha_2 = 1.2200, alpha_3 = 0.2734; node rate A = 0.7976 per unit log n; per node: mean v = 1.5295 (incl. top-level 2s), mean c = 1.2537, mean c^2 = 1.9302, mean v^2 = 3.2058, mean vc = 2.4558
+H92 C_22: measured 0.04860  predicted (sum of squared innovations) 0.06914  ratio predicted/measured 1.4228  (confirmed if all three in [0.9, 1.1]; falsified if any outside [0.75, 1.33])
+H92 C_33: measured 0.18664  predicted (sum of squared innovations) 0.22426  ratio predicted/measured 1.2016  (confirmed if all three in [0.9, 1.1]; falsified if any outside [0.75, 1.33])
+H92 C_23: measured -0.08730  predicted (sum of squared innovations) -0.11505  ratio predicted/measured 1.3178  (confirmed if all three in [0.9, 1.1]; falsified if any outside [0.75, 1.33])
+readout: implied correlation from the formula -0.9239, measured -0.9167

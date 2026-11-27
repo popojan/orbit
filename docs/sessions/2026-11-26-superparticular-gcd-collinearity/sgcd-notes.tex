@@ -353,6 +353,16 @@ $\approx0.049\log n$), not like $\log\log n$; the fluctuations at $n$ and $n+1$ 
 which the forced ones at primes are a vanishing share, and $2^{F(n)}=n^{0.846}$ up to $2^{O(\sqrt{\log n})}$. Neither constant is derived; the growth
 law follows from a branching heuristic and is presumably not specific to this basis.
 
+The same holds for the other coordinates. Exactly, $F(n)=v_2(n)+\sum_{r\ {\rm odd}}e_r(n)\,v_2(r-1)$ and
+$\log n=v_2(n)\log2+\sum_{r\ {\rm odd}}e_r(n)\log(r/{\rm odd}(r-1))$ \status{proved}: an odd node $r$ of the tree uses up the size $\log(r/{\rm odd}(r-1))$ and
+yields $v_2(r-1)$ factors 2, with efficiency $\log2/\log3=0.63$ for $r=3$ (the least), 0.86 for 5, 0.98 for 17, and the mean efficiency is
+$\alpha\log2=0.846$. \status{numerical}, pre-registered: the residuals of $(e_2,e_3,e_5,e_7)$ have covariance growing linearly in $\log n$
+(0.049, 0.187, 0.095, 0.050 per unit on the diagonal), with slopes $\alpha_r=1.220$, 0.273, 0.118, 0.054; $e_2$ and $e_3$ have correlation $-0.917$ in every window
+(more 3-nodes, fewer 2s); and for $10^6\le n<2\cdot10^6$ the mean of $\log(n\wedge(n+1))$ is 13.159 against 13.152 computed from independent marginals of
+$n$ and $n+1$ (mean $\log n=14.202$). So $n\wedge(n+1)$ is about $n/2.8$ there and $n^{1-o(1)}$ under the model, where $\gcd(n,n+1)=1$. A formula for the
+covariance as a sum of squared node innovations (nodes treated as independent) was tested and falsified: it overestimates by 20--40\,\%, because the
+innovations of large and small nodes compensate along each chain of the tree.
+
 \medskip\noindent{\it Diamonds.} Near $a=1/2$ the plot of the meet chart shows empty regions above the crossings of the rays $X=p$ and $Y=p$.
 
 \label[diamond]
