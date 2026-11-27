@@ -1,0 +1,52 @@
+(a) homogeneity, median = join of meets = abc/(meet join) on random rationals: {pratt -> True, twin -> True, rand -> True}
+(a') r meet s <= min(r, s) as real numbers: {pratt -> True, twin -> True, rand -> True}
+(b) pratt: integers 1..300 with all coordinates >= 0: 300 of 300; meets of 2 <= a < b <= 200 integral: 19701 of 19701; joins integral: 6489; gcd | meet: 19701; smallest meet: 2; first non-integral meet: none
+    meet == gcd <=> a | b: exceptions 0 {}; min e_2 over 2..300: 1
+(b) twin: integers 1..300 with all coordinates >= 0: 29 of 300; meets of 2 <= a < b <= 200 integral: 2636 of 19701; joins integral: 19701; gcd | meet: 2047; smallest meet: 125/108; first non-integral meet: {{2, 5}, 5/3}
+    meet == gcd <=> a | b: exceptions 341 {{{2, 10}, 5/3}, {{2, 14}, 7/4}, {{2, 20}, 5/3}}; min e_2 over 2..300: 1
+(b) rand: integers 1..300 with all coordinates >= 0: 300 of 300; meets of 2 <= a < b <= 200 integral: 19701 of 19701; joins integral: 7995; gcd | meet: 19701; smallest meet: 2; first non-integral meet: none
+    meet == gcd <=> a | b: exceptions 0 {}; min e_2 over 2..300: 1
+(b) twin: 2 meet 5 = 5/3, 2 join 5 = 6, 2 meet 625 = 625/648, 2 join 625 = 1296; integers n <= 300 below 5: {5}; common lower bounds of 2 and 5 among 1..10: {}
+(b) twin: sign pattern of integer coordinates (e_2, e_3 > 0, e_p <= 0 for p >= 5), n = 2..20000: True
+(c) pratt on F_60: m <= min(a, 1-a): True; parametrisation: True; m below g = med(a, 1-a, 1): True; q*m integral: 1101 of 1101; q*join integral: 575; q*g integral: 1101
+(c) twin on F_60: m <= min(a, 1-a): True; parametrisation: True; m below g = med(a, 1-a, 1): True; q*m integral: 183 of 1101; q*join integral: 1101; q*g integral: 1075
+(c) rand on F_60: m <= min(a, 1-a): True; parametrisation: True; m below g = med(a, 1-a, 1): True; q*m integral: 1101 of 1101; q*join integral: 659; q*g integral: 1097
+(d) pratt: n <= 6000 with n below n+1: {783, {1, 2, 4, 6, 10, 12, 16, 18, 22, 28, 30, 36, 40, 42}, all n+1 prime -> True, all n prime or 1 -> False, primes <= 6000 -> 783}
+(d) twin: n <= 6000 with n below n+1: {784, {1, 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41}, all n+1 prime -> False, all n prime or 1 -> True, primes <= 6000 -> 783}
+(d) rand: n <= 6000 with n below n+1: {6, {1, 2, 18, 72, 372, 690}, all n+1 prime -> True, all n prime or 1 -> False, primes <= 6000 -> 783}
+(d) rand: primes p <= 6001 with n_p = p - 1: 6
+(d) pratt: q <= 300 with 1/q on the side g = 1-a: {62, all prime -> True};  on g = 1 (q between 1 and q-1): {};  on g = a: {2}
+(d) twin: q <= 300 with 1/q on the side g = 1-a: {2, 3, 4, 5, 7, 10, 13, 19, 25, 37, 49, 55, 65, 73, 97, 109, 145, 169, 193};  on g = 1 (q between 1 and q-1): {65, all q-1 prime -> False};  on g = a: {2}
+(d) rand: q <= 300 with 1/q on the side g = 1-a: {2, 3, 19, 73};  on g = 1 (q between 1 and q-1): {};  on g = a: {2}
+(d) twin: g(1/(p+1)) = 1 for all primes 5 <= p <= 300: True
+(e) pratt: classes q = 7, 9, 11, 13, 16: number of distinct arrangements of the values with value below k and below q-k: {1, 1, 1, 1, 1}
+(e) twin: classes q = 7, 9, 11, 13, 16: number of distinct arrangements of the values with value below k and below q-k: {1, 1, 1, 1, 1}
+(e) rand: classes q = 7, 9, 11, 13, 16: number of distinct arrangements of the values with value below k and below q-k: {1, 1, 1, 1, 1}
+(f) pratt: n <= 3000: numerator of f(n) divides n: True; denominator of f(n) divides n: False
+(f) twin: n <= 3000: numerator of f(n) divides n: False; denominator of f(n) divides n: True
+(f) rand: n <= 3000: numerator of f(n) divides n: True; denominator of f(n) divides n: False
+(f) pratt on F_60: k meet b = lcm(B_X, B_Y)/gcd(A_X, A_Y) and k join b = lcm(A_X, A_Y)/gcd(B_X, B_Y): True
+(f) twin on F_60: k meet b = lcm(B_X, B_Y)/gcd(A_X, A_Y) and k join b = lcm(A_X, A_Y)/gcd(B_X, B_Y): True
+(f) rand on F_60: k meet b = lcm(B_X, B_Y)/gcd(A_X, A_Y) and k join b = lcm(A_X, A_Y)/gcd(B_X, B_Y): True
+(f) twin, all points of F_60 off the forced lines: B_X | u and B_Y | w for c = psi(Y)/psi(X) = u/w: True
+(f) pratt: odd 3 <= n <= 3000 with v_2(psi(n)) >= 0 (32.3 says none): {0, {}}; primes p <= 3000 with numerator of psi(p) != 1: 0
+(f) twin: odd 3 <= n <= 3000 with v_2(psi(n)) >= 0 (32.3 says none): {1499, {3, 5, 7, 9, 11, 13, 15, 17}}; primes p <= 3000 with numerator of psi(p) != 1: 0
+(f) rand: odd 3 <= n <= 3000 with v_2(psi(n)) >= 0 (32.3 says none): {318, {5, 13, 25, 29, 37, 47, 59, 65}}; primes p <= 3000 with numerator of psi(p) != 1: 424
+(g) twin line c = 2: {candidates X <= 10^9, points (X, Y)} = {67, {}}
+(g) twin line c = 3: {candidates X <= 10^9, points (X, Y)} = {69, {}}
+(g) twin line c = 4: {candidates X <= 10^9, points (X, Y)} = {75, {}}
+(g) twin line c = 5: {candidates X <= 10^9, points (X, Y)} = {127, {{5, 6}}}
+(g) twin line c = 6: {candidates X <= 10^9, points (X, Y)} = {78, {}}
+(g) twin line c = 3/2: {candidates X <= 10^9, points (X, Y)} = {69, {{3, 2}}}
+(g) twin line c = 5/2: {candidates X <= 10^9, points (X, Y)} = {127, {{5, 2}}}
+(g) twin line c = 5/3: {candidates X <= 10^9, points (X, Y)} = {127, {{5, 3}}}
+(g) twin line c = 7/5: {candidates X <= 10^9, points (X, Y)} = {129, {{7, 5}}}
+(g) twin line c = 35/6: {candidates X <= 10^9, points (X, Y)} = {276, {}}
+(g) twin: prime pairs (p, q) on the line c: psi(q)/psi(p) = p/q; rand: psi(p) for p <= 23: {1, 1/2, 2/3, 3/4, 3/8, 2/11, 7/10, 1/18, 3/20}
+(h) rand: first primes l < p with lambda_l < lambda_p: {{3, 5}, {3, 7}, {3, 17}, {3, 29}, {3, 31}}; lambda_5, lambda_7 = {5/3, 7/4}
+(ii) pratt: F = e_2 on 2..20000: min of F - log_3 n: 0.; min of F - log_2 n: -5.2646625064904065; n with F(n) = 1: {2, 3}; F(p) for p <= 31: {1, 1, 2, 2, 3, 3, 4, 3, 4, 4, 4}
+(ii) twin: F = e_2 on 2..20000: min of F - log_3 n: 0.3690702464285427; min of F - log_2 n: 0.; n with F(n) = 1: {2}; F(p) for p <= 31: {1, 2, 3, 3, 4, 4, 5, 5, 5, 6, 5}
+(ii) rand: F = e_2 on 2..20000: min of F - log_3 n: -3.2189303080185354; min of F - log_2 n: -8.283160717533379; n with F(n) = 1: {2, 3, 5}; F(p) for p <= 31: {1, 1, 1, 2, 3, 3, 2, 3, 3, 2, 4}
+(ii) twin: S(n) = 3-smooth part: integer: True; n <= S(n) <= n^(log 6/log 5): True; e_3 >= log_3 n: True
+(ii) meet >= 2^min(e_2) for integers 2 <= a < b <= 200: {pratt -> True, twin -> False, rand -> True}
+tripod form on F_60: {pratt -> True, twin -> True, rand -> True}
