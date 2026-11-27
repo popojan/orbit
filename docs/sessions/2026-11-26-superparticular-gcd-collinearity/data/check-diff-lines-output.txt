@@ -1,0 +1,9 @@
+n <= 20000: number of distinct values c of the meet (lines diff = n - c): 2771
+every n on the line c satisfies c <= n <= c^(log 3/log 2): True
+line c starts on the axis (n = c, diff = 0) iff c + 1 is prime: True
+on every line: n/c, (n+1)/c lie in the monoid and their addresses are coprime: True
+longest lines (c, number of n, first n, last n, last n as a power of c): [(4608, 781, 5388, 19994, 1.174), (5760, 773, 5769, 19986, 1.144), (3840, 630, 3845, 19927, 1.2), (2304, 604, 2306, 19494, 1.276), (3072, 563, 3859, 19970, 1.233), (6912, 549, 6927, 19991, 1.12), (1536, 479, 1543, 19551, 1.347), (2880, 450, 2894, 17955, 1.23), (7680, 422, 7680, 19961, 1.107), (1920, 415, 2122, 18224, 1.298), (3456, 383, 3456, 19196, 1.21), (9216, 359, 9991, 19998, 1.085), (11520, 337, 11540, 19954, 1.059), (8640, 321, 8640, 19988, 1.093)]
+share of the n <= 20000 by kind of the meet c: {'2^a': 0.0413, '2^a 3^b': 0.2938, 'other': 0.665}
+share for 10000 <= n <= 20000: {'2^a': 0.0252, '2^a 3^b': 0.2668, 'other': 0.708}
+smallest integers that are never the meet of consecutive integers up to 20000: [3, 5, 7, 9, 11, 13, 14, 15, 17, 19, 21, 23, 25, 26, 27, 29, 31, 33, 34, 35, 37, 38, 39, 41, 43, 44, 45, 47, 49, 50, 51, 53, 54, 55, 56, 57, 59]
+lines with one point only: 2143  mean points per line: 7.22

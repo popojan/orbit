@@ -2369,3 +2369,45 @@ is the same induction).
   of the cancellation gcd(Y, φ*(Y)); with the model this is now a sum over k of products over q | k of presence
   probabilities, i.e. over sets of multiples (corollary 3). An asymptotic statement would need the density of the sets
   of multiples of the primes above q — Ford's thin-set theorem is the relevant tool. Speculative.
+
+## 45. The lines of slope one in the plot of diff, and the joint tail of (e_2, e_3): pre-registered probe 19 (2026-11-27)
+
+Jan: "body diff@n … tvoří na grafu mnohé přímky se směrnicí jedna.. jak to souvisí s právě odvozeným výsledkem?"
+
+**The lines are the level sets of the meet (✅ proved; `scripts/check-diff-lines.py`, n ≤ 20000).** diff[n] = n − c with
+c = n ∧ (n + 1), so the points with the same meet c lie on the line of slope one with intercept −c. For the line c:
+1. it is a finite segment: c ≤ n ≤ c^{log 3/log 2} (section 36), and it starts on the axis (n = c, diff = 0) iff c + 1 is prime;
+2. n lies on it iff n and n + 1 both lie in ↑c and nothing larger divides both in the lattice; by the domination lemma
+   (section 44) membership in ↑c is tested at the prime divisors of c only, and ↑c is a set of multiples; for c = 2^j the line
+   is {n : min(F(n), F(n + 1)) = j, no common odd coordinate};
+3. its points are the solutions of **f(Y) − f(X) = 1/c in the monoid A with coprime X, Y** (n = c f(X), n + 1 = c f(Y)): in the
+   (x, y) chart it is the part with gap 1 of the line y − x = 1/c, a member of the family x − y = μ of
+   `lines-null-and-diamonds.md` (the lines of highest null expectation). The horizontal lines diff = D of the same
+   plot are the pencil lines c′ = 1 + 1/D (section 42).
+🔬 n ≤ 20000: 2771 lines, 2143 of them with a single point. The longest: c = 4608 (781 points), 5760 (773), 3840 (630), 2304 (604),
+3072 (563), 6912, 1536, 2880, 7680, 1920 — all of the form 2^a 3^b 5^c with coordinates in the typical proportion (4608 = 2¹¹ (3/2)²,
+5760 = 2¹¹ (3/2)² (5/4)); the meet is a power of 2 for 4.1 % of the n, of the form 2^a 3^b for 29 %. Most small integers are never
+a meet of consecutive integers (3, 5, 7, 9, 11, 13, 14, 15, 17, …).
+**Why these lines are long (model).** By sections 39 and 42 the dense coordinates of n and n + 1 are shared up to their
+minimum and the sparse ones are private, so the meet is c = 2^s (3/2)^t (5/4)^u ⋯ with (s, t, u) the coordinatewise minimum of two
+independent Gaussian vectors around α log n. Many n have the same minimum, and the frequent values are the vectors
+(s, t, u) along α = (1.22, 0.27, 0.12): the visible lines are the elements of the monoid on its typical ray, each occupied
+while log n ≈ s/α_2. This is the same statement as the repaired model of section 44 read on the pair (n, n + 1): what two
+integers share is decided by a few dense thresholds.
+
+**Probe 19: model C** (`scripts/probe19-forced-line-joint.py`). Model B (section 44) with one change: when 6 | k the two factors
+for q = 2 and q = 3 are replaced by the joint tail P(e_2(b′) ≥ e_2(k), e_3(b′) ≥ e_3(k) | gcd(b′, 6) = 1) of the same binary size. For
+k = 2^a 3^b this is the exact event (lemma), so that class is exact by construction up to the size bins — a consistency
+check, not a test. The test is what remains overall.
+
+| | Hypothesis | Confirmed if | Falsified if | Status |
+|---|---|---|---|---|
+| H100 | With the joint tail of the two dense coordinates the forced line is reproduced | Φ/Φ_C ∈ [0.98, 1.035] at N = 1000, …, 16000 and closer to 1 than model B at all five | any ratio outside [0.96, 1.06], or closer at fewer than four | 🤔 |
+
+Prior: ratios 1.01 – 1.03; the remainder in k = 2^a · (odd), where the node of an odd q brings its own 2s (the threshold on e_2
+and the presence of q are positively associated). Seen before: probes 17, 18.
+
+### Results (probe 19)
+
+*(empty until the run)*
+
